@@ -1,0 +1,93 @@
+##Service Stack 1.79 Release Notes
+
+### The C#/.NET Sync and Async Service Clients were improved to include: 
+  * Enhanced REST functionality and access, now more succinct than ever
+  * Uploading of files to ServiceStack web services using **HTTP POST** *multipart/form-data*
+  * More robust error handling support handling C# exceptions over REST services 
+  * For examples of on how to use the C# REST client API check out the tests in the new REST Files project:
+    * [Sync C# client examples](https://github.com/ServiceStack/ServiceStack.Examples/blob/master/src/RestFiles/RestFiles.Tests/SyncRestClientTests.cs) 
+    * [Async C# client examples](https://github.com/ServiceStack/ServiceStack.Examples/blob/master/src/RestFiles/RestFiles.Tests/AsyncRestClientTests.cs)
+
+## New RestFiles project added to [ServiceStack.Examples](https://github.com/ServiceStack/ServiceStack.Examples/) GitHub project:
+#### Live demo available at: [servicestack.net/RestFiles/](http://servicestack.net/RestFiles/)
+
+  * Provides a complete remote file system management over a [REST-ful api](http://servicestack.net/RestFiles/servicestack/metadata) 
+  * The complete REST-ful /files web service implementation is only [**1 C# page class**](https://github.com/ServiceStack/ServiceStack.Examples/blob/master/src/RestFiles/RestFiles.ServiceInterface/FilesService.cs)
+  * Includes a pure ajax client to provide a **GitHub-like** file browsing experience, written in only [**1 static HTML page, using only jQuery**](https://github.com/ServiceStack/ServiceStack.Examples/blob/master/src/RestFiles/RestFiles/default.htm)
+   * [C# integration test examples](https://github.com/ServiceStack/ServiceStack.Examples/blob/master/src/RestFiles/RestFiles.Tests/) are also included showing how to access this REST-ful api over sync and async C# clients
+
+Read the rest of the [Rest Files README.md](https://github.com/ServiceStack/ServiceStack.Examples/tree/master/src/RestFiles/RestFiles) for a more detailed overview about the project.
+
+## Download
+* [**New users should download ServiceStack.Examples - v1.79**](https://github.com/ServiceStack/ServiceStack.Examples/downloads)
+* [Existing users can download just the ServiceStack.dlls - v1.79](https://github.com/ServiceStack/ServiceStack/downloads)
+
+.
+*****
+
+##Service Stack 1.78 Release Notes
+
+ * Added more tests and fixed bugs in ServiceStack's new CSV format and Request/Response filters
+ * Added new information on the generated web service index, individual web service page now include:
+   * REST paths (if any are defined) thanks to [@jakescott](http://twitter.com/jakescott)
+   * Included directions to consumers on how to override the HTTP **Accept** header and specify the **format**
+   * Now including any System.CompontentModel.**Description** meta information attributed on your Request DTO
+   * Preview the new documentation pages on ServiceStack [**Hello**](http://www.servicestack.net/ServiceStack.Hello/servicestack/json/metadata?op=Hello) and [**Movies**](http://www.servicestack.net/ServiceStack.MovieRest/servicestack/xml/metadata?op=Movie) example web service pages.
+ * Added [tests to show how to implement Basic Authentication](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.WebHost.Endpoints.Tests/RequestFiltersTests.cs) using the new RequestFilters
+ * Changed the httpHandler paths in the Example projects and [created a new Config class](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.WebHost.Endpoints/SupportedHandlerMappings.cs) to store which supported mappings go with which web servers + middleware.
+ * Provide a way to register new urls for different ServiceStack handler mappings used, e.g. to register IIS 6.0 urls:
+
+       SetConfig(new EndpointConfig { ServiceEndpointsMetadataConfig = ServiceEndpointsMetadataConfig.GetForIis6ServiceStackAshx() });
+
+##Service Stack 1.77 Release Notes
+
+This release was focused to opening up ServiceStack to better support adding more hooks and extension points where new formats can be added. The CSV format was also added to test these new extension APIs.
+
+## Main features added in this release:
+
+* Added support for the [CSV format](https://github.com/ServiceStack/ServiceStack/wiki/ServiceStack-CSV-Format)
+* Enhanced the IContentTypeFilter API to add support for different serialization formats
+* Added Request and Response filters so custom code can inspect and modify the incoming [IHttpRequest](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceHost/IHttpRequest.cs) or [IHttpResponse](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceHost/IHttpResponse.cs). 
+* Added `Request.Items` so you can share arbitrary data between your filters and web services.
+* Added `Request.Cookies` for reading cookies (to avoid retrieving it from HttpRuntime.Current)
+* Removed the preceding UTF8 BOM character to ServiceStack's JSON and JSV Serializers. 
+* All features above are available on both ASP.NET and HttpListener hosts
+
+### [CSV Format](https://github.com/ServiceStack/ServiceStack/wiki/ServiceStack-CSV-Format)
+
+Using the same tech that makes [ServiceStack's JSV and JSON serializers so fast](http://www.servicestack.net/benchmarks/NorthwindDatabaseRowsSerialization.100000-times.2010-08-17.html) (i.e. no run-time reflection, static delegate caching, etc), should make it the fastest POCO CSV Serializer available for .NET.
+
+The 'CSV' format is the first format added using the new extensions API, which only took the following lines of code:
+
+	//Register the 'text/csv' content-type and serializers (format is inferred from the last part of the content-type)
+	this.ContentTypeFilters.Register(ContentType.Csv,
+		CsvSerializer.SerializeToStream, CsvSerializer.DeserializeFromStream);
+
+	//Add a response filter to add a 'Content-Disposition' header so browsers treat it as a native .csv file
+	this.ResponseFilters.Add((req, res, dto) =>
+		{
+			if (req.ResponseContentType == ContentType.Csv)
+			{
+				res.AddHeader(HttpHeaders.ContentDisposition,
+					string.Format("attachment;filename={0}.csv", req.OperationName));
+			}
+		});
+
+With only the code above, the 'CSV' format is now a first-class supported format which means all your existing web services can take advantage of the new format without any config or code changes. Just drop the latest ServiceStack.dlls (v1.77+) and you're good to go! 
+
+Note: there are some limitations on the CSV format and implementation which you can read about on the [ServiceStack CSV Format page](https://github.com/ServiceStack/ServiceStack/wiki/ServiceStack-CSV-Format).
+
+### Request and Response Filters:
+
+The Request filter takes a IHttpRequest, IHttpResponse and the **Request DTO**:
+    List<Action<IHttpRequest, IHttpResponse, object>> RequestFilters { get; }
+
+The Response filter takes a IHttpRequest, IHttpResponse and the **Response DTO**:
+    List<Action<IHttpRequest, IHttpResponse, object>> ResponseFilters{ get; }
+
+Note: both sets of filters are called before there any output is written to the response stream so you can happily use the filters to authorize and redirect the request. Calling `IHttpResponse.Close()` will close the response stream and stop any further processing of this request.
+
+Feel free to discuss or find more about any of these features at the [Service Stack Google Group](https://groups.google.com/forum/#!forum/servicestack)
+
+
+[<Wiki Home](https://github.com/ServiceStack/ServiceStack/wiki)
