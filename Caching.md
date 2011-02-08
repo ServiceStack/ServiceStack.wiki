@@ -3,15 +3,15 @@ A myriad of different, pluggable options are included in Service Stack for the m
 # Introduction
 
 As caching is an essential technology in the development of high-performance web services, Service Stack has a number of different caching options available that each share the same
-[common client interface](https://github.com/mythz/ServiceStack.Interfaces/blob/master/src/ServiceStack.CacheAccess/ICacheClient.cs)
+[common client interface](https://github.com/ServiceStack/ServiceStack.Interfaces/blob/master/src/ServiceStack.CacheAccess/ICacheClient.cs)
 for the following cache providers:
 
 # Cache Providers
 
-  * [Memcached](https://github.com/mythz/ServiceStack/tree/master/src/ServiceStack.CacheAccess.Memcached/) - The tried and tested most widely used cache provider.
-  * [Redis](https://github.com/mythz/ServiceStack.Redis/blob/master/src/ServiceStack.Redis/RedisClient.ICacheClient.cs) - A very fast key-value store that has  non-volatile persistent storage and support for rich data structures such as lists and sets.
-  * [In Memory Cache](https://github.com/mythz/ServiceStack/blob/master/src/ServiceStack.CacheAccess.Providers/MemoryCacheClient.cs) - Useful for single host web services and enabling unit tests to run without needing access to a cache server.
-  * [FileAndCacheTextManager](https://github.com/mythz/ServiceStack/blob/master/src/ServiceStack.CacheAccess.Providers/FileAndCacheTextManager.cs) - A two-tiered cache provider that caches using one of the above cache clients as well as a compressed XML or JSON serialized backup cache on the file system.
+  * [Memcached](https://github.com/ServiceStack/ServiceStack/tree/master/src/ServiceStack.CacheAccess.Memcached/) - The tried and tested most widely used cache provider.
+  * [Redis](https://github.com/ServiceStack/ServiceStack.Redis/blob/master/src/ServiceStack.Redis/RedisClient.ICacheClient.cs) - A very fast key-value store that has  non-volatile persistent storage and support for rich data structures such as lists and sets.
+  * [In Memory Cache](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.CacheAccess.Providers/MemoryCacheClient.cs) - Useful for single host web services and enabling unit tests to run without needing access to a cache server.
+  * [FileAndCacheTextManager](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.CacheAccess.Providers/FileAndCacheTextManager.cs) - A two-tiered cache provider that caches using one of the above cache clients as well as a compressed XML or JSON serialized backup cache on the file system.
 
 ## ICacheClient the Common Interface
 
@@ -71,4 +71,4 @@ for the following cache providers:
 	}
 
 
-[<Wiki Home](https://github.com/mythz/ServiceStack/wiki)
+[<Wiki Home](https://github.com/ServiceStack/ServiceStack/wiki)
