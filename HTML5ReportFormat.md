@@ -1,4 +1,4 @@
-#ServiceStack's new JavaScript and HTML5 Report Format
+#New HTML5 Report Format
  
 ##HTML5 Report Examples
 
