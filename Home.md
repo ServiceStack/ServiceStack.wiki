@@ -1,4 +1,3 @@
-
 # Welcome to the ServiceStack wiki!
 
 Here you will find some documentations, articles, tutorials and other anecdotes on the ServiceStack Web Service Framework!
@@ -13,6 +12,7 @@ In the meantime we welcome you to look at the [Example projects](https://github.
 
 ## Wiki Index
 1. [ServiceStack Release Notes](https://github.com/ServiceStack/ServiceStack/wiki/Release-Notes)
-2. [ServiceStack's new CSV Format](https://github.com/ServiceStack/ServiceStack/wiki/ServiceStack-CSV-Format)
-3. [Built-in caching options](https://github.com/ServiceStack/ServiceStack/wiki/Caching)
-4. [Accessing the HTTP Request inside Web Services](https://github.com/ServiceStack/ServiceStack/wiki/Access-the-HTTP-Request-in-Web-Services)
+2. [ServiceStack's new HTML5 Report Format](https://github.com/ServiceStack/ServiceStack/wiki/HTML5ReportFormat)
+3. [ServiceStack's new CSV Format](https://github.com/ServiceStack/ServiceStack/wiki/ServiceStack-CSV-Format)
+4. [Built-in caching options](https://github.com/ServiceStack/ServiceStack/wiki/Caching)
+5. [Accessing the HTTP Request inside Web Services](https://github.com/ServiceStack/ServiceStack/wiki/Access-the-HTTP-Request-in-Web-Services)
