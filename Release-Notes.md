@@ -1,3 +1,76 @@
+
+##Service Stack 1.81 Release Notes
+
+### [New HTML5 Report Format Added](https://github.com/ServiceStack/ServiceStack/wiki/HTML5ReportFormat)
+
+The biggest feature added in this release is likely the new HTML5 report format that generates a human-readable HTML view of your web services response when viewing it in a web browser.
+Good news is, like the [[ServiceStack-CSV-Format]] it works with your existing webservices as-is, with no configuration or code-changes required.
+  
+[![HTML5 Report Format](http://servicestack.net/img/HTML5Format.png)](https://github.com/ServiceStack/ServiceStack/wiki/HTML5ReportFormat)
+
+Here are some results of web services created before the newer HTML5 and CSV formats existed:
+
+  * **RedisStackOverflow** [Latest Questions](http://servicestack.net/RedisStackOverflow/questions)
+  * **RestMovies** [All Movie listings](http://servicestack.net/ServiceStack.MovieRest/movies)
+  * **RestFiles** [Root Directory](http://servicestack.net/RestFiles/files)
+
+Use the **?format=[json|xml|html|csv|jsv]** to toggle and view the same webservice in different formats.
+
+### New ServiceStack.Northwind Example project added
+
+In order to be able to better demonstrate features with a 'real-world' DataSet, a new ServiceStack.Northwind project has been added which inspects the Northwind dataset from an SQLite database.
+A live demo is hosted at [[http://servicestack.net/ServiceStack.Northwind/]]. Here are some links below to better demonstrate the new HTML format with a real-world dataset:
+
+#### Nortwind Database REST web services
+  * [All Customers](http://servicestack.net/ServiceStack.Northwind/customers) 
+  * [Customer Detail](http://servicestack.net/ServiceStack.Northwind/customers/ALFKI)
+  * [Customer Orders](http://servicestack.net/ServiceStack.Northwind/customers/ALFKI/orders)
+
+
+### Improved Caching
+
+ServiceStack has always had its own (i.e. ASP.NET implementation-free) [good support for caching](https://github.com/ServiceStack/ServiceStack/wiki/Caching), though like most un-documented features it is rarely used. The caching has been improved in this version to now support caching of user-defined formats as well. Here is example usage from the new Northwind project:
+
+    public class CachedCustomersService : RestServiceBase<CachedCustomers>
+    {
+        public ICacheClient CacheClient { get; set; }
+
+        public override object OnGet(CachedCustomers request)
+        {
+            return base.RequestContext.ToOptimizedResultUsingCache(
+                this.CacheClient, "urn:customers", () => {
+                    var service = base.ResolveService<CustomersService>();
+                        return (CustomersResponse) service.Get(new Customers());
+                });
+        }
+    }
+
+The above code caches the most optimal output based on browser capabilities, i.e. if your browser supports deflate compression (as most do), a deflated, serialized output is cached and written directly on the response stream for subsequent calls. Only if no cache exists will the web service implementation (e.g lambda) be executed, which populates the cache before returning the response.
+
+To see the difference caching provides, here are cached equivalents of the above REST web service calls:
+
+#### Nortwind Database **Cached** REST web services
+  * [All Customers](http://servicestack.net/ServiceStack.Northwind/cached/customers) 
+  * [Customer Detail](http://servicestack.net/ServiceStack.Northwind/cached/customers/ALFKI)
+  * [Customer Orders](http://servicestack.net/ServiceStack.Northwind/cached/customers/ALFKI/orders)
+
+
+### API Changes
+
+The underlying IHttpRequest (an adapter interface over ASP.NET/HttpListener HTTP Requests) can now be retrieved within your webservice to be able to query the different HTTP Request properties:
+
+    var httpReq = base.RequestContext.Get<IHttpRequest>();
+    
+
+
+
+## Download
+* [**New users should download ServiceStack.Examples - v1.81**](https://github.com/ServiceStack/ServiceStack.Examples/downloads)
+* [Existing users can download just the ServiceStack.dlls - v1.81](https://github.com/ServiceStack/ServiceStack/downloads)
+
+.
+*****
+
 ##Service Stack 1.79 Release Notes
 
 ### The C#/.NET Sync and Async Service Clients were improved to include: 
@@ -17,13 +90,6 @@
    * [C# integration test examples](https://github.com/ServiceStack/ServiceStack.Examples/blob/master/src/RestFiles/RestFiles.Tests/) are also included showing how to access this REST-ful api over sync and async C# clients
 
 Read the rest of the [Rest Files README.md](https://github.com/ServiceStack/ServiceStack.Examples/tree/master/src/RestFiles/RestFiles) for a more detailed overview about the project.
-
-## Download
-* [**New users should download ServiceStack.Examples - v1.79**](https://github.com/ServiceStack/ServiceStack.Examples/downloads)
-* [Existing users can download just the ServiceStack.dlls - v1.79](https://github.com/ServiceStack/ServiceStack/downloads)
-
-.
-*****
 
 ##Service Stack 1.78 Release Notes
 
