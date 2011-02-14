@@ -1,4 +1,3 @@
-
 ##Service Stack 1.81 Release Notes
 
 ### [New HTML5 Report Format Added](https://github.com/ServiceStack/ServiceStack/wiki/HTML5ReportFormat)
@@ -61,7 +60,10 @@ The underlying IHttpRequest (an adapter interface over ASP.NET/HttpListener HTTP
 
     var httpReq = base.RequestContext.Get<IHttpRequest>();
     
+Also added is the ability to resolve existing web services (already auto-wired by the IOC) so you can re-use existing web service logic. Here is an example of usage from the Northwind [CustomerDetailsService.cs](https://github.com/ServiceStack/ServiceStack.Examples/blob/master/src/ServiceStack.Northwind/ServiceStack.Northwind.ServiceInterface/CustomerDetailsService.cs).
 
+    var ordersService = base.ResolveService<OrdersService>();
+    var ordersResponse = (OrdersResponse)ordersService.Get(new Orders { CustomerId = customer.Id });
 
 
 ## Download
