@@ -16,7 +16,7 @@ Using convention, it recursively transforms any web service response DTO into a 
 
 ### It's Human Friendly
 Based on convention, it generates a recursive and cascading view of your data using a combination of different sized definition lists and tables where appropriate.
-After it's rendered it convenience behaviour is applied allowing you to sort your tabular data, view the embedded JSON contents and provide links to the original web service that generated the report as well as links to the other formats supported.
+After it's rendered convenience behaviour is applied allowing you to sort your tabular data, view the embedded JSON contents as well as providing links back to the original web service that generated the report including links to the other formats supported.
 
 ### It's completely self-contained 
 The report includes no external CSS, JavaScript or Images which also helps achieve its super-fast load-time and rendering speed.
