@@ -19,7 +19,7 @@ Based on convention, it generates a recursive and cascading view of your data us
 After it's rendered convenience behaviour is applied allowing you to sort your tabular data, view the embedded JSON contents as well as providing links back to the original web service that generated the report including links to the other formats supported.
 
 ### Completely self-contained
-The report includes no external CSS, JavaScript or Images which also helps achieve its super-fast load-time and rendering speed.
+The report does not have any external CSS, JavaScript or Images which also helps achieve its super-fast load-time and rendering speed.
 
 ### Embeds the complete snapshot of your web services data
 The report embeds a complete, unaltered version of your 'JSON webservice' capturing a snapshot of the state of your data at a given point in time. 
