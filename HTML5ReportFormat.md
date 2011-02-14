@@ -14,14 +14,14 @@ Note: To view the web services in a different format simply append **?format=[js
 The primary focus for the HTML Format is to provide a readable and semantic HTML layout letting you visualize all the data returned by your web service with a single glance.
 Using convention, it recursively transforms any web service response DTO into a human-readable HTML report. Other features include:
 
-### It's Human Friendly
+### Human Friendly output
 Based on convention, it generates a recursive and cascading view of your data using a combination of different sized definition lists and tables where appropriate.
 After it's rendered convenience behaviour is applied allowing you to sort your tabular data, view the embedded JSON contents as well as providing links back to the original web service that generated the report including links to the other formats supported.
 
-### It's completely self-contained 
+### Completely self-contained
 The report includes no external CSS, JavaScript or Images which also helps achieve its super-fast load-time and rendering speed.
 
-### It's embeds snapshot of your data
+### Embeds the complete snapshot of your web services data
 The report embeds a complete, unaltered version of your 'JSON webservice' capturing a snapshot of the state of your data at a given point in time. 
 It's perfect for backups with the same document containing a human and programatic access to the data. 
 The JSON data is embedded inside a valid and well-formed document, making it programatically accessible using a standard XML/HTML parser. 
@@ -33,6 +33,12 @@ Like the other web services, the HTML format is just a raw C# IHttpHandler using
 to serialize the response DTO to a JSON string which is embedded inside a static 'HTML template'. 
 No other .aspx page or MVC web framework is used to get in the way to slow things down.
 High performance JavaScript techniques are also used to start generating the report at the earliest possible time.
+
+### Well supported in all modern browsers
+It's tested and works equally well on the latest versions of Chrome, Firefox, Safari, Opera and IE9 (not tested in <=IE8)
+
+### It Validates (as reported by validator.w3.org)
+This shouldn't be important but as the technique of using JavaScript to generate the entire report is likely to ire the semantic HTML police, I thought I'd make this point. Personally I believe this style of report is more useful since it caters for both human and scripted clients.
 
 # How it works - 'view-source' reveals all :)
 
@@ -51,6 +57,7 @@ builds up a html string and injects the generated markup in the contents of the 
 
 After the report is rendered, and because JavaScript can :) UX-friendly behaviours are applied to the document allowing the user to sort the table data on each column as well as providing an easy way to take a copy of the JSON datasource.
 
+For what it does, the JavaScript is very terse considering no JavaScript framework was used. In most cases the JSON payload is a lot larger than the entire JavaScript used to render the report :)
 
 ### Advantages of a strong-typed, code-first web service framework
 
