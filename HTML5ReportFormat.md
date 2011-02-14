@@ -4,10 +4,10 @@
 
 These examples are simply links to existing ServiceStack web services, which based on your browsers user-agent (i.e. Accept: 'text/html') provides this HTML format instead of the other serialization formats. 
 
-  - **Nortwind Database** [All Customers](http://www.servicestack.net/ServiceStack.Northwind/customers), [Customer Detail](http://www.servicestack.net/ServiceStack.Northwind/customers/ALFKI), [Customer Orders](http://www.servicestack.net/ServiceStack.Northwind/customers/ALFKI/orders) and [Latest Orders](http://www.servicestack.net/ServiceStack.Northwind/orders)
-  - **RedisStackOverflow** [Latest Questions](http://www.servicestack.net/RedisStackOverflow/questions) and [Site Stats](http://www.servicestack.net/RedisStackOverflow/stats)
-  - **RestMovies** [complete movie listings](http://www.servicestack.net/ServiceStack.MovieRest/movies)
-  - **RestFiles** [Root Directory](http://www.servicestack.net/RestFiles/files)
+  - **Nortwind Database** [All Customers](http://servicestack.net/ServiceStack.Northwind/customers), [Customer Detail](http://servicestack.net/ServiceStack.Northwind/customers/ALFKI), [Customer Orders](http://servicestack.net/ServiceStack.Northwind/customers/ALFKI/orders) and [Latest Orders](http://servicestack.net/ServiceStack.Northwind/orders)
+  - **RedisStackOverflow** [Latest Questions](http://servicestack.net/RedisStackOverflow/questions) and [Site Stats](http://servicestack.net/RedisStackOverflow/stats)
+  - **RestMovies** [complete movie listings](http://servicestack.net/ServiceStack.MovieRest/movies)
+  - **RestFiles** [Root Directory](http://servicestack.net/RestFiles/files)
 
 Note: To view the web services in a different format simply append *?format=[json|xml|html|csv|jsv]* to the query string.
 
