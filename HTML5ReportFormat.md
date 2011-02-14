@@ -1,4 +1,4 @@
-#New HTML5 Report Format
+#New HTML5 and JavaScript Report Format
  
 ##HTML5 Report Examples
 
@@ -39,7 +39,7 @@ High performance JavaScript techniques are also used to start generating the rep
 This is a new type of HTML5 report that breaks the normal conventional techniques of generating a HTML page.
 Instead of using a server programming and template language to generate the HTML on the server, the data is simply embedded as JSON, unaltered inside the tag:
 
-    <script type="text/json"> 
+    <script type="text/json">{jsondto}</script>
 
 Because of the browser behaviour of the script tag, you can embed any markup or javascript unescaped.
 Unless it has none or a 'javascript' type attribute, the browser doesn't execute it letting you to access the contents with:
