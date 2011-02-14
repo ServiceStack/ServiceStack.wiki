@@ -1,4 +1,4 @@
-#New HTML5 and JS Report Format
+#JavaScript HTML5 Report Format
  
 ##HTML5 Report Examples
 
