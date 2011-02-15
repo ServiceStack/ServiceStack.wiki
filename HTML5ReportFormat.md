@@ -15,7 +15,7 @@ Note: To view the web services in a different format simply append **?format=[js
 
 
 The primary focus for the HTML Format is to provide a readable and semantic HTML layout letting you visualize all the data returned by your web service with a single glance.
-Using convention, it recursively transforms any web service response DTO into a human-readable HTML report. Other features include:
+Features include:
 
 ### Human Friendly output
 Based on convention, it generates a recursive and cascading view of your data using a combination of different sized definition lists and tables where appropriate.
