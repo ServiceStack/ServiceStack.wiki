@@ -1,4 +1,4 @@
-##Service Stack 1.81 Release Notes
+##Service Stack 1.82 Release Notes
 
 ### [New HTML5 Report Format Added](https://github.com/ServiceStack/ServiceStack/wiki/HTML5ReportFormat)
 
@@ -67,8 +67,8 @@ Also added is the ability to resolve existing web services (already auto-wired b
 
 
 ## Download
-* [**New users should download ServiceStack.Examples - v1.81**](https://github.com/ServiceStack/ServiceStack.Examples/downloads)
-* [Existing users can download just the ServiceStack.dlls - v1.81](https://github.com/ServiceStack/ServiceStack/downloads)
+* [**New users should download ServiceStack.Examples - v1.82**](https://github.com/ServiceStack/ServiceStack.Examples/downloads)
+* [Existing users can download just the ServiceStack.dlls - v1.82](https://github.com/ServiceStack/ServiceStack/downloads)
 
 .
 *****
