@@ -1,3 +1,5 @@
+*Note: During this release ServiceStack has upgraded and **[moved to a GitHub Organization here](https://github.com/ServiceStack)**. Please update your watch lists.*
+
 ##Service Stack 1.82 Release Notes
 
 ### [New HTML5 Report Format Added](https://github.com/ServiceStack/ServiceStack/wiki/HTML5ReportFormat)
