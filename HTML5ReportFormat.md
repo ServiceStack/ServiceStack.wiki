@@ -9,7 +9,10 @@ These examples are simply links to existing ServiceStack web services, which bas
   - **RestMovies: **  [All Movie listings](http://servicestack.net/ServiceStack.MovieRest/movies)
   - **RestFiles: **  [Root Directory](http://servicestack.net/RestFiles/files)
 
+[![HTML5 Report Format](http://servicestack.net/img/HTML5Format.png)](http://servicestack.net/ServiceStack.Northwind/customers/ALFKI)
+
 Note: To view the web services in a different format simply append **?format=[json|xml|html|csv|jsv]** to the query string.
+
 
 The primary focus for the HTML Format is to provide a readable and semantic HTML layout letting you visualize all the data returned by your web service with a single glance.
 Using convention, it recursively transforms any web service response DTO into a human-readable HTML report. Other features include:
