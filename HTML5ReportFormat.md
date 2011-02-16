@@ -1,6 +1,6 @@
 #New JavaScript HTML5 Report Format
  
-##HTML5 Report Examples
+##New HTML5 + JSON Report Format [Released](https://github.com/ServiceStack/ServiceStack/wiki/Release-Notes)
 
 These examples are simply links to existing ServiceStack web services, which based on your browsers user-agent (i.e. Accept: 'text/html') provides this HTML format instead of the other serialization formats. 
 
@@ -74,3 +74,5 @@ No code-changes were required in order to take advantage of the new formats, the
 Being able to generically provide new features like this shows the advantage of ServiceStack's strong-typed, code-first approach to developing web services that lets you focus on your app-specific logic as you only need to return C#/.NET objects or throw C#/.NET exceptions which gets automatically handled, and hosted on a number of different endpoints in a variety of different formats.
  
 Out of the box REST, RPC and SOAP endpoints types are automatically provided, in JSON, XML, CSV, JSV and now the new HTML report format above.
+
+Follow [@demisbellot](http://twitter.com/demisbellot) and [@ServiceStack](http://twitter.com/ServiceStack) for twitter updates
