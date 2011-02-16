@@ -73,6 +73,7 @@ Also added is the ability to resolve existing web services (already auto-wired b
 * [Existing users can download just the ServiceStack.dlls - v1.82](https://github.com/ServiceStack/ServiceStack/downloads)
 
 Follow [@demisbellot](http://twitter.com/demisbellot) and [@ServiceStack](http://twitter.com/ServiceStack) for twitter updates
+
 .
 *****
 
