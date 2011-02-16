@@ -72,9 +72,9 @@ Also added is the ability to resolve existing web services (already auto-wired b
 * [**New users should download ServiceStack.Examples - v1.82**](https://github.com/ServiceStack/ServiceStack.Examples/downloads)
 * [Existing users can download just the ServiceStack.dlls - v1.82](https://github.com/ServiceStack/ServiceStack/downloads)
 
-Follow [@demisbellot](http://twitter.com/demisbellot) and [@ServiceStack](http://twitter.com/ServiceStack) for twitter updates
-
 .
+
+Follow [@demisbellot](http://twitter.com/demisbellot) and [@ServiceStack](http://twitter.com/ServiceStack) for twitter updates
 *****
 
 ##Service Stack 1.79 Release Notes
