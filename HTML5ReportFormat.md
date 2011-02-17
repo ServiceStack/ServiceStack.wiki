@@ -42,7 +42,8 @@ No other .aspx page or MVC web framework is used to get in the way to slow thing
 High performance JavaScript techniques are also used to start generating the report at the earliest possible time.
 
 ### Well supported in all modern browsers
-It's tested and works equally well on the latest versions of Chrome, Firefox, Safari, Opera and IE9 (not tested in <=IE8)
+It's tested and works equally well on the latest versions of Chrome, Firefox, Safari, Opera and IE9.
+[v1.83](https://github.com/ServiceStack/ServiceStack/downloads) Now works in IE8 but needs internet connection to download json2.js. (not tested in <=IE7)
 
 ### It Validates (as reported by validator.w3.org)
 This shouldn't be important but as the technique of using JavaScript to generate the entire report is likely to ire the semantic HTML police, I thought I'd make this point. Personally I believe this style of report is more useful since it caters for both human and scripted clients.
