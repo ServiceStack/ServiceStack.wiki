@@ -37,7 +37,7 @@ The report also includes an interface to allow humans to copy it from a textbox.
 ### It's Fast
 Like the other web services, the HTML format is just a raw C# IHttpHandler using 
 [.NET's fastest JSON Serializer](http://www.servicestack.net/mythz_blog/?p=344) 
-to serialize the response DTO to a JSON string which is embedded inside a static 'HTML template'. 
+to serialize the response DTO to a JSON string which is embedded inside a **static HTML string template**. 
 No other .aspx page or MVC web framework is used to get in the way to slow things down.
 High performance JavaScript techniques are also used to start generating the report at the earliest possible time.
 
