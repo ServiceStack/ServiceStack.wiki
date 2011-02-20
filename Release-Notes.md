@@ -1,5 +1,53 @@
 *Note: During this release ServiceStack has upgraded and **[moved to a GitHub Organization here](https://github.com/ServiceStack)**. Please update your watch lists.*
 
+#ServiceStack v2.0
+
+The ServiceStack code-base has gone under a re-structure to better support user contributions, testing, fine-grained deployments allowing hosting of ServiceStack in 32 and 64 bit servers, in medium or full trust hosting environments.
+
+The changes from a high-level are:
+
+  * No more ILMERGE.exe dlls, all ServiceStack .dlls now map 1:1 with a project of the same name
+  * All projects upgrated to VS.NET 2010 (although min baseline still remains at .NET 3.5)
+  * Non-core, high-level functionality has been moved into a new [ServiceStack.Contrib](https://github.com/ServiceStack/ServiceStack.Contrib)
+
+## Breaking Changes
+A lot of effort was made to ensure that clients would not be affected i.e. no code-changes should be required. 
+
+As a result of the change to the deployment dlls where previously ServiceStack.dll was an ILMERGED combination of every implementation dll in ServiceStack. You will now need to explicitly reference each dll that you need. 
+
+To help visualize the dependencies between the various components, here is a tree showing which dependencies each project has:
+
+  * [ServiceStack.Text.dll](https://github.com/ServiceStack/ServiceStack.Text)
+  * [ServiceStack.Interfaces.dll](https://github.com/ServiceStack/ServiceStack/tree/master/src/ServiceStack.Interfaces)
+
+      * [ServiceStack.Common.dll](https://github.com/ServiceStack/ServiceStack/tree/master/src/ServiceStack.Common)
+
+        * [ServiceStack.dll](https://github.com/ServiceStack/ServiceStack/tree/master/src/ServiceStack)
+          * [ServiceStack.ServiceInterface.dll](https://github.com/ServiceStack/ServiceStack.Contrib/tree/master/src/ServiceStack.ServiceInterface)
+
+        * [ServiceStack.Redis.dll](https://github.com/ServiceStack/ServiceStack.Redis)
+        * [ServiceStack.OrmLite.dll](https://github.com/ServiceStack/ServiceStack.OrmLite)
+
+
+### Framework now split into different sub-projects
+
+In the interest of promoting contributions and modifications from the community, the non-core projects of ServiceStack has been extracted into a new user contributed **ServiceStack.Contrib** project site at:
+
+**[[https://github.com/ServiceStack/ServiceStack.Contrib]]**
+
+I invite all ServiceStack users who want to share their generic high-level functionality and useful app-specific classes under this project where the rest of the community can benefit from.
+
+
+## Download
+* [**New users should download ServiceStack.Examples - v2.0**](https://github.com/ServiceStack/ServiceStack.Examples/downloads)
+* [Existing users can download just the ServiceStack.dlls - v2.0](https://github.com/ServiceStack/ServiceStack/downloads)
+
+.
+
+Follow [@demisbellot](http://twitter.com/demisbellot) and [@ServiceStack](http://twitter.com/ServiceStack) for twitter updates
+*****
+
+
 ##Service Stack 1.82 Release Notes
 
 ### [New HTML5 Report Format Added](https://github.com/ServiceStack/ServiceStack/wiki/HTML5ReportFormat)
@@ -67,15 +115,6 @@ Also added is the ability to resolve existing web services (already auto-wired b
     var ordersService = base.ResolveService<OrdersService>();
     var ordersResponse = (OrdersResponse)ordersService.Get(new Orders { CustomerId = customer.Id });
 
-
-## Download
-* [**New users should download ServiceStack.Examples - v1.82**](https://github.com/ServiceStack/ServiceStack.Examples/downloads)
-* [Existing users can download just the ServiceStack.dlls - v1.82](https://github.com/ServiceStack/ServiceStack/downloads)
-
-.
-
-Follow [@demisbellot](http://twitter.com/demisbellot) and [@ServiceStack](http://twitter.com/ServiceStack) for twitter updates
-*****
 
 ##Service Stack 1.79 Release Notes
 
