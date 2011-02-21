@@ -7,6 +7,8 @@ The ServiceStack code-base has gone under a re-structure to better support user 
 The changes from a high-level are:
 
   * No more ILMERGE.exe dlls, all ServiceStack .dlls now map 1:1 with a project of the same name
+    * As a result all .pdb's for all assemblies are now included in each release to help debugging (this was lost using ILMERGE)
+    * When not using OrmLite/Sqlite, ServiceStack is a full .NET managed assembly with no P/Invokes that can run in 32/64 bit hosts
   * All projects upgrated to VS.NET 2010 (although min baseline still remains at .NET 3.5)
   * Non-core, high-level functionality has been moved into a new [ServiceStack.Contrib](https://github.com/ServiceStack/ServiceStack.Contrib)
 
