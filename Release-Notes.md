@@ -41,8 +41,8 @@ I invite all ServiceStack users who want to share their generic high-level funct
 
 
 ## Download
-* [**New users should download ServiceStack.Examples - v2.0**](https://github.com/ServiceStack/ServiceStack.Examples/downloads)
-* [Existing users can download just the ServiceStack.dlls - v2.0](https://github.com/ServiceStack/ServiceStack/downloads)
+* [**New users should download ServiceStack.Examples - v2.01**](https://github.com/ServiceStack/ServiceStack.Examples/downloads)
+* [Existing users can download just the ServiceStack.dlls - v2.01](https://github.com/ServiceStack/ServiceStack/downloads)
 
 .
 
