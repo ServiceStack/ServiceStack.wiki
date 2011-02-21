@@ -31,7 +31,7 @@ To help visualize the dependencies between the various components, here is a tre
         * [ServiceStack.OrmLite.dll](https://github.com/ServiceStack/ServiceStack.OrmLite)
 
 
-### Framework now split into different sub-projects
+### Non-core Framework features extracted into new ServiceStack.Contrib project
 
 In the interest of promoting contributions and modifications from the community, the non-core projects of ServiceStack has been extracted into a new user contributed **ServiceStack.Contrib** project site at:
 
