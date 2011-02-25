@@ -6,6 +6,16 @@ As caching is an essential technology in the development of high-performance web
 [common client interface](https://github.com/ServiceStack/ServiceStack.Interfaces/blob/master/src/ServiceStack.CacheAccess/ICacheClient.cs)
 for the following cache providers:
 
+# Live Example and code
+
+A live demo of the ICacheClient is available in [The ServiceStack.Northwind's example project](http://servicestack.net/ServiceStack.Northwind/). Here are some requests to cached services:
+
+  * [/customers](http://servicestack.net/ServiceStack.Northwind/cached/customers)
+  * [/customers/ALFKI](http://servicestack.net/ServiceStack.Northwind/cached/customers/ALFKI)
+  * [/customers/ALFKI/orders](http://servicestack.net/ServiceStack.Northwind/cached/customers/ALFKI/orders)
+
+Which are simply existing web services wrapped using **ICacheClient** that are contained in [CachedServices.cs](https://github.com/ServiceStack/ServiceStack.Examples/blob/master/src/ServiceStack.Northwind/ServiceStack.Northwind.ServiceInterface/CachedServices.cs)
+
 # Cache Providers
 
   * [Memcached](https://github.com/ServiceStack/ServiceStack/tree/master/src/ServiceStack.CacheAccess.Memcached/) - The tried and tested most widely used cache provider.
