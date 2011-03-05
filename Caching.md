@@ -3,7 +3,7 @@ A myriad of different, pluggable options are included in Service Stack for the m
 # Introduction
 
 As caching is an essential technology in the development of high-performance web services, Service Stack has a number of different caching options available that each share the same
-[common client interface](https://github.com/ServiceStack/ServiceStack.Interfaces/blob/master/src/ServiceStack.CacheAccess/ICacheClient.cs)
+[common client interface](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/CacheAccess/ICacheClient.cs)
 for the following cache providers:
 
 # Live Example and code
