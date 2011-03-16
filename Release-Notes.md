@@ -1,8 +1,8 @@
-#v2.07 - Finding Web.Config Nirvana :)
+#ServiceStack 2.07 Release Notes
 
-## Q/A Release 
-This release was focused on getting ServiceStack working consistently everywhere across all ASP.NET hosts and HttpListener hosts and .NET platforms.
-A primary goal of ServiceStack is for your web services to be able to run everywhere in every ASP.NET or HttpListener host on Windows with .NET or on OSX/Linux with MONO.
+## Q/A Release - Finding Web.Config Nirvana :)
+This release was focused on finding the perfect Web.Config that best allows ServiceStack to work consistently everywhere across all ASP.NET and HttpListener hosts on both .NET and MONO platforms.
+A primary goal of ServiceStack is to be able to build web services once and use the same binaries and App .config files to run everywhere in every ASP.NET or HttpListener host on Windows with .NET or on OSX/Linux with MONO.
 
 Since your services are POCO message-based and only need to be implement an `IService<TRequest>` interface your services effectively operate in a *clean-room* [DDD Service](http://en.wikipedia.org/wiki/Domain-driven_design), and have a potential for re-use in a variety of other hosts, i.e. Message Queues, Windows services, Windows applications, etc.
 
