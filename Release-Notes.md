@@ -34,7 +34,7 @@ To deploy on MONO you can just XCOPY/SFTP the files across as-is (i.e. as compil
 ### Known issues on MONO:
 
   * Depending on your setup a url with a trailing path '/' will cause Nginx/FastCGI or Apache/mod_mono to request a /default.aspx which if it doesn't exist will return a 404
-  * If you want to use a custom path i.e. */api* your ASP.NET virtual path also needs to start with your httpHandler path. Which is why an ASP.NET application hosted on /ApiPath35/api works as expected whilst one at /CustomPath35/api does not.
+  * If you want to use a custom path i.e. **/api** your ASP.NET virtual path also needs to start with your httpHandler path. Which is why an ASP.NET application hosted on **/ApiPath35/api** works as expected whilst one at **/CustomPath35/api** does not.
   
 
 ## Eating our own dogfood 
