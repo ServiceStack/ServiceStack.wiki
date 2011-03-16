@@ -1,6 +1,74 @@
-*Note: During this release ServiceStack has upgraded and **[moved to a GitHub Organization here](https://github.com/ServiceStack)**. Please update your watch lists.*
 
-#ServiceStack v2.0
+#ServiceStack v2.07 - Finding Web.Config Nirvana :)
+
+## Q/A Release 
+This release was focused on getting ServiceStack working consistently everywhere across all ASP.NET hosts and HttpListener hosts and .NET platforms.
+A primary goal of ServiceStack is for your web services to be able to run everywhere in every ASP.NET or HttpListener host on Windows with .NET or on OSX/Linux with MONO.
+
+Since your services are POCO message-based and only need to be implement an `IService<TRequest>` interface your services effectively operate in a *clean-room* [DDD Service](http://en.wikipedia.org/wiki/Domain-driven_design), and have a potential for re-use in a variety of other hosts, i.e. Message Queues, Windows services, Windows applications, etc.
+
+### Running cross-platform
+Although the promise of the .NET architecture allows for pure C# applications to run on every .NET platform, the ASP.NET hosts don't always share the same compatibility levels as there are subtle differences in implementation and behaviour amongst the various ASP.NET hosts. 
+
+The only real way of ensuring ServiceStack runs well in each environment is to actually setup an environment on each host with each configuration we want to support. Unfortunately this time-consuming process is a necessary one in order to limit any new regressions from being introduced  as a result of added features.
+
+## New ServiceStack Starter Templates projects released
+So with that in mind, included in this release is the 'StartTemplates' solution providing the same Hello World Web service hosted in every supported mode and configurations.
+There are now 2 supported modes in which to run ServiceStack:
+
+##### a) Do not require an existing Web Framework - Host from the root path: `/`
+##### b) Use ServiceStack with an existing Web Framework - Host web services at a user-defined: `/custompath`
+
+### Starter Template projects
+
+The new StarterTemplates in the [ServiceStack.Examples GitHub project](https://github.com/ServiceStack/ServiceStack.Examples/) provide a good starting template for each supported configuration below:
+
+  * [.NET 3.5](https://github.com/ServiceStack/ServiceStack.Examples/tree/master/src/StarterTemplates/ApiPath35) and [.NET 4.0](https://github.com/ServiceStack/ServiceStack.Examples/tree/master/src/StarterTemplates/CustomPath40) - ASP.NET Custom Path: **/api** 
+  * [.NET 3.5](https://github.com/ServiceStack/ServiceStack.Examples/tree/master/src/StarterTemplates/RootPath35) and [.NET 4.0](https://github.com/ServiceStack/ServiceStack.Examples/tree/master/src/StarterTemplates/RootPath40) - ASP.NET Root Path: **/**
+  * [Windows Service w/ HttpListener](https://github.com/ServiceStack/ServiceStack.Examples/tree/master/src/StarterTemplates/WinServiceAppHost)
+  * [Stand alone Console App Host w/ HttpListener](https://github.com/ServiceStack/ServiceStack.Examples/tree/master/src/StarterTemplates/ConsoleAppHost)
+
+We're happy to report the above configurations are well supported on Windows with .NET visible by the **[Latest Windows Integration Test Reports](http://www.servicestack.net/testreports/2011-03-09_RunReports-Windows.htm)** showing ServiceStack running correctly on IIS 3.5,4.0/WebDev Server 2.0,4.0/Windows Service/Console Application hosts.
+
+To deploy on MONO you can just XCOPY/SFTP the files across as-is (i.e. as compiled with VS.NET) to your Linux or OSX server. In most of the scenarios it works as-is however the integration tests have uncovered a couple of known issues visible in the **[Latest Linux Integration Test Reports](http://www.servicestack.net/testreports/2011-03-09_RunReports-Windows.htm)**.
+
+### Known issues on MONO:
+
+  * Depending on your setup a url with a trailing path '/' will cause Nginx/FastCGI or Apache/mod_mono to request a /default.aspx which if it doesn't exist will return a 404
+  * If you want to use a custom path i.e. */api* your ASP.NET virtual path also needs to start with your httpHandler path. Which is why an ASP.NET application hosted on /ApiPath35/api works as expected whilst one at /CustomPath35/api does not.
+  
+
+## Eating our own dogfood 
+### ServiceStack.NET now running example projects on both Nginx/FastCGI and Apache/mod_mono on the same server 
+  
+With a few linux admin tweaks to add and assign a new virtual network interface with a new IP Address, we're easily able to run both Nginx/FastCGI and Apache/mod_mono HTTP servers on the same server, both configured to point to ServiceStack ASP.NET GitHub Example Projects.
+
+http://www.servicestack.net is running Nginx/FastCGI configuration while the sub domain http://api.servicestack.net is running Apache/mod_mono (the recommended MONO ASP.NET configuration).
+
+Here are links to ServiceStack.Example projects on both Nginx and Apache:
+
+  * [Nginx](http://www.servicestack.net/ServiceStack.Hello/) - [Apache](http://api.servicestack.net/ServiceStack.Hello/)         /ServiceStack.Hello
+  * [Nginx](http://www.servicestack.net/RestFiles/)          - [Apache](http://api.servicestack.net/RestFiles/)                  /RestFiles/           
+  * [Nginx](http://www.servicestack.net/RedisStackOverflow/) - [Apache](http://api.servicestack.net/RedisStackOverflow/)         /RedisStackOverflow/
+  * [Nginx](http://www.servicestack.net/RedisStackOverflow/) - [Apache](http://api.servicestack.net/RedisStackOverflow/)         /RedisStackOverflow/
+  * [Nginx](http://www.servicestack.net/ServiceStack.MovieRest/) - [Apache](http://api.servicestack.net/ServiceStack.MovieRest/) /ServiceStack.MovieRest/
+  * [Nginx](http://www.servicestack.net/ServiceStack./) - [Apache](http://api.servicestack.net/ServiceStack.Northwind/)          /ServiceStack.Northwind/
+
+We plan to create more wiki pages walking through how to setup your own ASP.NET web applications on Linux with MONO. 
+
+If you have a preference on what hosting environment you would like to see ServiceStack running in (e.g. AppHarbor, Moncai, Amazon, Azure, SuseStudio, etc), we'd love to hear from you, please post your preference to [ServiceStack's Google Group](http://groups.google.com/group/servicestack)
+
+
+## Download
+* [**New users should download ServiceStack.Examples - v2.07**](https://github.com/ServiceStack/ServiceStack.Examples/downloads)
+* [Existing users can download just the ServiceStack.dlls - v2.07](https://github.com/ServiceStack/ServiceStack/downloads)
+
+.
+
+Follow [@demisbellot](http://twitter.com/demisbellot) and [@ServiceStack](http://twitter.com/ServiceStack) for twitter updates
+*****
+
+##ServiceStack v2.0
 
 The ServiceStack code-base has gone under a re-structure to better support user contributions, testing, fine-grained deployments allowing hosting of ServiceStack in 32 and 64 bit servers, in medium or full trust hosting environments.
 
