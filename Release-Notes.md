@@ -1,5 +1,4 @@
-
-#ServiceStack v2.07 - Finding Web.Config Nirvana :)
+#v2.07 - Finding Web.Config Nirvana :)
 
 ## Q/A Release 
 This release was focused on getting ServiceStack working consistently everywhere across all ASP.NET hosts and HttpListener hosts and .NET platforms.
