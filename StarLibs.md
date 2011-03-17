@@ -130,7 +130,7 @@ A very elegant, wrist-friendly syntax providing a succinct DSL-like templating l
 
 ** Recommended By: ** [@demisbellot](http://twitter.com/demisbellot)
 
-### [Spark View Engine](https://github.com/SparkViewEngine/spark) led by [@RobertTheGrey](http://twitter.com/RobertTheGrey) and [@loudej](http://twitter.com/loudej) - **618** tests, **314**KB, Scores 8/8 on the ServiceStack test for good software
+### [Spark View Engine](https://github.com/SparkViewEngine/spark) led by [@RobertTheGrey](http://twitter.com/RobertTheGrey) and [@loudej](http://twitter.com/loudej) - **618** tests, **314**KB
 
 [Spark](http://www.sparkviewengine.com/) is a view engine for ASP.NET MVC, Castle Project MonoRail, FubuMVC, NancyFx, JessicaFx and OpenRasta frameworks. Or just run it from the Console by itself! The idea is to allow the html to dominate the flow and the code to fit seamlessly. Oh, and it's great for email templating...
 
