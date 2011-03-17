@@ -119,14 +119,6 @@ ServiceStack's string text processing library containing the fastest and most co
 
 ** Recommended By: ** [@demisbellot](http://twitter.com/demisbellot)
 
-
-#### [ServiceStack.Text](https://github.com/ServiceStack/ServiceStack.Text) by [@demisbellot](http://twitter.com/demisbellot) - **218** tests, **98**KB, [benchmarks](http://www.servicestack.net/benchmarks/NorthwindDatabaseRowsSerialization.1000000-times.2010-02-06.html)
-
-ServiceStack's string text processing library containing the fastest and most compact JSON, JSV and CSV Text Serializers for .NET
-
-** Recommended By: ** [@demisbellot](http://twitter.com/demisbellot)
-
-
 ### Template Engines
 
 #### [Razor Engine](http://razorengine.codeplex.com/) **?** tests, **208**KB
