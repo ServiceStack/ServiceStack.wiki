@@ -18,7 +18,7 @@ Frameworks are expressly excluded from this list since the idea is for these com
 ### The ServiceStack test for good software
 
 #### 1. Must be Open Source 
-With so many high-quality OSS software to choose from, we rarely find it is ever a good idea to have your systems bind to closed source proprietary software - which as there commercially motivated, are usually the worst perpetrators of mis information and poor guidance. OSS has many characteristics that make it usually the best choice: constantly improving, frequent releases, code quality visible to everyone, broader and more active user-base, etc.
+With so many high-quality OSS software to choose from, we rarely find it is ever a good idea to have your systems bind to closed source proprietary software - which as there commercially motivated, are usually the worst perpetrators of mis information and poor guidance. OSS has many traits that make it usually the best choice: constantly improving, frequent releases, code quality visible to everyone, broader and more active user-base, etc.
 
 #### 2. Must be well tested
 Testing first or was tested after - we don't care, good software is always well tested to ensure it has minimal number of bugs/regressions and is verified that it works as expected. 
@@ -26,7 +26,8 @@ Testing first or was tested after - we don't care, good software is always well 
 #### 3. Must be lightweight, self-contained and portable
 Smaller libraries usually avoid feature paralysis and are generally designed to solve their particular problem-set more elegantly than their bloated counter parts. Small, self-contained libraries are generally less opaque and invasive, have a shorter learning curve, are more re-usable, easier to upgrade and suffer less dependency hell. In all cases there must be a link available to the latest, self-contained release that users can download from and start using.
 
-We don't believe you should need to read a comprehensive manual or subscribe to a religion just to use a library, and with well-designed self-desribing APIs we don't think you have to. So it bears repeating: Heavy weight libraries aren't recommended here and need not apply.
+
+We don't believe you should need to read a comprehensive manual or subscribe to a religion just to use a library, and with intuitive, well-designed self-desribing APIs we don't think you have to. So it bears repeating: Heavy weight libraries aren't recommended here and need not apply.
 
 #### 4. Must be code-first and unhibitted by designers/wizards
 This may also be a style preference but our experience tells us the most succinct and enjoyable APIs to use and easiest to test are modelled directly in the programming language, unhibitted by GUI designers. If you prefer Drag N' Drop designers that's fine too, this just isn't the list for you.
@@ -138,7 +139,7 @@ The best way to recommend a library for inclusion here is to email me directly a
   * The name of, category and 1 sentence describing the library
   * The project maintainer (preferably links to GitHub and Twitter)
   * The total number of tests 
-  * The total size in kb a minimal working configuration
+  * The total size in kb a minimal working configuration **including dependencies**
   * Your Twitter or GitHub username (to list as a recommendation)
 
 Fill out what you can, at a minimum we will record your recommendation against the library.
