@@ -46,7 +46,8 @@ Software that is dependent on heavy configuration, has more moving parts that ma
 ### Beautiful Code
 In general the above rules help to achieve and promote **beautiful code**, that is:
 
-    A programmer knows he has achieved perfection not when there is nothing left to add, but when there is nothing left to take away.
+    A programmer knows he has achieved perfection not when there is nothing left to add, 
+    but when there is nothing left to take away.
 
 -- Antoine St Exupery
 
