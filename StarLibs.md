@@ -107,8 +107,17 @@ The easy mocking framework for .Net.
 
 ### Serializers
 
+#### [protobuf-net](http://code.google.com/p/protobuf-net/) by [@marcgravell](http://twitter.com/marcgravell) - **427** tests, **137**KB, [benchmarks](http://code.google.com/p/protobuf-net/wiki/Performance)
 
-TODO: Add protobuf-net. @marcgravell?
+Likely the fastest, full-featured binary serializer to grace .NET shores. protobuf-net is a very efficient implementation of [Google's Protocol Buffers](http://code.google.com/apis/protocolbuffers/).
+
+** Recommended By: ** [@demisbellot](http://twitter.com/demisbellot)
+
+#### [ServiceStack.Text](https://github.com/ServiceStack/ServiceStack.Text) by [@demisbellot](http://twitter.com/demisbellot) - **218** tests, **98**KB, [benchmarks](http://www.servicestack.net/benchmarks/NorthwindDatabaseRowsSerialization.1000000-times.2010-02-06.html)
+
+ServiceStack's string text processing library containing the fastest and most compact JSON, JSV and CSV Text Serializers for .NET
+
+** Recommended By: ** [@demisbellot](http://twitter.com/demisbellot)
 
 
 #### [ServiceStack.Text](https://github.com/ServiceStack/ServiceStack.Text) by [@demisbellot](http://twitter.com/demisbellot) - **218** tests, **98**KB, [benchmarks](http://www.servicestack.net/benchmarks/NorthwindDatabaseRowsSerialization.1000000-times.2010-02-06.html)
