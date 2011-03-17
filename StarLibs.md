@@ -8,7 +8,7 @@ We believe due to a history of poor guidance and good marketing, the .NET world 
 ### Doing our homework
 [ServiceStack](http://www.servicestack.net) likes to belive we're immune to marketing hype and generally does not adopt any .NET libraries at face value. Much time is spent researching and analyzing the competitive landscape to ensure it only picks the best components for use in their systems.
 
-In an effort to provide a good source of high-quality .NET libraries we will be maintaining a list of libraries that have attributes and meets criteria we belive makes good software that promotes good software practices and is enjoyable to use. As a general rule, this list only contains re-usable libraries that have minimal dependencies that allow it to be easily pluggable and freely shared amongst different frameworks and IOC's.
+In an effort to provide a good source of high-quality .NET libraries we will be maintaining a list of libraries that have attributes and meets criteria we believe makes good software that promotes good software practices and is enjoyable to use. As a general rule, this list only contains re-usable libraries that have minimal dependencies that allow it to be easily pluggable and freely shared amongst different frameworks and IOC's.
 
 ### Frameworks not included
 Frameworks are expressly excluded from this list since the idea is for these components to appeal to the broadest set of .NET developers where the libraries themselves should be framework agnostic and can be effectively used in any framework.
@@ -46,7 +46,8 @@ Software that is dependent on heavy configuration, has more moving parts that ma
 ### Beautiful Code
 In general the above rules help to achieve and promote **beautiful code**, that is:
 
-> A programmer knows he has achieved perfection not when there is nothing left to add, but when there is nothing left to take away.
+    A programmer knows he has achieved perfection not when there is nothing left to add, but when there is nothing left to take away.
+
 -- Antoine St Exupery
 
 ****
