@@ -100,7 +100,7 @@ Moq is the only mocking library for .NET developed from scratch to take full adv
 
 ** Recommended By: ** [@demisbellot](http://twitter.com/demisbellot)
 
-#### [FakeItEasy](http://code.google.com/p/fakeiteasy/) led by [@patrik_hagne](http://twitter.com/patrik_hagne) - **873** tests, **143**KB
+#### [FakeItEasy](http://code.google.com/p/fakeiteasy/) led by [@patrik_hagne](http://twitter.com/patrik_hagne) - **873** tests, **479**KB
 The easy mocking framework for .Net.
 
 ** Recommended By: ** [@TheCodeJunkie](http://twitter.com/TheCodeJunkie)
