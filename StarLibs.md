@@ -92,12 +92,11 @@ TODO: Add RavenDB client. @RobAshton?
 
 ### [Funq IOC](http://funq.codeplex.com/) led by [@kzu](http://twitter.com/kzu) - **?** tests, 54KB, [benchmarks](http://www.codeproject.com/Articles/43296/Introduction-to-Munq-IOC-Container-for-ASP-NET.aspx)
 
-A high performance DI framework by eliminating all runtime reflection through the use of lambdas and generic functions as factories.
+A high performance DI framework by eliminating all runtime reflection through the use of lambdas and generic functions as factories. [Munq IOC](http://funq.codeplex.com/) is a popular fork tailored for Web Hosts.
 
 ** Recommended By: ** [@demisbellot](http://twitter.com/demisbellot)
 
-
-### [Munq IOC](http://funq.codeplex.com/) - 54 tests, 21KB, [benchmarks](http://www.codeproject.com/Articles/43296/Introduction-to-Munq-IOC-Container-for-ASP-NET.aspx)
+TODO: Add AutoFac
 
 A fork of Funq offering some added features tailored for use in Web Hosts
 
