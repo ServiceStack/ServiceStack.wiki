@@ -1,4 +1,4 @@
-# A call for all high quality .NET #starlibs
+# A call for high quality .NET #starlibs
 
 ## Keep other .NET developers in the know - start tweeting your #starlibs
 We would like to build awareness of the great libraries in the .NET eco-system so we're calling on all pro .NET developers to start tweeting the libraries they love and use everyday using the twitter hash tag **[#starlibs](http://twitter.com/#!/search/starlibs)**. 
