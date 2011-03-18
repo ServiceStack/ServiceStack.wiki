@@ -1,13 +1,19 @@
 # A call for all high quality .NET libraries
 
-## Help get the word out - start tweating your own #starlibs
+## Keep other .NET developers in the know - start tweeting your #starlibs
 We would like to build awareness of the great libraries in the .NET eco-system so we're calling on all pro .NET developers to start tweeting the libraries they love and use everyday using the twitter hash tag **[#starlibs](http://twitter.com/#!/search/starlibs)**. 
 
-We will be keep an eye on this live hashtag for the best entries that we can assess for possible inclusion in this living document. At a minimum you will be providing your dev followers an invaluable service by letting them know the excellent libraries that you hold dearly that empowers your dev experience and makes it an enjoyable one.
+We will be keep an eye on this **live hashtag** for the best entries that we can assess for possible inclusion in this living document. At a minimum you will be providing your dev followers an invaluable service by letting them know the excellent libraries that you hold dearly that empowers your dev experience and makes it an enjoyable one.
 
 ## Why we need this?
 
 We believe due to a history of poor guidance and good marketing, the .NET world is plagued with heavy, bloated, over-architected libraries that have in-efficient implementations, leaky abstractions and poor APIs and designs. Unfortunately in many cases, the most popular software is usually not of the best quality, just the best marketed.
+
+Unfortunately we believe the .NET ecosystem needs this the most as it suffers more from poor guidance given there are very few good quality hubs of information that .NET developers look to. Other vibrant development platforms function in a more **open** environment and tend to evolve naturally where the best implementations are very well known and tend to bubble to the top.
+
+In .NET the popular libraries tend to be the ones that are best integrated with VS.NET or what comes shipped as part of the .NET Framework. When the motivating use-case for a particular library is to be driven from a designer or wizard or to cater for the entry-level .NET developer we see that in most cases it promotes a **less beautiful** solution. 
+
+So under this environment this list is born, with a hope to provide a good source of high-quality .NET libs for pro developers that would otherwise be unknown. We will carefully filter the recommendations on here and will choose only to link to .NET libraries that meet our test for good quality software.
 
 ### Doing our homework
 [ServiceStack](http://www.servicestack.net) likes to belive we're immune to marketing hype and generally does not adopt any .NET libraries at face value. Much time is spent researching and analyzing the competitive landscape to ensure it only picks the best components for use in our systems.
@@ -63,7 +69,7 @@ Note this is an opinionated list of libraries resulting from our many years deve
 
 ## ORMs
 
-### [Simple.Data](https://github.com/markrendle/Simple.Data) led by [@markrendle](http://twitter.com/markrendle) - **150+** tests, **142**KB
+### [Simple.Data](https://github.com/markrendle/Simple.Data) led by [@markrendle](http://twitter.com/markrendle) - 150 tests, 142KB
 
 A new and very active ORM for .NET taking advantage of the dynamic features in .NET 4.0 to provide a dynamic and intuitive API letting you access virtually every SQL Server in existence today. With SQLite and MongoDB providers nearly finished this is one to watch in the future.
 
@@ -72,9 +78,9 @@ A new and very active ORM for .NET taking advantage of the dynamic features in .
 
 ## NoSQL Clients
 
-### [ServiceStack.Redis](https://github.com/ServiceStack/ServiceStack.Redis) led by [@demisbellot](http://twitter.com/demisbellot) - **556** tests, **292**KB, [benchmarks](http://www.servicestack.net/mythz_blog/?p=474)
+### [ServiceStack.Redis](https://github.com/ServiceStack/ServiceStack.Redis) led by [@demisbellot](http://twitter.com/demisbellot) and [@boxerab](http://twitter.com/boxerab) - 556 tests, 292KB, [benchmarks](http://www.servicestack.net/mythz_blog/?p=474)
 
-A comprehensive C# client for the excellet [Redis](http://redis.io) NoSQL database. Offers both a low-level raw byte access and high-level strong-typed API.
+An efficient C# client for the excellent [Redis](http://redis.io) NoSQL database. Offers both a low-level raw byte access and high-level strong-typed API.
 
 ** Recommended By: ** [@demisbellot](http://twitter.com/demisbellot)
 
@@ -84,39 +90,39 @@ TODO: Add RavenDB client. @RobAshton?
 
 ## IOC's
 
-### [Funq IOC](http://funq.codeplex.com/) led by [@kzu](http://twitter.com/kzu) - **?** tests, **54**KB, [benchmarks](http://www.codeproject.com/Articles/43296/Introduction-to-Munq-IOC-Container-for-ASP-NET.aspx)
+### [Funq IOC](http://funq.codeplex.com/) led by [@kzu](http://twitter.com/kzu) - **?** tests, 54KB, [benchmarks](http://www.codeproject.com/Articles/43296/Introduction-to-Munq-IOC-Container-for-ASP-NET.aspx)
 
 A high performance DI framework by eliminating all runtime reflection through the use of lambdas and generic functions as factories.
 
 ** Recommended By: ** [@demisbellot](http://twitter.com/demisbellot)
 
 
-### [Munq IOC](http://funq.codeplex.com/) - **54** tests, **21**KB, [benchmarks](http://www.codeproject.com/Articles/43296/Introduction-to-Munq-IOC-Container-for-ASP-NET.aspx)
+### [Munq IOC](http://funq.codeplex.com/) - 54 tests, 21KB, [benchmarks](http://www.codeproject.com/Articles/43296/Introduction-to-Munq-IOC-Container-for-ASP-NET.aspx)
 
 A fork of Funq offering some added features tailored for use in Web Hosts
 
 ## Testing and Mocking Frameworks
 
-### [Moq](http://code.google.com/p/moq/) led by [@kzu](http://twitter.com/kzu) - **?** tests, **496**KB
+### [Moq](http://code.google.com/p/moq/) led by [@kzu](http://twitter.com/kzu) - **?** tests, 496KB
 
 Moq is the only mocking library for .NET developed from scratch to take full advantage of .NET 3.5 (i.e. Linq expression trees) and C# 3.0 features (i.e. lambda expressions) that make it the most productive, type-safe and refactoring-friendly mocking library available.
 
 ** Recommended By: ** [@demisbellot](http://twitter.com/demisbellot)
 
-### [FakeItEasy](http://code.google.com/p/fakeiteasy/) led by [@patrik_hagne](http://twitter.com/patrik_hagne) - **873** tests, **479**KB
+### [FakeItEasy](http://code.google.com/p/fakeiteasy/) led by [@patrik_hagne](http://twitter.com/patrik_hagne) - 873 tests, 479KB
 The easy mocking framework for .Net.
 
 ** Recommended By: ** [@TheCodeJunkie](http://twitter.com/TheCodeJunkie)
 
 ## Serializers
 
-### [protobuf-net](http://code.google.com/p/protobuf-net/) by [@marcgravell](http://twitter.com/marcgravell) - **427** tests, **137**KB, [benchmarks](http://code.google.com/p/protobuf-net/wiki/Performance)
+### [protobuf-net](http://code.google.com/p/protobuf-net/) by [@marcgravell](http://twitter.com/marcgravell) - 427 tests, 137KB, [benchmarks](http://code.google.com/p/protobuf-net/wiki/Performance)
 
 Likely the fastest, full-featured binary serializer to grace .NET shores. protobuf-net is a very efficient implementation of [Google's Protocol Buffers](http://code.google.com/apis/protocolbuffers/).
 
 ** Recommended By: ** [@demisbellot](http://twitter.com/demisbellot)
 
-### [ServiceStack.Text](https://github.com/ServiceStack/ServiceStack.Text) by [@demisbellot](http://twitter.com/demisbellot) - **218** tests, **98**KB, [benchmarks](http://www.servicestack.net/benchmarks/NorthwindDatabaseRowsSerialization.1000000-times.2010-02-06.html)
+### [ServiceStack.Text](https://github.com/ServiceStack/ServiceStack.Text) by [@demisbellot](http://twitter.com/demisbellot) - 218 tests, 98KB, [benchmarks](http://www.servicestack.net/benchmarks/NorthwindDatabaseRowsSerialization.1000000-times.2010-02-06.html)
 
 ServiceStack's string text processing library containing the fastest and most compact JSON, JSV and CSV Text Serializers for .NET
 
@@ -124,13 +130,13 @@ ServiceStack's string text processing library containing the fastest and most co
 
 ## Template Engines
 
-### [Razor Engine](http://razorengine.codeplex.com/) **?** tests, **208**KB
+### [Razor Engine](http://razorengine.codeplex.com/) **?** tests, 208KB
 
 A very elegant, wrist-friendly syntax providing a succinct DSL-like templating language to naturally mix C# source code and HTML markup
 
 ** Recommended By: ** [@demisbellot](http://twitter.com/demisbellot)
 
-### [Spark View Engine](https://github.com/SparkViewEngine/spark) led by [@RobertTheGrey](http://twitter.com/RobertTheGrey) and [@loudej](http://twitter.com/loudej) - **618** tests, **314**KB
+### [Spark View Engine](https://github.com/SparkViewEngine/spark) led by [@RobertTheGrey](http://twitter.com/RobertTheGrey) and [@loudej](http://twitter.com/loudej) - 618 tests, 314KB
 
 [Spark](http://www.sparkviewengine.com/) is a view engine for ASP.NET MVC, Castle Project MonoRail, FubuMVC, NancyFx, JessicaFx and OpenRasta frameworks. Or just run it from the Console by itself! The idea is to allow the html to dominate the flow and the code to fit seamlessly. Oh, and it's great for email templating...
 
