@@ -15,20 +15,19 @@ In .NET the popular libraries tend to be the ones that are best integrated with 
 
 So under this environment this list is born, with a hope to provide a good source of high-quality .NET libs for pro developers that would otherwise be unknown. We will carefully filter the recommendations on here and will choose only to link to .NET libraries that meet our test for good quality software.
 
-### Doing our homework
-[ServiceStack](http://www.servicestack.net) likes to belive we're immune to marketing hype and generally does not adopt any .NET libraries at face value. Much time is spent researching and analyzing the competitive landscape to ensure it only picks the best components for use in our systems.
-
 In an effort to provide a good source of high-quality .NET libraries we will be maintaining a list of .NET libraries that have attributes and meets criteria we believe makes good software that promotes good software practices and is intuitive and enjoyable to use. As a general rule, this list only contains re-usable libraries that have minimal dependencies that allow it to be easily pluggable and freely shared amongst different frameworks and IOC's.
 
 ### Frameworks not included
-Frameworks are expressly excluded from this list since the idea is for these components to appeal to the broadest set of .NET developers and the libraries themselves should be framework agnostic and can be effectively used inside any framework.
+Frameworks are expressly excluded from this list since the idea is for these components to appeal to the broadest set of .NET developers and the libraries themselves should be framework agnostic and can be effectively used inside any framework. Depending on the interest, we'll consider authoring a page on web frameworks as well since there is some renewed and exciting innovation happening in this space recently with many great frameworks to choose from. 
 
 # The ServiceStack test for good software
 
 ****
 
-#### 1. Must be Open Source 
+#### 1. Should be Open Source 
 With so many high-quality OSS software to choose from, we've rarely found it to be a good idea to have your systems bind to closed source proprietary software. Commercially motivated software companies are usually the worst perpetrators of mis information and poor guidance. OSS has many traits which on most occasions make it the best choice: constantly improving, frequent releases, code quality visible to everyone, broader and more active user-base, easier to diagnose, test, fix and contribute, etc.
+
+With that said, there are some exceptions to this rule i.e. we consider the Razor template engine a high quality lib which is non-OSS although freely available to use.
 
 #### 2. Must be well tested
 Testing first or was tested after - we don't care, good software is always well tested to ensure it has minimal number of bugs/regressions and is verified to work as expected. 
@@ -65,7 +64,7 @@ In general the above rules help to achieve and promote **beautiful code**, that 
 # The List - High quality .NET Libraries grouped by Category
 ****
 
-Note this is an opinionated list of libraries resulting from our many years development experience based upon the guiding principles above. It's likely a few libraries recommended wont make the cut, what some may consider to be the perfect mix of configurability we may consider to be over architected. As a general rule, the further away the library deviates from the **beautiful code** definition above, the less likely it is to make it, sorry.
+Note: this **is an opinionated list** of hand-picked libraries **we believe** meet our guiding principles above. Our hope is this list provides some value and offers a good starting point for your own research as they've come recommended by other .NET developers you may look for advice. We also welcome recommendations from other pro .NET OSS developers who have a history of delivering high quality software (see: below).
 
 ## ORMs
 
@@ -85,10 +84,20 @@ An efficient C# client for the excellent [Redis](http://redis.io) NoSQL database
 ** Recommended By: ** [@demisbellot](http://twitter.com/demisbellot)
 
 
-TODO: Add RavenDB client. @RobAshton?
+### [RavenDB](https://github.com/ravendb/ravendb/) led by [@ayende](http://twitter.com/ayende) - 771KB (Client)
+
+Raven is a .NET Linq enabled Document Database, focused on providing high performance, schema-less, flexible and scalable NoSQL data store for the .NET and Windows platforms.
+
+** Recommended By: ** [@RobAshton](http://twitter.com/RobAshton)
 
 
 ## IOC's
+
+### [AutoFac](http://code.google.com/p/autofac/) led by [@nblumhardt](http://twitter.com/nblumhardt) - 171KB
+
+Autofac is an IoC container for Microsoft .NET. It manages the dependencies between classes so that applications stay easy to change as they grow in size and complexity.
+
+** Recommended By: ** [@demisbellot](http://twitter.com/demisbellot)
 
 ### [Funq IOC](http://funq.codeplex.com/) led by [@kzu](http://twitter.com/kzu) - **?** tests, 54KB, [benchmarks](http://www.codeproject.com/Articles/43296/Introduction-to-Munq-IOC-Container-for-ASP-NET.aspx)
 
@@ -96,9 +105,6 @@ A high performance DI framework by eliminating all runtime reflection through th
 
 ** Recommended By: ** [@demisbellot](http://twitter.com/demisbellot)
 
-TODO: Add AutoFac
-
-A fork of Funq offering some added features tailored for use in Web Hosts
 
 ## Testing and Mocking Frameworks
 
@@ -155,4 +161,3 @@ We'd love to hear from you. The best way to recommend a library for inclusion he
   * Your Twitter or GitHub username (to add as a recommendation)
 
 Fill out what you can, at a minimum we will record your recommendation against the library.
-
