@@ -1,4 +1,40 @@
-#ServiceStack 2.07 Release Notes
+#ServiceStack 2.08 Release Notes
+
+## ServiceStack meets Backbone.js
+
+Unlike in previous releases, the ServiceStack framework itself has largely remained unchanged. This update is focused towards including [Backbone.js](http://documentcloud.github.com/backbone/) into ServiceStack.Examples project. 
+
+[Backbone.js](http://documentcloud.github.com/backbone/) is a beautifully-designed and elegant light-weight framework that allows you to build you're ajax applications separated into **Views** and **Models** connected via key-value data-binding and declarative custom event handling. Of special interest to us is its ability to supply a url and have it **automatically connect your Models** with your **Backend REST services**, which we're happy to report works well with ServiceStack's JSON services.
+
+From the [author](http://twitter.com/jashkenas) of the popular and game-changing libraries [CoffeeScript](http://jashkenas.github.com/coffee-script/) and [Underscore.js](http://documentcloud.github.com/underscore/) - Backbone.js differentiates itself from other javascript frameworks in that it promotes a clean separation of concerns and a modular application design, which is hard to achieve with other frameworks that couple themselves too tightly with the DOM. 
+
+## Backbone's TODO
+
+Our first action was porting Backbone's example TODO app and replace its HTML5 localStorage backend with a ServiceStack REST + Redis one. This was quite easy to do and we were happy that [resulting C# server code for the REST backend](https://github.com/ServiceStack/ServiceStack.Examples/blob/master/src/Backbone.Todos/Global.asax.cs) ended up weighing in at less than the size of VS.NET's default Web.config file :)
+
+Like the rest of our examples a **[live demo is available](http://servicestack.net/Backbone.Todos/)**.
+
+### TODO app now in all Starter templates
+
+As the Backbone TODO app represented a small, but working REST client and server we decided to make it the default app in **all** of ServiceStack's Starter Templates. 
+
+That's right, your Starting template for your **Enterprise Windows Service now comes with a useful TODO app out-of-the-box!** We rightfully believe this makes it the coolest app provided in any starting project template :)
+
+## ServiceStack was built to serve Ajax applications
+
+At this point it's a good time to re-iterate that ServiceStack was designed from the start to be a first-class Ajax server that provides best support for HTML5 Ajax/SPA apps, purely because we believe it to be the future application delivery platform that provides the broadest reach and best user experience possible. We've made special efforts to provide the [fastest JSON web services possible for .NET](http://www.servicestack.net/mythz_blog/?p=344), with a [first-class redis client](https://github.com/ServiceStack/ServiceStack.Redis) and a [strong caching story](https://github.com/ServiceStack/ServiceStack/wiki/Caching) important in developing high-performance web services and a responsive end user experience.
+
+## Download
+* [**New users should download ServiceStack.Examples - v2.08**](https://github.com/ServiceStack/ServiceStack.Examples/downloads)
+* [Existing users can download just the ServiceStack.dlls - v2.08](https://github.com/ServiceStack/ServiceStack/downloads)
+
+.
+
+Follow [@demisbellot](http://twitter.com/demisbellot) and [@ServiceStack](http://twitter.com/ServiceStack) for twitter updates
+*****
+
+
+##ServiceStack 2.07
 
 ## Q/A Release - Finding Web.Config Nirvana :)
 This release was focused on finding the perfect Web.Config that best allows ServiceStack to work consistently everywhere across all ASP.NET and HttpListener hosts on both .NET and MONO platforms.
