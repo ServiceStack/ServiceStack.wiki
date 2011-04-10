@@ -12,7 +12,8 @@ In the meantime we welcome you to look at the [Example projects](https://github.
 
 ## Wiki Index
 1. [ServiceStack Release Notes](https://github.com/ServiceStack/ServiceStack/wiki/Release-Notes)
-2. [ServiceStack's new HTML5 Report Format](https://github.com/ServiceStack/ServiceStack/wiki/HTML5ReportFormat)
-3. [ServiceStack's new CSV Format](https://github.com/ServiceStack/ServiceStack/wiki/ServiceStack-CSV-Format)
-4. [Built-in caching options](https://github.com/ServiceStack/ServiceStack/wiki/Caching)
-5. [Accessing the HTTP Request inside Web Services](https://github.com/ServiceStack/ServiceStack/wiki/Access-the-HTTP-Request-in-Web-Services)
+2. [ServiceStack's packages available on NuGet](https://github.com/ServiceStack/ServiceStack/wiki/NuGet)
+3. [ServiceStack's new HTML5 Report Format](https://github.com/ServiceStack/ServiceStack/wiki/HTML5ReportFormat)
+4. [ServiceStack's new CSV Format](https://github.com/ServiceStack/ServiceStack/wiki/ServiceStack-CSV-Format)
+5. [Built-in caching options](https://github.com/ServiceStack/ServiceStack/wiki/Caching)
+6. [Accessing the HTTP Request inside Web Services](https://github.com/ServiceStack/ServiceStack/wiki/Access-the-HTTP-Request-in-Web-Services)
