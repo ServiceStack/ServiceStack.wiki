@@ -1,8 +1,9 @@
-## Install ServiceStack Web Service Framework via NuGet
+# Install ServiceStack Web Service Framework via NuGet
 
 To make it easier for developers to get started we're now maintaining NuGet packages for ServiceStack and its components.
 
 So if you have [NuGet](http://nuget.org) installed, the easiest way to get started is to create a new ASP.NET Web Application and install the **ServiceStack** package:
+
 ![Install-Pacakage ServiceStack](http://servicestack.net/img/nuget-servicestack.png)
 
 This automates the following manual steps: 
@@ -15,7 +16,7 @@ This automates the following manual steps:
 
 Although we believe this to be a popular starting point, it is not the only one as we have examples of Windows Services, Stand-alone Console Hosts, Hosting together with an existing web framework at a Custom Path - Templates available in the **/StarterTemplates** folder in the [ServiceStack.Examples project](https://github.com/ServiceStack/ServiceStack.Examples/downloads).
 
-### NuGet ServiceStack.Text
+## NuGet ServiceStack.Text
 
 Downloadable separately from ServiceStack itself is it's string powers. Inside [ServiceStack.Text](https://github.com/ServiceStack/ServiceStack.Text) are some of .NET's fastest Text Serializers:
 
@@ -28,7 +29,7 @@ Downloadable separately from ServiceStack itself is it's string powers. Inside [
 
 ![Install-Pacakage ServiceStack.Text](http://servicestack.net/img/nuget-servicestack.text.png)
 
-### NuGet ServiceStack.Redis
+## NuGet ServiceStack.Redis
 
 With a hope to introduce more .NET developers to the high-performance and productive NoSQL worlds, we also include a full-featured [C# Redis client](https://github.com/ServiceStack/ServiceStack.Redis) allowing you to build [complete apps with it](http://servicestack.net/RedisStackOverflow/). [Redis](http://redis.io/) is the fastest NoSQL database in the world that is capable of achieving [about 110000 SETs and 81000 GETs per second](http://redis.io/topics/benchmarks).
 
@@ -47,7 +48,7 @@ For .NET developers new to Redis, we invite you to check out the following tutor
 
 ![Install-Pacakage ServiceStack.Redis](http://servicestack.net/img/nuget-servicestack.redis.png)
 
-### NuGet ServiceStack.OrmLite
+## NuGet ServiceStack.OrmLite
 
 When you're developing small to medium systems and you don't need the features of an advanced heavy-weight ORM, you're sometimes better off with a fast, light-weight POCO ORM. OrmLite fills this niche, where it's just a set of lightweight extension methods on .NET's ADO.NET System.Data interfaces that non-invasively works off POCO's. 
 
