@@ -1,11 +1,10 @@
-
 #ServiceStack 2.09 Release Notes
 
 ## ServiceStack is now on NuGet!
 
 As we have received a number of requests to provide NuGet packages for ServiceStack and its components, we're now happy to say we're now NuGet compliant! Where a configured and working ServiceStack web framework is just 1 NuGet command away :)
 
-![Install-Pacakage ServiceStack](http://servicestack.net/img/nuget-servicestack.png)
+[![Install-Pacakage ServiceStack](http://servicestack.net/img/nuget-servicestack.png)](https://github.com/ServiceStack/ServiceStack/wiki/NuGet)
 
 This will add the ServiceStack dlls to your standard VS.NET ASP.NET Web Application, Register ServiceStack handler in your Web.Config, configure your AppHost and create both a **[Hello](http://servicestack.net/ServiceStack.Hello/)** and a fully-operational **[TODO REST service](http://servicestack.net/Backbone.Todos/)**.
 
