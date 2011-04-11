@@ -1,5 +1,4 @@
-
-#ServiceStack 2.09 Release Notes
+# ServiceStack 2.09 Release Notes
 
 ## ServiceStack is now on NuGet!
 
@@ -59,7 +58,7 @@ Follow [@demisbellot](http://twitter.com/demisbellot) and [@ServiceStack](http:/
 *****
 
 
-##ServiceStack 2.08
+## ServiceStack 2.08
 
 ## ServiceStack meets Backbone.js
 
