@@ -1,4 +1,65 @@
-#ServiceStack 2.08 Release Notes
+
+#ServiceStack 2.09 Release Notes
+
+## ServiceStack is now on NuGet!
+
+As we have received a number of requests to provide NuGet packages for ServiceStack and its components, we're now happy to say we're now NuGet compliant! Where a configured and working ServiceStack web framework is just 1 NuGet command away :)
+
+![Install-Pacakage ServiceStack](http://servicestack.net/img/nuget-servicestack.png)
+
+This will add the ServiceStack dlls to your standard VS.NET ASP.NET Web Application, Register ServiceStack handler in your Web.Config, configure your AppHost and create both a **[Hello](http://servicestack.net/ServiceStack.Hello/)** and a fully-operational **[TODO REST service](http://servicestack.net/Backbone.Todos/)**.
+
+Together with just 2 static content files ([default.htm](https://github.com/ServiceStack/ServiceStack/blob/master/NuGet/ServiceStack/content/default.htm) and [jqunback-1.51.js](https://github.com/AjaxStack/AjaxStack)) you get a fully configured and working REST-ful application (*which as an aside benefit we hope encourages .NET developers into the [beautiful world of Backbone.js](http://documentcloud.github.com/backbone/) and Single Page Ajax Applications*).
+
+The NuGet package of ServiceStack is essentially the **RootPath** Starter Template. The other starting templates, e.g. Windows Service, Console Hosts, hosting ServiceStack at custom /api paths are still available in the [ServiceStack.Examples downloads](https://github.com/ServiceStack/ServiceStack.Examples/downloads).
+
+Check **[ServiceStack's NuGet page](https://github.com/ServiceStack/ServiceStack/wiki/NuGet)** for the full description of the available ServiceStack packages on NuGet.org
+
+
+## Better configuration
+
+### ASP.NET MVC-like Route API to define user-defined REST paths
+
+In your AppHost Configure() script you can register paths against your Request DTOs with the **Routes** property like so:
+
+	Routes
+	  .Add<Hello>("/hello")
+	  .Add<Hello>("/hello/{Name*}") 
+	  .Add<Todo>("/todos")
+	  .Add<Todo>("/todos/{Id}");    
+	  
+This is an alternative to the `[RestService("/hello")]` attribute which was previously required on your Request DTOs.
+They should work as expected, where any match will route that request to the designated service. All variables enclosed with `{Id}` will be populated on the selected Request DTO with that value of the path component. 
+
+`Routes.Add<Hello>("/hello/{Name*}")` is a special case that matches every path beginning with **/hello/** where the Request DTOs (i.e. Hello) Name property is populated with the contents of the remaining url path. E.g. /hello/**any/path/here** will be populated in Hello.`{Name}` property.
+
+### Disable ServiceStack-wide features
+
+Sometimes the ServiceStack default of having all endpoints and formats all wired up correctly without any configuration is actually not preferred (we know, enterprises right? :), so in this release we've made it easy to turn on and off system-wide features using simple enum flags. To simplify configuration we also added some useful Enum extensions (Has,Is,Add,Remove) to make it easier to signal your intent with Enums. 
+
+E.g. this is how you would disable 'JSV' and 'SOAP 1.1 & 1.2' endpoints:
+
+	var disableFeatures = Feature.Jsv | Feature.Soap;
+	SetConfig(new EndpointHostConfig
+	{
+	    EnableFeatures = Feature.All.Remove(disableFeatures),
+	});
+
+
+
+## Download
+* [**New users should download ServiceStack.Examples - v2.09**](https://github.com/ServiceStack/ServiceStack.Examples/downloads)
+* [Existing users can download just the ServiceStack.dlls - v2.09](https://github.com/ServiceStack/ServiceStack/downloads)
+
+.
+
+Follow [@demisbellot](http://twitter.com/demisbellot) and [@ServiceStack](http://twitter.com/ServiceStack) for twitter updates
+
+
+*****
+
+
+##ServiceStack 2.08
 
 ## ServiceStack meets Backbone.js
 
@@ -23,14 +84,6 @@ That's right, your Starting template for your **Enterprise Windows Service now c
 ## ServiceStack was built to serve Ajax applications
 
 At this point it's a good time to re-iterate that ServiceStack was designed from the start to be a first-class Ajax server that provides best support for HTML5 Ajax/SPA apps, purely because we believe it to be the future application delivery platform that provides the broadest reach and best user experience possible. We've made special efforts to provide the [fastest JSON web services possible for .NET](http://www.servicestack.net/mythz_blog/?p=344), with a [first-class redis client](https://github.com/ServiceStack/ServiceStack.Redis) and a [strong caching story](https://github.com/ServiceStack/ServiceStack/wiki/Caching) important in developing high-performance web services and a responsive end user experience.
-
-## Download
-* [**New users should download ServiceStack.Examples - v2.08**](https://github.com/ServiceStack/ServiceStack.Examples/downloads)
-* [Existing users can download just the ServiceStack.dlls - v2.08](https://github.com/ServiceStack/ServiceStack/downloads)
-
-.
-
-Follow [@demisbellot](http://twitter.com/demisbellot) and [@ServiceStack](http://twitter.com/ServiceStack) for twitter updates
 *****
 
 
