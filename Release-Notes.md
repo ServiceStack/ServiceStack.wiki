@@ -1,4 +1,5 @@
-# ServiceStack 2.09 Release Notes
+
+#ServiceStack 2.09 Release Notes
 
 ## ServiceStack is now on NuGet!
 
@@ -30,7 +31,7 @@ In your AppHost Configure() script you can register paths against your Request D
 This is an alternative to the `[RestService("/hello")]` attribute which was previously required on your Request DTOs.
 They should work as expected, where any match will route that request to the designated service. All variables enclosed with `{Id}` will be populated on the selected Request DTO with that value of the path component. 
 
-`Routes.Add<Hello>("/hello/{Name*}")` is a special case that matches every path beginning with **/hello/** where the Request DTOs (i.e. Hello) Name property is populated with the contents of the remaining url path. E.g. /hello/**any/path/here** will be populated in Hello.`{Name}` property.
+`Routes.Add<Hello>("/hello/{Name*}")` is a special case that matches every path beginning with **/hello/** where the **Hello** Request DTOs **Name** property is populated with the contents of the remaining url path. E.g. /hello/**any/path/here** will be populated in Hello.`{Name}` property.
 
 ### Disable ServiceStack-wide features
 
@@ -54,13 +55,9 @@ E.g. this is how you would disable 'JSV' and 'SOAP 1.1 & 1.2' endpoints:
 
 Follow [@demisbellot](http://twitter.com/demisbellot) and [@ServiceStack](http://twitter.com/ServiceStack) for twitter updates
 
-
 *****
 
-
-## ServiceStack 2.08
-
-## ServiceStack meets Backbone.js
+##ServiceStack 2.08 - ServiceStack meets Backbone.js
 
 Unlike in previous releases, the ServiceStack framework itself has largely remained unchanged. This update is focused towards including [Backbone.js](http://documentcloud.github.com/backbone/) into ServiceStack.Examples project. 
 
@@ -83,12 +80,11 @@ That's right, your Starting template for your **Enterprise Windows Service now c
 ## ServiceStack was built to serve Ajax applications
 
 At this point it's a good time to re-iterate that ServiceStack was designed from the start to be a first-class Ajax server that provides best support for HTML5 Ajax/SPA apps, purely because we believe it to be the future application delivery platform that provides the broadest reach and best user experience possible. We've made special efforts to provide the [fastest JSON web services possible for .NET](http://www.servicestack.net/mythz_blog/?p=344), with a [first-class redis client](https://github.com/ServiceStack/ServiceStack.Redis) and a [strong caching story](https://github.com/ServiceStack/ServiceStack/wiki/Caching) important in developing high-performance web services and a responsive end user experience.
+
 *****
 
+## ServiceStack 2.07 - Q/A Release - Finding Web.Config Nirvana :)
 
-##ServiceStack 2.07
-
-## Q/A Release - Finding Web.Config Nirvana :)
 This release was focused on finding the perfect Web.Config that best allows ServiceStack to work consistently everywhere across all ASP.NET and HttpListener hosts on both .NET and MONO platforms.
 A primary goal of ServiceStack is to be able to build web services once and use the same binaries and App .config files to run everywhere in every ASP.NET or HttpListener host on Windows with .NET or on OSX/Linux with MONO.
 
@@ -145,17 +141,9 @@ We plan to create more wiki pages walking through how to setup your own ASP.NET 
 
 If you have a preference on what hosting environment you would like to see ServiceStack running in (e.g. AppHarbor, Moncai, Amazon, Azure, SuseStudio, etc), we'd love to hear from you, please post your preference to [ServiceStack's Google Group](http://groups.google.com/group/servicestack)
 
-
-## Download
-* [**New users should download ServiceStack.Examples - v2.07**](https://github.com/ServiceStack/ServiceStack.Examples/downloads)
-* [Existing users can download just the ServiceStack.dlls - v2.07](https://github.com/ServiceStack/ServiceStack/downloads)
-
-.
-
-Follow [@demisbellot](http://twitter.com/demisbellot) and [@ServiceStack](http://twitter.com/ServiceStack) for twitter updates
 *****
 
-##ServiceStack v2.0
+## ServiceStack v2.0
 
 The ServiceStack code-base has gone under a re-structure to better support user contributions, testing, fine-grained deployments allowing hosting of ServiceStack in 32 and 64 bit servers, in medium or full trust hosting environments.
 
@@ -194,18 +182,9 @@ In the interest of promoting contributions and modifications from the community,
 
 I invite all ServiceStack users who want to share their generic high-level functionality and useful app-specific classes under this project where the rest of the community can benefit from.
 
-
-## Download
-* [**New users should download ServiceStack.Examples - v2.01**](https://github.com/ServiceStack/ServiceStack.Examples/downloads)
-* [Existing users can download just the ServiceStack.dlls - v2.01](https://github.com/ServiceStack/ServiceStack/downloads)
-
-.
-
-Follow [@demisbellot](http://twitter.com/demisbellot) and [@ServiceStack](http://twitter.com/ServiceStack) for twitter updates
 *****
 
-
-##Service Stack 1.82 Release Notes
+## Service Stack 1.82 Release Notes
 
 ### [New HTML5 Report Format Added](https://github.com/ServiceStack/ServiceStack/wiki/HTML5ReportFormat)
 
@@ -273,7 +252,7 @@ Also added is the ability to resolve existing web services (already auto-wired b
     var ordersResponse = (OrdersResponse)ordersService.Get(new Orders { CustomerId = customer.Id });
 
 
-##Service Stack 1.79 Release Notes
+## Service Stack 1.79 Release Notes
 
 ### The C#/.NET Sync and Async Service Clients were improved to include: 
   * Enhanced REST functionality and access, now more succinct than ever
@@ -293,7 +272,8 @@ Also added is the ability to resolve existing web services (already auto-wired b
 
 Read the rest of the [Rest Files README.md](https://github.com/ServiceStack/ServiceStack.Examples/tree/master/src/RestFiles/RestFiles) for a more detailed overview about the project.
 
-##Service Stack 1.78 Release Notes
+
+## Service Stack 1.78 Release Notes
 
  * Added more tests and fixed bugs in ServiceStack's new CSV format and Request/Response filters
  * Added new information on the generated web service index, individual web service page now include:
@@ -307,7 +287,8 @@ Read the rest of the [Rest Files README.md](https://github.com/ServiceStack/Serv
 
        SetConfig(new EndpointConfig { ServiceEndpointsMetadataConfig = ServiceEndpointsMetadataConfig.GetForIis6ServiceStackAshx() });
 
-##Service Stack 1.77 Release Notes
+
+## Service Stack 1.77 Release Notes
 
 This release was focused to opening up ServiceStack to better support adding more hooks and extension points where new formats can be added. The CSV format was also added to test these new extension APIs.
 
