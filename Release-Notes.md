@@ -14,6 +14,16 @@ The NuGet package of ServiceStack is essentially the **RootPath** Starter Templa
 
 Check **[ServiceStack's NuGet page](https://github.com/ServiceStack/ServiceStack/wiki/NuGet)** for the full description of the available ServiceStack packages on NuGet.org
 
+## ServiceStack Overview and Create REST services slides released!
+
+Although this normally shouldn't warrant a release line item, for the technology focused - it's actually hard work :)
+We believe the overview slides provide the best starting point for new developers looking to find out the benefits of ServiceStack and how they can easily develop REST services with it. Today, we're releasing the following 2 slides:
+
+### [ServiceStack Overview and Features](https://docs.google.com/present/view?id=dg3mcfb_208gv3kcnd8)
+[![Install-Pacakage ServiceStack](http://servicestack.net/img/slides-01-overview-300.png)](https://docs.google.com/present/view?id=dg3mcfb_208gv3kcnd8)
+
+### [Creating REST Web Services](https://docs.google.com/present/view?id=dg3mcfb_213gsvvmmfk)
+[![Install-Pacakage ServiceStack](http://servicestack.net/img/slides-02-create-rest-service-300.png)](https://docs.google.com/present/view?id=dg3mcfb_213gsvvmmfk)
 
 ## Better configuration
 
