@@ -1,5 +1,5 @@
 #New JavaScript HTML5 Report Format
- 
+
 ##New HTML5 + JSON Report Format - [Released in 1.82](https://github.com/ServiceStack/ServiceStack/wiki/Release-Notes)
 
 These examples are simply links to existing ServiceStack web services, which based on your browsers user-agent (i.e. Accept: 'text/html') provides this HTML format instead of the other serialization formats. 
