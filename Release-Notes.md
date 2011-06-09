@@ -1,4 +1,4 @@
-#ServiceStack 2.20 Release Notes
+# ServiceStack 2.20 Release Notes
 
 ### New Markdown Razor View Engine
 The biggest feature in this release is the new Markdown support built-into ServiceStack and more
