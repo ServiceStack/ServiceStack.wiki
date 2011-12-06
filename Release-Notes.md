@@ -1,4 +1,3 @@
-
 #ServiceStack 3.09 Release Notes
 
 ## Latest version of Dapper built-in
@@ -115,7 +114,7 @@ Notice the special attention the MVC MiniProfiler team put into identifying **Du
 
 ## Download v3.09
 
-  * [** Using Nuget to add ServiceStack to an existing ASP.NET or MVC application **](http://nuget.org/packages/ServiceStack)
+  * **[Using Nuget to add ServiceStack to an existing ASP.NET or MVC application](http://nuget.org/packages/ServiceStack)**
   * [Download ServiceStack.Examples projects and Starter Templates](https://github.com/ServiceStack/ServiceStack.Examples/downloads)
   * [Download just the ServiceStack.dlls binaries](https://github.com/ServiceStack/ServiceStack/downloads)
   * [Other ServiceStack projects available on NuGet](http://www.servicestack.net/docs/framework/nuget)
