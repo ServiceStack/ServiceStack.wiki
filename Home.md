@@ -9,11 +9,11 @@ In the meantime we welcome you to look at the [Example projects](https://github.
 ## Getting Started
 1. View the [Hello World tutorial](http://www.servicestack.net/ServiceStack.Hello/) to see how to create a web service from scratch
 2. The [MonoTouch Tutorial](http://www.servicestack.net/monotouch/remote-info/) is another geared towards calling web services from MonoTouch however the content should equally apply in most C# apps.
+3. Download [ServiceStack's packages available on NuGet](https://github.com/ServiceStack/ServiceStack/wiki/NuGet) and start programming yourself!
 
 ## Wiki Index
 1. [ServiceStack Release Notes](https://github.com/ServiceStack/ServiceStack/wiki/Release-Notes)
-2. [ServiceStack's packages available on NuGet](https://github.com/ServiceStack/ServiceStack/wiki/NuGet)
-3. [ServiceStack's new HTML5 Report Format](https://github.com/ServiceStack/ServiceStack/wiki/HTML5ReportFormat)
-4. [ServiceStack's new CSV Format](https://github.com/ServiceStack/ServiceStack/wiki/ServiceStack-CSV-Format)
-5. [Built-in caching options](https://github.com/ServiceStack/ServiceStack/wiki/Caching)
-6. [Accessing the HTTP Request inside Web Services](https://github.com/ServiceStack/ServiceStack/wiki/Access-the-HTTP-Request-in-Web-Services)
+2. [ServiceStack's new HTML5 Report Format](https://github.com/ServiceStack/ServiceStack/wiki/HTML5ReportFormat)
+3. [ServiceStack's new CSV Format](https://github.com/ServiceStack/ServiceStack/wiki/ServiceStack-CSV-Format)
+4. [Built-in caching options](https://github.com/ServiceStack/ServiceStack/wiki/Caching)
+5. [Accessing the HTTP Request inside Web Services](https://github.com/ServiceStack/ServiceStack/wiki/Access-the-HTTP-Request-in-Web-Services)
