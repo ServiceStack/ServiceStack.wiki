@@ -15,5 +15,7 @@ In the meantime we welcome you to look at the [Example projects](https://github.
 1. [ServiceStack Release Notes](https://github.com/ServiceStack/ServiceStack/wiki/Release-Notes)
 2. [ServiceStack's new HTML5 Report Format](https://github.com/ServiceStack/ServiceStack/wiki/HTML5ReportFormat)
 3. [ServiceStack's new CSV Format](https://github.com/ServiceStack/ServiceStack/wiki/ServiceStack-CSV-Format)
-4. [Built-in caching options](https://github.com/ServiceStack/ServiceStack/wiki/Caching)
 5. [Accessing the HTTP Request inside Web Services](https://github.com/ServiceStack/ServiceStack/wiki/Access-the-HTTP-Request-in-Web-Services)
+1. [Authentication and authorization](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization) (available in next release)
+2. [Validation](https://github.com/ServiceStack/ServiceStack/wiki/Validation) (available in next release)
+3. [Built-in caching options](https://github.com/ServiceStack/ServiceStack/wiki/Caching)
