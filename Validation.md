@@ -1,8 +1,12 @@
+# Validation
+
+ServiceStack includes a very clean way to validate request DTOs. Even contextual validation for each HTTP method (GET, POST, ...) is supported.
+
 ## FluentValidation for request dtos
 
 First in the app host the validation mechanism must be initialized:
 
-    ValidationHandler.Init(this);
+    ValidationFeature.Init(this);
 
 This request dto should be validated:
 
@@ -17,6 +21,8 @@ This request dto should be validated:
 
 The validation rules for this request dto are made with FluentValidation (http://fluentvalidation.codeplex.com/documentation). ServiceStack makes heavy use of rule sets (http://fluentvalidation.codeplex.com/wikipage?title=CreatingAValidator&referringTitle=Documentation&ANCHOR#RuleSets) to provide different validation rules for each HTTP method (GET, POST, PUT...).
 
+> Tip: First read the [documentation about FluentValidation](http://fluentvalidation.codeplex.com/documentation) before you continue reading
+
     public class ValidatedValidator : AbstractValidator<Validated>
     {
         public ValidatedValidator()
@@ -26,27 +32,30 @@ The validation rules for this request dto are made with FluentValidation (http:/
             RuleFor(r => r.Age).GreaterThan(0);
 
             //Validation rules for GET request
-            RuleSet(HttpMethods.Get, () =>
+            RuleSet(ApplyTo.Get, () =>
                 {
                     RuleFor(r => r.Count).GreaterThan(10);
                 });
 
-            //Validation rules for POST request
-            RuleSet(HttpMethods.Post, () =>
+            //Validation rules for POST and PUT request
+            RuleSet(ApplyTo.Post | ApplyTo.Put, () =>
                 {
                     RuleFor(r => r.Company).NotEmpty();
                 });
         }
     }
 
+> Info: ServiceStack adds another extension method named `RuleSet` which can handle `ApplyTo` enum flags. This method doesn't exist in the core FluentValidation framework.
+
 > Warning: If a validator for a request dto is created, all rules which aren't in any rule set are executed **+ the rules in the matching rule set**. 
 > Normally FluentValidation only executes the matching rule set and **ignores** all other rules (whether they're in a rule set or not) and the rules which don't belong 
 > to any rule set are normally only executed, if no rule set-name was given to the validate method of the validator. 
 
 
-This validator has to be registered in the IoC container as `IValidator<User>`. This can be made in the app host:
+All validators have to be registered in the IoC container:
 
-    container.Register<IValidator<Validated>>(new ValidatedValidator());
+    //This method scans the assembly for validators
+    container.RegisterValidators(typeof(ValidatedValidator).Assembly);
 
 Now the service etc can be created and the validation rules are checked every time a request comes in.
 
@@ -60,25 +69,40 @@ If you try now for example to send this request:
 You'll get this JSON response:
 
     {
-        "ErrorCode": "'Age' must be greater than '0'.",
-        "Message": "' age' must be greater than ' 0'.",
+        "ErrorCode": "GreaterThan",
+        "Message": "'Age' must be greater than '0'.",
         "Errors": [
             {
-                "ErrorCode": "'Age' must be greater than '0'.",
+                "ErrorCode": "GreaterThan",
                 "FieldName": "Age",
-                "Message": "' age' must be greater than ' 0'."
+                "Message": "'Age' must be greater than '0'."
             },
             {
-                "ErrorCode": "'Company' should not be empty.",
+                "ErrorCode": "NotEmpty",
                 "FieldName": "Company",
-                "Message": "' company' should not be empty."
+                "Message": "'Company' should not be empty."
             }
         ]
     }
 
+As you can see, the `ErrorCode` and the `FieldName` provide an easy way to handle the validation error at the client side. 
+If you want, you can also configure a custom `ErrorCode` for a validation rule:
+
+    RuleFor(x => x.Name).NotEmpty().WithErrorCode("ShouldNotBeEmpty"); 
+
+If the rule fails, the JSON response will look like that:
+    
+    ...
+    {
+        "ErrorCode": "ShouldNotBeEmpty",
+        "FieldName": "Name",
+        "Message": "'Name' should not be empty."
+    }
+    ...
+
 ## Use FluentValidation everywhere!
 
-Of course FluentValidation can be used for any other classes, too:
+Of course FluentValidation can be used for any other classes (not only request DTOs), too:
 
     public class TestClass
     {
@@ -97,6 +121,8 @@ Now the validator:
         }
     }
 
+> Info: If FluentValidation isn't used for request DTOs, it behaves the same as documented in the [Fluent Validation documentation](http://fluentvalidation.codeplex.com/documentation).
+
 Inside some service code you can validate an instance of this class:
 
     public class SomeService : RestServiceBase<Validated>
@@ -112,8 +138,8 @@ Inside some service code you can validate an instance of this class:
 
             if (!result.IsValid)
             {
-                //The result will be serialized into a SerializableValidationException and throw this one
-                //The erros will be serialized in a clean way (as the above JSON example)
+                //The result will be serialized into a ValidationErrorException and throw this one
+                //The errors will be serialized in a clean, human-readable way (as the above JSON example)
                 result.Throw();
             }
 
