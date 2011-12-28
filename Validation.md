@@ -1,4 +1,4 @@
-# Validation
+# Validation (available in the next release of ServiceStack)
 
 ServiceStack includes a very clean way to validate request DTOs. Even contextual validation for each HTTP method (GET, POST, ...) is supported.
 
