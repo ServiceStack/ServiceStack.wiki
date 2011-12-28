@@ -140,7 +140,7 @@ Inside some service code you can validate an instance of this class:
             {
                 //The result will be serialized into a ValidationErrorException and throw this one
                 //The errors will be serialized in a clean, human-readable way (as the above JSON example)
-                result.Throw();
+                throw result.ToException();
             }
 
         }
