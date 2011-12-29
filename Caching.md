@@ -65,7 +65,7 @@ var expireInTimespan = new TimeSpan(1, 0, 0);
 return base.RequestContext.ToOptimizedResultUsingCache(this.CacheClient, cacheKey, expireInTimespan, ...)
 ```
 
-# Delete cached responses
+## Delete cached responses
 
 If now for example an order gets updated and the order was cached before the update, the webservice will still return the same result, because the cache doesn't know that the order has been updated.
 
