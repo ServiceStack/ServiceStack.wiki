@@ -21,10 +21,12 @@ In the meantime we welcome you to look at the [Example projects](https://github.
 ## Wiki Index
 _The wiki index is current under development, that's why not all tutorials exist._
 
+0. Why should I use ServiceStack?
 1. Basics
     1. Create your first webservice
     2. The IoC container
     3. Metadata page
+    4. Services under the hood
 2. Clients
     1. Accessing REST services
     1. C# client
@@ -36,12 +38,13 @@ _The wiki index is current under development, that's why not all tutorials exist
     4. Markdown Razor
 3. Exception handling
 4. Configuration options
-5. [Request and response filters](https://github.com/ServiceStack/ServiceStack/wiki/Access-the-HTTP-Request-in-Web-Services)
+5. [Request/response filters](https://github.com/ServiceStack/ServiceStack/wiki/Access-the-HTTP-Request-in-Web-Services)
 6. [Built-in caching options](https://github.com/ServiceStack/ServiceStack/wiki/Caching)
 7. [Validation](https://github.com/ServiceStack/ServiceStack/wiki/Validation) (available in next release)
-8. [Authentication and authorization](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization) (available in next release)
+8. [Sessions and authentication/authorization](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization) (available in next release)
 9. [Built-in profiling](https://github.com/ServiceStack/ServiceStack/wiki/Built-in-profiling)
 10. Messaging and Redis
+11. HowTo write unit/integration tests
 
 
 
