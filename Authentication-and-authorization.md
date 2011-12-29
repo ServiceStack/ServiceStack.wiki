@@ -26,7 +26,7 @@ Then the routes for authentication are registered:
 	.Add<Auth>("/auth/{provider}")
         .Add<Registration>("/register")
 
-When the client now tries to authenticate with a GET http://localhost/auth request and the auth succeeded, the client will have two cookies (with an unique session id) which identify the client. With these two cookies, the server knows, that the client is authenticated and allows the access to secured web services.
+When the client now tries to authenticate with a `GET http://localhost/auth` request and the auth succeeded, the client will have two cookies (with an unique session id) which identify the client. With these two cookies, the server knows, that the client is authenticated and allows the access to secured web services.
 
 But how does ServiceStack remember which session id belongs to which client?  
 For this purpose, ServiceStack uses an [ICacheClient](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/CacheAccess/ICacheClient.cs).
