@@ -1,12 +1,104 @@
-A myriad of different, pluggable options are included in Service Stack for the most popular cache providers.
-
-# Introduction
+# Caching
 
 As caching is an essential technology in the development of high-performance web services, Service Stack has a number of different caching options available that each share the same
-[common client interface](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/CacheAccess/ICacheClient.cs)
+[common client interface (ICacheClient)](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/CacheAccess/ICacheClient.cs)
 for the following cache providers:
 
-# Live Example and code
+  * [Memcached](https://github.com/ServiceStack/ServiceStack.Contrib/blob/master/src/ServiceStack.CacheAccess.Memcached/MemcachedClientCache.cs) - The tried and tested most widely used cache provider.
+  * [Redis](https://github.com/ServiceStack/ServiceStack.Redis/blob/master/src/ServiceStack.Redis/RedisClient.ICacheClient.cs) - A very fast key-value store that has  non-volatile persistent storage and support for rich data structures such as lists and sets.
+  * [In Memory Cache](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.CacheAccess.Providers/MemoryCacheClient.cs) - Useful for single host web services and enabling unit tests to run without needing access to a cache server.
+  
+To configure which cache should be used, the particular client has to be registered in the IoC container:
+
+- In-memory cache:
+```csharp 
+container.Register<ICacheClient>(new MemoryCacheClient());
+```
+
+- Memcached:
+```csharp 
+container.Register<ICacheClient>(new MemcachedClientCache("127.0.0.0[:11211]"); //Add your Memcached hosts
+```
+
+- Redis
+```csharp 
+container.Register<IRedisClientsManager>(c => new PooledRedisClientManager("localhost:6379"));
+```
+
+## Cache a response of a service
+
+To cache a response you simply have to call `ToOptimizedResultUsingCache` which is an extension method existing in `ServiceStack.ServiceHost`.
+
+In your service:
+
+```csharp
+public class CachedOrdersService : RestServiceBase<CachedOrders>
+{
+        //Injected by the IoC container
+	public ICacheClient CacheClient { get; set; }
+
+        public override object OnGet(CachedOrders request)
+        {
+        	var cacheKey = "some_unique_key_for_order";
+        	return base.RequestContext.ToOptimizedResultUsingCache(this.CacheClient, cacheKey, () =>
+        		{
+        		        //This delegate will be executed if the cache doesn't have an item
+        		        //with the provided key
+        		    
+        			//Return here your response DTO
+        			//It will be cached automatically
+        		});
+        }
+	
+	...
+}
+```
+
+> Tip: There exists a class named [UrnId](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Common/UrnId.cs) which provides helper methods to create unique keys for an object.
+
+`ToOptimizedResultUsingCache` also has an overload which provides a parameter to set the timespan when the cache should be deleted (marked as expired). If now a client calls the same service method a second time and the cache expired, the provided delegate, which returns the response DTO, will be executed a second time.
+
+```csharp
+var cacheKey = "some_unique_key";
+//Cache should be deleted in 1h
+var expireInTimespan = new TimeSpan(1, 0, 0);
+return base.RequestContext.ToOptimizedResultUsingCache(this.CacheClient, cacheKey, expireInTimespan, ...)
+```
+
+# Delete cached responses
+
+If now for example an order gets updated and the order was cached before the update, the webservice will still return the same result, because the cache doesn't know that the order has been updated.
+
+So there are two options:
+
+- Use **time based** caching (and expire cache earlier)
+- Cache on **validility** 
+
+> When the cache is based on **validility** the caches are invalidated manually (e.g. when a user modified his profile, > clear his cache) which means you always get the latest version and you never need to hit the database again to rehydrate the cache if it hasn't changed, which will save resources.
+
+So if the order gets updated, you should delete the cache manually:
+
+```csharp
+public class CachedOrdersService : RestServiceBase<CachedOrders>
+{
+        //Injected by the IoC container
+	public ICacheClient CacheClient { get; set; }
+	
+	...
+
+	public override object OnPut(CachedOrders request)
+	{
+	    //The order gets updated...
+	    
+	    var cacheKey = "some_unique_key_for_order";
+	    return base.RequestContext.RemoveFromCache(this.CacheClient, cache key);
+	}
+}
+```
+
+If now the client calls the webservice to request the order, he'll get the latest version.
+
+## Live Example and code
 
 A live demo of the ICacheClient is available in [The ServiceStack.Northwind's example project](http://servicestack.net/ServiceStack.Northwind/). Here are some requests to cached services:
 
@@ -15,70 +107,3 @@ A live demo of the ICacheClient is available in [The ServiceStack.Northwind's ex
   * [/customers/ALFKI/orders](http://servicestack.net/ServiceStack.Northwind/cached/customers/ALFKI/orders)
 
 Which are simply existing web services wrapped using **ICacheClient** that are contained in [CachedServices.cs](https://github.com/ServiceStack/ServiceStack.Examples/blob/master/src/ServiceStack.Northwind/ServiceStack.Northwind.ServiceInterface/CachedServices.cs)
-
-# Cache Providers
-
-  * [Memcached](https://github.com/ServiceStack/ServiceStack/tree/master/src/ServiceStack.CacheAccess.Memcached/) - The tried and tested most widely used cache provider.
-  * [Redis](https://github.com/ServiceStack/ServiceStack.Redis/blob/master/src/ServiceStack.Redis/RedisClient.ICacheClient.cs) - A very fast key-value store that has  non-volatile persistent storage and support for rich data structures such as lists and sets.
-  * [In Memory Cache](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.CacheAccess.Providers/MemoryCacheClient.cs) - Useful for single host web services and enabling unit tests to run without needing access to a cache server.
-  * [FileAndCacheTextManager](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.CacheAccess.Providers/FileAndCacheTextManager.cs) - A two-tiered cache provider that caches using one of the above cache clients as well as a compressed XML or JSON serialized backup cache on the file system.
-
-## ICacheClient the Common Interface
-
-
-	//A common interface implementation that is implemeneted by most cache providers
-	public interface ICacheClient 
-		: IDisposable
-	{
-		//Removes the specified item from the cache.
-		bool Remove(string key);
-
-		//Removes the cache for all the keys provided.
-		void RemoveAll(IEnumerable<string> keys);
-
-		//Retrieves the specified item from the cache.
-		T Get<T>(string key);
-
-		//Increments the value of the specified key by the given amount. 
-		//The operation is atomic and happens on the server.
-		//A non existent value at key starts at 0
-		long Increment(string key, uint amount);
-
-		//Increments the value of the specified key by the given amount. 
-		//The operation is atomic and happens on the server.
-		//A non existent value at key starts at 0
-		long Decrement(string key, uint amount);
-
-		//Adds a new item into the cache at the specified cache key only if the cache is empty.
-		bool Add<T>(string key, T value);
-
-		//Sets an item into the cache at the cache key specified regardless if it already exists or not.
-		bool Set<T>(string key, T value);
-
-
-		//Replaces the item at the cachekey specified only if an items exists at the location already. 
-		bool Replace<T>(string key, T value);
-
-		bool Add<T>(string key, T value, DateTime expiresAt);
-		bool Set<T>(string key, T value, DateTime expiresAt);
-		bool Replace<T>(string key, T value, DateTime expiresAt);
-
-		bool Add<T>(string key, T value, TimeSpan expiresIn);
-		bool Set<T>(string key, T value, TimeSpan expiresIn);
-		bool Replace<T>(string key, T value, TimeSpan expiresIn);
-
-
-		//Invalidates all data on the cache.
-		void FlushAll();
-
-		//Retrieves multiple items from the cache. 
-		//The default value of T is set for all keys that do not exist.
-		IDictionary<string, T> GetAll<T>(IEnumerable<string> keys);
-
-
-		//Sets multiple items to the cache. 
-		void SetAll<T>(IDictionary<string, T> values);
-	}
-
-
-[<Wiki Home](https://github.com/ServiceStack/ServiceStack/wiki)
