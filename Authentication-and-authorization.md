@@ -85,7 +85,7 @@ public class CustomUserSession : OAuthUserSession
 This custom user session needs to be passed to the init method of the `AuthService`:
 
 ```csharp
-    AuthService.Init(this, () => new CustomUserSession(), ...);
+AuthService.Init(this, () => new CustomUserSession(), ...);
 ```
 
 Please look at [SocialBootstrapApi](https://github.com/ServiceStack/SocialBootstrapApi/tree/master/src/SocialBootstrapApi) to get a full example.
@@ -100,34 +100,34 @@ This happens with the [AuthenticateAttribute](https://github.com/ServiceStack/Se
 You simply have to mark your request dto with this attribute:
 
 ```csharp
-    //Authentication for all HTTP methods (GET, POST...) required
-    [Authenticate()]
-    public class Secured
-    {
-        public bool Test { get; set; }
-    }
+//Authentication for all HTTP methods (GET, POST...) required
+[Authenticate()]
+public class Secured
+{
+    public bool Test { get; set; }
+}
 ```
 
 Now this service can only be accessed if the client is authenticated:
 
 ```csharp
-    public class SecuredService : RestServiceBase<Secured>
+public class SecuredService : RestServiceBase<Secured>
+{
+    public override object OnGet(Secured request)
     {
-        public override object OnGet(Secured request)
-        {
-            IOAuthSession session = this.GetSession();
-            return new SecuredResponse() { Test = "You're" + session.FirstName };
-        }
+        IOAuthSession session = this.GetSession();
+        return new SecuredResponse() { Test = "You're" + session.FirstName };
+    }
 
-        public override object OnPut(Secured request)
-        {
-            return new SecuredResponse() { Test = "Valid!" };
-        }
+    public override object OnPut(Secured request)
+    {
+        return new SecuredResponse() { Test = "Valid!" };
+    }
 
-        public override object OnPost(Secured request)
-        {
-            return new SecuredResponse() { Test = "Valid!" };
-        }
+    public override object OnPost(Secured request)
+    {
+        return new SecuredResponse() { Test = "Valid!" };
+    }
 
     public override object OnDelete(Secured request)
     {
