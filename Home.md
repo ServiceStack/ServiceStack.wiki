@@ -32,13 +32,15 @@ _The wiki index is current under development, that's why not all tutorials exist
     1. JSON/JSV and XML
     1. [ServiceStack's new HTML5 Report Format](https://github.com/ServiceStack/ServiceStack/wiki/HTML5ReportFormat)
     2. [ServiceStack's new CSV Format](https://github.com/ServiceStack/ServiceStack/wiki/ServiceStack-CSV-Format)
+    4. Markdown Razor
 3. Exception handling
-4. [Request and response filters](https://github.com/ServiceStack/ServiceStack/wiki/Access-the-HTTP-Request-in-Web-Services)
-5. [Built-in caching options](https://github.com/ServiceStack/ServiceStack/wiki/Caching)
-6. [Validation](https://github.com/ServiceStack/ServiceStack/wiki/Validation) (available in next release)
-7. [Authentication and authorization](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization) (available in next release)
-8. Built-in profiling
-8. Messaging and Redis
+4. Configuration options
+5. [Request and response filters](https://github.com/ServiceStack/ServiceStack/wiki/Access-the-HTTP-Request-in-Web-Services)
+6. [Built-in caching options](https://github.com/ServiceStack/ServiceStack/wiki/Caching)
+7. [Validation](https://github.com/ServiceStack/ServiceStack/wiki/Validation) (available in next release)
+8. [Authentication and authorization](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization) (available in next release)
+9. Built-in profiling
+10. Messaging and Redis
 
 
 
