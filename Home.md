@@ -39,7 +39,7 @@ _The wiki index is current under development, that's why not all tutorials exist
 6. [Built-in caching options](https://github.com/ServiceStack/ServiceStack/wiki/Caching)
 7. [Validation](https://github.com/ServiceStack/ServiceStack/wiki/Validation) (available in next release)
 8. [Authentication and authorization](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization) (available in next release)
-9. Built-in profiling
+9. [Built-in profiling](https://github.com/ServiceStack/ServiceStack/wiki/Built-in-profiling)
 10. Messaging and Redis
 
 
