@@ -4,10 +4,6 @@ ServiceStack includes a very clean way to validate request DTOs. Even contextual
 
 ## FluentValidation for request dtos
 
-First in the app host the validation mechanism must be initialized:
-
-    ValidationFeature.Init(this);
-
 This request dto should be validated:
 
 ```csharp
@@ -18,6 +14,7 @@ public class User
     public string Company { get; set; }
     public int Age { get; set; }
     public int Count { get; set; }
+    public string Address { get; set; }
 }
 ```
 
@@ -26,13 +23,31 @@ The validation rules for this request dto are made with FluentValidation (http:/
 > Tip: First read the [documentation about FluentValidation](http://fluentvalidation.codeplex.com/documentation) before you continue reading
 
 ```csharp
-public class ValidatedValidator : AbstractValidator<Validated>
+public interface IAddressValidator
 {
-    public ValidatedValidator()
+    bool ValidAddress(string address);
+}
+
+public class AddressValidator : IAddressValidator
+{
+    public bool ValidAddress(string address)
+    {
+	return address != null
+	    && address.Length >= 20
+	    && address.Length <= 250;
+    }
+}
+
+public class UserValidator : UserValidator<Validated>
+{
+    public IAddressValidator AddressValidator { get; set; }
+    
+    public UserValidator()
     {
         //Validation rules for all requests
         RuleFor(r => r.Name).NotEmpty();
         RuleFor(r => r.Age).GreaterThan(0);
+        RuleFor(x => x.Address).Must(x => AddressValidator.ValidAddress(x));
 
         //Validation rules for GET request
         RuleSet(ApplyTo.Get, () =>
@@ -51,16 +66,24 @@ public class ValidatedValidator : AbstractValidator<Validated>
 
 > Info: ServiceStack adds another extension method named `RuleSet` which can handle `ApplyTo` enum flags. This method doesn't exist in the core FluentValidation framework.
 
+
 > Warning: If a validator for a request dto is created, all rules which aren't in any rule set are executed **+ the rules in the matching rule set**. 
 > Normally FluentValidation only executes the matching rule set and **ignores** all other rules (whether they're in a rule set or not) and the rules which don't belong 
 > to any rule set are normally only executed, if no rule set-name was given to the validate method of the validator. 
 
+Like services registered in the IoC container, validators are also auto-wired, so if there's a public property which can be resolved by the IoC container, the IoC container will inject it. In this case, the IoC container will resolve the property `AddressValidator`, if an object of the type `IAdressValidator` was registered.
 
-All validators have to be registered in the IoC container:
+All validators have to be registered in the IoC container. So add this code to the app host:
 
 ```csharp
+//Enable the validation feature
+ValidationFeature.Init(this);
+
 //This method scans the assembly for validators
-container.RegisterValidators(typeof(ValidatedValidator).Assembly);
+container.RegisterValidators(typeof(UserValidator).Assembly);
+
+//Add the IAdressValidator which will be injected into the UserValidator
+container.Register<IAddressValidator>(new AddressValidator());
 ```
 
 Now the service etc can be created and the validation rules are checked every time a request comes in.
