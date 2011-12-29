@@ -22,6 +22,8 @@ In the meantime we welcome you to look at the [Example projects](https://github.
 _The wiki index is current under development, that's why not all tutorials exist._
 
 1. Services and request/response DTOs
+    1. Create your first webservice
+    2. Metadata page
 2. Clients
     1. Accessing REST services
     1. C# client
