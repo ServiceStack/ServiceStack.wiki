@@ -11,6 +11,8 @@ The Metadata page contains:
 
 So the main purpose for the metadata page is to provide a small documentation about your service, so other persons can use your service more easily. 
 
+***
+
 There's also the possibility to create a customized description for a service. To do that, you have to mark your request DTO with the attribute `System.ComponentModel.DescriptionAttribute`, e. g:
 
 ```csharp
