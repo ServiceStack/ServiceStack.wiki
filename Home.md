@@ -14,7 +14,7 @@
 - [Trello board](https://trello.com/board/servicestack-features-bugs/4e9fbbc91065f8e9c805641c) (View current project status)
 
 ## Wiki Index
-_The wiki index is current under development, that's why not all tutorials exist._
+_The wiki index is currently under development, that's why not all tutorials exist._
 
 0. Why should I use ServiceStack?
 1. Basics
