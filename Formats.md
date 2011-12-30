@@ -7,7 +7,7 @@ ServiceStack supports 6 response formats out of the box:
 - CSV
 - Markdown Razor _(Razor combined with markdown)_
 
-## Rest endpoints
+## Rest endpoint
 
 You can define which format should be used by adding `?format={format}` to the end of the URL.
 
@@ -25,3 +25,7 @@ Alternatively ServiceStack also recognizes which format should be used with the 
 - `Content-Type application/xml`
 
 As you can see, this approach only works with `json` and `xml`.
+
+## Default endpoint
+
+`/servicestack/[xml|json|html|jsv|csv]/[syncreply|asynconeway]/[servicename]`
