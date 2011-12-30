@@ -1,0 +1,27 @@
+ServiceStack supports 6 response formats out of the box:
+
+- JSON
+- XML
+- JSV _(hybrid CSV-style escaping + JSON format that is optimized for both size and speed)_
+- HTML 5 _(provides a readable and semantic HTML layout letting you visualize all the data returned by your web service)_
+- CSV
+- Markdown Razor _(Razor combined with markdown)_
+
+## Rest endpoints
+
+You can define which format should be used by adding `?format={format}` to the end of the URL.
+
+- `?format=json`
+- `?format=xml`
+- `?format=jsv`
+- `?format=csv`
+- `?format=html`
+
+> Example: http://www.servicestack.net/ServiceStack.Hello/servicestack/hello/World!?format=json
+
+Alternatively ServiceStack also recognizes which format should be used with the `Content-Type` [http header](http://en.wikipedia.org/wiki/List_of_HTTP_header_fields):
+
+- `Content-Type application/json`
+- `Content-Type application/xml`
+
+As you can see, this approach only works with `json` and `xml`.
