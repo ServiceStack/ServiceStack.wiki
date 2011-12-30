@@ -33,9 +33,9 @@ When the client now tries to authenticate with a `GET http://localhost/auth` req
 
 But how does ServiceStack remember which session id belongs to which client?  
 For this purpose, ServiceStack uses an [ICacheClient](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/CacheAccess/ICacheClient.cs).
-A cache client is actually a simple key/value-store. When the cache client is used to save client session, the key is the session id and the value is an instance of the interface [IOAuthSession](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/Auth/IOAuthSession.cs). 
+A cache client is actually a simple key/value-store. When the cache client is used to save client session, the key is the session id and the value is an instance of the interface [IOAuthSession](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/Auth/IAuthSession.cs). 
 
-The [IOAuthSession](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/Auth/IOAuthSession.cs) can be accessed inside a ServiceStack service:
+The [IOAuthSession](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/Auth/IAuthSession.cs) can be accessed inside a ServiceStack service:
 
 ```csharp
 public class SecuredService : RestServiceBase<Secured>
@@ -61,7 +61,7 @@ container.Register<ICacheClient>(new MemoryCacheClient());
 
 But how do you implement custom authenticate logic?
 
-Then you need to override [OAuthUserSession](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/Auth/OAuthUserSession.cs) like [here](https://github.com/ServiceStack/SocialBootstrapApi/blob/master/src/SocialBootstrapApi/Models/CustomUserSession.cs). 
+Then you need to override [AuthUserSession](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/Auth/AuthUserSession.cs) like [here](https://github.com/ServiceStack/SocialBootstrapApi/blob/master/src/SocialBootstrapApi/Models/CustomUserSession.cs). 
 You can override the `TryAuthenticate` method to provide custom authentication logic against your database or something like that:
     
 ```csharp
@@ -70,7 +70,7 @@ You can override the `TryAuthenticate` method to provide custom authentication l
 /// fields required for your application. The base class is automatically populated with 
 /// User Data as and when they authenticate with your application. 
 /// </summary>
-public class CustomUserSession : OAuthUserSession
+public class CustomUserSession : AuthUserSession
 {
     public override bool TryAuthenticate(IServiceBase oAuthService, string userName, string password)
     {
@@ -80,7 +80,7 @@ public class CustomUserSession : OAuthUserSession
 }
 ```
 
-> [OAuthUserSession](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/Auth/OAuthUserSession.cs) is an implementation [IOAuthSession](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/Auth/IOAuthSession.cs)
+> [AuthUserSession](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/Auth/AuthUserSession.cs) is an implementation [IAuthSession](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/Auth/IAuthSession.cs)
 
 This custom user session needs to be passed to the init method of the `AuthService`:
 
@@ -171,8 +171,8 @@ Now the client needs the permissions...
 - "CanAccess", "CanAdd" to make a PUT/POST request
 - "CanAccess", "AdminRights" and "CanDelete" to make a DELETE request
 
-Normally ServiceStack calls the method `bool HasPermission(string permission)` in [IOAuthSession](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/Auth/IOAuthSession.cs). This method checks if the list `List<string> Permissions` in [IOAuthSession](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/Auth/IOAuthSession.cs) contains the required permission.
+Normally ServiceStack calls the method `bool HasPermission(string permission)` in [IAuthSession](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/Auth/IAuthSession.cs). This method checks if the list `List<string> Permissions` in [IAuthSession](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/Auth/IAuthSession.cs) contains the required permission.
 
-> [IOAuthSession](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/Auth/IOAuthSession.cs) is stored in a cache client as explained above
+> [IAuthSession](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/Auth/IAuthSession.cs) is stored in a cache client as explained above
 
 You can fill this list in the method `TryAuthenticate` you've overriden in the first part of this tutorial. Alternatively you can also override the method `HasPermission`.
