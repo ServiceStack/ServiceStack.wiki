@@ -25,7 +25,7 @@ _The wiki index is current under development, that's why not all tutorials exist
 1. Basics
     1. Create your first webservice
     2. The IoC container
-    3. Metadata page
+    3. [Metadata page](https://github.com/ServiceStack/ServiceStack/wiki/Metadata-page)
     4. Services under the hood
 2. Clients
     1. Accessing REST services
