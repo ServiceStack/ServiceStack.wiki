@@ -44,7 +44,7 @@ _The wiki index is current under development, that's why not all tutorials exist
 8. [Sessions and authentication/authorization](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization) (available in next release)
 9. [Built-in profiling](https://github.com/ServiceStack/ServiceStack/wiki/Built-in-profiling)
 10. Messaging and Redis
-11. HowTo write unit/integration tests
+11. [HowTo write unit/integration tests](https://github.com/ServiceStack/ServiceStack/wiki/HowTo-write-unit-integration-tests)
 
 
 
