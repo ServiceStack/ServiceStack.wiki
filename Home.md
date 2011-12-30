@@ -31,7 +31,7 @@ _The wiki index is current under development, that's why not all tutorials exist
     1. Accessing REST services
     1. C# client
     2. JavaScript client
-2. Formats
+2. [Formats](https://github.com/ServiceStack/ServiceStack/wiki/Formats)
     1. JSON/JSV and XML
     1. [ServiceStack's new HTML5 Report Format](https://github.com/ServiceStack/ServiceStack/wiki/HTML5ReportFormat)
     2. [ServiceStack's new CSV Format](https://github.com/ServiceStack/ServiceStack/wiki/ServiceStack-CSV-Format)
