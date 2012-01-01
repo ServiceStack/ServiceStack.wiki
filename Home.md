@@ -11,7 +11,7 @@
 - [ServiceStack Release Notes](https://github.com/ServiceStack/ServiceStack/wiki/Release-Notes)
 - [Official ServiceStack website](http://www.servicestack.net/)
 - [User group](https://groups.google.com/forum/#!forum/servicestack) (Ask here if you need help!)
-- [Trello board](https://trello.com/board/servicestack-features-bugs/4e9fbbc91065f8e9c805641c) (View current project status)
+- [Trello board](https://trello.com/board/servicestack-features-bugs/4e9fbbc91065f8e9c805641c) (View current project status | To-do/Doing)
 
 ## Wiki Index
 _The wiki index is currently under development, that's why not all tutorials exist._
