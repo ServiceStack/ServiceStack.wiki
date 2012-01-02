@@ -34,7 +34,7 @@ _The wiki index is currently under development, that's why not all tutorials exi
 3. Exception handling
 4. [Configuration options](https://github.com/ServiceStack/ServiceStack/wiki/Configuration-options)
 5. Serialization/deserialization
-6. [Request/response filters](https://github.com/ServiceStack/ServiceStack/wiki/Request-response-filters)
+6. [Request/response filters](https://github.com/ServiceStack/ServiceStack/wiki/Request-and-response-filters)
 7. Filter attributes _(available in the next release)_
 8. [Built-in caching options](https://github.com/ServiceStack/ServiceStack/wiki/Caching)
 9. [Validation](https://github.com/ServiceStack/ServiceStack/wiki/Validation) (new!)
