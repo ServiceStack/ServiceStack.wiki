@@ -33,14 +33,15 @@ _The wiki index is currently under development, that's why not all tutorials exi
     4. Markdown Razor
 3. Exception handling
 4. [Configuration options](https://github.com/ServiceStack/ServiceStack/wiki/Configuration-options)
-5. [Request/response filters](https://github.com/ServiceStack/ServiceStack/wiki/Access-the-HTTP-Request-in-Web-Services)
-6. Filter attributes _(available in the next release)_
-6. [Built-in caching options](https://github.com/ServiceStack/ServiceStack/wiki/Caching)
-7. [Validation](https://github.com/ServiceStack/ServiceStack/wiki/Validation) (new!)
-8. [Sessions and authentication/authorization](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization) (new!)
-9. [Built-in profiling](https://github.com/ServiceStack/ServiceStack/wiki/Built-in-profiling)
-10. Messaging and Redis
-11. [HowTo write unit/integration tests](https://github.com/ServiceStack/ServiceStack/wiki/HowTo-write-unit-integration-tests)
+5. Serialization/deserialization
+6. [Request/response filters](https://github.com/ServiceStack/ServiceStack/wiki/Access-the-HTTP-Request-in-Web-Services)
+7. Filter attributes _(available in the next release)_
+8. [Built-in caching options](https://github.com/ServiceStack/ServiceStack/wiki/Caching)
+9. [Validation](https://github.com/ServiceStack/ServiceStack/wiki/Validation) (new!)
+10. [Sessions and authentication/authorization](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization) (new!)
+11. [Built-in profiling](https://github.com/ServiceStack/ServiceStack/wiki/Built-in-profiling)
+12. Messaging and Redis
+13. [HowTo write unit/integration tests](https://github.com/ServiceStack/ServiceStack/wiki/HowTo-write-unit-integration-tests)
 
 
 
