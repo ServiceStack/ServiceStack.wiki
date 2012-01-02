@@ -1,6 +1,6 @@
 ServiceStack is based on [http handlers](http://msdn.microsoft.com/en-us/library/system.web.ihttphandler.aspx), but ServiceStack provides a clean, dependency-free [IService<T>](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/ServiceHost/IService.cs) to implement your Web Services logic in. The philosophy behind this approach is that the less dependencies you have on your environment and its request context, the more testable and re-usable your services become. 
 
-There also exists [IRestService<T>](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/ServiceHost/IRestService.cs), but the philosophy is for this interface is the same as with `IService<T>` except that there are specific methods for each HTTP method (GET, POST...). When using `IService<T>` always the same method will be called, no matter what `HTTP method`.
+There also exists [IRestService<T>](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/ServiceHost/IRestService.cs), but the philosophy for this interface is the same as with `IService<T>` except that there are specific methods for each HTTP method (GET, POST...). When using `IService<T>` always the same method will be called, no matter what `HTTP method`.
 
 > Note: You should always use `IRestService<T>` unless you want a SOAP webservice, because SOAP only supports `POST`, so `GET, PUT` etc become useless. And that's why `IRestService<T>` is useless in this case, ie you need to create a new service for each SOAP operation.
 
