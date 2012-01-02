@@ -15,7 +15,7 @@ _([IHttpRequest](https://github.com/ServiceStack/ServiceStack/blob/master/src/Se
 	    });
 ```
 
-The Response Filters are applied after your service is called and accepts:
+- The Response Filters are applied after your service is called and accepts:
 _([IHttpRequest](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceHost/IHttpRequest.cs), [IHttpResponse](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceHost/IHttpResponse.cs), ResponseDto)_ e.g:
 
 
