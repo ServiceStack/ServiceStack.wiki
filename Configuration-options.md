@@ -1,4 +1,4 @@
-As you might have seen in the last tutorials, the main configuration is made in the app host.
+As you might have seen in the last tutorials, the main configuration is made in the app host `Configure` method.
 
 ```csharp
 //Set JSON web services to return idiomatic JSON camelCase properties	
