@@ -17,6 +17,7 @@ There's also the possibility to create a custom description for a service. To do
 
 ```csharp
 [Description("A service which provides basic get and delete operations for users")]
+[RestService("/users")]
 public class User
 {
     public string Name { get; set; }
