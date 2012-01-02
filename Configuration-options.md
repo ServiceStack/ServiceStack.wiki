@@ -16,3 +16,5 @@ SetConfig(new EndpointHostConfig {
     AllowJsonpRequests = true //Enable JSONP requests
 });
 ```
+
+> Note: `DebugMode` should be set to false in production because of security reasons!
