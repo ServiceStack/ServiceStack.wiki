@@ -17,4 +17,12 @@ SetConfig(new EndpointHostConfig {
 });
 ```
 
+| Property name          | Default value | Description                                                                 |
+|:-----------------------|--------------:|:---------------------------------------------------------------------------:|
+| EnableFeatures         | Feature.All   | Defines the formats which the webservice should understand                  |    
+| DebugMode              | false         | If true, stack traces will be shown in service responses during development |   
+| WriteErrorsToResponse  |    true       |
+| DefaultContentType     | ContentType.Json |     
+| AllowJsonpRequests      |  true |
+
 > Note: `DebugMode` should be set to false in production because of security reasons!
