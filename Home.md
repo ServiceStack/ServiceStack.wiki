@@ -21,7 +21,7 @@ _The wiki index is currently under development, that's why not all tutorials exi
     1. Create your first webservice
     2. The IoC container
     3. [Metadata page](https://github.com/ServiceStack/ServiceStack/wiki/Metadata-page)
-    4. Services under the hood
+    4. [Services under the hood](https://github.com/ServiceStack/ServiceStack/wiki/Services-under-the-hood)
 2. Clients
     1. Accessing REST services
     1. C# client
