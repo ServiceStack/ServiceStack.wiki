@@ -34,6 +34,7 @@ _The wiki index is currently under development, that's why not all tutorials exi
 3. Exception handling
 4. Configuration options
 5. [Request/response filters](https://github.com/ServiceStack/ServiceStack/wiki/Access-the-HTTP-Request-in-Web-Services)
+6. Filter attributes _(available in the next release)_
 6. [Built-in caching options](https://github.com/ServiceStack/ServiceStack/wiki/Caching)
 7. [Validation](https://github.com/ServiceStack/ServiceStack/wiki/Validation) (new!)
 8. [Sessions and authentication/authorization](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization) (new!)
