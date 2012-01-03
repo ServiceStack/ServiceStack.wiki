@@ -29,3 +29,14 @@ As you can see, this approach only works with `json` and `xml`.
 ## Default endpoint
 
 `/servicestack/[xml|json|html|jsv|csv]/[syncreply|asynconeway]/[servicename]`
+
+Examples:
+
+- /servicestack/xml/[syncreply|asynconeway]/[servicename] will be XML
+- /servicestack/json/[syncreply|asynconeway]/[servicename] will be JSON
+
+## SOAP endpoint
+
+The SOAP endpoint only supports XML of course.
+
+> Tip: If you have forgotten the details about the specific endpoints, you can re-read [this](https://github.com/ServiceStack/ServiceStack/wiki/Accessing-REST-services) tutorial
