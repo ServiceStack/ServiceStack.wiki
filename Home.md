@@ -23,7 +23,7 @@ _The wiki index is currently under development, that's why not all tutorials exi
     3. [Metadata page](https://github.com/ServiceStack/ServiceStack/wiki/Metadata-page)
     4. [Services under the hood](https://github.com/ServiceStack/ServiceStack/wiki/Services-under-the-hood)
 2. Clients
-    1. Accessing REST services
+    1. [Accessing REST services](https://github.com/ServiceStack/ServiceStack/wiki/Accessing-REST-services)
     1. C# client
     2. JavaScript client
 2. [Formats](https://github.com/ServiceStack/ServiceStack/wiki/Formats)
