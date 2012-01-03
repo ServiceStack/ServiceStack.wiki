@@ -76,3 +76,7 @@ As you can see `{Name}` (in the mapping) is the placeholder for the value of the
 > Tip: The last two approaches are mostly used for GET and DELETE requests, because often clients don't support to attach a request body for these HTTP methods.
 
 > Tip: As you may have noticed, ServiceStack is also capable to support different formats (JSON, XML, etc). There exists another separate tutorial about formats, which you'll read soon if you follow the order of the tutorials.
+
+## General information about clients
+
+Of course you're not forced to use the C# and javascript clients from ServiceStack itself. As with every webservice, you can decide yourself how you'll access the webservice and in which programming language etc.
