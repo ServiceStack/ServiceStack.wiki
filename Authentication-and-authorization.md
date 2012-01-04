@@ -72,7 +72,7 @@ You can override the `TryAuthenticate` method to provide custom authentication l
 /// </summary>
 public class CustomUserSession : AuthUserSession
 {
-    public override bool TryAuthenticate(IServiceBase oAuthService, string userName, string password)
+    public override bool TryAuthenticate(IServiceBase authService, string userName, string password)
     {
         //Custom auth logic...
         //Return true if username and password are valid, otherwise return false.
