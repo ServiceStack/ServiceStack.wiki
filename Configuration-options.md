@@ -26,3 +26,13 @@ SetConfig(new EndpointHostConfig {
 | AllowJsonpRequests      |  true |
 
 > Note: `DebugMode` should be set to false in production because of security reasons!
+
+## Logging
+```csharp
+ SetConfig(new EndpointHostConfig { LogFactory = DebugLogFactory() } ); 
+```
+
+Or you can do it globally
+```csharp
+  LogManager.LogFactory = new DebugLogFactory(); 
+```
