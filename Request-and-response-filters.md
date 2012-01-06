@@ -5,7 +5,7 @@ _([IHttpRequest](https://github.com/ServiceStack/ServiceStack/blob/master/src/Se
     
 ```csharp
 	    //Add a request filter to check if the user has a session initialized
-	    this.RequestFilters.Add((httpReq, httpReq, requestDto) =>
+	    this.RequestFilters.Add((httpReq, httpResp, requestDto) =>
 	    {
 			var sessionId = httpReq.GetCookieValue("user-session");
 			if (sessionId == null)
