@@ -10,7 +10,7 @@ _([IHttpRequest](https://github.com/ServiceStack/ServiceStack/blob/master/src/Se
 			var sessionId = httpReq.GetCookieValue("user-session");
 			if (sessionId == null)
 			{
-				httpReq.ReturnAuthRequired();
+				httpResp.ReturnAuthRequired();
 			}
 	    });
 ```
