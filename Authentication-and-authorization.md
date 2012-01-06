@@ -177,10 +177,11 @@ Normally ServiceStack calls the method `bool HasPermission(string permission)` i
 
 You can fill this list in the method `TryAuthenticate` you've overriden in the first part of this tutorial. Alternatively you can also override the method `HasPermission`.
 
-> Warning: When you are using the C# client, you need to store the returned cookies returnd from the `/auth` call. To do that, you have to execute this code before any request to the server:
+## How to use the authenticate feature at the client-side?
+
+When you are using the C# client, you need to store the returned cookies returnd from the `/auth` call. To do that, you have to execute this code before any request to the server:
 
 ```csharp
-
 CookieContainer container = new CookieContainer();
 ServiceClientBase.HttpWebRequestFilter = req =>
 {
