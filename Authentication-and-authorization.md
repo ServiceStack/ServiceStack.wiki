@@ -57,7 +57,9 @@ container.Register<ICacheClient>(new MemoryCacheClient() { DontDispose = true })
 //container.Register<IRedisClientsManager>(c => new PooledRedisClientManager("localhost:6379"));
 ```
 
-> If you've got multiple server which run the same ServiceStack service, you can use Redis to share the sessions between these servers.
+> **Note:** If you're using a newer version of ServiceStack, the property `DontDispose` doesn't exist. If this is the case, you need to set the property `FlushOnDispose` to `true.`
+
+> **Tip:** If you've got multiple server which run the same ServiceStack service, you can use Redis to share the sessions between these servers.
 
 But how do you implement custom authenticate logic?
 
@@ -179,7 +181,7 @@ You can fill this list in the method `TryAuthenticate` you've overriden in the f
 
 ## How to use the authenticate feature at the client-side?
 
-When you are using the C# client, you need to store the returned cookies returnd from the `/auth` call. To do that, you have to execute this code before any request to the server:
+When you are using the C# client, you need to store the cookies returnd from the `/auth` call. To do that, you have to execute this code before any request:
 
 ```csharp
 CookieContainer container = new CookieContainer();
