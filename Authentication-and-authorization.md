@@ -52,7 +52,7 @@ ServiceStack uses the CacheClient which was registered in the IoC container:
 
 ```csharp
 //Register a external dependency-free 
-container.Register<ICacheClient>(new MemoryCacheClient());
+container.Register<ICacheClient>(new MemoryCacheClient() { DontDispose = true });
 //Configure an alt. distributed peristed cache that survives AppDomain restarts. e.g Redis
 //container.Register<IRedisClientsManager>(c => new PooledRedisClientManager("localhost:6379"));
 ```
