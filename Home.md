@@ -49,7 +49,7 @@ _The wiki index is currently under development, that's why not all tutorials exi
 9. [Validation](https://github.com/ServiceStack/ServiceStack/wiki/Validation) (new!)
 10. [Sessions and authentication/authorization](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization) (new!)
 11. [Built-in profiling](https://github.com/ServiceStack/ServiceStack/wiki/Built-in-profiling)
-12. [Messaging and Redis]
+12. [Messaging and Redis](Messaging-and-Redis)
 13. [HowTo write unit/integration tests](https://github.com/ServiceStack/ServiceStack/wiki/HowTo-write-unit-integration-tests)
 
 
