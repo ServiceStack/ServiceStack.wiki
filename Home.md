@@ -39,7 +39,7 @@ _The wiki index is currently under development, that's why not all tutorials exi
     1. JSON/JSV and XML
     1. [ServiceStack's new HTML5 Report Format](https://github.com/ServiceStack/ServiceStack/wiki/HTML5ReportFormat)
     2. [ServiceStack's new CSV Format](https://github.com/ServiceStack/ServiceStack/wiki/ServiceStack-CSV-Format)
-    4. Markdown Razor
+    4. [Markdown Razor](https://github.com/ServiceStack/ServiceStack/wiki/Markdown-Razor)
 3. Exception handling
 4. [Configuration options](https://github.com/ServiceStack/ServiceStack/wiki/Configuration-options)
 5. Serialization/deserialization
