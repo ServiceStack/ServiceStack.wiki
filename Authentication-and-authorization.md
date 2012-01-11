@@ -178,15 +178,3 @@ Normally ServiceStack calls the method `bool HasPermission(string permission)` i
 > [IAuthSession](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/Auth/IAuthSession.cs) is stored in a cache client as explained above
 
 You can fill this list in the method `TryAuthenticate` you've overriden in the first part of this tutorial. Alternatively you can also override the method `HasPermission`.
-
-## How to use the authenticate feature at the client-side?
-
-When you are using the C# client, you need to store the cookies returnd from the `/auth` call. To do that, you have to execute this code before any request:
-
-```csharp
-CookieContainer container = new CookieContainer();
-ServiceClientBase.HttpWebRequestFilter = req =>
-{
-    req.CookieContainer = container;
-};
-```
