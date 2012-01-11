@@ -25,29 +25,32 @@ _The wiki index is currently under development, that's why not all tutorials exi
 - [REST wikipedia article](http://en.wikipedia.org/wiki/Representational_state_transfer)
 - [SOAP wikipedia article](http://en.wikipedia.org/wiki/SOAP)
 
-0. Why should I use ServiceStack?
+0. [[Why should I use ServiceStack?]]
 1. Basics
-    1. Create your first webservice
-    2. The IoC container
+    1. [[Create your first webservice]]
+    2. [[The IoC container]]
     3. [Metadata page](https://github.com/ServiceStack/ServiceStack/wiki/Metadata-page)
-    5. [Endpoints](https://github.com/ServiceStack/ServiceStack/wiki/Accessing-REST-services)
+    5. [Endpoints](https://github.com/ServiceStack/ServiceStack/wiki/Endpoints)
     4. [Services and return types](https://github.com/ServiceStack/ServiceStack/wiki/Services-under-the-hood)
 2. Clients
-    1. C# client
-    2. JavaScript client
-2. [Formats](https://github.com/ServiceStack/ServiceStack/wiki/Formats)
-    1. JSON/JSV and XML
+    1. [Overview](https://github.com/ServiceStack/ServiceStack/wiki/Clients-overview)
+    1. [[C# client]]
+    2. [[JavaScript client]]
+2. Formats
+    1. [Overview](https://github.com/ServiceStack/ServiceStack/wiki/Formats)
+    1. [[JSON/JSV and XML]]
     1. [ServiceStack's new HTML5 Report Format](https://github.com/ServiceStack/ServiceStack/wiki/HTML5ReportFormat)
     2. [ServiceStack's new CSV Format](https://github.com/ServiceStack/ServiceStack/wiki/ServiceStack-CSV-Format)
     4. [Markdown Razor](https://github.com/ServiceStack/ServiceStack/wiki/Markdown-Razor)
-3. Exception handling
+3. [Exception handling](https://github.com/ServiceStack/ServiceStack/wiki/Exception-handling)
 4. [Configuration options](https://github.com/ServiceStack/ServiceStack/wiki/Configuration-options)
-5. Serialization/deserialization
+5. [[Serialization/deserialization]]
 6. [Request/response filters](https://github.com/ServiceStack/ServiceStack/wiki/Request-and-response-filters)
 7. [Filter attributes](https://github.com/ServiceStack/ServiceStack/wiki/Filter-attributes) _(new!)_
 8. [Built-in caching options](https://github.com/ServiceStack/ServiceStack/wiki/Caching)
 9. [Validation](https://github.com/ServiceStack/ServiceStack/wiki/Validation) (new!)
-10. [Sessions and authentication/authorization](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization) (new!)
+10. [[Sessions]]
+10. [Authentication/authorization](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization) (new!)
 11. [Built-in profiling](https://github.com/ServiceStack/ServiceStack/wiki/Built-in-profiling)
 12. [[Messaging and Redis]]
 13. [HowTo write unit/integration tests](https://github.com/ServiceStack/ServiceStack/wiki/HowTo-write-unit-integration-tests)
