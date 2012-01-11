@@ -10,17 +10,16 @@ Although log4net is the standard for logging in .NET, potential problems can ari
 * You may want to use a different logging provider (i.e. network distributed logging)
 * You want your logging for Unit and Integration tests to redirect to the Console or Debug logger without any configuraiton.
 
-ServiceStack.Logging solves these problems by providing an implementation-free ILog interface that your application logic can bind to 
+[ServiceStack.Logging solves](https://github.com/ServiceStack/ServiceStack.Logging) these problems by providing an implementation-free ILog interface that your application logic can bind to 
 where your Application Host project can bind to the concrete logging implementation at deploy or runtime.
 
-ServiceStack.Logging also includes adapters for the following logging providers:
+[ServiceStack.Logging solves](https://github.com/ServiceStack/ServiceStack.Logging) also includes adapters for the following logging providers (just _copy2paste_ the provider you want):
 
-* Log4Net 1.2.10+
-* Log4Net 1.2.9
-* EventLog
-* Console Log
-* Debug Log
-* Null / Empty Log
+* [Log4Net 1.2.10+](https://github.com/ServiceStack/ServiceStack.Logging/tree/master/src/ServiceStack.Logging.Log4Net)
+* [Log4Net 1.2.9](https://github.com/ServiceStack/ServiceStack.Logging/tree/master/src/ServiceStack.Logging.Log4Netv129)
+* [NLog](https://github.com/ServiceStack/ServiceStack.Logging/tree/master/src/ServiceStack.Logging.NLog)
+* [EventLog](https://github.com/ServiceStack/ServiceStack.Logging/tree/master/src/ServiceStack.Logging.EventLog)
+* [Elmah](https://github.com/ServiceStack/ServiceStack.Logging/tree/master/src/ServiceStack.Logging.Elmah)
 
 # Usage Examples
 
