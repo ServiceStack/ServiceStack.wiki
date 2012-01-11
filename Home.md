@@ -44,16 +44,17 @@ _The wiki index is currently under development, that's why not all tutorials exi
     4. [Markdown Razor](https://github.com/ServiceStack/ServiceStack/wiki/Markdown-Razor)
 3. [[Exception handling]]
 4. [Configuration options](https://github.com/ServiceStack/ServiceStack/wiki/Configuration-options)
-5. [[Serialization/deserialization]]
-6. [Request/response filters](https://github.com/ServiceStack/ServiceStack/wiki/Request-and-response-filters)
-7. [Filter attributes](https://github.com/ServiceStack/ServiceStack/wiki/Filter-attributes) _(new!)_
-8. [Built-in caching options](https://github.com/ServiceStack/ServiceStack/wiki/Caching)
-9. [Validation](https://github.com/ServiceStack/ServiceStack/wiki/Validation) (new!)
-10. [[Sessions]]
-10. [Authentication/authorization](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization) (new!)
-11. [Built-in profiling](https://github.com/ServiceStack/ServiceStack/wiki/Built-in-profiling)
-12. [[Messaging and Redis]]
-13. [HowTo write unit/integration tests](https://github.com/ServiceStack/ServiceStack/wiki/HowTo-write-unit-integration-tests)
+5. [Logging](https://github.com/ServiceStack/ServiceStack/wiki/Logging)
+6. [[Serialization/deserialization]]
+7. [Request/response filters](https://github.com/ServiceStack/ServiceStack/wiki/Request-and-response-filters)
+8. [Filter attributes](https://github.com/ServiceStack/ServiceStack/wiki/Filter-attributes) _(new!)_
+9. [Built-in caching options](https://github.com/ServiceStack/ServiceStack/wiki/Caching)
+10. [Validation](https://github.com/ServiceStack/ServiceStack/wiki/Validation) (new!)
+11. [[Sessions]]
+12. [Authentication/authorization](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization) (new!)
+13. [Built-in profiling](https://github.com/ServiceStack/ServiceStack/wiki/Built-in-profiling)
+14. [[Messaging and Redis]]
+15. [HowTo write unit/integration tests](https://github.com/ServiceStack/ServiceStack/wiki/HowTo-write-unit-integration-tests)
 
 
 
