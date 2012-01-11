@@ -1,6 +1,4 @@
-## Endpoints
-
-When you create a service, there are normally three endpoints:
+When you create a service, there are by default three endpoints:
 
 - User-defined REST endpoint
 - SOAP endpoint: `/servicestack/[soap11|soap12]`
@@ -23,7 +21,9 @@ public class Hello
 }
 ```
 
-- SOAP endpoint
+***
+
+### SOAP endpoint
 `POST` www.servicestack.net/ServiceStack.Hello/servicestack/soap11
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
@@ -38,28 +38,33 @@ public class Hello
 </soap:Envelope>
 ```
 
-- REST endpoint:
+### Rest endpoint:
 `POST` www.servicestack.net/ServiceStack.Hello/servicestack/hello
 ```js
 {"Name":"World"}
 ```
 
-- Default endpoint:
+### Default endpoint:
 `POST` www.servicestack.net/ServiceStack.Hello/servicestack/json/syncreply/Hello
 ```js
 {"Name":"World"}
 ```
 
+***
+
 But you don't need to pass the `Name` of the request DTO in the request body. There's also the possibility to set the value of `Name` with URL parameters (works only with REST and default endpoint of course).
 
-- REST endpoint:
+### REST endpoint:
 `POST` www.servicestack.net/ServiceStack.Hello/servicestack/hello?Name=World
 
-- Default endpoint:
+### Default endpoint:
 `POST` www.servicestack.net/ServiceStack.Hello/servicestack/json/syncreply/Hello?Name=World
 
-You can also combine the two approaches. Last but not least there exists another way to set the value of `Name`! But this works only with the REST endpoint:
+You can also combine the two approaches. 
 
+***
+
+Last but not least there exists another way to set the value of `Name`! But this works only with the REST endpoint:
 If you add the following mapping to the request DTO above:
 
 ```csharp
@@ -68,15 +73,11 @@ If you add the following mapping to the request DTO above:
 
 ...you will be able to set the name in the URL itself, without any URL parameters:
 
-- REST endpoint:
+### Rest endpoint:
 `GET` www.servicestack.net/ServiceStack.Hello/servicestack/hello/World
 
 As you can see `{Name}` (in the mapping) is the placeholder for the value of the property `Name`.
 
-> Tip: The last two approaches are mostly used for GET and DELETE requests, because often clients don't support to attach a request body for these HTTP methods.
+> **Tip:** The last two approaches are mostly used for GET and DELETE requests, because often clients don't support to attach a request body for these HTTP methods.
 
-> Tip: As you may have noticed, ServiceStack is also capable to support different formats (JSON, XML, etc). There exists another separate tutorial about formats, which you'll read soon if you follow the order of the tutorials.
-
-## General information about clients
-
-Of course you're not forced to use the C# and javascript clients from ServiceStack itself. As with every webservice, you can decide yourself how you'll access the webservice and in which programming language etc.
+> **Tip:** As you may have noticed, ServiceStack is also capable to support different formats (JSON, XML, etc). There exists another separate tutorial about formats.
