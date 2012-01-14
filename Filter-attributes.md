@@ -89,3 +89,43 @@ These two attributes have to be added to a request/response DTO or to the servic
 ```
 
 That's all, now ServiceStack recognizes the attributes and executes them on every call! 
+
+***
+
+ServiceStack also has two base classes, which implement the above interfaces, which make it easier to create contextual filters. Contextual filters are only executed on specific HTTP verbs (GET, POST...).
+
+```csharp
+    public class StatisticFilterAttribute : RequestFilterAttribute
+    {
+        public StatisticFilterAttribute()
+        {
+        }
+
+        public StatisticFilterAttribute(ApplyTo applyTo)
+            : base(applyTo)
+        {
+        }
+
+        public override void Execute(IHttpRequest req, IHttpResponse res, object requestDto)
+        {
+            //This code is executed before the service
+            string userAgent = req.UserAgent;
+            StatisticManager.SaveUserAgent(userAgent);
+        }
+    }
+```
+
+The base class `RequestFilterAttribute` has an empty constructor and a constructor which takes the `ApplyTo` flag. If the empty constructor is called, the method `Execute` will be called on every HTTP verb (`ApplyTo.All`), with the other constructor it will be called only on the configured HTTP verbs (eg `ApplyTo.Get | ApplyTo.Post`).
+
+So you can use the attribute on your request DTO/service like that:
+```csharp
+//Filter will be executed on every request
+[StatisticFilter]
+...
+
+//Filter will be executed only on GET and POST requests
+[StatisticFilter(ApplyTo.Get | ApplyTo.Post)]
+...
+```
+
+For response filters, there's the base class `ResponseFilterAttribute` which works the same as `RequestFilterAttribute`.
