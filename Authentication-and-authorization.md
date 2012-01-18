@@ -11,11 +11,11 @@ In the example project, most of the magic happens in the [AppHost](https://githu
 ```csharp
     //Register all Authentication methods you want to enable for this web app.
     AuthService.Init(this, () => new CustomUserSession()
-        new AuthConfig[] {
-	    new CredentialsAuthConfig(), //HTML Form post of UserName/Password credentials
-	    new TwitterAuthConfig(appSettings),  //Sign-in with Twitter
-	    new FacebookAuthConfig(appSettings), //Sign-in with Facebook
-            new BasicAuthConfig(), //Sign-in with Basic Auth
+        new AuthProvider[] {
+	    new CredentialsAuthProvider(), //HTML Form post of UserName/Password credentials
+	    new TwitterAuthProvider(appSettings),  //Sign-in with Twitter
+	    new FacebookAuthProvider(appSettings), //Sign-in with Facebook
+        new BasicAuthProvider(), //Sign-in with Basic Auth
     });
 ```
 
