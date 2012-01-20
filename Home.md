@@ -14,7 +14,10 @@
 - [Jabbr ServiceStack chat room](http://jabbr.net/#/rooms/servicestack) (Ask here if you need help!)
 - [Trello board](https://trello.com/board/servicestack-features-bugs/4e9fbbc91065f8e9c805641c) (View current project status | To-do/Doing)
 
-## Wiki Index
+## Documentation
+
+### This is the documentation about the core web service framework. The documentation for the Redis client, ORMLite etc can be found [here](http://www.servicestack.net/docs/).
+
 _The wiki index is currently under development, that's why not all tutorials exist._
 
 > Before you start reading, you should know the basics about HTTP (HTTP methods/verbs, status codes etc) and REST/SOAP.
@@ -44,6 +47,7 @@ _The wiki index is currently under development, that's why not all tutorials exi
     4. [Markdown Razor](https://github.com/ServiceStack/ServiceStack/wiki/Markdown-Razor)
 3. [[Exception handling]]
 4. [Configuration options](https://github.com/ServiceStack/ServiceStack/wiki/Configuration-options)
+    1. [[Run ServiceStack side-by-side with another web framework]]
 5. [Logging](https://github.com/ServiceStack/ServiceStack/wiki/Logging)
 6. [[Serialization/deserialization]]
 7. [Request/response filters](https://github.com/ServiceStack/ServiceStack/wiki/Request-and-response-filters)
