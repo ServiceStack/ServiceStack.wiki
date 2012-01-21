@@ -92,6 +92,29 @@ That's all, now ServiceStack recognizes the attributes and executes them on ever
 
 ***
 
+For filter attributes auto-wiring is also supported (like in services and validators):
+```csharp
+    public class RequestFilterAttribute : Attribute, IHasRequestFilter
+    {
+        //This property will be resolved by the IoC container
+        public ICacheClient Cache { get; set; }
+        
+        public void RequestFilter(IHttpRequest req, IHttpResponse res, object requestDto)
+        {
+            //Access the property 'Cache' here
+            
+            //This code is executed before the service
+            string userAgent = req.UserAgent;
+            StatisticManager.SaveUserAgent(userAgent);
+        }
+    }
+```
+
+In this case the property `Cache` will be tried to be resolved by the IoC container.
+
+
+***
+
 ServiceStack also has two base classes, which implement the above interfaces, which make it easier to create contextual filters. Contextual filters are only executed on specific HTTP verbs (GET, POST...).
 
 ```csharp
