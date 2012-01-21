@@ -120,6 +120,9 @@ ServiceStack also has two base classes, which implement the above interfaces, wh
 ```csharp
     public class StatisticFilterAttribute : RequestFilterAttribute
     {
+        //This property will be resolved by the IoC container
+        public ICacheClient Cache { get; set; }
+        
         public StatisticFilterAttribute()
         {
         }
