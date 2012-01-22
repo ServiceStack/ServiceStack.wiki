@@ -7,29 +7,56 @@ ServiceStack supports basic authentication and OAuth authentication out of the b
 > - http://en.wikipedia.org/wiki/Basic_access_authentication
 > - http://en.wikipedia.org/wiki/OAuth
 
-In the example project, most of the magic happens in the [AppHost](https://github.com/ServiceStack/SocialBootstrapApi/blob/master/src/SocialBootstrapApi/App_Start/ServiceStackFramework.cs). 
+```csharp
+public class CustomCredentialsAuthProvider : CredentialsAuthProvider
+{
+    public override bool TryAuthenticate(IServiceBase authService, string userName, string password)
+    {
+        //Add here your custom auth logic (database calls etc)
+        //Return true if credentials are valid, otherwise false
+    }
+
+    public override void OnAuthenticated(IServiceBase authService, IAuthSession session, IOAuthTokens tokens, Dictionary<string, string> authInfo)
+    {
+        //Fill the IAuthSession with data which you want to retrieve in the app eg:
+        session.FirstName = "some_firstname_from_db"
+        //...
+            
+        //Important: You need to save the session!
+        authService.SaveSession(session);
+    }
+}
+```
+ 
+Then you need to register your custom credentials auth provider: 
+ 
 ```csharp
     //Register all Authentication methods you want to enable for this web app.
-    AuthService.Init(this, () => new CustomUserSession()
-        new AuthProvider[] {
-	    new CredentialsAuthProvider(), //HTML Form post of UserName/Password credentials
-	    new TwitterAuthProvider(appSettings),  //Sign-in with Twitter
-	    new FacebookAuthProvider(appSettings), //Sign-in with Facebook
-        new BasicAuthProvider(), //Sign-in with Basic Auth
+    AuthService.Init(this, () => new AuthUserSession()
+        new IAuthProvider[] {
+	    new CustomCredentialsAuthProvider(), //HTML Form post of UserName/Password credentials
     });
 ```
 
-Then the routes for authentication are registered:
+Afer that you need to register the routes for authentication in your `AppHost`:
 
 ```csharp
 Routes
 //Using ServiceStack's built-in Auth and Registration services
     .Add<Auth>("/auth")
-    .Add<Auth>("/auth/{provider}")
-    .Add<Registration>("/register")
 ```
 
-When the client now tries to authenticate with a `GET http://localhost/auth` request and the auth succeeded, the client will have two cookies (with an unique session id) which identify the client. With these two cookies, the server knows, that the client is authenticated and allows the access to secured web services.
+***
+
+`POST` localhost:60339/auth?provider=credentials?format=json
+
+    {
+        "UserName": "admin",
+        "Password": "test"
+        "RememberMe": true
+    }
+
+When the client now tries to authenticate with the request above and the auth succeeded, the client will retrieve some cookies with a session id which identify the client on each webservice call.
 
 But how does ServiceStack remember which session id belongs to which client?  
 For this purpose, ServiceStack uses an [ICacheClient](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/CacheAccess/ICacheClient.cs).
@@ -52,43 +79,14 @@ ServiceStack uses the CacheClient which was registered in the IoC container:
 
 ```csharp
 //Register a external dependency-free 
-container.Register<ICacheClient>(new MemoryCacheClient() { DontDispose = true });
+container.Register<ICacheClient>(new MemoryCacheClient() { FlushOnDispose = false });
 //Configure an alt. distributed peristed cache that survives AppDomain restarts. e.g Redis
 //container.Register<IRedisClientsManager>(c => new PooledRedisClientManager("localhost:6379"));
 ```
 
-> **Note:** If you're using a newer version of ServiceStack, the property `DontDispose` doesn't exist. If this is the case, you need to set the property `FlushOnDispose` to `true.`
-
 > **Tip:** If you've got multiple server which run the same ServiceStack service, you can use Redis to share the sessions between these servers.
 
-But how do you implement custom authenticate logic?
-
-Then you need to override [AuthUserSession](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/Auth/AuthUserSession.cs) like [here](https://github.com/ServiceStack/SocialBootstrapApi/blob/master/src/SocialBootstrapApi/Models/CustomUserSession.cs). 
-You can override the `TryAuthenticate` method to provide custom authentication logic against your database or something like that:
-    
-```csharp
-/// <summary>
-/// Create your own strong-typed Custom UserSession where you can add additional UserSession 
-/// fields required for your application. The base class is automatically populated with 
-/// User Data as and when they authenticate with your application. 
-/// </summary>
-public class CustomUserSession : AuthUserSession
-{
-    public override bool TryAuthenticate(IServiceBase authService, string userName, string password)
-    {
-        //Custom auth logic...
-        //Return true if username and password are valid, otherwise return false.
-    }
-}
-```
-
-> [AuthUserSession](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/Auth/AuthUserSession.cs) is an implementation [IAuthSession](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/Auth/IAuthSession.cs)
-
-This custom user session needs to be passed to the init method of the `AuthService`:
-
-```csharp
-AuthService.Init(this, () => new CustomUserSession(), ...);
-```
+***
 
 Please look at [SocialBootstrapApi](https://github.com/ServiceStack/SocialBootstrapApi/tree/master/src/SocialBootstrapApi) to get a full example.
 
@@ -144,6 +142,8 @@ If you want, that authentication is only required for GET and PUT requests for e
 [Authenticate(ApplyTo.Get | ApplyTo.Put)] 
 ```
 
+Of course `Authenticate` can also be placed on top of a service instead on top of a DTO, because it's a normal [filter attribute](https://github.com/ServiceStack/ServiceStack/wiki/Filter-attributes).
+
 ## The `RequiredPermission` attribute
 
 ServiceStack also includes a built-in permission based authorization mechanism.
@@ -177,4 +177,6 @@ Normally ServiceStack calls the method `bool HasPermission(string permission)` i
 
 > [IAuthSession](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/Auth/IAuthSession.cs) is stored in a cache client as explained above
 
-You can fill this list in the method `TryAuthenticate` you've overriden in the first part of this tutorial. Alternatively you can also override the method `HasPermission`.
+You can fill this list in the method `OnAuthenticated` you've overriden in the first part of this tutorial.
+
+As `Authenticate`, you can mark services (instead of DTO) with `RequiredPermission`, too.
