@@ -1,3 +1,16 @@
+ServiceStack uses a slightly modified version of [Funq](http://funq.codeplex.com/) - a very fast IoC container. Funq is also used internally for creating new service instances because of the high performance. Of course there's the possibility
+to use another IoC container as a dependency repository where Funq can try to access registered type which were not registered in Funq itself. So you aren't forced to use Funq as your IoC container.
+
+So you can resolve any types from your custom IoC container except of:
+
+- Services
+- Filter attributes _(are executed before a service gets called)_
+- Validators _(validates a request DTO before the service gets called)_
+
+These are **main components of ServiceStack** which have very high performance requirements, so they need to be heavily cached. You'll read more about filter attributes and validators in the next documentation pages.
+
+***
+
 Funq has basically two ways of registering type factory functions. These functions can be anything which has the correct signature and are not limited to delegates of the form
 
 `c=> new MyType()`
@@ -28,8 +41,6 @@ public IRegistration Register<TType>(string name, TType instance)
 
 ## Use another IoC container
 
-Of course there's also a way to use another IoC container. For this purpose the interface IContainerAdapter exists:
-
 ```
     public interface IContainerAdapter
     {
@@ -38,7 +49,11 @@ Of course there's also a way to use another IoC container. For this purpose the 
     }
 ```
 
-So here's an example how to use Ninject side-by-side with Funq:
+If you've registered a dependency repository (ie `IContainerAdapter`), the services itself are created by Funq, but the properties of the services are injected by your custom dependency repository (Windsor, Ninject, ...). So for every property on a service, the method `TryResolve<T>` is called. How the `IContainerAdapter` creates the type of the requested instance doesn't matter. Like for services, it work's the same with filter attributes and validators.
+
+Of course custom attributes (like `[Ignore]` from Ninject which notify the Ninject container to not resolve the marked property) or something similar of your custom IoC container aren't noted in the services, because Funq is the one which creates a service. But for all types which are resolved by calling `IContainerAdapter` the behavior of your IoC container isn't changed. 
+
+So here's an example how to use Ninject side-by-side with Funq. Of course you aren't limited to the Ninect IoC container, you can use the IoC container of your choice.
 
 ```csharp
     public class NinjectIocAdapter : IContainerAdapter
