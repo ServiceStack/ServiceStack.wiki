@@ -35,7 +35,8 @@ _The wiki index is currently under development, that's why not all tutorials exi
     3. [[The IoC container]]
     4. [Metadata page](https://github.com/ServiceStack/ServiceStack/wiki/Metadata-page)
     5. [Endpoints](https://github.com/ServiceStack/ServiceStack/wiki/Endpoints)
-    6. [Services and return types](https://github.com/ServiceStack/ServiceStack/wiki/Services-under-the-hood)
+    6. [[Rest vs SOAP]]
+    7. [Services and return types](https://github.com/ServiceStack/ServiceStack/wiki/Services-under-the-hood)
 2. Clients
     1. [Overview](https://github.com/ServiceStack/ServiceStack/wiki/Clients-overview)
     1. [[C# client]]
