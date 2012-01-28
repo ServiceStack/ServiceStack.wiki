@@ -9,9 +9,9 @@ So you can resolve any types from your custom IoC container except of:
 
 These are **main components of ServiceStack** which have very high performance requirements, so they need to be heavily cached. You'll read more about filter attributes and validators in the next documentation pages.
 
-***
+### Register factories
 
-Funq has basically two ways of registering type factory functions. These functions can be anything which has the correct signature and are not limited to delegates of the form
+Funq has the option to register `Func<TType>` as factories. These functions can be anything which has the correct signature and are not limited to delegates of the form
 
 `c=> new MyType()`
 
@@ -19,27 +19,43 @@ but could be
 
 `c => CreateAndInitialzeMyType(c.Resolve<IOne>(), c.Resolve<ITwo>)`
 
-***
 
-The second is using the type-safe generic Register methods. There are versions for both named and un-named registrations. Both take as a parameter, a delegate which takes a Container as its single parameter and returns an instance of the type.
+The first is using the type-safe generic Register methods. There are versions for both named and un-named registrations. Both take as a parameter, a delegate which takes a Container as its single parameter and returns an instance of the type.
 
 ```csharp
 public IRegistration Register<TType>(Func<Container, TType> func)
 public IRegistration Register<TType>(string name, Func<Container, TType>func)
 ```
 
-***
+### Register instances
 
-The third method is using the type-safe generic RegisterInstance methods. There are versions for both named and un-named registrations. Both take as a parameter, an instance of the type.
+The second method is using the type-safe generic register instance methods. There are versions for both named and un-named registrations. Both take as a parameter, an instance of the type.
 
 ```csharp
-public IRegistration Register<TType>(TType instance)
-public IRegistration Register<TType>(string name, TType instance)
+public void Register<TType>(TType instance)
+public void Register<TType>(string name, TType instance)
 ```
 
-***
+### Register and auto-wire
 
-## Use another IoC container
+When you register the dependencies with the two approaches above, the properties and the constructor won't be injected.
+
+```csharp
+public void RegisterAutoWired<T>();
+public void RegisterAutoWiredAs<T, TAs>() where T : TAs;
+```
+
+If you are using one of these two methods, _the constructor and the properties_ will be tried to be injected, too.
+ 
+## Object lifetime
+
+By default all dependencies registered with Funq are singleton. If you want that a new dependency is created everytime (ie transient scope), you need to define the reuse scope manually:
+
+```csharp
+container.Register(c => new TodoRepository()).ReusedWithin(ReuseScope.None);
+```
+
+# Use another IoC container
 
 ```
     public interface IContainerAdapter
