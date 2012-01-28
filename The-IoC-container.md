@@ -69,8 +69,9 @@ If you've registered a dependency repository (ie `IContainerAdapter`), the servi
 
 Of course custom attributes (like `[Ignore]` from Ninject which notify the Ninject container to not resolve the marked property) or something similar of your custom IoC container aren't noted in the services, because Funq is the one which creates a service. But for all types which are resolved by calling `IContainerAdapter` the behavior of your IoC container isn't changed. 
 
-So here's an example how to use Ninject side-by-side with Funq. Of course you aren't limited to the Ninect IoC container, you can use the IoC container of your choice.
+So here are some example how to use some popular IoC containers side-by-side with Funq. Of course you aren't limited to the these IoC containers, you can use any IoC container of your choice.
 
+### Use Ninject
 ```csharp
     public class NinjectIocAdapter : IContainerAdapter
     {
@@ -103,4 +104,63 @@ IKernel kernel = new StandardKernel();
 
 //Register Ninject IoC container, so ServiceStack can use it
 container.Adapter = new NinjectIocAdapter(kernel);
+```
+
+### Use StructureMap
+
+```csharp
+public class StructureMapContainerAdapter : IContainerAdapter
+{
+	public T TryResolve<T>()
+	{
+		return ObjectFactory.TryGetInstance<T>();
+	}
+
+	public T Resolve<T>()
+	{
+		return ObjectFactory.TryGetInstance<T>();
+	}
+}
+```
+
+In `AppHost` `Configure`:
+```csharp
+//Configure User Defined REST Paths
+container.Adapter = new StructureMapContainerAdapter();
+
+//Register your dependencies
+ObjectFactory.Inject(typeof(IFoo), new Foo());
+```
+
+> **Note:** Due a behavior of StructureMap, you need your `AppHost` declare as `internal`, eg: 
+`internal class AppHost : AppHostBase`
+
+### Use Windsor
+
+```csharp
+public class WindsorContainerAdapter : IContainerAdapter, IDisposable 
+{ 
+    private readonly IWindsorContainer _container; 
+
+    public WindsorContainerAdapter() 
+    { 
+        _container = new WindsorContainer().Install(FromAssembly.InThisApplication(), 
+             FromAssembly.InDirectory(new ApplicationAssemblyFilter())); 
+    } 
+
+    public T TryResolve<T>() 
+    { 
+        return Resolve<T>(); 
+    } 
+
+    public T Resolve<T>() 
+    { 
+        return _container.Resolve<T>(); 
+    } 
+
+    public void Dispose() 
+    { 
+        _container.Dispose(); 
+    } 
+} 
 ```
