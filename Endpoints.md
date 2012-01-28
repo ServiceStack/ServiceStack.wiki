@@ -23,6 +23,8 @@ public class Hello
 
 ***
 
+## Option 1
+
 ### SOAP endpoint
 `POST` www.servicestack.net/ServiceStack.Hello/servicestack/soap11
 ```xml
@@ -52,6 +54,8 @@ public class Hello
 
 ***
 
+## Option 2
+
 But you don't need to pass the `Name` of the request DTO in the request body. There's also the possibility to set the value of `Name` with URL parameters (works only with REST and default endpoint of course).
 
 ### REST endpoint:
@@ -63,6 +67,8 @@ But you don't need to pass the `Name` of the request DTO in the request body. Th
 You can also combine the two approaches. 
 
 ***
+
+## Option 3
 
 Last but not least there exists another way to set the value of `Name`! But this works only with the REST endpoint:
 If you add the following mapping to the request DTO above:
