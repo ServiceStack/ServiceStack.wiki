@@ -22,6 +22,11 @@ public class CustomersService : RestServiceBase<Customers>
 }
 ```
 
+```csharp
+Routes.Add<Customers>("/customers")
+    .Add<Customers>("/customers/{Id}");
+```
+
 ## Soap + Rest
 
 ```csharp
@@ -41,8 +46,8 @@ DeleteCustomerServiceBase : ServiceBase<DeleteCustomer> {
 
 ```csharp
 Routes.Add<GetCustomers>("/customers")
-          .Add<GetCustomers>("/customers/{Id}")
-          .Add<AddCustomer>("/customers")
-          .Add<UpdateCustomer>("/customers/{Id}")
-          .Add<DeleteCustomer>("/customers/{Id}")
+  .Add<GetCustomers>("/customers/{Id}")
+  .Add<AddCustomer>("/customers")
+  .Add<UpdateCustomer>("/customers/{Id}")
+  .Add<DeleteCustomer>("/customers/{Id}");
 ```
