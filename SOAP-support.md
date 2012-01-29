@@ -87,6 +87,6 @@ Routes.Add<GetCustomers>("/customers", "GET")
   .Add<DeleteCustomer>("/customers/{Id}", "DELETE")
 ```
 
-> **Note:** Don't forget to specify the HTTP verbs!
+> **Note:** Don't forget to specify the HTTP verb filters!
 
 Now this webservice supports **REST and SOAP** and has the same REST endpoint as the above service, they equal 1:1.
