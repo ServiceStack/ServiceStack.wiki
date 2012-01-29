@@ -2,7 +2,7 @@ There are many ways to say thanks to ServiceStack:
 
 - Improve the **documentation** on the GitHub Wiki and in the code
 - **Bug reports** (in the [issue tracker](https://github.com/ServiceStack/ServiceStack/issues?sort=comments&direction=desc&state=open) / [google groups](https://groups.google.com/forum/#!forum/servicestack))
-- **Blog** about ServiceStack, how-tos, tutorials, recommendations, etc
+- **Help Get the word out!** Blog about ServiceStack, how-tos, tutorials, recommendations, etc
 - **Bug fixes**
 - **Code refactors**
 - **Feature requests**
