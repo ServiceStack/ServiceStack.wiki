@@ -2,8 +2,7 @@
 
 ## Getting Started
 1. Get an overview in the [introduction slides](https://docs.google.com/present/view?id=dg3mcfb_208gv3kcnd8)
-2. View the [Hello World tutorial](http://www.servicestack.net/ServiceStack.Hello/) to see how to create a web service from scratch
-3. The [MonoTouch Tutorial](http://www.servicestack.net/monotouch/remote-info/) is another geared towards calling web services from MonoTouch however the content should equally apply in most C# apps.
+2. Read the **documentation** down here.
 4. Download [ServiceStack's packages available on NuGet](https://github.com/ServiceStack/ServiceStack/wiki/NuGet) and start programming yourself!
 5. **The [Example projects](https://github.com/ServiceStack/ServiceStack.Examples) are highly recommended!**
 
@@ -14,9 +13,8 @@
 - [Jabbr ServiceStack chat room](http://jabbr.net/#/rooms/servicestack) (Ask here if you need help!)
 - [Trello board](https://trello.com/board/servicestack-features-bugs/4e9fbbc91065f8e9c805641c) (View current project status | To-do/Doing)
 
-## Documentation
-
-### This is the documentation about the core web service framework. The documentation for the Redis client, ORMLite etc can be found [here](http://www.servicestack.net/docs/).
+# Documentation
+_This is the documentation about the core web service framework. The documentation for the Redis client, ORMLite etc can be found [here](http://www.servicestack.net/docs/)._
 
 _The wiki index is currently under development, that's why not all tutorials exist._
 
