@@ -29,7 +29,7 @@ SetConfig(new EndpointHostConfig {
 
 ## Logging
 ```csharp
- SetConfig(new EndpointHostConfig { LogFactory = DebugLogFactory() } ); 
+ SetConfig(new EndpointHostConfig { LogFactory = new DebugLogFactory() } ); 
 ```
 
 Or you can do it globally
