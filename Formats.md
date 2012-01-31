@@ -19,10 +19,10 @@ You can define which format should be used by adding `?format={format}` to the e
 
 > Example: http://www.servicestack.net/ServiceStack.Hello/servicestack/hello/World!?format=json
 
-Alternatively ServiceStack also recognizes which format should be used with the `Content-Type` [http header](http://en.wikipedia.org/wiki/List_of_HTTP_header_fields):
+Alternatively ServiceStack also recognizes which format should be used with the `Accept` [http header](http://en.wikipedia.org/wiki/List_of_HTTP_header_fields):
 
-- `Content-Type application/json`
-- `Content-Type application/xml`
+- `Accept: application/json`
+- `Accept: application/xml`
 
 As you can see, this approach only works with `json` and `xml`.
 
