@@ -40,28 +40,28 @@ SOAP only supports `POST` requests. But the REST example makes use of `GET`, `DE
 //Request DTO
 public class GetCustomers {...}
 //Service
-GetCustomersServiceBase : ServiceBase<GetCustomers> {
+public class GetCustomersService : ServiceBase<GetCustomers> {
    object Run(GetCustomers request){...}
 }
 
 //Request DTO
 public class AddCustomer {...}
 //Service
-AddCustomerServiceBase : ServiceBase<AddCustomer>  {
+public class AddCustomerService : ServiceBase<AddCustomer>  {
    object Run(AddCustomer request){...}
 }
 
 //Request DTO
 public class UpdateCustomer {...}
 //Service
-UpdateCustomerServiceBase : ServiceBase<UpdateCustomer> {
+public class UpdateCustomerService : ServiceBase<UpdateCustomer> {
    object Run(UpdateCustomer request){...}
 }
 
 //Request DTO
 public class DeleteCustomer {...}
 //Service
-DeleteCustomerServiceBase : ServiceBase<DeleteCustomer> {
+public class DeleteCustomerService : ServiceBase<DeleteCustomer> {
    object Run( DeleteCustomer  request){...}
 }
 ```
