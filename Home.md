@@ -31,8 +31,9 @@ Look at [[Prerequisites]] for a link list about these topics.
     7. [Services and return types](https://github.com/ServiceStack/ServiceStack/wiki/Services-under-the-hood)
 2. Clients
     1. [Overview](https://github.com/ServiceStack/ServiceStack/wiki/Clients-overview)
-    1. [[C# client]]
-    2. [[JavaScript client]]
+    2. [[C# client]]
+    3. [[JavaScript client]]
+    4. [Silverlight client](https://github.com/ServiceStack/ServiceStack/wiki/SilverlightServiceClient)
 2. Formats
     1. [Overview](https://github.com/ServiceStack/ServiceStack/wiki/Formats)
     1. [[JSON/JSV and XML]]
