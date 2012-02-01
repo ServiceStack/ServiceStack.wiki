@@ -36,16 +36,19 @@ public void Register<TType>(TType instance)
 public void Register<TType>(string name, TType instance)
 ```
 
-### Register and auto-wire
-
-When you register the dependencies with the two approaches above, the properties and the constructor won't be injected.
-
+> **Note:** When using the methods above, the properties and the constructor of the registered type aren't auto-wired (ie **the properties and the constructor are not injected**). You would need to do that manually like that:
 ```csharp
-public void RegisterAutoWired<T>();
-public void RegisterAutoWiredAs<T, TAs>() where T : TAs;
+container.Register<T>(c => new Foo(c.Resolve<Some>(), c.Resolve<Other>(), c.Resolve<Dependencies>());
 ```
 
-If you are using one of these two methods, _the constructor and the properties_ will be tried to be injected, too.
+### Register and auto-wire
+
+```csharp
+public IRegistration<T> RegisterAutoWired<T>();
+public IRegistration<TAs> RegisterAutoWiredAs<T, TAs>() where T : TAs;
+```
+
+If you are using one of these two methods, **the constructor and the properties of the registered type will be injected**, too. 
  
 ## Object lifetime
 
