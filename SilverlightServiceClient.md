@@ -43,16 +43,9 @@ Note that if you decide to apply a [DataContract] attribute to your DTO that you
 
 ### Setting up your DTOs
 
-You will need a set of shared project for porting your DTOs to Silverlight.  One should be a regular .Net Class Library (perhaps named MySilverlightApp.DTOs), and another should be a Silverlight Class Library (perhaps named MySilverlightApp.DTOs.Silverlight).  You can use the project linking technique [documented here](http://10rem.net/blog/2009/07/13/sharing-entities-between-wcf-and-silverlight).
-
-You may also want to use the Visual Studio Project Linker add-in, which is [available here](http://visualstudiogallery.msdn.microsoft.com/5e730577-d11c-4f2e-8e2b-cbb87f76c044) and [documented here](http://msdn.microsoft.com/en-us/library/ff921108.aspx).
-
-*You might also be able to use a [Portable Class Library](http://msdn.microsoft.com/en-us/library/gg597391.aspx) for your DTOs, but I have not tested this yet, so these instructions assume you are using the shared projects method.*
-
-The ServiceStack example DTOs should work:
+The regular ServiceStack example DTOs should work:
 
 ```csharp
-[RestService("/hello")]
 public class Hello
 {
     public string Name { get; set; }
@@ -63,6 +56,21 @@ public class HelloResponse
     public string Result { get; set; }
 }
 ```
+
+Your DTO projects will need to be accessible from both Silverlight and your other .Net projects.  There are two ways to accomplish this:
+
+##### Shared Projects
+
+You can use a set of shared project for porting your DTOs to Silverlight.  One should be a regular .Net Class Library (perhaps named MySilverlightApp.DTOs), and another should be a Silverlight Class Library (perhaps named MySilverlightApp.DTOs.Silverlight).  You can use the project linking technique [documented here](http://10rem.net/blog/2009/07/13/sharing-entities-between-wcf-and-silverlight).
+
+You may also want to use the Visual Studio Project Linker add-in, which is [available here](http://visualstudiogallery.msdn.microsoft.com/5e730577-d11c-4f2e-8e2b-cbb87f76c044) and [documented here](http://msdn.microsoft.com/en-us/library/ff921108.aspx).
+
+##### Portable Class Libraries
+
+You can put your DTOs in a single project that is set up as a [Portable Class Library](http://msdn.microsoft.com/en-us/library/gg597391.aspx).  This is a much easier solution, but you will not be able to take on any dependencies.
+
+This means that you cannot use the [RestService] attribute on your DTOs with this approach.  Instead, use one of the other ways to register services, such as Routes.Add() in your AppHost.Config.
+
     
 ### The RestService Attribute
 
