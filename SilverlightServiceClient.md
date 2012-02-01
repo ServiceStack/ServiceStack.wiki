@@ -1,6 +1,17 @@
-#Silverlight JSON Service Client
+Silverlight builds of ServiceStack client libraries are now available from [NuGet](https://nuget.org/packages/ServiceStack.Client.Silverlight):
 
-Until the native ServiceStack client is fully ported to Silverlight, an alternate way to consume ServiceStack-based services from Silverlight is required.  This page illustrates how to do this.
+[![ServiceStack Silverlight Client on NuGet](http://www.servicestack.net/img/nuget-servicestack.client.silverlight.png)](https://nuget.org/packages/ServiceStack.Client.Silverlight)
+
+Or if you prefer not to NuGet you can download the Silverlight client libraries from:
+https://github.com/ServiceStack/ServiceStack/tree/master/release/latest/Silverlight
+
+Note: Due to restrictions in Silverlight only the Async operations are supported.
+
+These binaries provide JSON, JSV and XML ServiceClients.
+
+## Building Silverlight JSON Service Client from Scratch
+
+Alternatively if you prefer not to use the above binaries and maintain your own Silverlight ServiceStack client source code, this page walks you through how to build your own Web Service Client from Scratch. This example below shows how to create a JSON ServiceClient.
 
 *Note: The code below has been tested in Silverlight 5.  It should work fine in other versions of Silverlight as well.*
 
