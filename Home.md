@@ -17,10 +17,8 @@
 # Documentation
 _This is the documentation about the core web service framework. The documentation for the Redis client, ORMLite etc can be found [here](http://www.servicestack.net/docs/)._
 
-_The wiki index is currently under development, that's why not all tutorials exist._
-
 > Before you start reading, you should know the basics about HTTP (HTTP methods/verbs, status codes etc) and REST/SOAP.
-Look at [[Prerequisites]] for a link list about this topics.
+Look at [[Prerequisites]] for a link list about these topics.
 
 0. [[Why should I use ServiceStack?]]
 1. Basics
@@ -56,6 +54,6 @@ Look at [[Prerequisites]] for a link list about this topics.
 14. [[Messaging and Redis]]
 15. [HowTo write unit/integration tests](https://github.com/ServiceStack/ServiceStack/wiki/HowTo-write-unit-integration-tests)
 
-
+_The wiki index is currently under development, that's why not all tutorials exist._
 
 
