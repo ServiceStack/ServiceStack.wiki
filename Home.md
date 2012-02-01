@@ -20,7 +20,7 @@ _This is the documentation about the core web service framework. The documentati
 > Before you start reading, you should know the basics about HTTP (HTTP methods/verbs, status codes etc) and REST/SOAP.
 Look at [[Prerequisites]] for a link list about these topics.
 
-0. [[Why should I use ServiceStack?]]
+0. **[[Why should I use ServiceStack?]]**
 1. Basics
     1. [[Create your first webservice]]
     2. [[Your first webservice explained]]
