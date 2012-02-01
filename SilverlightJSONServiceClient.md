@@ -1,0 +1,339 @@
+#Silverlight JSON Service Client
+
+Until the native ServiceStack client is fully ported to Silverlight, an alternate way to consume ServiceStack-based services from Silverlight is required.  This page illustrates how to do this.
+
+*Note: The code below has been tested in Silverlight 5.  It should work fine in other versions of Silverlight as well.*
+
+Please be aware of the following considerations:
+
+### Uses HttpWebRequest with ClientHttp handling
+
+The [Silverlight REST Services Quickstart](http://www.silverlight.net/learn/data-networking/network-services-%28soap,-rest-and-more%29/rest-services-%28silverlight-quickstart%29) describes the different mechanisms of how http calls can be made from Silverlight.  There is the easier-but-heavier WebClient implementation, and the lighter-but-harder HttpWebRequest implementation.  The code below uses the HttpWebRequest implementation, primarily because you cannot manipulate cookies with the WebClient version, but also because it provides better hooks for serializing and deserializing the JSON we want to send to our ServiceStack service.
+
+It also uses the ClientHttp handling instead of BrowserHttp handling. [See the differences here.](http://msdn.microsoft.com/en-us/library/dd920295%28VS.95%29.aspx)
+
+### Is Cookie-Aware
+
+In the code below, you will see how cookies can be enabled or disabled.  Because we are using ClientHttp handling, when cookies are enabled, we have to create a custom CookieContainer.
+
+In order to share these cookies with the browser, we are populating from HtmlPage.Document.Cookies before the request, and then setting the cookies back to the browser after getting a response.  This technique allows things like ServiceStack's built-in authentication to work, even if you authenticate in the browser before launching your Silverlight app.
+
+If you don't want to share cookies with the browser, you can set EnableCookies = false, or you can modify the code to persist the CookieContainer in some other way.
+
+### Talks JSON, and uses DataContractJsonSerializer
+
+The request and response streams are assumed to be JSON, and the Accept and Content-Type headers are set accordingly.
+
+The only JSON serializer that comes with Silverlight is the [DataContractJsonSerializer](http://msdn.microsoft.com/en-us/library/system.runtime.serialization.json.datacontractjsonserializer%28v=vs.95%29.aspx).  While not as performant as ServiceStack's serializers, performance on the client usually tends not to be as important as on the server (due to load).
+
+Note that if you decide to apply a [DataContract] attribute to your DTO that you must specifically mark all members that you want to serialize with [DataMember].  If you leave them off, all public members will be serialized.
+
+## Example Usage
+
+### Setting up your DTOs
+
+You will need a set of shared project for porting your DTOs to Silverlight.  One should be a regular .Net Class Library (perhaps named MySilverlightApp.DTOs), and another should be a Silverlight Class Library (perhaps named MySilverlightApp.DTOs.Silverlight).  You can use the project linking technique [documented here](http://10rem.net/blog/2009/07/13/sharing-entities-between-wcf-and-silverlight).
+
+You may also want to use the Visual Studio Project Linker add-in, which is [available here](http://visualstudiogallery.msdn.microsoft.com/5e730577-d11c-4f2e-8e2b-cbb87f76c044) and [documented here](http://msdn.microsoft.com/en-us/library/ff921108.aspx).
+
+*You might also be able to use a [Portable Class Library](http://msdn.microsoft.com/en-us/library/gg597391.aspx) for your DTOs, but I have not tested this yet, so these instructions assume you are using the shared projects method.*
+
+The ServiceStack example DTOs should work:
+
+```csharp
+[RestService("/hello")]
+public class Hello
+{
+    public string Name { get; set; }
+}
+
+public class HelloResponse
+{
+    public string Result { get; set; }
+}
+```
+    
+### The RestService Attribute
+
+If you choose to use the [RestService] attribute as shown above, you will find that Silverlight doesn't know anything about it.  To overcome this, you can add the following to your shared DTO projects.
+
+*If you do not use the [RestService] attribute, but instead use the Routes.Add() method, you do not need this step.*
+
+```csharp
+namespace MySilverlightApp.DTOs
+{
+#if SILVERLIGHT
+    public class RestServiceAttribute : System.Attribute
+    {
+        public RestServiceAttribute(string path) { }
+
+        public RestServiceAttribute(string path, string verbs) { }
+
+        public RestServiceAttribute(string path, string verbs, string defaultContentType) { }
+    }
+#else
+    public class RestServiceAttribute : ServiceStack.ServiceHost.RestServiceAttribute
+    {
+        public RestServiceAttribute(string path)
+            : base(path, null, null) { }
+
+        public RestServiceAttribute(string path, string verbs)
+            : base(path, verbs, null) { }
+
+        public RestServiceAttribute(string path, string verbs, string defaultContentType)
+            : base(path, verbs, defaultContentType) { }
+    }
+#endif
+}
+```
+
+The conditional if statment will ensure that a dummy attribute is created for Silverlight, while a real attribute that extends ServiceStack's RestServiceAttribute is used on the server-side.
+
+### Example Usage
+
+The following shows an example of posting to the HelloService registered at /api/hello using an inline lambda for the response.  While this is the simplest usage, you could also use a traditional event handling method, or some other technique.  *Note that the ServiceClient already makes sure that the Completed event is thrown on Silverlight's UI thread.*
+
+```csharp
+// create a service client in the current scope
+var serviceClient = new ServiceClient<Hello, HelloResponse>();
+
+// decide how to handle the completed event
+serviceClient.Completed +=
+    (sender, args) =>
+        {
+            // check for web exceptions
+            var webEx = args.Error as WebException;
+            if (webEx != null)
+            {
+                // show a web exception and exit
+                var webResponse = (HttpWebResponse)webEx.Response;
+                MessageBox.Show(webResponse.StatusDescription);
+                return;
+            }
+
+            // re-throw any other exceptions
+            if (args.Error != null)
+                throw args.Error;
+
+            // get the result from the response
+            var result = args.Response.Result;
+
+            // do something
+            MessageBox.Show(response);
+        };
+
+// create a new request
+var request = new Hello { Name = "John" };
+
+// post it to the service
+serviceClient.Post("/hello", request);
+```
+
+### The ServiceClient Implementation
+
+Here is the actual code that implements the ServiceClient.  If you've followed all of the above instructions, you should be able to use it easily in your application.  Simply change the namespace as you desire.
+
+```csharp
+using System;
+using System.Net;
+using System.Net.Browser;
+using System.Runtime.Serialization.Json;
+using System.Windows;
+using System.Windows.Browser;
+
+namespace MySilverlightApp
+{
+    public class ServiceClient<TRequest, TResponse>
+        where TRequest : class
+        where TResponse : class
+    {
+        private readonly string _baseUri;
+
+        public bool EnableCookies { get; set; }
+
+        public ServiceClient(string baseUri = "/api")
+        {
+            // make sure the base uri is set appropriately
+            if (!baseUri.StartsWith("http", StringComparison.InvariantCultureIgnoreCase))
+            {
+                var source = Application.Current.Host.Source;
+                var rootUri = source.AbsoluteUri.Substring(0, source.AbsoluteUri.Length - source.AbsolutePath.Length);
+                if (!baseUri.StartsWith("/"))
+                    baseUri = "/" + baseUri;
+                baseUri = rootUri + baseUri;
+            }
+            this._baseUri = baseUri;
+
+            // cookies are on by default
+            this.EnableCookies = true;
+        }
+
+        public void Send(string uri, string method, TRequest data = null)
+        {
+            // set up the web request
+            var webRequest = (HttpWebRequest)WebRequestCreator.ClientHttp.Create(new Uri(_baseUri + uri));
+            webRequest.Method = method;
+
+            // if cookies are enabled, pass them in from the browser
+            if (this.EnableCookies)
+            {
+                webRequest.CookieContainer = new CookieContainer();
+                webRequest.CookieContainer.SetCookies(new Uri(_baseUri), HtmlPage.Document.Cookies);
+            }
+
+            // set the accept header so our response is in json
+            webRequest.Accept = "application/json";
+
+            // if we have data to stream, start streaming.  Otherwise we can get the response now.
+            if (data != null)
+                webRequest.BeginGetRequestStream(RequestCallback, new DataContainer(webRequest, data));
+            else
+                webRequest.BeginGetResponse(this.ResponseCallback, webRequest);
+        }
+
+        private void RequestCallback(IAsyncResult asyncResult)
+        {
+            try
+            {
+                // Get the web request stream
+                var container = (DataContainer)asyncResult.AsyncState;
+                var webRequest = container.WebRequest;
+                var stream = webRequest.EndGetRequestStream(asyncResult);
+
+                // set the content type to json
+                webRequest.ContentType = "application/json";
+
+                // serialize the object to json and write it to the stream
+                var ser = new DataContractJsonSerializer(typeof(TRequest));
+                ser.WriteObject(stream, container.Data);
+
+                // make sure the stream has been flushed and close it
+                stream.Flush();
+                stream.Close();
+
+                // now we can get the response
+                webRequest.BeginGetResponse(ResponseCallback, webRequest);
+            }
+            catch (Exception ex)
+            {
+                // Raise our own event for the error on the UI thread
+                var args = new ServiceClientEventArgs<TResponse>(ex);
+                Deployment.Current.Dispatcher.BeginInvoke(() => this.OnCompleted(args));
+            }
+
+        }
+
+        private void ResponseCallback(IAsyncResult asyncResult)
+        {
+            try
+            {
+                // Get the web response
+                var webRequest = (HttpWebRequest)asyncResult.AsyncState;
+                var webResponse = webRequest.EndGetResponse(asyncResult);
+
+                // Get the web response stream
+                var stream = webResponse.GetResponseStream();
+
+                // Deserialize the json data in the response stream
+                var ser = new DataContractJsonSerializer(typeof(TResponse));
+                var response = (TResponse)ser.ReadObject(stream);
+
+                // Switch to the UI thread
+                var args = new ServiceClientEventArgs<TResponse>(response);
+                Deployment.Current.Dispatcher.BeginInvoke(
+                    () =>
+                    {
+                        // if cookies are enabled, pass them back to the browser
+                        if (this.EnableCookies && webRequest.CookieContainer != null)
+                        {
+                            var cookieHeader = webRequest.CookieContainer.GetCookieHeader(new Uri(_baseUri));
+                            HtmlPage.Document.Cookies = cookieHeader;
+                        }
+
+                        //Raise our own event for the response
+                        this.OnCompleted(args);
+                    });
+            }
+            catch (Exception ex)
+            {
+                // Raise our own event for the error on the UI thread
+                var args = new ServiceClientEventArgs<TResponse>(ex);
+                Deployment.Current.Dispatcher.BeginInvoke(() => this.OnCompleted(args));
+            }
+        }
+
+        public void Get(string uri)
+        {
+            this.Send(uri, "GET");
+        }
+
+        public void Post(string uri, TRequest data = null)
+        {
+            this.Send(uri, "POST", data);
+        }
+
+        public void Put(string uri, TRequest data = null)
+        {
+            this.Send(uri, "PUT", data);
+        }
+
+        public void Patch(string uri, TRequest data = null)
+        {
+            this.Send(uri, "PATCH", data);
+        }
+
+        public void Delete(string uri, TRequest data = null)
+        {
+            this.Send(uri, "DELETE", data);
+        }
+
+        public event EventHandler<ServiceClientEventArgs<TResponse>> Completed;
+
+        protected void OnCompleted(ServiceClientEventArgs<TResponse> e)
+        {
+            var handler = this.Completed;
+            if (handler != null)
+                handler(this, e);
+        }
+
+        private class DataContainer
+        {
+            public DataContainer(HttpWebRequest webRequest, TRequest data)
+            {
+                this.WebRequest = webRequest;
+                this.Data = data;
+            }
+
+            public HttpWebRequest WebRequest { get; private set; }
+            public TRequest Data { get; private set; }
+        }
+    }
+
+    public class ServiceClientEventArgs<TResponse> : EventArgs
+        where TResponse : class
+    {
+        private readonly TResponse _response;
+        private readonly Exception _error;
+
+        public ServiceClientEventArgs(TResponse response)
+        {
+            this._response = response;
+        }
+
+        public ServiceClientEventArgs(Exception error)
+        {
+            this._error = error;
+        }
+
+        public TResponse Response
+        {
+            get { return this._response; }
+        }
+
+        public Exception Error
+        {
+            get { return this._error; }
+        }
+    }
+}
+```
