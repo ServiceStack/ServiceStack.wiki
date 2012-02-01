@@ -13,16 +13,16 @@ public class Customers {...}
 public class CustomersService : RestServiceBase<Customers>
 {
     //Get customers
-    public override OnGet(Customers request) {...}
+    public override object OnGet(Customers request) {...}
     
     //Add customer
-    public override OnPost(Customers request) {...}
+    public override object OnPost(Customers request) {...}
     
     //Update customer
-    public override OnPut(Customers request) {...}
+    public override object OnPut(Customers request) {...}
     
     //Delete customer
-    public override OnDelete(Customers request) {...}
+    public override object OnDelete(Customers request) {...}
 }
 ```
 
