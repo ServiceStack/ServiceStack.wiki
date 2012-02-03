@@ -9,17 +9,17 @@ Developed in the modern age, Service Stack provides an alternate, cleaner POCO-d
 - No XML config, no code gen - **convention-driven**!
 - Smart. Infers intelligence from **strongly typed DTOs**
 - **.Net** and **Mono**
-- Highly **testable**
+- Highly **testable** - services are completely decoupled from HTTP
 
 ***
 
 ### Features:
 
 - **XML, JSON, SOAP** and more!
-- Built-in **validation**
-- **Exception handling**
-- **Caching**
-- Authentication/authorization
+- Built-in **validation** - with smart fluent syntax!
+- Automatic **Exception handling**
+- **Caching** (**Memcached** and **Redis** are supported out-of-the box!)
+- Authentication/authorization (with built-in OAuth providers for Twitter/Facebook)
 
 ### Define web services following Martin Fowlers Data Transfer Object Pattern with ServiceStack
 
