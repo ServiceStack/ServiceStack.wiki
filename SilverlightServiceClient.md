@@ -15,7 +15,11 @@ Alternatively if you prefer not to use the above binaries and maintain your own 
 
 *Note: The code below has been tested in Silverlight 5.  It should work fine in other versions of Silverlight as well.*
 
-Please be aware of the following considerations:
+#### Why should I use a custom client?
+
+The ServiceStack.Client.Silverlight package is a direct copy of the regular ServiceStack web client, and is not optimized for specifically for silverlight.  If you decide to use it, you must disable cookie support and have to marshal events to your Silverlight UI thread manually.  The below approach handles those things for you.
+
+## Please be aware of the following considerations:
 
 ### Uses HttpWebRequest with ClientHttp handling
 
@@ -31,13 +35,22 @@ In order to share these cookies with the browser, we are populating from HtmlPag
 
 If you don't want to share cookies with the browser, you can set EnableCookies = false, or you can modify the code to persist the CookieContainer in some other way.
 
-### Talks JSON, and uses DataContractJsonSerializer
+### Talks only JSON
 
-The request and response streams are assumed to be JSON, and the Accept and Content-Type headers are set accordingly.
+The request and response streams are assumed to be JSON, and the Accept and Content-Type headers are set accordingly.  If you want to implement xml or jsv, you will have to adjust the headers and the content appropriately.
+
+##### Using the DataContractJsonSerializer
 
 The only JSON serializer that comes with Silverlight is the [DataContractJsonSerializer](http://msdn.microsoft.com/en-us/library/system.runtime.serialization.json.datacontractjsonserializer%28v=vs.95%29.aspx).  While not as performant as ServiceStack's serializers, performance on the client usually tends not to be as important as on the server (due to load).
 
 Note that if you decide to apply a [DataContract] attribute to your DTO that you must specifically mark all members that you want to serialize with [DataMember].  If you leave them off, all public members will be serialized.
+
+The code below uses this serializer by default.  If you use it, be aware that there is a bug in the DataContractJsonSerializer related to handling of dates that are not of type DateTimeKind.Local.  [Read more here](http://connect.microsoft.com/VisualStudio/feedback/details/723368)
+
+##### Using the ServiceStack JsonSerializer
+
+The Silverlight build of ServiceStack.Text (the one that comes with the ServiceStack.Client.Silverlight) is easy to implement.  There is code in the below sample that is commented out, showing how to do this.  Simply uncomment the code and remove the DCJS implementation, then reference ServiceStack.Text and you now have a faster serializer (one without the date bug).
+
 
 ## Example Usage
 
@@ -159,6 +172,7 @@ using System.Net.Browser;
 using System.Runtime.Serialization.Json;
 using System.Windows;
 using System.Windows.Browser;
+//using ServiceStack.Text;  // uncomment if using SS serializer instead of DCJS.
 
 namespace MySilverlightApp
 {
@@ -223,12 +237,18 @@ namespace MySilverlightApp
                 webRequest.ContentType = "application/json";
 
                 // serialize the object to json and write it to the stream
-                var ser = new DataContractJsonSerializer(typeof(TRequest));
-                ser.WriteObject(stream, container.Data);
-
-                // make sure the stream has been flushed and close it
+                var serializer = new DataContractJsonSerializer(typeof(TRequest));
+                serializer.WriteObject(stream, container.Data);
                 stream.Flush();
                 stream.Close();
+
+                // If you want to use ServiceStack's serializer, replace the previous code block with this one.
+                //using (var writer = new StreamWriter(stream))
+                //{
+                //    var serializer = new JsonSerializer<TRequest>();
+                //    serializer.SerializeToWriter(container.Data, writer);
+                //}
+
 
                 // now we can get the response
                 webRequest.BeginGetResponse(ResponseCallback, webRequest);
@@ -254,8 +274,17 @@ namespace MySilverlightApp
                 var stream = webResponse.GetResponseStream();
 
                 // Deserialize the json data in the response stream
-                var ser = new DataContractJsonSerializer(typeof(TResponse));
-                var response = (TResponse)ser.ReadObject(stream);
+                var serializer = new DataContractJsonSerializer(typeof(TResponse));
+                var response = (TResponse)serializer.ReadObject(stream);
+
+                // If you want to use ServiceStack's serializer, replace the previous code block with this one.
+                //TResponse response;
+                //using (var reader = new StreamReader(stream))
+                //{
+                //    var serializer = new JsonSerializer<TResponse>();
+                //    response = serializer.DeserializeFromReader(reader);
+                //}
+
 
                 // Switch to the UI thread
                 var args = new ServiceClientEventArgs<TResponse>(response);
