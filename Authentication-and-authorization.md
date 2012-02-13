@@ -2,10 +2,45 @@
 
 ## General
 
-ServiceStack supports basic authentication and OAuth authentication out of the box. There exists a [project template/example](https://github.com/ServiceStack/SocialBootstrapApi) which shows, what you have to do, to enable OAuth and basic authentication. 
+ServiceStack supports basic authentication and OAuth authentication out of the box. You can read more about Basic and OAuth authentication at Wikipedia:
 
 > - http://en.wikipedia.org/wiki/Basic_access_authentication
 > - http://en.wikipedia.org/wiki/OAuth
+
+The [Social Bootstrap API example](https://github.com/ServiceStack/SocialBootstrapApi), specifically the [AppHost class](https://github.com/ServiceStack/SocialBootstrapApi/blob/master/src/SocialBootstrapApi/App_Start/AppHost.cs), shows ways to configure various authentication options. Another good source for ways to configure Authentication is the [AuthTests class](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.WebHost.Endpoints.Tests/AuthTests.cs)
+
+The minimum configuration needed to get Basic Authentication up and running is the following in the AppHost.Config():
+
+```csharp
+        public override void Configure(Container container)
+        {
+            AuthService.Init(this, () => new AuthUserSession(), new IAuthProvider[]
+                {
+                    new BasicAuthProvider()
+                });
+
+            container.Register<ICacheClient>(new MemoryCacheClient());
+            var userRep = new InMemoryAuthRepository();
+            container.Register<IUserAuthRepository>(userRep);
+
+            //Add a user for testing purposes
+            userRep.CreateUserAuth(new UserAuth
+            {
+                Id = 1,
+                DisplayName = "DisplayName",
+                Email = "as@if.com",
+                UserName = "user",
+                FirstName = "FirstName",
+                LastName = "LastName",
+                PasswordHash = hash,
+                Salt = salt,
+            }, "pass");
+        }
+```
+
+This gives you Basic Authentication for all DTOs and Services which require authentication (see below for making DTOs and services require authentication). However this code specifies that both the CacheClient and UserAuthRepository used are in-memory. Once you've got this working you'll probably want to use a different implementation of IUserAuthRepository. ServiceStack provides both [Redis](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/Auth/RedisAuthRepository.cs) and [OrmLite](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/Auth/OrmLiteAuthRepository.cs) implementations out the box. You are also free to create your own implementation (just remember to register it in the container). You may also want to provide a different implementation of ICacheClient. Cache Clients are discussed more below.
+
+The classes in ServiceStack have been designed to provide default behaviour out the box (so-called convention over configuration). They are also highly customisable. Both the default BasicAuthProvider and CredentialsAuthProvider (which it extends) can be extended, and their behaviour over-ridden. An example is below:
 
 ```csharp
 public class CustomCredentialsAuthProvider : CredentialsAuthProvider
