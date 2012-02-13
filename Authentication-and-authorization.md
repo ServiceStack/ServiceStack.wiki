@@ -7,9 +7,9 @@ ServiceStack supports basic authentication and OAuth authentication out of the b
 > - http://en.wikipedia.org/wiki/Basic_access_authentication
 > - http://en.wikipedia.org/wiki/OAuth
 
-The [Social Bootstrap API example](https://github.com/ServiceStack/SocialBootstrapApi), specifically the [AppHost class](https://github.com/ServiceStack/SocialBootstrapApi/blob/master/src/SocialBootstrapApi/App_Start/AppHost.cs), shows ways to configure various authentication options. Another good source for ways to configure Authentication is the [AuthTests class](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.WebHost.Endpoints.Tests/AuthTests.cs)
+The [Social Bootstrap API example](https://github.com/ServiceStack/SocialBootstrapApi), specifically the [AppHost class](https://github.com/ServiceStack/SocialBootstrapApi/blob/master/src/SocialBootstrapApi/App_Start/AppHost.cs), shows ways to configure various authentication options. Another good source for ways to configure Authentication is the [AuthTests unit test](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.WebHost.Endpoints.Tests/AuthTests.cs)
 
-The minimum configuration needed to get Basic Authentication up and running is the following in the AppHost.Config():
+The minimum configuration needed to get Basic Authentication up and running is the following in the AppHost.Config() (taken from the [AuthTests unit test ](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.WebHost.Endpoints.Tests/AuthTests.cs)) :
 
 ```csharp
         public override void Configure(Container container)
