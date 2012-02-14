@@ -25,20 +25,20 @@ public override void Configure(Container container)
     var userRep = new InMemoryAuthRepository();
     container.Register<IUserAuthRepository>(userRep);
 
-         //Add a user for testing purposes
-	         string hash;
-	         string salt;
-	         new SaltedHash().GetHashAndSaltString(Password, out hash, out salt);
-	         userRep.CreateUserAuth(new UserAuth {
-		        Id = 1,
-		        DisplayName = "DisplayName",
-		        Email = "as@if.com",
-		        UserName = UserName,
-		        FirstName = "FirstName",
-		        LastName = "LastName",
-		        PasswordHash = hash,
-		        Salt = salt,
-	         }, Password);
+    //Add a user for testing purposes
+    string hash;
+    string salt;
+    new SaltedHash().GetHashAndSaltString(Password, out hash, out salt);
+    userRep.CreateUserAuth(new UserAuth {
+	        Id = 1,
+	        DisplayName = "DisplayName",
+	        Email = "as@if.com",
+	        UserName = UserName,
+	        FirstName = "FirstName",
+	        LastName = "LastName",
+	        PasswordHash = hash,
+	        Salt = salt,
+    }, Password);
 }
 ```
 
