@@ -24,17 +24,19 @@ The minimum configuration needed to get Basic Authentication up and running is t
             container.Register<IUserAuthRepository>(userRep);
 
             //Add a user for testing purposes
-            userRep.CreateUserAuth(new UserAuth
-            {
-                Id = 1,
-                DisplayName = "DisplayName",
-                Email = "as@if.com",
-                UserName = "user",
-                FirstName = "FirstName",
-                LastName = "LastName",
-                PasswordHash = hash,
-                Salt = salt,
-            }, "pass");
+	    string hash;
+	    string salt;
+	    new SaltedHash().GetHashAndSaltString(Password, out hash, out salt);
+	    userRep.CreateUserAuth(new UserAuth {
+		    Id = 1,
+		    DisplayName = "DisplayName",
+		    Email = "as@if.com",
+		    UserName = UserName,
+		    FirstName = "FirstName",
+		    LastName = "LastName",
+		    PasswordHash = hash,
+		    Salt = salt,
+	    }, Password);
         }
 ```
 
