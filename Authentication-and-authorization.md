@@ -14,32 +14,32 @@ The [Social Bootstrap API example](https://github.com/ServiceStack/SocialBootstr
 The minimum configuration needed to get Basic Authentication up and running is the following in the AppHost.Config() (taken from the [AuthTests unit test ](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.WebHost.Endpoints.Tests/AuthTests.cs)) :
 
 ```csharp
-        public override void Configure(Container container)
+public override void Configure(Container container)
+{
+    AuthService.Init(this, () => new AuthUserSession(), new IAuthProvider[]
         {
-            AuthService.Init(this, () => new AuthUserSession(), new IAuthProvider[]
-                {
-                    new BasicAuthProvider()
-                });
+            new BasicAuthProvider()
+        });
 
-            container.Register<ICacheClient>(new MemoryCacheClient());
-            var userRep = new InMemoryAuthRepository();
-            container.Register<IUserAuthRepository>(userRep);
+    container.Register<ICacheClient>(new MemoryCacheClient());
+    var userRep = new InMemoryAuthRepository();
+    container.Register<IUserAuthRepository>(userRep);
 
-             //Add a user for testing purposes
-	     string hash;
-	     string salt;
-	     new SaltedHash().GetHashAndSaltString(Password, out hash, out salt);
-	     userRep.CreateUserAuth(new UserAuth {
-		    Id = 1,
-		    DisplayName = "DisplayName",
-		    Email = "as@if.com",
-		    UserName = UserName,
-		    FirstName = "FirstName",
-		    LastName = "LastName",
-		    PasswordHash = hash,
-		    Salt = salt,
-	     }, Password);
-        }
+         //Add a user for testing purposes
+	         string hash;
+	         string salt;
+	         new SaltedHash().GetHashAndSaltString(Password, out hash, out salt);
+	         userRep.CreateUserAuth(new UserAuth {
+		        Id = 1,
+		        DisplayName = "DisplayName",
+		        Email = "as@if.com",
+		        UserName = UserName,
+		        FirstName = "FirstName",
+		        LastName = "LastName",
+		        PasswordHash = hash,
+		        Salt = salt,
+	         }, Password);
+}
 ```
 
 This gives you Basic Authentication for all DTOs and Services which require authentication (see below for making DTOs and services require authentication). 
