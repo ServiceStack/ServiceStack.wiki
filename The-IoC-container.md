@@ -153,7 +153,12 @@ public class WindsorContainerAdapter : IContainerAdapter, IDisposable
 
     public T TryResolve<T>() 
     { 
-        return Resolve<T>(); 
+       if (_container.Kernel.HasComponent(typeof(T)))
+       {
+          return (T)_container.Resolve(typeof(T));
+       }
+
+       return default(T); 
     } 
 
     public T Resolve<T>() 
