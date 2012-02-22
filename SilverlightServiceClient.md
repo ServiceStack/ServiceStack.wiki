@@ -1,23 +1,19 @@
-Silverlight builds of ServiceStack client libraries are now available from [NuGet](https://nuget.org/packages/ServiceStack.Client.Silverlight):
+
+The recommended way to get Silverlight builds of ServiceStack client libraries is from [NuGet](https://nuget.org/packages/ServiceStack.Client.Silverlight):
 
 [![ServiceStack Silverlight Client on NuGet](http://www.servicestack.net/img/nuget-servicestack.client.silverlight.png)](https://nuget.org/packages/ServiceStack.Client.Silverlight)
 
 Or if you prefer not to NuGet you can download the Silverlight client libraries from:
-https://github.com/ServiceStack/ServiceStack/tree/master/release/latest/Silverlight
+https://github.com/ServiceStack/ServiceStack/tree/master/NuGet/ServiceStack.Common/lib/sl5
+https://github.com/ServiceStack/ServiceStack.Text/tree/master/NuGet/lib/sl5
 
+These binaries are custom builds of the full ServiceStack Service Clients providing JSON, JSV and XML ServiceClients.
 Note: Due to restrictions in Silverlight only the Async operations are supported.
 
-These binaries provide JSON, JSV and XML ServiceClients.
-
-## Building Silverlight JSON Service Client from Scratch
-
-Alternatively if you prefer not to use the above binaries and maintain your own Silverlight ServiceStack client source code, this page walks you through how to build your own Web Service Client from Scratch. This example below shows how to create a JSON ServiceClient.
+### Building Silverlight JSON Service Client from Scratch
+Although it is recommended to use the published binaries above, for illustrative purposes, this section below walks through creating a Silverlight client from scratch. This example below shows how to create a JSON ServiceClient.
 
 *Note: The code below has been tested in Silverlight 5.  It should work fine in other versions of Silverlight as well.*
-
-#### Why should I use a custom client?
-
-The ServiceStack.Client.Silverlight package is a direct copy of the regular ServiceStack web client, and is not optimized for specifically for silverlight.  If you decide to use it, you must disable cookie support and have to marshal events to your Silverlight UI thread manually.  The below approach handles those things for you.
 
 ## Please be aware of the following considerations:
 
