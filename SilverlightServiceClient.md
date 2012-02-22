@@ -7,6 +7,7 @@ https://github.com/ServiceStack/ServiceStack/tree/master/NuGet/ServiceStack.Comm
 https://github.com/ServiceStack/ServiceStack.Text/tree/master/NuGet/lib/sl5
 
 These binaries are custom builds of the full ServiceStack Service Clients providing JSON, JSV and XML ServiceClients.
+
 Note: Due to restrictions in Silverlight only the Async operations are supported.
 
 ------
