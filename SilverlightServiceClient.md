@@ -9,6 +9,8 @@ https://github.com/ServiceStack/ServiceStack.Text/tree/master/NuGet/lib/sl5
 These binaries are custom builds of the full ServiceStack Service Clients providing JSON, JSV and XML ServiceClients.
 Note: Due to restrictions in Silverlight only the Async operations are supported.
 
+------
+
 ### Building Silverlight JSON Service Client from Scratch
 Although it is recommended to use the published binaries above, for illustrative purposes, this section below walks through creating a Silverlight client from scratch. This example below shows how to create a JSON ServiceClient.
 
