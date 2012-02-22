@@ -1,5 +1,4 @@
-
-The recommended way to get Silverlight builds of ServiceStack client libraries is from [NuGet](https://nuget.org/packages/ServiceStack.Client.Silverlight):
+The **recommended** way to get Silverlight builds of ServiceStack client libraries is from [NuGet](https://nuget.org/packages/ServiceStack.Client.Silverlight):
 
 [![ServiceStack Silverlight Client on NuGet](http://www.servicestack.net/img/nuget-servicestack.client.silverlight.png)](https://nuget.org/packages/ServiceStack.Client.Silverlight)
 
