@@ -1,10 +1,62 @@
-# Validation
+# Validation and Error Handling
 
-ServiceStack includes a very clean way to validate request DTOs. Even contextual validation for each HTTP method (GET, POST, ...) is supported.
+As validation and error handling is an essential part of developing services, ServiceStack provides an rich array of error handling options that work intuitively out-of-the-box. 
+
+Optimized for developer happiness we allow you to idiomatically create exceptions in your services and trivially consume them on the client with the minimal effort, in the most intuitive and consistent way possible - providing the opportunity to build a generic error handling routine to handle errors from all your services. For bonus Internet/REST points the most appropriate HTTP Status code is returned based on the C# Exception type.
+
+### Typed, Structured Exceptions end-to-end
+The error handling support works end-to-end where all errors get auto-serialized into your Response DTO and re-hydrated into a C# Exception on ServiceStack's generic Service Clients that allow you to idiomatically treat errors like normal C# Exceptions - providing easy access to typed, structured error messages. 
+
+### JavaScript support included
+To make it trivial to consume errors in JavaScript, you can use the lightweight [ss-validation.js](https://github.com/ServiceStack/ServiceStack/blob/master/NuGet/ServiceStack.Host.Mvc/content/Content/js/ss-validation.js) JavaScript library to trivially bind your response errors to your **HTML form fields** with a **single line of code**.
+
+All Error handling and validation options described below get serialized the same way into the **ResponseStatus** property of your Response DTO so your clients applications can generically treat all Web Service Errors in the same way.
+
+## Throw a C# Exception
+
+The easiest way to generate an Error in ServiceStack is to simply throw a C# Exception:
+
+```csharp 
+public override object OnPost(User request) {
+	if (string.IsNullOrEmpty(request.Name))
+		throw new ArgumentNullException("Name");
+}
+```
+
+By Default any C# Exceptions inheriting from ArgumentException are returned as a HTTP StatusCode **400 BadRequest**. Any NotImplementedException gets returned as a **405 MethodNotAllowed** whilst other C# Exceptions are returned as **500 InternalServerError**.
+
+All Exceptions gets injected into the ResponseStatus property of your Response DTO that is serialized into your ServiceClient's preferred Content-Type making error handling transparent regardless of your preferred format - i.e. the same C# Error handling code can be used for all ServiceClients.
+
+```csharp 
+try {
+    var client = new JsonServiceClient(BaseUri);
+    var response = client.Send<UsersResponse>(new Users());
+} catch (WebServiceException webEx) {
+    /*
+      webEx.StatusCode  = 400
+      webEx.ErrorCode   = ArgumentNullException
+      webEx.Message     = Value cannot be null. Parameter name: Name
+      webEx.StackTrace  = (your Server Exception StackTrace - if DebugMode is enabled)
+      webEx.ResponseDto = (your populated Response DTO)
+    */
+}
+```
+
+## Customized Error Messages
+
+If you want even finer grained control of your HTTP errors you can either throw or return a **HttpError** letting you customize the **Http Headers** and **Status Code** and HTTP Response **body** to get exactly what you want on the wire:
+
+```csharp 
+public override object OnGet(User request) {
+       throw HttpError.NotFound("User {0} does not exist".Fmt(requst.Name));
+}
+```
 
 ## FluentValidation for request dtos
 
-This request dto should be validated:
+For more complex validation and to be able to return multiple validation errors ServiceStack includes the excellent [Fluent Validation](http://fluentvalidation.codeplex.com/) library by [@JeremySkinner](http://twitter.com/JeremySkinner) - a very clean and DSL-like way to validate request DTOs. Even contextual validation for each HTTP method (GET, POST, ...) is supported.
+
+The example below uses this request dto for validatation:
 
 ```csharp
 [RestService("/users")]
@@ -182,3 +234,7 @@ public class SomeService : RestServiceBase<Validated>
     }
 }
 ```
+
+## Populating the Response DTO Manually  
+
+All the error handling methods illustrated above are just sugar coating for serializing exceptions into your Response DTOs [ResponseStatus](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/ServiceInterface.ServiceModel/ResponseStatus.cs) property. You don't have use any of this as you can simply populate the ResponseStatus property yourself, coupled with the HttpResult class you have complete control of your HTTP Response - this gives you the necessary freedom so you are able to define your own Error handling API and helpers if you have an existing validation library that you would like to use instead.
