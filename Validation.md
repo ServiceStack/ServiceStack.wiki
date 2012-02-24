@@ -58,7 +58,7 @@ public override object OnGet(User request) {
 }
 ```
 
-the above is a short-hand for `new HttpError(HttpStatusCode.NotFound, string.Format("User {0} does not exist", request.Name)` which returns a **400** HTTP StatusCode on the wire.
+the above is a short-hand for `new HttpError(HttpStatusCode.NotFound, string.Format("User {0} does not exist", request.Name))` which returns a **404** NotFound StatusCode on the wire.
 
 ## FluentValidation for request dtos
 
