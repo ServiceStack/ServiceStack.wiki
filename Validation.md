@@ -36,7 +36,7 @@ All Exceptions gets injected into the ResponseStatus property of your Response D
 ```csharp 
 try {
     var client = new JsonServiceClient(BaseUri);
-    var response = client.Send<UsersResponse>(new Users());
+    var response = client.Send<UserResponse>(new User());
 } catch (WebServiceException webEx) {
     /*
       webEx.StatusCode  = 400
