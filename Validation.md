@@ -2,15 +2,15 @@
 
 As validation and error handling is an essential part of developing services, ServiceStack provides an rich array of error handling options that work intuitively out-of-the-box. 
 
-Optimized for developer happiness we allow you to idiomatically create exceptions in your services and trivially consume them on the client with the minimal effort, in the most intuitive and consistent way possible - providing the opportunity to build a generic error handling routine to handle errors from all your services. For bonus Internet/REST points the most appropriate HTTP Status code is returned based on the C# Exception type.
+Optimized for developer happiness we allow you to idiomatically create exceptions in your services and trivially consume them on the client with the minimal effort, in the most intuitive and consistent way possible - providing the opportunity to build a generic error handling routine to handle errors from all your services. For bonus REST Internet points the most appropriate HTTP Status code is returned based upon the C# Exception type.
 
 ### Typed, Structured Exceptions end-to-end
-The error handling support works end-to-end where all errors get auto-serialized into your Response DTO and re-hydrated into a C# Exception on ServiceStack's generic Service Clients that allow you to idiomatically treat errors like normal C# Exceptions - providing easy access to typed, structured error messages. 
+The error handling support works end-to-end where all errors get auto-serialized into your Response DTO and re-hydrated into a C# Exception on ServiceStack's generic Service Clients. This allows you to idiomatically treat errors like normal C# Exceptions - providing easy access to rich, structured error messages in your clients. 
 
 ### JavaScript support included
 To make it trivial to consume errors in JavaScript, you can use the lightweight [ss-validation.js](https://github.com/ServiceStack/ServiceStack/blob/master/NuGet/ServiceStack.Host.Mvc/content/Content/js/ss-validation.js) JavaScript library to trivially bind your response errors to your **HTML form fields** with a **single line of code**.
 
-All Error handling and validation options described below get serialized the same way into the **ResponseStatus** property of your Response DTO so your clients applications can generically treat all Web Service Errors in the same way.
+All Error handling and validation options described below are treated in the same way - serialized into the **ResponseStatus** property of your Response DTO making it possible for your clients applications to generically treat all Web Service Errors in the same way.
 
 ## Throw a C# Exception
 
@@ -51,6 +51,8 @@ public override object OnGet(User request) {
        throw HttpError.NotFound("User {0} does not exist".Fmt(requst.Name));
 }
 ```
+
+the above is a short-hand for `new HttpError(HttpStatusCode.NotFound, string.Format("User {0} does not exist", request.Name)` which returns a **400** HTTP StatusCode on the wire.
 
 ## FluentValidation for request dtos
 
