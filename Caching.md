@@ -6,7 +6,7 @@ for the following cache providers:
 
   * [Memcached](https://github.com/ServiceStack/ServiceStack.Contrib/blob/master/src/ServiceStack.CacheAccess.Memcached/MemcachedClientCache.cs) - The tried and tested most widely used cache provider.
   * [Redis](https://github.com/ServiceStack/ServiceStack.Redis/blob/master/src/ServiceStack.Redis/RedisClient.ICacheClient.cs) - A very fast key-value store that has  non-volatile persistent storage and support for rich data structures such as lists and sets.
-  * [In Memory Cache](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.CacheAccess.Providers/MemoryCacheClient.cs) - Useful for single host web services and enabling unit tests to run without needing access to a cache server.
+  * [In Memory Cache](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/CacheAccess.Providers/MemoryCacheClient.cs) - Useful for single host web services and enabling unit tests to run without needing access to a cache server.
   
 To configure which cache should be used, the particular client has to be registered in the IoC container:
 
