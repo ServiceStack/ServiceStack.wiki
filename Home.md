@@ -41,7 +41,7 @@ Look at [[Prerequisites]] for a link list about these topics.
     1. [ServiceStack's new HTML5 Report Format](https://github.com/ServiceStack/ServiceStack/wiki/HTML5ReportFormat)
     2. [ServiceStack's new CSV Format](https://github.com/ServiceStack/ServiceStack/wiki/ServiceStack-CSV-Format)
     4. [Markdown Razor](https://github.com/ServiceStack/ServiceStack/wiki/Markdown-Razor)
-3. [[Exception handling]]
+3. [Validation and Exception handling](https://github.com/ServiceStack/ServiceStack/wiki/Validation) (new!)
 4. [Configuration options](https://github.com/ServiceStack/ServiceStack/wiki/Configuration-options)
     1. [[Run ServiceStack side-by-side with another web framework]]
 5. [Logging](https://github.com/ServiceStack/ServiceStack/wiki/Logging)
@@ -49,7 +49,6 @@ Look at [[Prerequisites]] for a link list about these topics.
 7. [Request/response filters](https://github.com/ServiceStack/ServiceStack/wiki/Request-and-response-filters)
 8. [Filter attributes](https://github.com/ServiceStack/ServiceStack/wiki/Filter-attributes) _(new!)_
 9. [Built-in caching options](https://github.com/ServiceStack/ServiceStack/wiki/Caching)
-10. [Validation](https://github.com/ServiceStack/ServiceStack/wiki/Validation) (new!)
 11. [[Sessions]]
 12. [Authentication/authorization](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization) (new!)
 13. [Built-in profiling](https://github.com/ServiceStack/ServiceStack/wiki/Built-in-profiling)
@@ -57,4 +56,3 @@ Look at [[Prerequisites]] for a link list about these topics.
 15. [HowTo write unit/integration tests](https://github.com/ServiceStack/ServiceStack/wiki/HowTo-write-unit-integration-tests)
 
 _The wiki index is currently under development, that's why not all tutorials exist._
-
