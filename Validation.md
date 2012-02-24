@@ -2,7 +2,9 @@
 
 As validation and error handling is an essential part of developing services, ServiceStack provides an rich array of error handling options that work intuitively out-of-the-box. 
 
-Optimized for developer happiness we allow you to idiomatically create exceptions in your services and trivially consume them on the client with the minimal effort, in the most intuitive and consistent way possible - providing the opportunity to build a generic error handling routine to handle errors from all your services. For bonus REST Internet points the most appropriate HTTP Status code is returned based upon the C# Exception type.
+Optimized for developer happiness we allow you to idiomatically create exceptions in your services and trivially consume them on the client with minimal effort, in the most intuitive and consistent way possible - providing the opportunity to build generic error handling routines to handle errors for all your web services. 
+
+For bonus REST Internet points the most appropriate HTTP Status code is returned based upon the C# Exception type.
 
 ### Typed, Structured Exceptions end-to-end
 The error handling support works end-to-end where all errors get auto-serialized into your Response DTO and re-hydrated into a C# Exception on ServiceStack's generic Service Clients. This allows you to idiomatically treat errors like normal C# Exceptions - providing easy access to rich, structured error messages in your clients. 
@@ -25,7 +27,7 @@ public override object OnPost(User request) {
 
 By Default C# Exceptions:
 
-  - Inheriting from ArgumentException are returned as a HTTP StatusCode **400 BadRequest**
+  - Inheriting from ArgumentException are returned as a HTTP StatusCode of **400 BadRequest**
   - NotImplementedException is returned as a **405 MethodNotAllowed** 
   - Other normal C# Exceptions are returned as **500 InternalServerError**
 
