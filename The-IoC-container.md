@@ -172,3 +172,4 @@ public class WindsorContainerAdapter : IContainerAdapter, IDisposable
     } 
 } 
 ```
+	Next wikipage: [Metadata page](https://github.com/ServiceStack/ServiceStack/wiki/Metadata-page)
