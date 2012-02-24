@@ -115,3 +115,5 @@ Let's access the HelloWorld service you created in your browser, so write the fo
 eg http://www.servicestack.net/ServiceStack.Hello/servicestack/hello/Max. 
     
 As you can see after clicking on this link, ServiceStack also contains a HTML response format, which makes the XML/Json (...) output human-readable. To change the return format to Json, simply add `?format=json` to the end of the URL. You'll learn more about formats, endpoints (URLs, etc) when you continue reading the documentation.
+
+	Next wikipage: [[Your first webservice explained]]
