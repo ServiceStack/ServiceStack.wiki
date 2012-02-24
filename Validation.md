@@ -23,7 +23,11 @@ public override object OnPost(User request) {
 }
 ```
 
-By Default any C# Exceptions inheriting from ArgumentException are returned as a HTTP StatusCode **400 BadRequest**. Any NotImplementedException gets returned as a **405 MethodNotAllowed** whilst other C# Exceptions are returned as **500 InternalServerError**.
+By Default C# Exceptions:
+
+  - Inheriting from ArgumentException are returned as a HTTP StatusCode **400 BadRequest**
+  - NotImplementedException is returned as a **405 MethodNotAllowed** 
+  - Other normal C# Exceptions are returned as **500 InternalServerError**
 
 All Exceptions gets injected into the ResponseStatus property of your Response DTO that is serialized into your ServiceClient's preferred Content-Type making error handling transparent regardless of your preferred format - i.e. the same C# Error handling code can be used for all ServiceClients.
 
