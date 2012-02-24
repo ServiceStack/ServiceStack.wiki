@@ -29,7 +29,7 @@ Look at [[Prerequisites]] for a link list about these topics.
     4. [Metadata page](https://github.com/ServiceStack/ServiceStack/wiki/Metadata-page)
     5. [Endpoints](https://github.com/ServiceStack/ServiceStack/wiki/Endpoints)
     6. [[SOAP support]]
-    7. [Services and return types](https://github.com/ServiceStack/ServiceStack/wiki/Services-under-the-hood)
+    7. [[Service return types]]
 2. Clients
     1. [Overview](https://github.com/ServiceStack/ServiceStack/wiki/Clients-overview)
     2. [[C# client]]
