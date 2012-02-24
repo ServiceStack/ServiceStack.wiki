@@ -5,3 +5,7 @@
 ### StackOverflow
 
 - [Use Asp.Net membership in ServiceStack](http://stackoverflow.com/questions/8711436/use-asp-net-membership-in-servicestack)
+
+### Blog posts
+
+- [ServiceStack I heart you. My conversion from WCF to SS](http://www.philliphaydon.com/2012/02/service-stack-i-heart-you-my-conversion-from-wcf-to-ss/)
