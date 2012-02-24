@@ -99,5 +99,5 @@ public class Hello
 
 In the `Configure` method, you can also access the built-in IoC container and set other application-wide configurations. You can find out more about the IoC container in the next wiki page! 
 
-
+	Next wikipage: [[The IoC container]]
  
