@@ -44,6 +44,7 @@ Look at [[Prerequisites]] for a link list about these topics.
 3. [Validation and Exception handling](https://github.com/ServiceStack/ServiceStack/wiki/Validation) (new!)
 4. [Configuration options](https://github.com/ServiceStack/ServiceStack/wiki/Configuration-options)
     1. [[Run ServiceStack side-by-side with another web framework]]
+5. [[Access HTTP specific features in services]]
 5. [Logging](https://github.com/ServiceStack/ServiceStack/wiki/Logging)
 6. [[Serialization/deserialization]]
 7. [Request/response filters](https://github.com/ServiceStack/ServiceStack/wiki/Request-and-response-filters)
