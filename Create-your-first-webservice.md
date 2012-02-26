@@ -22,6 +22,7 @@ If you want to host ServiceStack at root path (`/`), you should use this configu
 
 <!-- Required for IIS 7.0 -->
 <system.webServer>
+  <validation validateIntegratedModeConfiguration="false" />
   <handlers>
     <add path="*" name="ServiceStack.Factory" type="ServiceStack.WebHost.Endpoints.ServiceStackHttpHandlerFactory, ServiceStack" verb="*" preCondition="integratedMode" resourceType="Unspecified" allowPathInfo="true" />
   </handlers>
