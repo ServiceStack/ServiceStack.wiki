@@ -15,16 +15,16 @@ SetConfig(new EndpointHostConfig {
 });
 ```
 
-Does under the covers:
+Which under the covers just does:
 
 	if ((Feature.Csv & config.EnableFeatures) != Feature.Csv)
 		Plugins.RemoveAll(x => x is CsvFormat);
 
-Which you now also have an opportunity to also do in your AppHost Configure() start-up script. So you can remove or customize the existing plugins yourself.
+Which you now also have an opportunity to also do in your AppHost Configure() start-up script yourself - if you want to remove or customize any pre-loaded plugins.
 
-As Plugins is just a `List<IPlugin>` you can easily use LINQ to fetch any specific plugin:
+You can easily use LINQ to fetch any specific plugin:
 
-	var htmlFormat = (HtmlFormat)Plugins.First(x => x is HtmlFormat);
+	var htmlFormat = (HtmlFormat)base.Plugins.First(x => x is HtmlFormat);
 
 ## List of Plugins
 
