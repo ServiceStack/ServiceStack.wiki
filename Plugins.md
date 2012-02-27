@@ -1,3 +1,5 @@
+## Plugin API
+
 As of v3.55 ServiceStack introduces a new Plugin API that all of ServiceStack 'add-ons' now implement:
 
 ```csharp
