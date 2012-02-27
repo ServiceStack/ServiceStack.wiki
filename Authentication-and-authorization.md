@@ -16,7 +16,7 @@ The minimum configuration needed to get Basic Authentication up and running is t
 ```csharp
 public override void Configure(Container container)
 {
-    Plugins.Add(new AuthService(() => new AuthUserSession(), new IAuthProvider[] {
+    Plugins.Add(new AuthFeature(() => new AuthUserSession(), new IAuthProvider[] {
             new BasicAuthProvider()
         }));
 
