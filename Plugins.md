@@ -70,7 +70,7 @@ Enable the validation feature if you want to ensure all of ServiceStack's Fluent
 More information on ServiceStack's built-in Fluent Validation support is described on the [[Validation]] page.
 
 ### Authentication
-The Authentication Feature enables the [Authentication and Authorization](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization) support in ServiceStack. It makes available the AuthService at the default route at `/auth/{provider}` and also registers **AssignRoles** and **UnAssignRoles** services and auto-enables Session support if not already.
+The Authentication Feature enables the [Authentication and Authorization](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization) support in ServiceStack. It makes available the AuthService at the default route at `/auth/{provider}`, registers **AssignRoles** and **UnAssignRoles** services (at `/assignroles` and `/unassignroles` default routes) and auto-enables Session support if it's not added already.
 
 An example AuthFeature registration (taken from the [SocialBootstrapApi](https://github.com/ServiceStack/SocialBootstrapApi/blob/master/src/SocialBootstrapApi/App_Start/AppHost.cs#L161) project):
 
