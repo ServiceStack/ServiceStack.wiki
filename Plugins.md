@@ -32,7 +32,7 @@ You can easily use LINQ to fetch any specific plugin:
 
 A list of all of the plugins available on ServiceStack and how to add them:
 
-## Already Added
+## Already registered by default
 These plugins below are already added by default, you can remove or customize them using the methods described above.
 
 ### [CSV Format](https://github.com/ServiceStack/ServiceStack/wiki/ServiceStack-CSV-Format)
