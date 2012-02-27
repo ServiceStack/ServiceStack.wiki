@@ -1,5 +1,3 @@
-## ProtoBuf
-
 [Protocol Buffers](http://code.google.com/p/protobuf/) is a high-performance, compact binary wire format invented by Google who use internally so they can communicate with their internal network services at very high speed.
 
 For .NET [@marcgravell](http://twitter.com/marcgravell) has developed **[protobuf-net](http://code.google.com/p/protobuf-net/)** - a robust implementation of the Protocol Buffers wire format that provides the [fastest serialization](http://www.servicestack.net/benchmarks/#northwind-serializer) option available for .NET.
@@ -8,15 +6,15 @@ ProtoBuf is a great addition to your ServiceStack's web services as it provides 
 
 _Note: Until we can get marcgravell to succumb to internal pressure and add support for attribute-less POCOs you will need to add custom indexes for each property on your DTOs e.g: `[DataMember(Order=N)]`._
 
-### Installing via NuGet
+## Installing via NuGet
 
 As it requires an external **protobuf-net.dll** dependency ProtoBuf support is not automatically bundled inside ServiceStack, but it is easily installed with the [ServiceStack.Plugins.ProtoBuf](https://nuget.org/packages/ServiceStack.Plugins.ProtoBuf) NuGet package:
 
-#### Install-Package [ServiceStack.Plugins.ProtoBuf](https://nuget.org/packages/ServiceStack.Plugins.ProtoBuf)
+### Install-Package [ServiceStack.Plugins.ProtoBuf](https://nuget.org/packages/ServiceStack.Plugins.ProtoBuf)
 
 The NuGet plugin registers and auto Enables ProtoBuf support in your local ServiceStack host. It also includes the **ProtoBufServiceClient** client below so you can easily call it from any C# Client.
 
-### Registering ProtoBuf Manually
+## Registering ProtoBuf Manually
 
 The API for adding custom Formats and Content Types in ServiceStack is so easy we use it ourselves :) Where the CSV, HTML, Markdown and now ProtoBuf format are all registered in the same way by registering the new ContentType with your AppHost's **ContentTypeFilters**.
 
@@ -32,7 +30,7 @@ This makes the ProtoBuf format available in all of ServiceStack:
   - New `/x-protobuf/syncreply/{Service}` and `/x-protobuf/asynconeway/{Service}` pre-defined routes
   - Clients can request it with `Accept: application/x-protobuf` HTTP Header or **?format=x-protobuf** query string
 
-### End to End happiness
+## End to End happiness
 
 However simply registering ProtoBuf is not enough to ensure end-to-end happiness so we also make it easy to create your own generic strong-typed ProtoBuf ServiceClient with the following code:
 
