@@ -28,21 +28,21 @@ You can easily use LINQ to fetch any specific plugin:
 
 	var htmlFormat = (HtmlFormat)base.Plugins.First(x => x is HtmlFormat);
 
-## List of Plugins
+# List of Plugins
 
 A list of all of the plugins available on ServiceStack and how to add them:
 
-### Already Added
+## Already Added
 These plugins below are already added by default, you can remove or customize them using the methods described above.
 
-#### [CSV Format](https://github.com/ServiceStack/ServiceStack/wiki/ServiceStack-CSV-Format)
+### [CSV Format](https://github.com/ServiceStack/ServiceStack/wiki/ServiceStack-CSV-Format)
 Providing ServiceStack's [CSV Format](https://github.com/ServiceStack/ServiceStack/wiki/ServiceStack-CSV-Format). 
 
     Plugins.Add(new CsvFormat()); 
 
 Note: By default the CSV Format tries serialize the Response object directly into CSV which is only ideal if your responses return `List<Poco>`. If however you mark your Response DTO with the **[DataContract]/[DataMember]** attributes the CSV Format instead will only serialize the first `List<Poco>` it finds on your Response DTO e.g. if you had a `List<Poco> Results` property it will only serialize this list in the tabular CSV Format which is typically the behaviour you want.
 
-#### [Html Format](https://github.com/ServiceStack/ServiceStack/wiki/HTML5ReportFormat)
+### [Html Format](https://github.com/ServiceStack/ServiceStack/wiki/HTML5ReportFormat)
 Providing ServiceStack's [Html Format](https://github.com/ServiceStack/ServiceStack/wiki/HTML5ReportFormat). 
 
     Plugins.Add(new HtmlFormat()); 
@@ -58,18 +58,18 @@ The entire [www.servicestack.net/docs](http://www.servicestack.net/docs) website
   - [Mardown Razor Features](http://www.servicestack.net/docs/markdown/markdown-features)
   - [How Docs is built with Markdown](http://www.servicestack.net/docs/markdown/about)
 
-### Available Plugins
+## Available Plugins
 
 The rest of ServiceStack's plugins are not enabled by default by can easily be added on adhoc basis, as and when needed.
 
-#### Validation
+### Validation
 Enable the validation feature if you want to ensure all of ServiceStack's Fluent validators for Request DTOs `IValidator<TRequestDto>` are automatically validated on every request. 
 
     Plugins.Add(new ValidationFeature());
 
 More information on ServiceStack's built-in Fluent Validation support is described on the [[Validation]] page.
 
-#### Authentication
+### Authentication
 The Authentication Feature enables the [Authentication and Authorization](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization) support in ServiceStack. It makes available the AuthService at the default route at `/auth/{provider}` and also registers **AssignRoles** and **UnAssignRoles** services and auto-enables Session support if not already.
 
 An example AuthFeature registration (taken from the [SocialBootstrapApi](https://github.com/ServiceStack/SocialBootstrapApi/blob/master/src/SocialBootstrapApi/App_Start/AppHost.cs#L161) project):
@@ -85,7 +85,7 @@ An example AuthFeature registration (taken from the [SocialBootstrapApi](https:/
 
 This registers and provides your ServiceStack host a myriad of different Authentication options as described above.
 
-#### Session support
+### Session support
 
 If you're **not** using the AuthFeature above and you still want Session support you need to enable it explicitly with:
 
@@ -93,7 +93,7 @@ If you're **not** using the AuthFeature above and you still want Session support
 
 This will add a [Request Filter](https://github.com/ServiceStack/ServiceStack/wiki/Request-and-response-filters) to instruct any HTTP client calling a ServiceStack web service to create a Temporary (ss-id) and Permanent (ss-pid) cookie if not already done so.
 
-#### Registration
+### Registration
 
 Related to Authentication is Registration which enables the Registration Service at the default route `/register` which lets new Users to be registered and validated with the Credentials and Basic AuthProviders.
 
@@ -101,7 +101,7 @@ Related to Authentication is Registration which enables the Registration Service
 
 See the [SocialBootstrapApi](https://github.com/ServiceStack/SocialBootstrapApi) project for a working example of Registration and Authentication.
 
-#### ProtoBuf format
+### ProtoBuf format
 Best way to enable ProtoBuf support is to install the **[ServiceStack.Plugins.ProtoBuf](https://nuget.org/packages/ServiceStack.Plugins.ProtoBuf)** NuGet package which auto registers the plugin for you. However if you don't want to use NuGet you can add a reference to the ServiceStack.Plugins.ProtoBuf.dll and register the plugin with:
 
     Plugins.Add(new ProtoBufFormat());
