@@ -71,7 +71,7 @@ This now lets you call each of your services with a Strong Typed service client 
 
 ```csharp
 var client = new ProtoBufServiceClient(BaseUri);
-var response = client.Send<HelloResponse>(new Hello { Name = "ProtoBuf });
+var response = client.Send<HelloResponse>(new Hello { Name = "ProtoBuf" });
 ```
 
 The above ProtoBufServiceClient works like all the other strong-typed ServiceClients in ServiceStack where it also implements `IServiceClient` and `IRestClient` interfaces so you can easily swap out your existing clients to take advantage of the performance boost offered by ProtoBuf with minimal effort!
