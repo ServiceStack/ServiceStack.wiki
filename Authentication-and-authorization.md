@@ -16,10 +16,9 @@ The minimum configuration needed to get Basic Authentication up and running is t
 ```csharp
 public override void Configure(Container container)
 {
-    AuthService.Init(this, () => new AuthUserSession(), new IAuthProvider[]
-        {
+    Plugins.Add(new AuthService(() => new AuthUserSession(), new IAuthProvider[] {
             new BasicAuthProvider()
-        });
+        }));
 
     container.Register<ICacheClient>(new MemoryCacheClient());
     var userRep = new InMemoryAuthRepository();
