@@ -2,9 +2,9 @@
 
 For .NET [@marcgravell](http://twitter.com/marcgravell) has developed **[protobuf-net](http://code.google.com/p/protobuf-net/)** - a robust implementation of the Protocol Buffers wire format that provides the [fastest serialization](http://www.servicestack.net/benchmarks/#northwind-serializer) option available for .NET.
 
-ProtoBuf is a great addition to your ServiceStack's web services as it provides the **fastest binary serializer** for .NET to go along with the **2 fastest text serializers** for .NET in [JSON](http://www.servicestack.net/mythz_blog/?p=344) and [JSV](http://www.servicestack.net/mythz_blog/?p=176) formats (already included by default). 
+ProtoBuf is a great addition to your ServiceStack's web services as it provides the **fastest binary serializer** to go along with the **2 fastest text serializers** for .NET in [JSON](http://www.servicestack.net/mythz_blog/?p=344) and [JSV](http://www.servicestack.net/mythz_blog/?p=176) formats (already included by default). 
 
-_Note: Until we can get marcgravell to succumb to internal pressure and add support for attribute-less POCOs you will need to add custom indexes for each property on your DTOs e.g: `[DataMember(Order=N)]`._
+_Note: Until we can get marcgravell to succumb to internal pressure and add support for attribute-less POCOs you will need to add unique custom indexes for each property on your DTOs e.g: `[DataMember(Order=N)]`._
 
 ## Installing via NuGet
 
