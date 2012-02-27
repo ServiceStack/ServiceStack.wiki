@@ -42,6 +42,7 @@ Look at [[Prerequisites]] for a link list about these topics.
     1. [ServiceStack's new HTML5 Report Format](https://github.com/ServiceStack/ServiceStack/wiki/HTML5ReportFormat)
     2. [ServiceStack's new CSV Format](https://github.com/ServiceStack/ServiceStack/wiki/ServiceStack-CSV-Format)
     4. [Markdown Razor](https://github.com/ServiceStack/ServiceStack/wiki/Markdown-Razor)
+    5. [[ProtoBuf Format]]
 3. [Validation and Exception handling](https://github.com/ServiceStack/ServiceStack/wiki/Validation) (new!)
 4. [Configuration options](https://github.com/ServiceStack/ServiceStack/wiki/Configuration-options)
     1. [[Run ServiceStack side-by-side with another web framework]]
