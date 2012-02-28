@@ -8,7 +8,7 @@ ServiceStack also provides a format called JSV:
 
 ### JSV Text Format (JSON + CSV)
 
-Type Serializer uses a hybrid CSV-style escaping + JavaScript-like text-based format that is optimized for both size and speed. I'm naming this JSV-format (i.e. JSON + CSV) 
+JSV is a text-based format that is optimized for both size and speed.
 
 In many ways it is similar to JavaScript, e.g. any List, Array, Collection of ints, longs, etc are stored in exactly the same way, i.e:
 	[1,2,3,4,5]
