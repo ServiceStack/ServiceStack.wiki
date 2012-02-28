@@ -102,6 +102,6 @@ Related to Authentication is Registration which enables the Registration Service
 See the [SocialBootstrapApi](https://github.com/ServiceStack/SocialBootstrapApi) project for a working example of Registration and Authentication.
 
 ### ProtoBuf format
-Best way to enable ProtoBuf support is to install the **[ServiceStack.Plugins.ProtoBuf](https://nuget.org/packages/ServiceStack.Plugins.ProtoBuf)** NuGet package which auto registers the plugin for you. However if you don't want to use NuGet you can add a reference to the ServiceStack.Plugins.ProtoBuf.dll and register the plugin with:
+Best way to enable [ProtoBuf support](https://github.com/ServiceStack/ServiceStack/wiki/Protobuf-format) is to install the **[ServiceStack.Plugins.ProtoBuf](https://nuget.org/packages/ServiceStack.Plugins.ProtoBuf)** NuGet package which auto registers the plugin for you. However if you don't want to use NuGet you can add a reference to the ServiceStack.Plugins.ProtoBuf.dll and register the plugin with:
 
     Plugins.Add(new ProtoBufFormat());
