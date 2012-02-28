@@ -8,7 +8,7 @@ var serialize = (IRequestContext requestContext, object response, Stream stream)
 var deserialize = (Type type, Stream stream) => ...;
 
 //In AppHost Configure method
-//Pass to delegates for serialization and deserialization
+//Pass two delegates for serialization and deserialization
 this.ContentTypeFilters.Register(contentType, serialize, deserialize);	
 ```
 
