@@ -44,6 +44,8 @@ try {
       webEx.Message     = Value cannot be null. Parameter name: Name
       webEx.StackTrace  = (your Server Exception StackTrace - if DebugMode is enabled)
       webEx.ResponseDto = (your populated Response DTO)
+      webEx.ResponseStatus   = (your populated Response Status DTO)
+      webEx.GetFieldErrors() = (individual errors for each field if any)
     */
 }
 ```
