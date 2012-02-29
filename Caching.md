@@ -23,6 +23,7 @@ container.Register<ICacheClient>(new MemcachedClientCache("127.0.0.0[:11211]"); 
 - Redis
 ```csharp 
 container.Register<IRedisClientsManager>(c => new PooledRedisClientManager("localhost:6379"));
+container.Register<ICacheClient>(c => (ICacheClient)c.Resolve<IRedisClientsManager>());
 ```
 
 ## Cache a response of a service
