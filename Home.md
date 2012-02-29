@@ -31,35 +31,38 @@ Look at [[Prerequisites]] for a link list about these topics.
     6. [[SOAP support]]
     7. [[Service return types]]
     8. [[Plugins]]
+    9. [Validation and Exception handling](https://github.com/ServiceStack/ServiceStack/wiki/Validation) (new!)
 2. Clients
     1. [Overview](https://github.com/ServiceStack/ServiceStack/wiki/Clients-overview)
     2. [[C# client]]
     3. [[JavaScript client]]
     4. [Silverlight client](https://github.com/ServiceStack/ServiceStack/wiki/SilverlightServiceClient)
-2. Formats
+3. Formats
     1. [Overview](https://github.com/ServiceStack/ServiceStack/wiki/Formats)
     1. [[JSON/JSV and XML]]
     1. [ServiceStack's new HTML5 Report Format](https://github.com/ServiceStack/ServiceStack/wiki/HTML5ReportFormat)
     2. [ServiceStack's new CSV Format](https://github.com/ServiceStack/ServiceStack/wiki/ServiceStack-CSV-Format)
     4. [Markdown Razor](https://github.com/ServiceStack/ServiceStack/wiki/Markdown-Razor)
     5. [[ProtoBuf Format]]
-3. Hosts
+4. Hosts
     1. [[IIS]]
     2. [[Self-hosting]]
     3. [[Mono]]
-3. [Validation and Exception handling](https://github.com/ServiceStack/ServiceStack/wiki/Validation) (new!)
-4. [Configuration options](https://github.com/ServiceStack/ServiceStack/wiki/Configuration-options)
-    1. [[Run ServiceStack side-by-side with another web framework]]
-5. [[Access HTTP specific features in services]]
-5. [Logging](https://github.com/ServiceStack/ServiceStack/wiki/Logging)
-6. [[Serialization/deserialization]]
-7. [Request/response filters](https://github.com/ServiceStack/ServiceStack/wiki/Request-and-response-filters)
-8. [Filter attributes](https://github.com/ServiceStack/ServiceStack/wiki/Filter-attributes) _(new!)_
-9. [Built-in caching options](https://github.com/ServiceStack/ServiceStack/wiki/Caching)
-11. [[Sessions]]
-12. [Authentication/authorization](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization) (new!)
-13. [Built-in profiling](https://github.com/ServiceStack/ServiceStack/wiki/Built-in-profiling)
-14. [[Messaging and Redis]]
-15. [HowTo write unit/integration tests](https://github.com/ServiceStack/ServiceStack/wiki/HowTo-write-unit-integration-tests)
+5. Advanced
+    1. [Configuration options](https://github.com/ServiceStack/ServiceStack/wiki/Configuration-options)
+        1. [[Run ServiceStack side-by-side with another web framework]]
+    2. [[Access HTTP specific features in services]]
+    3. [Logging](https://github.com/ServiceStack/ServiceStack/wiki/Logging)
+    4. [[Serialization/deserialization]]
+    5. [Request/response filters](https://github.com/ServiceStack/ServiceStack/wiki/Request-and-response-filters)
+    8. [Filter attributes](https://github.com/ServiceStack/ServiceStack/wiki/Filter-attributes) _(new!)_
+    9. [Built-in caching options](https://github.com/ServiceStack/ServiceStack/wiki/Caching)
+    10. [Built-in profiling](https://github.com/ServiceStack/ServiceStack/wiki/Built-in-profiling)
+    11. [[Messaging and Redis]]
+6. Plugins
+    1. [[Sessions]]
+    2. [Authentication/authorization](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization) (new!)
+7. [HowTo write unit/integration tests](https://github.com/ServiceStack/ServiceStack/wiki/HowTo-write-unit-integration-tests)
+
 
 _The wiki index is currently under development, that's why not all tutorials exist._
