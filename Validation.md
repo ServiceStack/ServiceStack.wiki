@@ -100,7 +100,7 @@ public class AddressValidator : IAddressValidator
     }
 }
 
-public class UserValidator : UserValidator<Validated>
+public class UserValidator : AbstractValidator<Validated>
 {
     public IAddressValidator AddressValidator { get; set; }
     
@@ -139,7 +139,7 @@ All validators have to be registered in the IoC container. So add this code to t
 
 ```csharp
 //Enable the validation feature
-ValidationFeature.Init(this);
+Plugins.Add(new ValidationFeature());
 
 //This method scans the assembly for validators
 container.RegisterValidators(typeof(UserValidator).Assembly);
