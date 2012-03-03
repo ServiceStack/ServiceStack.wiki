@@ -63,11 +63,11 @@ public class CustomCredentialsAuthProvider : CredentialsAuthProvider
     public override void OnAuthenticated(IServiceBase authService, IAuthSession session, IOAuthTokens tokens, Dictionary<string, string> authInfo)
     {
         //Fill the IAuthSession with data which you want to retrieve in the app eg:
-        session.FirstName = "some_firstname_from_db"
+        session.FirstName = "some_firstname_from_db";
         //...
             
         //Important: You need to save the session!
-        authService.SaveSession(session);
+        authService.SaveSession(session, SessionExpiry);
     }
 }
 ```
