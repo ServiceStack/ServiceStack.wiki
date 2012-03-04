@@ -4,7 +4,7 @@ Built into ServiceStack is an optional Authentication feature you can use to add
 
 The high-level overview below shows how all the different parts fit together, which parts are customizable and at what level.
 
-![Authentication Overview](http://www.servicestack.net/files/auth-overview2.png)
+![Authentication Overview](http://www.servicestack.net/files/auth-overview.png)
 
 ### Auth Providers
 
