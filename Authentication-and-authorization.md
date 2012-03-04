@@ -1,5 +1,36 @@
 # Authentication and authorization in ServiceStack
 
+Built into ServiceStack is an optional Authentication feature you can use to add Authentication to your services by providing web services to Authenticate existing users, Register new users as well Assign/UnAssign Roles to existing users (if you need them). It's highly pluggable and customizable where you can plug-in your own Auth logic, change the caching and session providers as well as what RDBMS is used to persist UserAuth data.
+
+The high-level overview below shows how all the different parts fit together, which parts are customizable and at what level.
+
+![Authentication Overview](http://www.servicestack.net/files/auth-overview.png)
+
+### Auth Providers
+
+From the overview we can see the built-in AuthProviders that are included:
+
+  * Credentials - For authenticating with username/password credentials by posting to the `/auth/credentials` service
+  * Basic Auth - Allowing users to authenticate with Basic Authentication
+  * Twitter OAuth - Allow users to Register and Authenticate with Twitter
+  * Facebook OAuth - Allow users to Register and Authenticate with Facebook 
+
+By default the `CredentialsAuthProvider` and `BasicAuthProvider` validate against users stored in the UserAuth repository. The registration service at `/register` allow users to 
+
+A good starting place to create your own Auth provider that relies on username/password validation is to subclass `CredentialsAuthProvider` and override the `bool TryAuthenticate(service, username, password)` hook so you can add in your own implementation. If you want to make this available via BasicAuth as well you will also need to subclass `BasicAuthProvider` with your own custom implementation.
+
+### UserAuth Persistence - the IUserAuthRepository
+
+The Authentication module allows you to use your own persistence back-ends but for the most part you should be able to use one of the existing InMemory, Redis or OrmLite adapters. Use the OrmLite adapter if you want to store the Users Authentication information in any of the RDBMS's that [OrmLite](https://github.com/ServiceStack/ServiceStack.OrmLite) supports, which as of this writing includes Sql Server, Sqlite, MySql, PostgreSQL and Firebird. 
+
+### Caching / Sessions
+
+Once authenticated the **AuthUserSession** model is populated and stored in the Cache using one of ServiceStack's  [supported Caching providers](https://github.com/ServiceStack/ServiceStack/wiki/Caching) - which include InMemory, Redis and Memcached providers. The Auth Feature also allows you to specify your own custom `IUserAuthSession` type so you can attach additional metadata to your users session which will also get persisted and hydrated from the cache. 
+
+ServiceStack's Authentication, Caching and Session providers are completely new, clean, dependency-free testable APIs that doesn't rely on and is devoid of ASP.NET's existing membership, caching or session provider models. 
+
+ServiceStack's Sessions simply uses the `ICacheClient` API so any new provider added can be used for both Session and Caching options.
+
 ## General
 
 ServiceStack supports basic authentication and OAuth authentication out of the box. You can read more about Basic and OAuth authentication at Wikipedia:
