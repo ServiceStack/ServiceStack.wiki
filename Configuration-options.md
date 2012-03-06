@@ -24,6 +24,7 @@ SetConfig(new EndpointHostConfig {
 | WriteErrorsToResponse  |    true       |
 | DefaultContentType     | ContentType.Json |     
 | AllowJsonpRequests      |  true |
+| GlobalResponseHeaders | | Sets global headers which will be added to every request response. ([Example](http://stackoverflow.com/questions/8211930/servicestack-rest-api-and-cors)) |
 
 > Note: `DebugMode` should be set to false in production because of security reasons!
 
