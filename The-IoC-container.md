@@ -172,4 +172,46 @@ public class WindsorContainerAdapter : IContainerAdapter, IDisposable
     } 
 } 
 ```
+### Use Autofac
+```csharp
+public class AutofacIocAdapter : IContainerAdapter
+{
+    private readonly IContainer _container;
+
+    public AutofacIocAdapter(IContainer container)
+    {
+        _container = container;
+    }
+
+    public T Resolve<T>()
+    {
+        return _container.Resolve<T>();
+    }
+
+    public T TryResolve<T>()
+    {
+        T result;
+
+        if (_container.TryResolve<T>(out result))
+        {
+            return result;
+        }
+
+        return default(T);
+    }
+}
+```
+
+Then in the `AppHost` `Configure(Container container)` method you need to enable this adapter:
+
+```csharp
+//Create Autofac builder
+var builder = new ContainerBuilder();
+//Now register all depedencies to your custom IoC container
+//...
+
+//Register Autofac IoC container adapter, so ServiceStack can use it
+IContainerAdapter adapter = new AutofacIocAdapter(builder.Build())
+container.Adapter = adapter;
+```
 	Next wikipage: [Metadata page](https://github.com/ServiceStack/ServiceStack/wiki/Metadata-page)
