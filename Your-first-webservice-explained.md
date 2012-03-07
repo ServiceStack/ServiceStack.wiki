@@ -97,6 +97,24 @@ public class Hello
 }
 ```
 
+> **Tip:** 
+
+>     [RestService("/hello/{Name}")]
+
+> only matches:
+
+> - /hello/name
+
+>where as:
+
+>     [RestService("/hello/{Name*}")]
+> matches:
+
+> - /hello
+- /hello/name
+- /hello/my/name/is/ServiceStack 
+- ...
+
 In the `Configure` method, you can also access the built-in IoC container and set other application-wide configurations. You can find out more about the IoC container in the next wiki page! 
 
 	Next wikipage: [[The IoC container]]
