@@ -9,3 +9,4 @@
 ### Blog posts
 
 - [ServiceStack I heart you. My conversion from WCF to SS](http://www.philliphaydon.com/2012/02/service-stack-i-heart-you-my-conversion-from-wcf-to-ss/)
+- [ServiceStack Exceptions and Errors](http://www.philliphaydon.com/2012/03/service-stack-exceptions-and-errors/)
