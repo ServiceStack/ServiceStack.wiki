@@ -28,3 +28,43 @@ public class User
 ```
 
 If now the detail page of the specific service is inspected, the description configured above will be displayed.
+
+## How to disable the metadata page?
+
+The metadata page is a feature and can be removed by setting:
+```csharp
+SetConfig(new EndpointHostConfig { 
+    EnableFeatures = Feature.All.Remove(Feature.Metadata)
+});
+```
+
+***
+This can be done by configuration (AppSetting) by adding the following method. Note that the Feature enum is decorated with the Flags attribute. By comma separating multiple feature names in the value of the DisableFeature appsetting you will be able to remove multiple features when desired.
+
+```csharp
+SetConfig(new EndpointHostConfig { 
+     EnableFeatures = Feature.All.Remove(GetDisabledFeatures())
+});
+```
+
+```csharp
+private static Feature GetDisabledFeatures()
+{
+    var disabled = ConfigurationManager.AppSettings.Get("DisabledFeatures");
+
+    Feature d;
+    if (!string.IsNullOrWhiteSpace(disabled)
+	&& Enum.TryParse(disabled,true, out d))
+    {
+	 return d;
+    }
+    return Feature.None;
+}
+```
+
+And an example app setting disabling the metadata page and all soap endpoints.
+``
+<AppSettings>
+    <add key="DisabledFeatures" value="MetaData, Soap, Soap11, Soap12" />
+</appSettings>
+``
