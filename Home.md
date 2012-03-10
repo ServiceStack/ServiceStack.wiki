@@ -27,7 +27,7 @@ Look at [[Prerequisites]] for a link list about these topics.
     2. [[Your first webservice explained]]
     3. [[The IoC container]]
     4. [Metadata page](https://github.com/ServiceStack/ServiceStack/wiki/Metadata-page)
-    5. [Endpoints](https://github.com/ServiceStack/ServiceStack/wiki/Endpoints)
+    5. [Rest, SOAP & default endpoints](https://github.com/ServiceStack/ServiceStack/wiki/Endpoints)
     6. [[SOAP support]]
     7. [[Service return types]]
     8. [[Plugins]]
