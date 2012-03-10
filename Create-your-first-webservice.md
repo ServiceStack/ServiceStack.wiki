@@ -29,6 +29,8 @@ If you want to host ServiceStack at root path (`/`), you should use this configu
 </system.webServer>
 ```
 
+> **Tip:** If you want to host your webservice on a custom path to avoid conflicts with another web framework (eg ASP.Net MVC), see https://github.com/ServiceStack/ServiceStack/wiki/Run-servicestack-side-by-side-with-another-web-framework.
+
 ## Step 2: Create your first webservice
 
 If  `Global.asax.cs` doesn't already exist you have to add it manually. To do this **Right-click** on your project and go 
