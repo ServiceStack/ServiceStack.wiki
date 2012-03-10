@@ -140,13 +140,22 @@ All validators have to be registered in the IoC container. So add this code to t
 ```csharp
 //Enable the validation feature
 Plugins.Add(new ValidationFeature());
+```
 
+If you want to register all validators which exist in one assembly, you can do this:
+
+```csharp
 //This method scans the assembly for validators
 container.RegisterValidators(typeof(UserValidator).Assembly);
+```
 
+Optionally you can also register each validator individually:
+
+```csharp
 //Add the IAdressValidator which will be injected into the UserValidator
 container.Register<IAddressValidator>(new AddressValidator());
 ```
+
 
 Now the service etc can be created and the validation rules are checked every time a request comes in.
 
@@ -184,14 +193,12 @@ RuleFor(x => x.Name).NotEmpty().WithErrorCode("ShouldNotBeEmpty");
 ```
 
 If the rule fails, the JSON response will look like that:
-    
-    ...
+       
     {
         "ErrorCode": "ShouldNotBeEmpty",
         "FieldName": "Name",
         "Message": "'Name' should not be empty."
     }
-    ...
 
 ## Use FluentValidation everywhere!
 
