@@ -12,8 +12,8 @@
 - **[User group](https://groups.google.com/forum/#!forum/servicestack)** (Ask here if you need help!)
 - **[Jabbr ServiceStack chat room](http://jabbr.net/#/rooms/servicestack)** (Ask here if you need help!)
 - [Trello board](https://trello.com/board/servicestack-features-bugs/4e9fbbc91065f8e9c805641c) (View current project status | To-do/Doing)
-- **[How to contribute](https://github.com/ServiceStack/ServiceStack/wiki/How-to-contribute)** (say thanks to ServiceStack!)
 - **[Resources Blog Posts, Gists, StackOverflow, Pod casts...](https://github.com/ServiceStack/ServiceStack/wiki/Resources)**
+- **[How to contribute](https://github.com/ServiceStack/ServiceStack/wiki/How-to-contribute)** (say thanks to ServiceStack!)
 
 # Documentation
 _This is the documentation about the core web service framework. The documentation for the Redis client, ORMLite etc can be found [here](http://www.servicestack.net/docs/)._
