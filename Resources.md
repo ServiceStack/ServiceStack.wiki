@@ -8,7 +8,7 @@
   - [Parameterized Tests for ServiceStack Web Services](http://www.nikosbaxevanis.com/bonus-bits/servicestack/)
   - [Accessing ASP.NET Session from ServiceStack](http://www.richardfawcett.net/2012/02/29/accessing-asp-net-session-from-servicestack/)
   - [REST Web Services with ServiceStack](http://openlandscape.net/2011/03/21/rest-web-services-with-servicestack/)
-  - [http://johnacarruthers.posterous.com/chocolate-peanut-butter-running-servicestackn](Chocolate & Peanut Butter - Running ServiceStack.net on Manos de Mono)
+  - [Chocolate & Peanut Butter - Running ServiceStack.net on Manos de Mono](http://johnacarruthers.posterous.com/chocolate-peanut-butter-running-servicestackn)
   - [ServiceStack and MonoTouch](http://www.distribucon.com/blog/ServiceStackAndMonoTouch.aspx)
   - [Creating a basic catalogue endpoint with ServiceStack](http://blogs.7digital.com/dev/2011/10/17/creating-a-basic-catalogue-endpoint-with-servicestack/)
   - [JSON.NET vs ServiceStack](http://daniel.wertheim.se/2011/02/07/json-net-vs-servicestack/)
