@@ -8,16 +8,26 @@
   - [Parameterized Tests for ServiceStack Web Services](http://www.nikosbaxevanis.com/bonus-bits/servicestack/)
   - [Accessing ASP.NET Session from ServiceStack](http://www.richardfawcett.net/2012/02/29/accessing-asp-net-session-from-servicestack/)
   - [REST Web Services with ServiceStack](http://openlandscape.net/2011/03/21/rest-web-services-with-servicestack/)
+  - [Async, Cached Twitter API Proxy in F#](http://www.servicestack.net/mythz_blog/?p=811)
+  - [F# Web Services on any platform in and out of a web server!](http://www.servicestack.net/mythz_blog/?p=785)
   - [Chocolate & Peanut Butter - Running ServiceStack.net on Manos de Mono](http://johnacarruthers.posterous.com/chocolate-peanut-butter-running-servicestackn)
   - [ServiceStack and MonoTouch](http://www.distribucon.com/blog/ServiceStackAndMonoTouch.aspx)
   - [Creating a basic catalogue endpoint with ServiceStack](http://blogs.7digital.com/dev/2011/10/17/creating-a-basic-catalogue-endpoint-with-servicestack/)
   - [JSON.NET vs ServiceStack](http://daniel.wertheim.se/2011/02/07/json-net-vs-servicestack/)
   - [GithubSharp with ServiceStack.Text](http://xtzgzorex.wordpress.com/2012/01/30/githubsharp-with-servicestack-text/)
   - [ServiceStack.net](http://fir3pho3nixx.blogspot.com/2011/04/servicestacknet.html)
+  - [Redis vs RavenDB – Benchmarks for .NET Client NoSQL Solutions](http://www.servicestack.net/mythz_blog/?p=474)
+
+### Podcasts
+  - [FRAMEWORK SERIES: ServiceStack with Demis Bellot](http://hanselminutes.com/300/framework-series-service-stack-with-demis-bellot)
 
 ### Gists
 
   - [What does 1 C# .cs file buy you in ServiceStack?](https://gist.github.com/1787443)
+  - [Difference between an RPC-chatty and message-based API](https://gist.github.com/1386381)
+  - [ServiceStack RestFiles vs WCF Web APIs port](https://gist.github.com/1522749)
+  - [F# Twitter API ServiceStack ASP.NET Web Service on Windows/Mono/OSX](https://gist.github.com/1258515)
+  - [Hello World ServiceStack ASP.NET Web Service in F#](https://gist.github.com/1247567)
 
 ### StackOverflow
 
@@ -27,6 +37,3 @@
   - [Does ServiceStack support binary responses?](http://stackoverflow.com/questions/6245616/does-servicestack-support-binary-responses)
   - [ServiceStack RESTful WebService and passing data in message body](http://stackoverflow.com/questions/9605167/servicestack-restful-webservice-and-passing-data-in-message-body)
   - [Can i post JSON/xml string as a POST request to REST Service stack?](http://stackoverflow.com/questions/8035213/can-i-post-json-xml-string-as-a-post-request-to-rest-service-stack)
-
-### Podcasts
-  - [FRAMEWORK SERIES: ServiceStack with Demis Bellot](http://hanselminutes.com/300/framework-series-service-stack-with-demis-bellot)
