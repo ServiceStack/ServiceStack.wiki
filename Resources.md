@@ -32,9 +32,10 @@
 
 ### StackOverflow
 
-  - [Use Asp.Net membership in ServiceStack](http://stackoverflow.com/questions/8711436/use-asp-net-membership-in-servicestack)
-  - [servicestack REST API and CORS](http://stackoverflow.com/questions/8211930/servicestack-rest-api-and-cors)
+  - [How can I use a standard ASP.NET session object within ServiceStack service implementation](http://stackoverflow.com/questions/8339584/how-can-i-use-a-standard-asp-net-session-object-within-servicestack-service-impl/9193782)
+  - [ServiceStack REST API and CORS](http://stackoverflow.com/questions/8211930/servicestack-rest-api-and-cors)
   - [Is it possible to serve HTML pages with ServiceStack?](http://stackoverflow.com/questions/8199493/is-it-possible-to-serve-html-pages-with-servicestack)
   - [Does ServiceStack support binary responses?](http://stackoverflow.com/questions/6245616/does-servicestack-support-binary-responses)
   - [ServiceStack RESTful WebService and passing data in message body](http://stackoverflow.com/questions/9605167/servicestack-restful-webservice-and-passing-data-in-message-body)
   - [Can i post JSON/xml string as a POST request to REST Service stack?](http://stackoverflow.com/questions/8035213/can-i-post-json-xml-string-as-a-post-request-to-rest-service-stack)
+  - [Use Asp.Net membership in ServiceStack](http://stackoverflow.com/questions/8711436/use-asp-net-membership-in-servicestack)
