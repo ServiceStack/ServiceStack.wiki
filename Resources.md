@@ -1,12 +1,27 @@
+### Blog posts
+
+  - [ServiceStack I heart you. My conversion from WCF to SS](http://www.philliphaydon.com/2012/02/service-stack-i-heart-you-my-conversion-from-wcf-to-ss/)
+  - [RESTful Data Services in .NET](https://coldie.net/?tag=servicestack)
+  - [ServiceStack Exceptions and Errors](http://www.philliphaydon.com/2012/03/service-stack-exceptions-and-errors/)
+  - [Building a Tridion WebService with jQuery and ServiceStack](http://www.curlette.com/?p=161)
+  - [Zippy Tips Working With ServiceStack, Backbone.js, jQuery & Mono-Develop on Mac](http://openlandscape.net/2011/07/30/zippy-tips-working-with-servicestack-backbone-js-jquery-mono-develop-on-mac/)
+  - [Parameterized Tests for ServiceStack Web Services](http://www.nikosbaxevanis.com/bonus-bits/servicestack/)
+  - [Accessing ASP.NET Session from ServiceStack](http://www.richardfawcett.net/2012/02/29/accessing-asp-net-session-from-servicestack/)
+  - [REST Web Services with ServiceStack](http://openlandscape.net/2011/03/21/rest-web-services-with-servicestack/)
+  - [http://johnacarruthers.posterous.com/chocolate-peanut-butter-running-servicestackn](Chocolate & Peanut Butter - Running ServiceStack.net on Manos de Mono)
+  - [ServiceStack and MonoTouch](http://www.distribucon.com/blog/ServiceStackAndMonoTouch.aspx)
+  - [Creating a basic catalogue endpoint with ServiceStack](http://blogs.7digital.com/dev/2011/10/17/creating-a-basic-catalogue-endpoint-with-servicestack/)
+  - [JSON.NET vs ServiceStack](http://daniel.wertheim.se/2011/02/07/json-net-vs-servicestack/)
+  - [GithubSharp with ServiceStack.Text](http://xtzgzorex.wordpress.com/2012/01/30/githubsharp-with-servicestack-text/)
+  - [ServiceStack.net](http://fir3pho3nixx.blogspot.com/2011/04/servicestacknet.html)
+
 ### Gists
 
-- [What does 1 C# .cs file buy you in ServiceStack?](https://gist.github.com/1787443)
+  - [What does 1 C# .cs file buy you in ServiceStack?](https://gist.github.com/1787443)
 
 ### StackOverflow
 
-- [Use Asp.Net membership in ServiceStack](http://stackoverflow.com/questions/8711436/use-asp-net-membership-in-servicestack)
+  - [Use Asp.Net membership in ServiceStack](http://stackoverflow.com/questions/8711436/use-asp-net-membership-in-servicestack)
 
-### Blog posts
-
-- [ServiceStack I heart you. My conversion from WCF to SS](http://www.philliphaydon.com/2012/02/service-stack-i-heart-you-my-conversion-from-wcf-to-ss/)
-- [ServiceStack Exceptions and Errors](http://www.philliphaydon.com/2012/03/service-stack-exceptions-and-errors/)
+### Podcasts
+  - [FRAMEWORK SERIES: ServiceStack with Demis Bellot](http://hanselminutes.com/300/framework-series-service-stack-with-demis-bellot)
