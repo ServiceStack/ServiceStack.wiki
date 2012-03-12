@@ -22,6 +22,11 @@
 ### Podcasts
   - [FRAMEWORK SERIES: ServiceStack with Demis Bellot](http://hanselminutes.com/300/framework-series-service-stack-with-demis-bellot)
 
+### Presentations
+  - [F# - Building Single Page Applications with Pit FW and ServiceStack](http://fpish.net/view/133)
+  - [ServiceStack web service framework overview](https://docs.google.com/present/view?id=dg3mcfb_208gv3kcnd8)
+  - [Creating Rest Services with ServiceStack](https://docs.google.com/present/view?id=dg3mcfb_213gsvvmmfk)
+
 ### Gists
 
   - [What does 1 C# .cs file buy you in ServiceStack?](https://gist.github.com/1787443)
