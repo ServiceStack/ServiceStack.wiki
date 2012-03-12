@@ -38,4 +38,5 @@
   - [Does ServiceStack support binary responses?](http://stackoverflow.com/questions/6245616/does-servicestack-support-binary-responses)
   - [ServiceStack RESTful WebService and passing data in message body](http://stackoverflow.com/questions/9605167/servicestack-restful-webservice-and-passing-data-in-message-body)
   - [Can i post JSON/xml string as a POST request to REST Service stack?](http://stackoverflow.com/questions/8035213/can-i-post-json-xml-string-as-a-post-request-to-rest-service-stack)
+  - [Example of calling services using free-text JSON and XML](http://stackoverflow.com/questions/8046538/json-format-data-from-console-application-to-service-stack/8046734#8046734)
   - [Use Asp.Net membership in ServiceStack](http://stackoverflow.com/questions/8711436/use-asp-net-membership-in-servicestack)
