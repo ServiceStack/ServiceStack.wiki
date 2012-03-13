@@ -30,3 +30,5 @@ _([IHttpRequest](https://github.com/ServiceStack/ServiceStack/blob/master/src/Se
 			}
 	    });
 ```
+
+Tip: If you're writing your own response to the response stream inside the response filter, add `res.Close();` to signal to ServiceStack not to do anymore processing for this request.
