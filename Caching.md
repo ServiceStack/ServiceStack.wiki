@@ -92,7 +92,7 @@ public class CachedOrdersService : RestServiceBase<CachedOrders>
 	    //The order gets updated...
 	    
 	    var cacheKey = "some_unique_key_for_order";
-	    return base.RequestContext.RemoveFromCache(this.CacheClient, cache key);
+	    return base.RequestContext.RemoveFromCache(this.CacheClient, cacheKey);
 	}
 }
 ```
