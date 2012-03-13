@@ -45,3 +45,4 @@
   - [Can i post JSON/xml string as a POST request to REST Service stack?](http://stackoverflow.com/questions/8035213/can-i-post-json-xml-string-as-a-post-request-to-rest-service-stack)
   - [Example of calling services using free-text JSON and XML](http://stackoverflow.com/questions/8046538/json-format-data-from-console-application-to-service-stack/8046734#8046734)
   - [Use Asp.Net membership in ServiceStack](http://stackoverflow.com/questions/8711436/use-asp-net-membership-in-servicestack)
+  - [Replacing legacy system & creating new server code using ServiceStack + custom serialization](http://stackoverflow.com/questions/9683707/replacing-legacy-system-creating-new-server-code-using-servicestack-custom-s/9691056#9691056)
