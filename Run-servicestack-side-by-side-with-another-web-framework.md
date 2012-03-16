@@ -34,4 +34,13 @@ The location configuration below hosts your webservices at custom path: `/servic
 
 > **Note:** Due to limitations in IIS 6 - the `/custompath` must end with `.ashx`, e.g: `path="servicestack.ashx"`
 
+You also need to configure the root path in your AppHost.
+
+```c#
+public override void Configure(Container container)
+{
+    SetConfig(new EndpointHostConfig { ServiceStackHandlerFactoryPath = "servicestack" });
+}
+```
+
 **To avoid conflicts with ASP.NET MVC add an ignore rule** in `Global.asax RegisterRoutes` method e.g: `routes.IgnoreRoute ("servicestack/{*pathInfo}");`
