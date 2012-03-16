@@ -19,7 +19,8 @@ All Error handling and validation options described below are treated in the sam
 The easiest way to generate an Error in ServiceStack is to simply throw a C# Exception:
 
 ```csharp 
-public override object OnPost(User request) {
+public override object OnPost(User request) 
+{
 	if (string.IsNullOrEmpty(request.Name))
 		throw new ArgumentNullException("Name");
 }
@@ -34,10 +35,13 @@ By Default C# Exceptions:
 All Exceptions gets injected into the ResponseStatus property of your Response DTO that is serialized into your ServiceClient's preferred Content-Type making error handling transparent regardless of your preferred format - i.e. the same C# Error handling code can be used for all ServiceClients.
 
 ```csharp 
-try {
+try 
+{
     var client = new JsonServiceClient(BaseUri);
     var response = client.Send<UserResponse>(new User());
-} catch (WebServiceException webEx) {
+} 
+catch (WebServiceException webEx) 
+{
     /*
       webEx.StatusCode  = 400
       webEx.ErrorCode   = ArgumentNullException
@@ -66,7 +70,7 @@ the above is a short-hand for `new HttpError(HttpStatusCode.NotFound, string.For
 
 For more complex validation and to be able to return multiple validation errors ServiceStack includes the excellent [Fluent Validation](http://fluentvalidation.codeplex.com/) library by [@JeremySkinner](http://twitter.com/JeremySkinner) - a very clean and DSL-like way to validate request DTOs. Even contextual validation for each HTTP method (GET, POST, ...) is supported.
 
-The example below uses this request dto for validatation:
+The example below uses this request dto for validation:
 
 ```csharp
 [RestService("/users")]
