@@ -222,11 +222,6 @@ Of course `Authenticate` can also be placed on top of a service instead on top o
 ## The `RequiredPermission` attribute
 
 ServiceStack also includes a built-in permission based authorization mechanism.
-To activate the permission mechanism you first need to init it in the app host:
-
-```csharp
-PermissionHandler.Init(this);
-```
 
 Your request dto which requires specific permissions:
 
