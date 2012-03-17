@@ -69,7 +69,7 @@ Batch-full, message-based web services are ideally suited in development of SOA 
 ### contrast with an equivalent message based service:
 
 ```csharp
-	public class Customers {
+	public class Customer {
 	   int[] Ids;
 	   string[] UserNames;
 	   string[] Emails;
