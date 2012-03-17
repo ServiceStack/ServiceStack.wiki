@@ -10,6 +10,7 @@ Developed in the modern age, Service Stack provides an alternate, cleaner POCO-d
 - Smart. Infers intelligence from **strongly typed DTOs**
 - **.Net** and **Mono**
 - Highly **testable** - services are completely decoupled from HTTP
+- ServiceStack has been around for 4+ years 
 
 ***
 
