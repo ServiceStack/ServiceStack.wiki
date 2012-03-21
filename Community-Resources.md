@@ -1,5 +1,6 @@
 ### Blog posts
 
+  - [Service Stack a quick IPC solution](http://www.simonsegal.net/blog/2012/03/20/service-stack-a-quick-ipc-solution/)
   - [Time for a REST: How ServiceStack solved our mono woes](http://blog.teadriven.me.uk/2012/03/time-for-rest.html)
   - [ServiceStack I heart you. My conversion from WCF to SS](http://www.philliphaydon.com/2012/02/service-stack-i-heart-you-my-conversion-from-wcf-to-ss/)
   - [RESTful Data Services in .NET](https://coldie.net/?tag=servicestack)
