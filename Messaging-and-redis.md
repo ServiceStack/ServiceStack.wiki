@@ -46,3 +46,132 @@ var mqClient = mqHost.CreateMessageQueueClient();
 mqClient.Publish(new Hello { Name = "ServiceStack" });
 
 ```
+
+# Redis
+
+> **Note:** This is a quote of a [google group topic](https://groups.google.com/d/msg/servicestack/Jl1xjlLH-4E/kz8mL_bq9zMJ) to provide more information about ServiceStack and Redis until more documentation/examples are added.
+
+Redis is a  NoSQL datastore that runs as a network server. To start it you need to run an instance of redis-server either locally or remotely accessible.
+
+Probably help to understand a bit of background behind Redis so you can get a better idea of how it works. 
+A good start is this brief overview of Redis which also includes as how you can install it: 
+http://stackoverflow.com/a/2760282/85785
+
+The RedisMQ Host is in ServiceStack.Redis project which is a dependency on the ServiceStack NuGet package (if that's how you have ServiceStack installed).
+
+At the moment the there is not much documentation available and will look to improve this after I get the next release of ServiceStack out.
+
+You can look through the tests to get a better idea of how it works, especially the Request / Reply example:
+https://github.com/ServiceStack/ServiceStack.Redis/blob/master/tests/ServiceStack.Redis.Tests/RedisMqHostTests.cs#L293
+
+Basically the RedisMQ runs as a separate background thread you start from inside your AppHostHttpListenerBase.
+For duplex communication each client and server will require its own AppHostHttpListenerBase + RedisMQ Host.
+Although unless your server is going to call HTTP services on the client you don't need it. 
+But I've included a simple example of what a client / server with HTTP + RedisMQ enabled would look like (note was done in a text editor so could be compile errors): 
+
+```csharp
+//Shared DTOs
+
+public class Hello { 
+	public string Name { get; set; } 
+}
+public class HelloResponse { 
+	public string Result { get; set; } 
+}
+
+
+//Server
+
+public class HelloService : IService<Hello> {
+    public void Execute (Hello req) { 
+    	return new HelloResponse { Result = "Hello, " + req.Name } 
+   	}
+}
+ 
+public class ServerAppHost : AppHostHttpListenerBase {
+	
+    public void ServerAppHost() 
+    	: base ("Hello Server Services", typeof(HelloService).Assembly) {}
+    
+    public void Configure(Container container) {
+        
+		base.Routes
+		    .Add<Hello>("/hello")
+		    .Add<Hello>("/hello/{Name}");
+
+		var redisFactory = new PooledRedisClientManager("localhost:6379");
+		var mqHost = new RedisMqHost(redisFactory, noOfRetries:2, null);
+
+		//Server - MQ Service Impl:
+
+		 //Listens for 'Hello' messages sent with 'mqClient.Publish(new Hello { Name = "Client" });'
+		mqHost.RegisterHandler<Hello>(m => 
+		    new HelloResponse { Result = "Hello, " + m.GetBody().Name });
+		mqHost.Start(); //Starts listening for messages
+    }
+}
+var serverAppHost = new ServerAppHost();
+serverAppHost.Init(); 
+serverAppHost.Start("http://serverhost:81"); //Starts HttpListener listening on 81
+Console.ReadLine(); //Block the server from exiting (i.e. if running inside Console App)
+
+
+//Client
+
+public class ClientAppHost : AppHostHttpListenerBase {
+	
+    public void ClientAppHost() 
+    	: base ("Hello Client Services", typeof(HelloService).Assembly) {}
+    
+    public void Configure(Container container) {
+
+		var redisFactory = new PooledRedisClientManager("redishost:6379");
+		var mqHost = new RedisMqHost(redisFactory, noOfRetries:2, null);
+
+		//Client - MQ Service Impl:
+		//Listens for 'HelloResponse' as returned by the 'Hello' service on the server
+		mqHost.RegisterHandler<HelloResponse>(m => {  
+		    Consle.Log("Received: " + m.GetBody().Result);  //Fired 
+		});
+		mqHost.Start(); //Starts listening for messages
+    }
+}
+var clientAppHost = new ClientAppHost();
+clientAppHost.Init(); 
+clientAppHost.Start("http://clienthost:82"); //Starts HttpListener listening on 81
+Console.ReadLine(); //Block the server from exiting (i.e. if running inside Console App)
+```
+
+With the above configuration the client can talk to the server with:
+
+```csharp
+var mqClient = mqHost.CreateMessageQueueClient();
+mqClient.Publish(new Hello { Name = "Client 1" });
+```
+
+The first RedisMQ host listening to the 'Hello' message (i.e. the server) will receive the message. 
+When the server returns a 'HelloResponse' message it gets put on the 'HelloResponse' Inbox Queue and the first RedisMQ Host listening to the 'HelloResponse' message (i.e. Client) will have their callback fired.
+
+However MQ's are normally used for async OneWay messages as any client host listening to 'HelloResponse' could receive the response message, and only 1 will, which is not guaranteed to be the client that sent the original message. For this reason you want to make use of the ReplyTo field of the Message for Request/Reply responses.
+
+```csharp
+var uniqueCallbackQ = "mq:c1" + ":" Guid.NewGuid().ToString("N");
+var clientMsg = new Message<Hello>(new Hello { Name = "Client 1" }) {
+   ReplyTo =  uniqueCallbackQ
+};
+mqClient.Publish( clientMsg );
+var response = mqClient.Get(clientMsg).ToMessage<HelloResponse>();  //Blocks this thread on the client until the reply message is received.
+```
+
+
+Note: The ReplyTo callback url could also be a ServiceStack endpoint that expects a 'HelloResponse' e.g.
+
+```csharp
+var clientMsg = new Message<Hello>(new Hello { Name = "Client 1" }) {
+   ReplyTo =  "http://clienthost:82/helloresponse"
+};
+```
+
+In this case the server wont put the response message on the back on the MQ and will instead send the response directly to your client web service host.
+
+There's a few MQ concepts covered above here, I invite you to do your own reading on MQ's in general as it works a little different to normal request/reply web services.
