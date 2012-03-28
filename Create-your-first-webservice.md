@@ -112,7 +112,7 @@ If everything is configured correctly you can go to `http://<root_path>/metadata
 
 ![Metadata page](http://www.servicestack.net/ServiceStack.Hello/img/MetadataIndex.png)
 
-> **Tip:** In the screenshot the root path is `http://localhost/ServiceStack.Hello/servicestack`. On your development box the root path might be something like `http://localhost:60335` (ie how IIS is configured).
+> **Tip:** In the screenshot the root path is `http://localhost/ServiceStack.Hello/servicestack`. On your development box the root path might be something like `http://localhost:60335` (ie the URL on which your webservice is hosted).
 
 Let's access the HelloWorld service you created in your browser, so write the following URL in your address bar:
 
