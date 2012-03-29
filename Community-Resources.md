@@ -38,6 +38,7 @@
 
 ### StackOverflow
 
+  - [ServiceStack vs WebApi](http://stackoverflow.com/questions/9699083/servicestack-vs-asp-net-web-api/9709236#9709236)
   - [How can I use a standard ASP.NET session object within ServiceStack service implementation](http://stackoverflow.com/questions/8339584/how-can-i-use-a-standard-asp-net-session-object-within-servicestack-service-impl/9193782)
   - [ServiceStack REST API and CORS](http://stackoverflow.com/questions/8211930/servicestack-rest-api-and-cors)
   - [Is it possible to serve HTML pages with ServiceStack?](http://stackoverflow.com/questions/8199493/is-it-possible-to-serve-html-pages-with-servicestack)
