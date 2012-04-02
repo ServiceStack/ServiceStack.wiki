@@ -107,23 +107,34 @@ Then you need to register your custom credentials auth provider:
  
 ```csharp
     //Register all Authentication methods you want to enable for this web app.
-    AuthService.Init(this, () => new AuthUserSession()
+    Plugins.Add(new AuthFeature(() => new AuthUserSession()
         new IAuthProvider[] {
 	    new CustomCredentialsAuthProvider(), //HTML Form post of UserName/Password credentials
-    });
+        }
+    ));
 ```
 
-Afer that you need to register the routes for authentication in your `AppHost`:
-
+By default the AuthFeature plugin automatically registers the following (overrideable) Service Routes by default:
 ```csharp
-Routes
-//Using ServiceStack's built-in Auth and Registration services
-    .Add<Auth>("/auth")
+new AuthFeature = {
+  ServiceRoutes = new Dictionary<Type, string[]> {
+    { typeof(AuthService), new[]{"/auth", "/auth/{provider}"} },
+    { typeof(AssignRolesService), new[]{"/assignroles"} },
+    { typeof(UnAssignRolesService), new[]{"/unassignroles"} },
+  }
+};
 ```
+e.g. The `AuthService` is registered at paths `/auth` and `/auth/{provider}` where the Provider maps to the `IAuthProvider.Provider` property of the registered AuthProviders. The urls for clients authenticating against the built-in AuthProviders are:
+
+  * /auth/credentials - CredentialsAuthProvider
+  * /auth/basic - BasicAuthProvider
+  * /auth/twitter - TwitterAuthProvider
+  * /auth/facebook - FacebookAuthProvider
 
 ***
+e.g. to Authenticate with your CustomCredentialsAuthProvider (which inherits from CredentialsAuthProvider) you would POST:
 
-`POST` localhost:60339/auth?provider=credentials?format=json
+`POST` localhost:60339/auth/credentials?format=json
 
     {
         "UserName": "admin",
