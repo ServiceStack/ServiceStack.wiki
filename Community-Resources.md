@@ -2,6 +2,7 @@
 
   - [Service Stack vs WCF Data Services](http://codealoc.wordpress.com/2012/03/24/service-stack-vs-wcf-data-services/)
   - [Service Stack a quick IPC solution](http://www.simonsegal.net/blog/2012/03/20/service-stack-a-quick-ipc-solution/)
+  - [Using Redis on Windows with ServiceStack](http://www.clippersoft.net/using-redis-on-windows-with-servicestack/)
   - [Time for a REST: How ServiceStack solved our mono woes](http://blog.teadriven.me.uk/2012/03/time-for-rest.html)
   - [ServiceStack I heart you. My conversion from WCF to SS](http://www.philliphaydon.com/2012/02/service-stack-i-heart-you-my-conversion-from-wcf-to-ss/)
   - [RESTful Data Services in .NET](https://coldie.net/?tag=servicestack)
