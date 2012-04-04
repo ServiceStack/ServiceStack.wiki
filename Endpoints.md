@@ -1,8 +1,8 @@
 When you create a service, there are by default three endpoints:
 
 - User-defined REST endpoint
-- SOAP endpoint: `/servicestack/[soap11|soap12]`
-- Default endpoint: `/servicestack/[xml|json|html|jsv|csv]/[syncreply|asynconeway]/[servicename]`
+- SOAP endpoint: `/[soap11|soap12]`
+- Default endpoint: `/[xml|json|html|jsv|csv]/[syncreply|asynconeway]/[servicename]`
 
 The preferred way to call the webservice is mostly using the REST endpoint. As you have seen, user-defined REST endpoints can be configured with the `RestService` attribute for each request DTO.
 
