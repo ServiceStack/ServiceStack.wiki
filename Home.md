@@ -63,6 +63,8 @@ Look at [[Prerequisites]] for a link list about these topics.
     1. [[Sessions]]
     2. [Authentication/authorization](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization) (new!)
 7. [HowTo write unit/integration tests](https://github.com/ServiceStack/ServiceStack/wiki/HowTo-write-unit-integration-tests)
+8. Other
+    1. [[Run-ServiceStack-as-a-daemon-on-Linux]]
 
 
 _The wiki index is currently under development, that's why not all tutorials exist._
