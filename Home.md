@@ -63,6 +63,7 @@ Look at [[Prerequisites]] for a link list about these topics.
 6. Plugins
     1. [[Sessions]]
     2. [Authentication/authorization](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization) (new!)
+    3. [[Request logger]]
 7. [HowTo write unit/integration tests](https://github.com/ServiceStack/ServiceStack/wiki/HowTo-write-unit-integration-tests)
 
 
