@@ -37,6 +37,7 @@
   - [ServiceStack RestFiles vs WCF Web APIs port](https://gist.github.com/1522749)
   - [F# Twitter API ServiceStack ASP.NET Web Service on Windows/Mono/OSX](https://gist.github.com/1258515)
   - [Hello World ServiceStack ASP.NET Web Service in F#](https://gist.github.com/1247567)
+  - [Different ways of returning an Image from a ServiceStack service](https://gist.github.com/2321702)
 
 ### StackOverflow
 
