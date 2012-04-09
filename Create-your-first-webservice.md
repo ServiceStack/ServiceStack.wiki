@@ -13,6 +13,7 @@ To install ServiceStack, you have two options to get the binaries:
 After you've added the binaries, you need to register ServiceStack in `web.config`:
 
 If you want to host ServiceStack at root path (`/`), you should use this configuration:
+
 ```xml
 <system.web>
   <httpHandlers>
