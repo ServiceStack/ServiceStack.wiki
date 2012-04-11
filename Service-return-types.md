@@ -50,7 +50,7 @@ In addition to returning plain C# objects, ServiceStack allows you to return any
 
 Both though allow you to write directly to the Response OutputStream without any additional conversion overhead.
 
-If you want to customize the HTTP headers at the sametime you just need to implement [IHasOptions][https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/ServiceHost/IHasOptions.cs] where any Dictionary Entry is written to the Response HttpHeaders.
+If you want to customize the HTTP headers at the sametime you just need to implement [IHasOptions](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/ServiceHost/IHasOptions.cs) where any Dictionary Entry is written to the Response HttpHeaders.
 
 ```csharp
     public interface IHasOptions
