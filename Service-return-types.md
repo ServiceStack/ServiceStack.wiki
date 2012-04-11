@@ -1,13 +1,8 @@
-In the service implementation you can return any response DTO or a [HttpResult](https://github.com/ServiceStack/ServiceStack/blob/746ca889dfba1c76a2ac9c4c632c3f06feb52eeb/src/ServiceStack.Common/Web/HttpResult.cs)/[HttpError](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Common/Web/HttpError.cs). The advantages when using `HttpResult`/`HttpError` are:
+From a birds-eye view SericeStack can return any of:
 
-- You can define the [HTTP status code](http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.htm):
-    
-> **Note:** An exception will be thrown at client side if the `HTTP status code` is >= 400.
-    
-- You can change the response headers
-- You can also set cookies with the `SetCookie` method of `HttpResult.`
-- ...
-
+  - Any DTO object -> serialized to Response ContentType
+  - HttpResult, HttpError, CompressedResult (IHttpResult) for Customized HTTP response
+  
 ```csharp
 public class HelloService : RestServiceBase<Hello>
 { 
@@ -21,14 +16,17 @@ public class HelloService : RestServiceBase<Hello>
     }
 }
 ```
-
+  
 > **Tip:** You can also throw an HttpError everywhere in your code and it will behave the same as returning the http error:
 `throw new HttpError(System.Net.HttpStatusCode.Conflict, "SomeErrorCode");`
 
-***
+The following types are not converted and get written directly to the Response Stream:
 
-**Alternatively, you can also return a `string`, `stream` or even `byte[]`:**
-
+  - `String`
+  - `Stream`
+  - `IStreamWriter`
+  - `byte[]` - with the `application/octet-stream` Content Type.
+  
 ```csharp
 public class HelloService : RestServiceBase<Hello>
 { 
@@ -39,6 +37,28 @@ public class HelloService : RestServiceBase<Hello>
 } 
 ```
 
+### Details
 
+In addition to returning plain C# objects, ServiceStack allows you to return any **Stream** or IStreamWriter (which is a bit more flexible on how you write to the response stream):
+
+```csharp
+    public interface IStreamWriter
+    {
+        void WriteTo(Stream stream);
+    }
+```
+
+Both though allow you to write directly to the Response OutputStream without any additional conversion overhead.
+
+If you want to customize the HTTP headers at the sametime you just need to implement [IHasOptions][https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/ServiceHost/IHasOptions.cs] where any Dictionary Entry is written to the Response HttpHeaders.
+
+```csharp
+    public interface IHasOptions
+    {
+        IDictionary<string, string> Options { get; }
+    }
+```
+
+Further than that, the IHttpResult allows even finer-grain control of the HTTP output (status code, headers, ...) where you can supply a custom Http Response status code. You can refer to the implementation of the [HttpResult](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Common/Web/HttpResult.cs) object for a real-world implementation of these above interfaces.
 
 
