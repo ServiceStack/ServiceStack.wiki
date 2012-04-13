@@ -93,6 +93,7 @@ That's all, now ServiceStack recognizes the attributes and executes them on ever
 ***
 
 For filter attributes auto-wiring is also supported (like in services and validators):
+
 ```csharp
     public class RequestFilterAttribute : Attribute, IHasRequestFilter
     {
