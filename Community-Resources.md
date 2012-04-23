@@ -1,5 +1,6 @@
 ### Blog posts
 
+  - [Like WCF: Only cleaner!](http://paymentnetworks.wordpress.com/2012/04/19/like-wcf-only-cleaner-9/)
   - [Service Stack vs WCF Data Services](http://codealoc.wordpress.com/2012/03/24/service-stack-vs-wcf-data-services/)
   - [ServiceStack - REST with Protobuf] (http://stevenhollidge.blogspot.co.uk/2012/04/servicestack-rest-with-protobuf.html)
   - [Service Stack a quick IPC solution](http://www.simonsegal.net/blog/2012/03/20/service-stack-a-quick-ipc-solution/)
