@@ -1,5 +1,6 @@
 ### Blog posts
 
+  - [JQueryMobile and ServiceStack: EventsManager tutorial pt3](http://paymentnetworks.wordpress.com/2012/04/24/jquerymobile-and-service-stack-eventsmanager-tutorial-post-3/)
   - [REST Raiding. ServiceStack](http://dgondotnet.blogspot.de/2012/04/rest-raiding-servicestack.html)
   - [JQueryMobile and Service Stack: EventsManager tutorial](http://paymentnetworks.wordpress.com/2012/04/22/jquerymobile-and-service-stack-eventsmanager-tutorial-post-2/)
   - [Like WCF: Only cleaner!](http://paymentnetworks.wordpress.com/2012/04/19/like-wcf-only-cleaner-9/)
