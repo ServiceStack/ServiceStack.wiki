@@ -132,6 +132,10 @@ public class ClientAppHost : AppHostHttpListenerBase {
 		mqHost.RegisterHandler<HelloResponse>(m => {  
 		    Consle.Log("Received: " + m.GetBody().Result);  //Fired 
 		});
+                //or to call an existing service with:
+		//mqHost.RegisterHandler<HelloResponse>(m =>   
+		//    container.Resolve<HelloService>().ExecuteMessage);
+
 		mqHost.Start(); //Starts listening for messages
     }
 }
