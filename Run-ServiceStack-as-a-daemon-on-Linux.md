@@ -125,3 +125,20 @@ Your site can then be enabled with
 	$ sudo a2ensite example
 
 although you will need to disable the default sites if they are enabled. After restarting/reloading apache you should find your static content at [http://127.0.0.1](http://127.0.0.1) and the REST service at [http://127.0.0.1/api](http://127.0.0.1/api).
+
+
+## Alternative nginx configuration
+
+Create a file at /etc/nginx/sites-available/example
+
+	server {
+		listen 80;
+		root /path/to/static/content;
+		index index.html;
+
+		location /api/ {
+			proxy_pass http://127.0.0.1:8080/;
+		}
+	}
+
+To enable the site simply symlink from sites-available to sites-enabled (nginx does not have an equivalent a2ensite tool) and then restart/reload nginx.
