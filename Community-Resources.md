@@ -1,5 +1,6 @@
 ### Blog posts
 
+  - [REST with ProtoBuf - Web Services in 5 easy steps](http://stevenhollidge.blogspot.com/2012/04/servicestack-rest-with-protobuf.html)
   - [JQueryMobile and ServiceStack: EventsManager tutorial part #3](http://paymentnetworks.wordpress.com/2012/04/24/jquerymobile-and-service-stack-eventsmanager-tutorial-post-3/)
   - [REST Raiding. ServiceStack](http://dgondotnet.blogspot.de/2012/04/rest-raiding-servicestack.html)
   - [JQueryMobile and Service Stack: EventsManager tutorial](http://paymentnetworks.wordpress.com/2012/04/22/jquerymobile-and-service-stack-eventsmanager-tutorial-post-2/)
