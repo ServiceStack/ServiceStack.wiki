@@ -119,6 +119,13 @@ The easy mocking framework for .Net.
 
 ** Recommended By: ** [@TheCodeJunkie](http://twitter.com/TheCodeJunkie)
 
+The name of, category and 1 sentence describing the library
+
+### [Simple.Mocking](http://simpledotnet.codeplex.com/) led by [@mikwal](http://www.codeplex.com/site/users/view/mikwal) - 272 tests, 57kb
+Easy to use framework for creating mock objects, fakes, stubs with an intuitive and fluent API.
+
+** Recommended By: ** [@advisesolutions](http://twitter.com/advisesolutions)
+
 ## Serializers
 
 ### [protobuf-net](http://code.google.com/p/protobuf-net/) by [@marcgravell](http://twitter.com/marcgravell) - 427 tests, 137KB, [benchmarks](http://code.google.com/p/protobuf-net/wiki/Performance)
