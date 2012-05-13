@@ -62,3 +62,4 @@
   - [Example of calling services using free-text JSON and XML](http://stackoverflow.com/questions/8046538/json-format-data-from-console-application-to-service-stack/8046734#8046734)
   - [Use Asp.Net membership in ServiceStack](http://stackoverflow.com/questions/8711436/use-asp-net-membership-in-servicestack)
   - [Replacing legacy system & creating new server code using ServiceStack + custom serialization](http://stackoverflow.com/questions/9683707/replacing-legacy-system-creating-new-server-code-using-servicestack-custom-s/9691056#9691056)
+  - [Should ServiceStack be the service layer in an MVC application or should it call the service layer?](http://stackoverflow.com/questions/10571450/should-servicestack-be-the-service-layer-in-an-mvc-application-or-should-it-call/10572977#10572977)
