@@ -107,7 +107,7 @@ Then you need to register your custom credentials auth provider:
  
 ```csharp
     //Register all Authentication methods you want to enable for this web app.
-    Plugins.Add(new AuthFeature(() => new AuthUserSession()
+    Plugins.Add(new AuthFeature(() => new AuthUserSession(),
         new IAuthProvider[] {
 	    new CustomCredentialsAuthProvider(), //HTML Form post of UserName/Password credentials
         }
