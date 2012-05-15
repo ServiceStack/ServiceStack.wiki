@@ -19,9 +19,9 @@ All Error handling and validation options described below are treated in the sam
 ```csharp
 public class Hello {}
 
-public class HelloResponse
+public class HelloResponse //Follows naming convention and is in the same namespace as 'Hello'
 {
-	public ResponseStatus ResponseStatus { get; set; }
+    public ResponseStatus ResponseStatus { get; set; } //Exception gets serialized here
 }
 ```
 
