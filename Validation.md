@@ -12,7 +12,9 @@ The error handling support works end-to-end where all errors get auto-serialized
 ### JavaScript support included
 To make it trivial to consume errors in JavaScript, you can use the lightweight [ss-validation.js](https://github.com/ServiceStack/ServiceStack/blob/master/NuGet/ServiceStack.Host.Mvc/content/Content/js/ss-validation.js) JavaScript library to trivially bind your response errors to your **HTML form fields** with a **single line of code**.
 
-All Error handling and validation options described below are treated in the same way - serialized into the **ResponseStatus** property of your Response DTO making it possible for your clients applications to generically treat all Web Service Errors in the same way.
+All Error handling and validation options described below are treated in the same way - serialized into the `ResponseStatus` property of your Response DTO making it possible for your clients applications to generically treat all Web Service Errors in the same way.
+
+> **Note:** The response DTO must follow the **`{Request DTO}Response` naming convention** and has to be in the **same namespace** as the request DTO!
 
 ## Throw a C# Exception
 
