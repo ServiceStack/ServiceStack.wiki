@@ -68,3 +68,8 @@ And an example app setting disabling the metadata page and all soap endpoints.
     <add key="DisabledFeatures" value="MetaData, Soap, Soap11, Soap12" />
 </appSettings>
 ``
+
+
+
+
+Next wikipage: [Rest, SOAP & default endpoints](https://github.com/ServiceStack/ServiceStack/wiki/Endpoints)
