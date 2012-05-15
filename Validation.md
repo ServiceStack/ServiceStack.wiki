@@ -16,6 +16,15 @@ All Error handling and validation options described below are treated in the sam
 
 > **Note:** The response DTO must follow the **`{Request DTO}Response` naming convention** and has to be in the **same namespace** as the request DTO!
 
+```csharp
+public class Hello {}
+
+public class HelloResponse
+{
+	public ResponseStatus ResponseStatus { get; set; }
+}
+```
+
 ## Throw a C# Exception
 
 The easiest way to generate an Error in ServiceStack is to simply throw a C# Exception:
