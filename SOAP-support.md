@@ -68,7 +68,7 @@ public class DeleteCustomerService : ServiceBase<DeleteCustomer> {
 
 The method `Run` gets executed on each HTTP verb and on each endpoint. 
 
-SOAP also excepts that **each request always returns the same response DTO**. So you need to **follow the response DTO naming convention**, otherwise **ServiceStack won't be able to generate the WSDLs** and the SOAP endpoint won't work. 
+SOAP also expects that **each request always returns the same response DTO**. So you need to **follow the response DTO naming convention**, otherwise **ServiceStack won't be able to generate the WSDLs** and the SOAP endpoint won't work. 
 
 > **Naming convention:**
 {Request DTO Name} + Response
