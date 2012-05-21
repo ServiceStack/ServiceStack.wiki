@@ -106,6 +106,7 @@ Best way to enable [ProtoBuf support](https://github.com/ServiceStack/ServiceSta
 
     Plugins.Add(new ProtoBufFormat());
 
+### Request Logger
 
 The `IRequestLogger` is a great way to introspect and analyze your service requests in real-time. Here's a screenshot from the [http://bootstrapapi.apphb.com](http://bootstrapapi.apphb.com) website:
 
