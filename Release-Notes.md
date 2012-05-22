@@ -1,3 +1,4 @@
+
 # v3.78 Release Notes
 
 Although it's been a long time between formal releases - v3.78 marks our biggest release ever! Mostly as a result of being too busy to prepare these release notes containing all the effort that have gone into the framework (and supporting libraries) in the last 6 months :)
