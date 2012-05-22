@@ -1,4 +1,3 @@
-
 ## v3.78 Release Notes
 
 Although it's been a long time between formal releases - v3.78 marks our biggest release ever! Mostly as a result of being too busy to prepare these release notes containing all the effort that have gone into the framework (and supporting libraries) in the last 6 months :)
@@ -278,6 +277,17 @@ ServiceStack already has [existing HTML Support](http://stackoverflow.com/a/8200
 
 Nancy is another excellent OSS (ASP.NET MVC Replacement) Web Framework for .NET, that offers a simple, clean and terse programming model for websites (just the kind we like :). We hope to provide a good [Social Bootstrap API-like](https://github.com/ServiceStack/SocialBootstrapApi) template but replaced with a NancyFx host instead.
 
+## Download v3.78
+
+  * **[Using Nuget to add ServiceStack to an existing ASP.NET or MVC application](http://nuget.org/packages/ServiceStack)**
+  * [Download ServiceStack.Examples projects and Starter Templates](https://github.com/ServiceStack/ServiceStack.Examples/downloads)
+  * [Download just the ServiceStack.dlls binaries](https://github.com/ServiceStack/ServiceStack/downloads)
+  * [Other ServiceStack projects available on NuGet](http://www.servicestack.net/docs/framework/nuget)
+
+.
+
+Follow [@demisbellot](http://twitter.com/demisbellot) or [@ServiceStack](http://twitter.com/ServiceStack) for project updates
+
 *****
 
 ##ServiceStack 3.09 Release Notes
@@ -392,18 +402,6 @@ In both cases you see the actual SQL statements performed by clicking the **SQL*
 ![N+1 DB Example SQL Statementes](http://www.servicestack.net/files/miniprofiler-simpledb-n1-sql.png)
 
 Notice the special attention the MVC MiniProfiler team put into identifying **Duplicate** queries - Thanks Guys!
-
-
-## Download v3.09
-
-  * **[Using Nuget to add ServiceStack to an existing ASP.NET or MVC application](http://nuget.org/packages/ServiceStack)**
-  * [Download ServiceStack.Examples projects and Starter Templates](https://github.com/ServiceStack/ServiceStack.Examples/downloads)
-  * [Download just the ServiceStack.dlls binaries](https://github.com/ServiceStack/ServiceStack/downloads)
-  * [Other ServiceStack projects available on NuGet](http://www.servicestack.net/docs/framework/nuget)
-
-.
-
-Follow [@demisbellot](http://twitter.com/demisbellot) and [@ServiceStack](http://twitter.com/ServiceStack) for twitter updates
 
 *****
 
