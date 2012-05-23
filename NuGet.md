@@ -61,14 +61,16 @@ When you're developing small to medium systems and you don't need the features o
 
 It's primary feature over other ORMs is its auto-support for blobs where any complex property is automatically persisted in a schema-less text blob using ServiceStack.Text's fast TypeSerializer. This allows you to persist most web service requests and responses directly into an RDBMS as-is without the tedious tasks of configuring tables, ORM and mapping files.
 
-Currently OrmLite comes in SQLite and SQL Server RDBMS's flavours and each are downloadable separately via NuGet:
+Currently OrmLite comes in 6 RDBMS's flavours and each are downloadable separately via NuGet:
+[Sql Server](http://nuget.org/List/Packages/ServiceStack.OrmLite.SqlServer), [MySql](http://nuget.org/List/Packages/ServiceStack.OrmLite.MySql), [PostgreSQL](http://nuget.org/List/Packages/ServiceStack.OrmLite.PostgreSQL), [Firebird](http://nuget.org/List/Packages/ServiceStack.OrmLite.Firebird), [Sqlite32](http://nuget.org/List/Packages/ServiceStack.OrmLite.Sqlite32) and [Sqlite64](http://nuget.org/List/Packages/ServiceStack.OrmLite.Sqlite64).
 
 ![Install-Pacakage ServiceStack.OrmLite.SqlServer](http://servicestack.net/img/nuget-servicestack.ormlite.sqlserver.png)
 
-For Sqlite 32 and 64bit embedded .NET libraries are available:
+![Install-Pacakage ServiceStack.OrmLite.PostgreSQL](http://dl.dropbox.com/u/7024475/nuget-servicestack.ormlite.postgresql.png)
 
 ![Install-Pacakage ServiceStack.OrmLite.Sqlite32](http://servicestack.net/img/nuget-servicestack.ormlite.sqlite32.png)
 
 ![Install-Pacakage ServiceStack.OrmLite.Sqlite64](http://servicestack.net/img/nuget-servicestack.ormlite.sqlite64.png)
 
-
+OrmLite is also included in [ServiceStack](https://github.com/ServiceStack/ServiceStack/downloads) or available to download separately in 
+[/downloads](https://github.com/ServiceStack/ServiceStack.OrmLite/downloads).
