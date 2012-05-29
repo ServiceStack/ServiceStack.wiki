@@ -27,6 +27,22 @@ public class HelloResponse //Follows naming convention and is in the same namesp
 }
 ```
 
+
+If now an exception occurs in the service implementation, the exception is serialized.
+
+**Example JSON output:**
+
+```
+{
+    "ResponseStatus": {
+         "ErrorCode": "NotSupportedException",
+         "Message": "..."
+    }
+}
+```
+
+It's up to the client how to handle this service error.
+
 ## Throw a C# Exception
 
 The easiest way to generate an Error in ServiceStack is to simply throw a C# Exception:
