@@ -1,3 +1,9 @@
+### Examples and Demos
+
+  - [ServiceStack NHibernate Sample](https://github.com/phillip-haydon/ServiceStack-NHibernate-Sample)
+  - [ServiceStack Sencha Touch Example](https://github.com/assaframan/ServiceStack.MovieRest.Sencha.Touch.Example)
+  - [Social Bootstrap Api: ASP.NET MVC + Bootstrap + Backbone template](https://github.com/ServiceStack/SocialBootstrapApi)
+
 ### Blog posts
 
   - [Using the Azure Cache With ServiceStack](http://emmanuelnelson.com/blogs/service-stack-and-azure)
