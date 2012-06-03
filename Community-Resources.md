@@ -1,5 +1,7 @@
 ### Blog posts
 
+  - [Using the Azure Cache With ServiceStack](http://emmanuelnelson.com/blogs/service-stack-and-azure)
+  - [ServiceStack Awesomeness](http://emmanuelnelson.com/blogs/service-stack-awesomeness)
   - [Creating An ASP.NET MVC Blog With ServiceStack.OrmLite](http://www.eggheadcafe.com/tutorials/asp-net/285cbe96-9922-406a-b193-3a0b40e31c40/creating-an-aspnet-mvc-blog-with-servicestackormlite.aspx)
   - [Anonymous type + Dynamic + ServiceStack == Consuming cloud has never been easier](http://www.ienablemuch.com/2012/05/anonymous-type-dynamic-servicestack.html)
   - [ServiceStack Markdown NoRender Master Layout Page, Render partial content](http://jaspreetchahal.org/servicestack-markdown-norender-master-layout-page-render-partial-content/)
