@@ -1,9 +1,3 @@
-### Examples and Demos
-
-  - [ServiceStack NHibernate Sample](https://github.com/phillip-haydon/ServiceStack-NHibernate-Sample)
-  - [ServiceStack Sencha Touch Example](https://github.com/assaframan/ServiceStack.MovieRest.Sencha.Touch.Example)
-  - [Social Bootstrap Api: ASP.NET MVC + Bootstrap + Backbone template](https://github.com/ServiceStack/SocialBootstrapApi)
-
 ### Blog posts
 
   - [Using the Azure Cache With ServiceStack](http://emmanuelnelson.com/blogs/service-stack-and-azure)
@@ -41,6 +35,14 @@
   - [GithubSharp with ServiceStack.Text](http://xtzgzorex.wordpress.com/2012/01/30/githubsharp-with-servicestack-text/)
   - [ServiceStack.net](http://fir3pho3nixx.blogspot.com/2011/04/servicestacknet.html)
   - [Redis vs RavenDB – Benchmarks for .NET Client NoSQL Solutions](http://www.servicestack.net/mythz_blog/?p=474)
+
+### Examples and Demos
+
+  - [ServiceStack NHibernate Sample](https://github.com/phillip-haydon/ServiceStack-NHibernate-Sample)
+  - [ServiceStack Sencha Touch Example](https://github.com/assaframan/ServiceStack.MovieRest.Sencha.Touch.Example)
+  - [Integration Testing template for ServiceStack](https://github.com/JonCanning/ServiceStackIntegrationTesting)
+  - [Social Bootstrap Api: ASP.NET MVC + Bootstrap + Backbone template]
+(https://github.com/ServiceStack/SocialBootstrapApi)
 
 ### Podcasts
   - [FRAMEWORK SERIES: ServiceStack with Demis Bellot](http://hanselminutes.com/300/framework-series-service-stack-with-demis-bellot)
