@@ -12,24 +12,37 @@ From the overview we can see the built-in AuthProviders that are included:
 
   * Credentials - For authenticating with username/password credentials by posting to the `/auth/credentials` service
   * Basic Auth - Allowing users to authenticate with Basic Authentication
+  * Digest Auth - Allowing users to authenticate with HTTP Digest Authentication 
   * Twitter OAuth - Allow users to Register and Authenticate with Twitter
   * Facebook OAuth - Allow users to Register and Authenticate with Facebook 
+  * Custom Credentials - By inheriting CredentialAuthProvider and providing your own Username/Password `TryAuthenticate` implementation
 
 By default the `CredentialsAuthProvider` and `BasicAuthProvider` validate against users stored in the UserAuth repository. The registration service at `/register` allow users to 
 
 A good starting place to create your own Auth provider that relies on username/password validation is to subclass `CredentialsAuthProvider` and override the `bool TryAuthenticate(service, username, password)` hook so you can add in your own implementation. If you want to make this available via BasicAuth as well you will also need to subclass `BasicAuthProvider` with your own custom implementation.
 
-### UserAuth Persistence - the IUserAuthRepository
+### UserAuth Persistence - the [IUserAuthRepository](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/Auth/IUserAuthRepository.cs)
 
-The Authentication module allows you to use your own persistence back-ends but for the most part you should be able to use one of the existing InMemory, Redis or OrmLite adapters. Use the OrmLite adapter if you want to store the Users Authentication information in any of the RDBMS's that [OrmLite](https://github.com/ServiceStack/ServiceStack.OrmLite) supports, which as of this writing includes Sql Server, Sqlite, MySql, PostgreSQL and Firebird. 
+The Authentication module allows you to use your own persistence back-ends but for the most part you should be able to use one of the existing InMemory, Redis, OrmLite, MongoDB or NHibernate adapters. Use the OrmLite or NHibernate adapter if you want to store the Users Authentication information in any of the RDBMS's that [OrmLite](https://github.com/ServiceStack/ServiceStack.OrmLite) supports, which as of this writing includes Sql Server, Sqlite, MySql, PostgreSQL and Firebird. 
+
+  - OrmLite: `OrmLiteAuthRepository` in [ServiceStack](https://nuget.org/packages/ServiceStack)
+  - Redis: `RedisAuthRepository` in [ServiceStack](https://nuget.org/packages/ServiceStack)
+  - In Memory: `InMemoryAuthRepository` in [ServiceStack](https://nuget.org/packages/ServiceStack)
+  - Mongo DB: `MongoDBAuthRepository` in [ServiceStack.Authentication.MongoDB](https://nuget.org/packages/ServiceStack.Authentication.MongoDB)
+  - NHibernate: `NHibernateUserAuthRepository` in [ServiceStack.Authentication.NHibernate](https://nuget.org/packages/ServiceStack.Authentication.NHibernate)
 
 ### Caching / Sessions
 
-Once authenticated the **AuthUserSession** model is populated and stored in the Cache using one of ServiceStack's  [supported Caching providers](https://github.com/ServiceStack/ServiceStack/wiki/Caching) - which include InMemory, Redis and Memcached providers. The Auth Feature also allows you to specify your own custom `IUserAuthSession` type so you can attach additional metadata to your users session which will also get persisted and hydrated from the cache. 
+Once authenticated the **AuthUserSession** model is populated and stored in the Cache using one of ServiceStack's [supported Caching providers](https://github.com/ServiceStack/ServiceStack/wiki/Caching). ServiceStack's Sessions simply uses the `ICacheClient` API so any new provider added can be used for both Session and Caching options. Which currently include the following implementations:
+
+  - In Memory: `MemoryCacheClient` in [ServiceStack](https://nuget.org/packages/ServiceStack)
+  - Redis: `RedisClient`, `PooledRedisClientManager` or `BasicRedisClientManager` in [ServiceStack.Redis](https://nuget.org/packages/ServiceStack.Redis)
+  - Memcached: `MemcachedClientCache` in [ServiceStack.Caching.Memcached](https://nuget.org/packages/ServiceStack.Caching.Memcached)
+  - Azure: `AzureCacheClient` in [ServiceStack.Caching.Azure](https://nuget.org/packages/ServiceStack.Caching.Azure)
+
+The Auth Feature also allows you to specify your own custom `IUserAuthSession` type so you can attach additional metadata to your users session which will also get persisted and hydrated from the cache. 
 
 ServiceStack's Authentication, Caching and Session providers are completely new, clean, dependency-free testable APIs that doesn't rely on and is devoid of ASP.NET's existing membership, caching or session provider models. 
-
-ServiceStack's Sessions simply uses the `ICacheClient` API so any new provider added can be used for both Session and Caching options.
 
 ## General
 
@@ -230,7 +243,7 @@ If you want, that authentication is only required for GET and PUT requests for e
 
 Of course `Authenticate` can also be placed on top of a service instead on top of a DTO, because it's a normal [filter attribute](https://github.com/ServiceStack/ServiceStack/wiki/Filter-attributes).
 
-## The `RequiredPermission` attribute
+## The `RequiredRole` and `RequiredPermission` attributes
 
 ServiceStack also includes a built-in permission based authorization mechanism.
 
@@ -239,7 +252,8 @@ Your request dto which requires specific permissions:
 ```csharp
 [Authenticate()]
 //All HTTP (GET, POST...) methods need "CanAccess"
-[RequiredPermission("CanAccess")
+[RequiredRole("Admin")]
+[RequiredPermission("CanAccess")]
 [RequiredPermission(ApplyTo.Put | ApplyTo.Post, "CanAdd")]
 [RequiredPermission(ApplyTo.Delete, "AdminRights", "CanDelete")]
 public class Secured
