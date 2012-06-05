@@ -1,5 +1,6 @@
 ### Blog posts
 
+  - [Using NHibernate with ServiceStack](http://www.philliphaydon.com/2012/06/using-nhibernate-with-servicestack/)
   - [Using the Azure Cache With ServiceStack](http://emmanuelnelson.com/blogs/service-stack-and-azure)
   - [ServiceStack Awesomeness](http://emmanuelnelson.com/blogs/service-stack-awesomeness)
   - [Creating An ASP.NET MVC Blog With ServiceStack.OrmLite](http://www.eggheadcafe.com/tutorials/asp-net/285cbe96-9922-406a-b193-3a0b40e31c40/creating-an-aspnet-mvc-blog-with-servicestackormlite.aspx)
