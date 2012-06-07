@@ -1,6 +1,6 @@
-## Redis MQ Client/Server
+## Redis MQ Client / Server
 
-A redis-based message queue client/server that can be hosted in any .NET or ASP.NET application. The RedisMqHost lives in the ServiceStack.Redis project and brings the many benefits of using a Message Queue. 
+A redis-based message queue client/server that can be hosted in any .NET or ASP.NET application. All Redis MQ Hosts lives in the [ServiceStack.Redis](https://github.com/ServiceStack/ServiceStack.Redis/) project and brings the many benefits of using a Message Queue. 
 
 There are 2 different Redis MQ Hosts you can use:
 
@@ -40,7 +40,7 @@ public class Hello { public string Name { get; set; } }
 public class HelloResponse { public string Result { get; set; } }
 
 var redisFactory = new PooledRedisClientManager("localhost:6379");
-var mqHost = new RedisMqHost(redisFactory, noOfRetries:2, null);
+var mqHost = new RedisMqHost(redisFactory, noOfRetries:2);
 
 //Server - MQ Service Impl:
 mqHost.RegisterHandler<Hello>(m =>
