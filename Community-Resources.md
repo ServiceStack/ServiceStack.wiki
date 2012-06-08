@@ -39,7 +39,7 @@
 
 ### Examples and Demos
 
-  - [An API created in 2 days at govhack 2012. Exposes BoM public Acorn dataset via RESTful services.](https://bitbucket.org/voltagex/weatheredoak)
+  - [An API created in 2 days at govhack 2012. Exposes BoM public Acorn dataset via RESTful services.](http://www.govhack.org/2012/06/02/weatheredoak/)
   - [ServiceStack NHibernate Sample](https://github.com/phillip-haydon/ServiceStack-NHibernate-Sample)
   - [ServiceStack Sencha Touch Example](https://github.com/assaframan/ServiceStack.MovieRest.Sencha.Touch.Example)
   - [Integration Testing template for ServiceStack](https://github.com/JonCanning/ServiceStackIntegrationTesting)
