@@ -83,6 +83,12 @@ catch (WebServiceException webEx)
 }
 ```
 
+### Enabling StackTraces
+
+By default display StackTraces in your Response DTOs are disabled, but they're a good to have for development, which you can enable with:
+
+    SetConfig(new EndpointHostConfig { DebugMode = true });
+
 ## Customized Error Messages
 
 If you want even finer grained control of your HTTP errors you can either **throw** or **return** a **HttpError** letting you customize the **Http Headers** and **Status Code** and HTTP Response **body** to get exactly what you want on the wire:
