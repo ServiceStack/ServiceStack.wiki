@@ -8,7 +8,7 @@
 
 ## Resources
 - [ServiceStack Release Notes](https://github.com/ServiceStack/ServiceStack/wiki/Release-Notes)
-- [[ServiceStack Architecture Overview]]
+- [[Architecture Overview]]
 - [Official ServiceStack website](http://www.servicestack.net/)
 - [Trello board](https://trello.com/board/servicestack-features-bugs/4e9fbbc91065f8e9c805641c) (View current project status | To-do/Doing)
 
