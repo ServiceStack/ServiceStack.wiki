@@ -11,23 +11,23 @@ for the following cache providers:
 
 To configure which cache should be used, the particular client has to be registered in the IoC container:
 
-- In-memory cache:
+#### In-memory cache:
 ```csharp 
 container.Register<ICacheClient>(new MemoryCacheClient());
 ```
 
-- Redis
+#### Redis
 ```csharp 
 container.Register<IRedisClientsManager>(c => new PooledRedisClientManager("localhost:6379"));
 container.Register<ICacheClient>(c => (ICacheClient)c.Resolve<IRedisClientsManager>());
 ```
 
-- Memcached:
+#### Memcached:
 ```csharp 
 container.Register<ICacheClient>(new MemcachedClientCache("127.0.0.0[:11211]"); //Add your Memcached hosts
 ```
 
-- Azure:
+#### Azure:
 ```csharp 
 container.Register<ICacheClient>(new AzureCacheClient("MyAppCache"); //Add your Azure CacheName if any
 ```
