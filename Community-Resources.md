@@ -1,5 +1,6 @@
 ### Blog posts
 
+  - [Getting started with Redis in ASP.NET under Windows](http://maxivak.com/getting-started-with-redis-and-asp-net-mvc-under-windows/)
   - [Using NHibernate with ServiceStack](http://www.philliphaydon.com/2012/06/using-nhibernate-with-servicestack/)
   - [Using the Azure Cache With ServiceStack](http://emmanuelnelson.com/blogs/service-stack-and-azure)
   - [ServiceStack Awesomeness](http://emmanuelnelson.com/blogs/service-stack-awesomeness)
