@@ -18,7 +18,7 @@ When using un-typed [Session Bag](https://github.com/ServiceStack/ServiceStack/b
 
     sess:{sessionId}:{key}
 
-The general recommendation is to use typed sessions, which will give you type-safety benefits as well as being able to fetch your entire users session with a single cache call. If you use they dynamic/session bag then it's a network call for each key - although caches generally provide fast-access so this isn't too much of a concern
+The general recommendation is to use typed sessions, which will give you type-safety benefits as well as being able to fetch your entire users session with a single cache call. If you use the dynamic/session bag then it will be a network call for each key accessed - although as caches are designed for fast-access, this isn't too much of a concern.
 
 ## Using Typed Sessions in ServiceStack
 
