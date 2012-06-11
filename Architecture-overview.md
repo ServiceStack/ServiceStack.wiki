@@ -4,7 +4,7 @@ The entry point for all ASP.NET and HttpListener requests is in the [ServiceStac
 There are 2 distinct modes in any ServiceStack application:
 
 1. AppHost Setup and Configuration - Only done once for all services. Run only once on App StartUp.
-1. Runtime - Run on every request, uses dependencies, plugins, etc. defined in the AppHost. Each new request re-binds all IOC dependencies in your services.
+1. Runtime - Run on every request, uses dependencies, plugins, etc. defined in the AppHost. Each new request re-binds all IOC dependencies to a new service instance which gets disposed at the end of each request.
 
 This can be visualized below:
 
