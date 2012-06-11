@@ -1,6 +1,10 @@
-Ultimately behind-the-scenes ServiceStack is just built on top of a set of Raw ASP.NET [IHttpHandler's](http://msdn.microsoft.com/en-us/library/system.web.ihttphandler(v=vs.71).aspx). There are 2 distinct modes in any ServiceStack web service 1) Configuration mode, which only gets run when configuring and registering your AppHost and 2) Runtime mode which gets run on every request.
+Ultimately behind-the-scenes ServiceStack is just built on top of a set of Raw ASP.NET [IHttpHandler's](http://msdn.microsoft.com/en-us/library/system.web.ihttphandler(v=vs.71).aspx). 
+The entry point for all ASP.NET and HttpListener requests is in the [ServiceStackHttpHandlerFactory](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/WebHost.EndPoints/ServiceStackHttpHandlerFactory.cs) whose purpose is to return the appropriate IHttpHandler for the incoming request.
 
-The entry point for ASP.NET and HttpListener requests is in the [ServiceStackHttpHandlerFactory](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/WebHost.EndPoints/ServiceStackHttpHandlerFactory.cs) whose purpose is to return the appropriate IHttpHandler for the incoming request.
+There are 2 distinct modes in any ServiceStack application:
+
+1. AppHost Setup and Configuration - Only done once for all services. Run only once on App StartUp.
+1. Runtime - Run on every request, uses dependencies, plugins, etc. defined in the AppHost. Each new request re-binds all IOC dependencies in your services.
 
 ![ServiceStack Overview](http://www.servicestack.net/files/servicestack-overview-01.png)
 
