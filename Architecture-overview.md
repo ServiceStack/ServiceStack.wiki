@@ -6,6 +6,8 @@ There are 2 distinct modes in any ServiceStack application:
 1. AppHost Setup and Configuration - Only done once for all services. Run only once on App StartUp.
 1. Runtime - Run on every request, uses dependencies, plugins, etc. defined in the AppHost. Each new request re-binds all IOC dependencies in your services.
 
+This can be visualized below:
+
 ![ServiceStack Overview](http://www.servicestack.net/files/servicestack-overview-01.png)
 
 ServiceStack's [RestHandler](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/WebHost.EndPoints/RestHandler.cs) shows what happens during a typical ServiceStack request:
