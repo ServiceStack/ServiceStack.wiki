@@ -1,10 +1,10 @@
 In order to avoid conflicts with your existing ASP.NET web framework it is recommended to host your ServiceStack web services at a custom path.
 This will allow you to use ServiceStack together with an existing web framework e.g. ASP.NET MVC 3 or FUBU MVC, etc.
 
-The location configuration below hosts your webservices at custom path: `/servicestack`
+The location configuration below hosts your webservices at custom path: `/api`
 
 ```xml
-<location path="servicestack">
+<location path="api">
   <system.web>
     <httpHandlers>
       <add path="*" type="ServiceStack.WebHost.Endpoints.ServiceStackHttpHandlerFactory, ServiceStack" verb="*"/>
@@ -24,7 +24,7 @@ The location configuration below hosts your webservices at custom path: `/servic
 <!-- Required for MONO -->
 <system.web>
   <httpHandlers>
-    <add path="servicestack*" type="ServiceStack.WebHost.Endpoints.ServiceStackHttpHandlerFactory, ServiceStack" verb="*"/>
+    <add path="api*" type="ServiceStack.WebHost.Endpoints.ServiceStackHttpHandlerFactory, ServiceStack" verb="*"/>
   </httpHandlers>
 </system.web>
 <system.webServer>
