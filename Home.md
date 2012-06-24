@@ -30,6 +30,7 @@ _This is the documentation about the core web service framework. The documentati
 Look at [[Prerequisites]] for a link list about these topics.
 
 0. **[Why ServiceStack?](https://github.com/ServiceStack/ServiceStack/wiki/Why-Servicestack)**
+    1. [[Is ServiceStack only suitable for homogeneous environments that control client and server?]]
 1. Basics
     1. [[Create your first webservice]]
     2. [[Your first webservice explained]]
