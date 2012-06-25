@@ -42,7 +42,7 @@ In-terms of accessibility and interoperability, ServiceStack 1-ups Amazon here s
 
 ## A Productivity Win 
 
-We've been building SOA systems like this with ServiceStack for years: the productivity boost you get from using typed, end-to-end, resilient, message-based API is unmatched. One example of this was churning out over 100+ Web Services for the [Redis WebServices](http://www.servicestack.net/RedisAdminUI/redis/metadata) project in just 1 weekend. Others who try ServiceStack also agree the ease-of-development and "pit of success" design that it promotes is ultimately a productivity win - this positive sentiment is captured in [@ServiceStack's favourites](https://twitter.com/#!/ServiceStack/favorites) and throughout the [mailing group](https://groups.google.com/forum/?fromgroups#!forum/servicestack).
+We've been building SOA systems like this with ServiceStack for years: the productivity boost you get from using typed, end-to-end, resilient, message-based API is unmatched. One example of this was churning out over 100+ Web Services for the [Redis WebServices](http://www.servicestack.net/RedisAdminUI/redis/metadata) project in just 1 weekend. Others that have tried ServiceStack also agree the ease-of-development and **"pit of success"** design it promotes ultimately yields a productivity win - this positive sentiment is captured in [@ServiceStack's favourites](https://twitter.com/#!/ServiceStack/favorites) and throughout the [mailing group](https://groups.google.com/forum/?fromgroups#!forum/servicestack).
 
 ### The anatomy of a ServiceStack service
 
