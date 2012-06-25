@@ -1,4 +1,4 @@
-This is in response to a recent question from [mailing group](https://mail.google.com/mail/u/0/?shva=1#inbox/13816f2b11640d0c):
+### This is in response to a recent question from [mailing group](https://mail.google.com/mail/u/0/?shva=1#inbox/13816f2b11640d0c):
 
     It seems like ServiceStack is designed for use primarily in a [greenfield] SOA implementation where the technology environment 
     is quite homogeneous, and more or less the same people have ownership of the servers and all the clients.  Is that correct?
