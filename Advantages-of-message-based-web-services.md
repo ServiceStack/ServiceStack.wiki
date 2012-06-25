@@ -8,11 +8,11 @@ Not at all, ServiceStack's message-based design is optimal for the design of **a
 ## Best-practices for remote services
 
 Inspiration should've ideally been taken from Martin Fowler or from companies that have SOA ingrained in their DNA who have successfully run long-term evolving SOA solutions that have enabled rich and complex platforms.
-Amazon is a shining example of this, where even Steve Yegge admits [it's the only thing they do better than Google](https://plus.google.com/112678702228711889851/posts/eVeouesvaVX).
+Amazon is a shining example of this, where even Steve Yegge admits [it's the only thing they do better than Google](https://plus.google.com/112678702228711889851/posts/eVeouesvaVX). Where their relentless dedication to exposing SOA services over all their systems have enabled their industry leading EC2 and [aws.amazon.com](http://aws.amazon.com/) cloud services.
 
 ## The Service API of Amazon's Web Services
 
-If you look at an [example of Amazons EC2 Web Service APIs](http://docs.amazonwebservices.com/AWSEC2/latest/APIReference/ApiReference-query-AttachVolume.html) you'll see a strong similarity with ServiceStack's approach where they accept a Request message and return a response message for all their services:
+If you look at an [example of Amazons EC2 Web Service APIs](http://docs.amazonwebservices.com/AWSEC2/latest/APIReference/ApiReference-query-AttachVolume.html) you'll see a strong similarity with ServiceStack's approach where they accept a Request message and return a response message for all their services, e.g:
 
 ### Example Request
 
@@ -33,7 +33,7 @@ If you look at an [example of Amazons EC2 Web Service APIs](http://docs.amazonwe
       <attachTime>2008-05-07T11:51:50.000Z</attachTime>
     </AttachVolumeResponse>
 
-From this we can attest Amazon maintains a Request DTO named `AttachVolume` and a Response DTO named `AttachVolumeResponse`. This is the same design ServiceStack encourages and with some minor customisations the Request can be easily made to be a bit more REST-ful, i.e:
+From this we can attest Amazon maintains a Request DTO named `AttachVolume` and a Response DTO named `AttachVolumeResponse`. This is the same design ServiceStack encourages and with some minor customisations the Request can be easily made to be a bit more REST-ful with:
 
     POST https://ec2.amazonaws.com/volumes/vol-4d826724/attach 
     FormData: InstanceId=i-6058a509&Device=/dev/sdh&AUTHPARAMS
