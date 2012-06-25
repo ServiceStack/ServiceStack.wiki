@@ -33,7 +33,7 @@ If you look at an [example of Amazons EC2 Web Service APIs](http://docs.amazonwe
       <attachTime>2008-05-07T11:51:50.000Z</attachTime>
     </AttachVolumeResponse>
 
-From this we can attest Amazon maintains a Request DTO named `AttachVolume` and a Response DTO named `AttachVolumeResponse`. This is the same design ServiceStack encourages and with some minor customisations the Request can be made to be a bit more REST-ful like:
+From this we can attest Amazon maintains a Request DTO named `AttachVolume` and a Response DTO named `AttachVolumeResponse`. This is the same design ServiceStack encourages and with some minor customisations the Request can be easily made to be a bit more REST-ful, i.e:
 
     POST https://ec2.amazonaws.com/volumes/vol-4d826724/attach 
     FormData: InstanceId=i-6058a509&Device=/dev/sdh&AUTHPARAMS
