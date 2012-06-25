@@ -80,7 +80,7 @@ Since it promotes clean, re-usable code, ServiceStack has always encouraged the 
   - As the entities stored in [Redis](https://github.com/ServiceStack/ServiceStack.Redis)
   - As blobs stored in [Caches](https://github.com/ServiceStack/ServiceStack/wiki/Caching) and [Sessions](https://github.com/ServiceStack/ServiceStack/wiki/Sessions)
   - Dropped and executed in [MQ's services](https://github.com/ServiceStack/ServiceStack/wiki/Messaging-and-redis)
-  - For dehydrating [complex configurations](http://www.servicestack.net/mvc-powerpack/)
+  - Dehydrating [complex configurations](http://www.servicestack.net/mvc-powerpack/) into
 
 Building functionality around POCO's reduces friction when leveraging different technologies that support it and offers un-precedented levels of re-use. We'd also argue they promote cleaner, more usable and easier to rationale code-bases.
 
@@ -94,7 +94,7 @@ But the main disadvantage of method signature service APIs is that they mandate 
 
     Todo createdTodo = client.Send<Todo>(new Todo { Content = "New Todo", Order = 1 });
 
-### Code-gen'ing service clients creates technical debt
+### Code-gen'ing service clients is evil
 
 Although a subject of another post we consider code-gen an arthritis that imposes undue friction to a project, it adds un-necessary build steps, increases compile times, forces lock-step deployment of client/server endpoints (usually requiring downtime), inhibits DRY/code re-use amongst code-gen types, has your domain logic binded to external moving types (that are outside of your control), are less resilient since code-gen types parse the entire payload - so unwanted breakages can occur on changes to un-used parts of the request or response.
 
@@ -119,15 +119,15 @@ So in contrast to method signatures, message-based designs offer many advantages
   - They're easy to map and translate to and from domain models using convention and auto mappers
   - Ideal for concurrency as immutable messages are thread-safe and can be easily multi-plexed with their handlers over multiple threads.
 
-All these properties make messages a better choice for distributed systems, where all this functionality can be achieved with generic solutions since it's much easier to pass around and serialize messages than RPC method signatures.
+All these properties make messages a better choice for distributed systems, where all this functionality can be achieved with generic solutions since it's much easier to pass around and serialize messages than method signature invocations.
 
 ### Message designs are well known
 
-Although none of these qualities are new, message-based designs have been very well known for decades and are used in many of the most highly respected real-time distributed technologies: including Erlang processes, Java's JMS, Scala's Actors, Go's go-routines, Dart's isolates, F#'s Mailboxes as well as in industrial strength Message Queues which (amongst many other benefits) provide deferred and reliable execution that are pretty much a strong force in most other platforms.
+Although none of these qualities are new, message-based designs have been very well known for decades and are used in many of the most highly respected real-time distributed technologies: including Erlang processes, Java's JMS, Scala's Actors, Go's go-routines, Dart's isolates, F#'s Mailboxes as well as in industrial strength Message Queues which (amongst many other benefits) provide deferred, durable and reliable execution - which are a strong force in most other platforms.
 
 ### Messaging practically non-existant in .NET
 
-They're just weak in .NET since Microsoft has an un-naturally strong influence over .NET developer mindshare and have been able to steer mainstream .NET into using SOAP Web Services at the expense of MQ's and message-based solutions. Our guess is this was because they've only had a poor, outdated MQ option in MSMQ and that the 1) right-click 'Add Service Reference' and 2) call a remote service like a c# method, demos very well. 
+They're just weak in .NET since Microsoft has an un-naturally strong influence over .NET developer mindshare and have been able to steer mainstream .NET into using SOAP Web Services at the expense of MQ's and message-based solutions. Our guess for this was because they've only had a poor, outdated MQ option in MSMQ and that the 1) right-click 'Add Service Reference' and 2) call a remote service like a c# method, demos very well. 
 
 This could change with the advent of [Azure Service Bus](http://www.windowsazure.com/en-us/home/features/messaging/) if Microsoft devotes some attention into pointing mainstream .NET devs towards a messaging approach. Although with the imminent release of WebApi and Microsoft's full marketing force, army of employees and full-time developer advocates behind it, they will likely be once again successful into moving most of mainstream .NET onto yet another replacement web-service framework for all their remote communication needs - when often message-based / SOA designs provide a better fit.
 
