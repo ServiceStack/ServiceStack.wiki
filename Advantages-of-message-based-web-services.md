@@ -184,3 +184,25 @@ Or in jQuery:
     $.post(baseUrl + '/todos', {content:'New Todo', order:1}, function(createdTodo) { ... }, 'json');
 
 And you still have the option consume all services in other Content-Types. Some languages may prefer to deal with XML - which can easily be accessed by adding the appropriate `Accept` and `Content-Type` headers.
+
+## What's the best way to expose our services to clients today?
+
+### What was SOAP's original vision?
+
+Back in the W3C glory days, existed think-tanks who imagined a beautiful world were you could easily discover and connect to services through the magical properties of UDDI and WSDLs. However this pipe-dream never came to pass, the closest .NET got was the 'Add Service Reference' dialog ingrained in VS.NET - which we refer to internally as the technical-debt-creating-anti-pattern dialog :)
+
+### So how should we expose our services now?
+
+The natural choice would be to just document your services' uniform HTTP Interface using XML or JSON REST APIs. This is a popular choice for many companies today, some good examples include [StackOverflow](http://api.stackoverflow.com/1.0/usage) and [GitHub](http://developer.github.com/v3/). This approach easily supports dynamic clients who are able to trivially consume JSON responses.
+
+### Native language client libraries
+
+A more productive option for clients however would be to provide a native client library for each of the popular languages you wish to support. This is generally the approach of companies who really, really want to help you use their services like [Amazon](https://developers.facebook.com/docs/sdks/), [Facebook](http://aws.amazon.com/sdkfornet/) and [Windows Azure](https://github.com/WindowsAzure). This is an especially good idea if you want to support static languages (i.e. C# and Java) where having typed client libraries saves end-users from reverse engineering the types and API calls. It also saves them having to look up documentation since a lot of it can be inferred from the type info. ServiceStack's and Amazons convention of having `ServiceName` and `ServiceNameResponse` for each service also saves users from continually checking documentation to work out what the response of each service will be.
+
+### Packaging client libraries
+
+In terms of packaging your client libraries, sticking a link to a zip file on your Websites APIs documentation page would be the easiest approach. If the zip file was a link to a master archive of a Github repository, that would be better as you'll be able to accept bug fixes and usability tips from the community. Finally we believe the best way to make your client libraries available would be to host them in the target languages native package manager - letting end-users issue 1-command to automatically add it to their project, and another to easily update it when your service has changed. 
+
+### Using NuGet
+
+For .NET this means adding it to NuGet, and if you use ServiceStack your package would just need to contain your types with a reference to [ServiceStack.Common](http://nuget.org/packages/ServiceStack.Common) - which contains generic service clients for JSON, XML, JSV and SOAP 1.1/1.2 Clients - add a reference to [ServiceStack.Plugins.ProtoBuf](http://nuget.org/packages/ServiceStack.Plugins.ProtoBuf) if you want to support Protocol Buffers also. One of the benefits of using ServiceStack is that all your types are already created since it's what you used to define your web services with!
