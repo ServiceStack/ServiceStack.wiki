@@ -1,6 +1,6 @@
 ### Blog posts
 
-  - [http://www.majorsilence.com/servicestack_and_php](Servicestack and PHP)
+  - [Servicestack and PHP](http://www.majorsilence.com/servicestack_and_php)
   - [MiniProfiler for AJAX calls with ServiceStack.Net](http://tunurgitr.blogspot.com/2012/04/miniprofiler-for-ajax-calls-with.html)
   - [Getting started with Redis in ASP.NET under Windows](http://maxivak.com/getting-started-with-redis-and-asp-net-mvc-under-windows/)
   - [Using NHibernate with ServiceStack](http://www.philliphaydon.com/2012/06/using-nhibernate-with-servicestack/)
