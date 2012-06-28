@@ -54,6 +54,7 @@
 
 ### Presentations
   - [ServiceStack web service framework overview](https://docs.google.com/present/view?id=dg3mcfb_208gv3kcnd8)
+  - [ServiceStack up and running with ASP.NET MVC in under 2 minutes!](http://www.youtube.com/watch?v=a3HzSvUCbeI)
   - [Creating Rest Services with ServiceStack](https://docs.google.com/present/view?id=dg3mcfb_213gsvvmmfk)
   - [ServiceStack Lightning Talk](http://speakerdeck.com/u/gibbensr/p/servicestack-lightning-talk-february-2012)
 
