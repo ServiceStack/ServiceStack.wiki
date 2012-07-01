@@ -1,6 +1,6 @@
 It's very easy to host ServiceStack in a console app or in a windows service. You just have to derive from `AppHostHttpListenerBase` instead of `AppHostBase`:
 
-## C# Console Host Example
+### C# Console Host Example
 
 ```csharp
 	class Program {
