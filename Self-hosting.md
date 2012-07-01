@@ -48,7 +48,7 @@ It's very easy to host ServiceStack in a console app or in a windows service. Yo
 
 ```
 
-### The same service but in F#
+### F# Example of the same service
 
 ```fsharp
 	open System
