@@ -7,9 +7,7 @@ It is very easy to host ServiceStack in a console app or in a windows service. Y
 		public class AppHost : AppHostHttpListenerBase {
 			public AppHost() : base("StarterTemplate HttpListener", typeof(HelloService).Assembly) { }
 
-			public override void Configure(Funq.Container container)
-			{
-				container.Register(new TodoRepository());
+			public override void Configure(Funq.Container container) {
 				Routes.Add<Hello>("/hello/{Name}");
 			}
 		}
