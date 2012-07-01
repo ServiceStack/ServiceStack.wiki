@@ -1,31 +1,47 @@
 It is very easy to host ServiceStack in a console app or in a windows service. You simply have to derive from `AppHostHttpListenerBase` instead of `AppHostBase`:
 
 ```csharp
-public class AppHost : AppHostHttpListenerBase
-{
-	public AppHost()
-		: base("StarterTemplate HttpListener", typeof(HelloService).Assembly) { }
-		public override void Configure(Funq.Container container)
-	{
-		container.Register(new TodoRepository());
-	}
-}
+	class Program {
+		const string ListeningOn = "http://localhost:1337";
 
-class Program
-{
-	private static readonly string ListeningOn = "http://localhost:9200";
-	
-	static void Main(string[] args)
-	{
-	        //Initialize app host
-		var appHost = new AppHost();
-		appHost.Init();
-		appHost.Start(ListeningOn);
-		
-		Console.WriteLine("Started listening on: " + ListeningOn);
-		Console.WriteLine("AppHost Created at {0}, listening on {1}", DateTime.Now, ListeningOn);
+		public class AppHost : AppHostHttpListenerBase {
+			public AppHost() : base("StarterTemplate HttpListener", typeof(HelloService).Assembly) { }
 
-		Console.ReadKey();
+			public override void Configure(Funq.Container container)
+			{
+				container.Register(new TodoRepository());
+				Routes.Add<Hello>("/hello/{Name}");
+			}
+		}
+
+		static void Main(string[] args)
+		{
+			var appHost = new AppHost();
+			appHost.Init();
+			appHost.Start(ListeningOn);
+
+			Console.WriteLine("AppHost Created at {0}, listening on {1}", DateTime.Now, ListeningOn);
+			Console.ReadKey();
+		}
+
+		public class Hello {
+			public string Name { get; set; }
+		}
+
+		public class HelloResponse {
+			public string Result { get; set; }
+		}
+
+		public class HelloService : ServiceBase<Hello> 
+		{
+			protected override object Run(Hello request) 
+			{
+				return new HelloResponse { Result = "Hello, " + request.Name };
+			}
+		}
 	}
-}
+
+
+This will run in as a Console Host in any Operating System with .NET 3.5 or Mono installed. In addition this can also be wrapped-up and run inside a [Windows Service](https://github.com/ServiceStack/ServiceStack.Examples/tree/master/src/StarterTemplates/WinServiceAppHost) or run as a [Linux Daemon](https://github.com/ServiceStack/ServiceStack/wiki/Run-ServiceStack-as-a-daemon-on-Linux) which you can optionally elect to serve behind [Apache or Nginx reverse proxies](https://github.com/ServiceStack/ServiceStack/wiki/Run-ServiceStack-as-a-daemon-on-Linux).
+
 ```
