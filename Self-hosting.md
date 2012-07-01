@@ -1,26 +1,9 @@
-It is very easy to host ServiceStack in a console app or in a windows service. You simply have to derive from `AppHostHttpListenerBase` instead of `AppHostBase`:
+It's very easy to host ServiceStack in a console app or in a windows service. You just have to derive from `AppHostHttpListenerBase` instead of `AppHostBase`:
+
+## C# Console Host Example
 
 ```csharp
 	class Program {
-		const string ListeningOn = "http://localhost:1337";
-
-		public class AppHost : AppHostHttpListenerBase {
-			public AppHost() : base("StarterTemplate HttpListener", typeof(HelloService).Assembly) { }
-
-			public override void Configure(Funq.Container container) {
-				Routes.Add<Hello>("/hello/{Name}");
-			}
-		}
-
-		static void Main(string[] args)
-		{
-			var appHost = new AppHost();
-			appHost.Init();
-			appHost.Start(ListeningOn);
-
-			Console.WriteLine("AppHost Created at {0}, listening on {1}", DateTime.Now, ListeningOn);
-			Console.ReadKey();
-		}
 
 		public class Hello {
 			public string Name { get; set; }
@@ -37,8 +20,66 @@ It is very easy to host ServiceStack in a console app or in a windows service. Y
 				return new HelloResponse { Result = "Hello, " + request.Name };
 			}
 		}
+
+		const string ListeningOn = "http://localhost:1337";
+
+		//Define the Web Services AppHost
+		public class AppHost : AppHostHttpListenerBase {
+			public AppHost() : base("StarterTemplate HttpListener", typeof(HelloService).Assembly) { }
+
+			public override void Configure(Funq.Container container) {
+				Routes
+	                            .Add<Hello>("/hello")
+	                            .Add<Hello>("/hello/{Name}");
+			}
+		}
+
+		//Run it!
+		static void Main(string[] args)
+		{
+			var appHost = new AppHost();
+			appHost.Init();
+			appHost.Start(ListeningOn);
+
+			Console.WriteLine("AppHost Created at {0}, listening on {1}", DateTime.Now, ListeningOn);
+			Console.ReadKey();
+		}
 	}
 
+```
+
+### The same service but in F#
+
+```fsharp
+	open System
+	open ServiceStack.ServiceHost
+	open ServiceStack.WebHost.Endpoints
+	 
+	type Hello = { mutable Name: string; }
+	type HelloResponse = { mutable Result: string; }
+	type HelloService() =
+	    interface IService<Hello> with
+	        member this.Execute (req:Hello) = { Result = "Hello, " + req.Name } :> Object
+	 
+	//Define the Web Services AppHost
+	type AppHost =
+	    inherit AppHostHttpListenerBase
+	    new() = { inherit AppHostHttpListenerBase("Hello F# Services", typeof<HelloService>.Assembly) }
+	    override this.Configure container =
+	        base.Routes
+	            .Add<Hello>("/hello")
+	            .Add<Hello>("/hello/{Name}") |> ignore
+	 
+	//Run it!
+	[<EntryPoint>]
+	let main args =
+	    let host = if args.Length = 0 then "http://*:1337/" else args.[0]
+	    printfn "listening on %s ..." host
+	    let appHost = new AppHost()
+	    appHost.Init()
+	    appHost.Start host
+	    Console.ReadLine() |> ignore
+	    0
 ```
 
 When that's running you can call your hello service at `http://localhost:1337/hello/World!`
