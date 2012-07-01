@@ -1,7 +1,9 @@
 Ultimately behind-the-scenes ServiceStack is just built on top of a set of Raw ASP.NET [IHttpHandler's](http://msdn.microsoft.com/en-us/library/system.web.ihttphandler.aspx). 
 The entry point for all ASP.NET and HttpListener requests is in the [ServiceStackHttpHandlerFactory](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/WebHost.EndPoints/ServiceStackHttpHandlerFactory.cs) whose purpose is to return the appropriate IHttpHandler for the incoming request.
 
-ServiceStack's logical architecture is captured below:
+ServiceStack's logical diagram is captured below:
+
+![ServiceStack Logical Architecture View](http://www.servicestack.net/files/servicestack-logical-view-01.png) 
 
 There are 2 distinct modes in any ServiceStack application:
 
