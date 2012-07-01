@@ -3,7 +3,7 @@ The entry point for all ASP.NET and HttpListener requests is in the [ServiceStac
 
 ServiceStack's logical architecture is captured below:
 
-![ServiceStack Logical Architecture View](http://www.servicestack.net/files/servicestack-logical-view-01.png)
+![ServiceStack Logical Architecture View](http://www.servicestack.net/files/servicestack-logical-view-01.png) 
 
 There are 2 distinct modes in any ServiceStack application:
 
