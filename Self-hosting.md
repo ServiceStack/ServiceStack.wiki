@@ -82,7 +82,7 @@ It's very easy to host ServiceStack in a console app or in a windows service. Yo
 	    0
 ```
 
-When that's running you can call your hello service at `http://localhost:1337/hello/World!`
+When either of those are running you can call your hello service at `http://localhost:1337/hello/World!`
 
 ### Host as a Windows or Linux Console Host, Windows Service or Linux Daemon
 
