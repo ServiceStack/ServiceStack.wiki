@@ -21,8 +21,6 @@ It's very easy to host ServiceStack in a console app or in a windows service. Yo
 			}
 		}
 
-		const string ListeningOn = "http://localhost:1337";
-
 		//Define the Web Services AppHost
 		public class AppHost : AppHostHttpListenerBase {
 			public AppHost() : base("StarterTemplate HttpListener", typeof(HelloService).Assembly) { }
@@ -37,11 +35,12 @@ It's very easy to host ServiceStack in a console app or in a windows service. Yo
 		//Run it!
 		static void Main(string[] args)
 		{
+			var listeningOn = args.Length = 0 ? "http://*:1337/" : args[0];
 			var appHost = new AppHost();
 			appHost.Init();
-			appHost.Start(ListeningOn);
+			appHost.Start(listeningOn);
 
-			Console.WriteLine("AppHost Created at {0}, listening on {1}", DateTime.Now, ListeningOn);
+			Console.WriteLine("AppHost Created at {0}, listening on {1}", DateTime.Now, listeningOn);
 			Console.ReadKey();
 		}
 	}
