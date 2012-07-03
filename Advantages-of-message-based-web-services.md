@@ -3,7 +3,7 @@
     It seems like ServiceStack is designed for use primarily in a [greenfield] SOA implementation where the technology environment 
     is quite homogeneous, and more or less the same people have ownership of the servers and all the clients.  Is that correct?
 
-ServiceStack's message-based design is optimal for the design of **any remote service**. We believe .NET has never gotten web services right, which was the inspiration for starting ServiceStack. If .NET was lucky enough to have had someone like Martin Fowler (or just someone following his decade-old guidance) at the helm of the Microsoft Patterns & Practices and VS.NET tools teams from the start we would've likely been able to avoid the multiple replacement web service frameworks from Microsoft that .NET web service developers have endured over the years. This is unfortunate considering remote services are the most important APIs developers can create as they ultimately offer the highest-level of software re-use possible whilst remaining programatically composable.
+ServiceStack's message-based design is optimal for the design of **any remote service**. We believe .NET has never gotten web services right, which was the inspiration for starting ServiceStack. If .NET was lucky enough to have had someone like Martin Fowler (or just someone following his decade-old guidance) at the helm of the Microsoft Patterns & Practices and VS.NET tools teams from the start we would've likely been able to avoid the multiple replacement web service frameworks from Microsoft that .NET web service developers have endured over the years - and still haven't got right. This is unfortunate considering remote services are the most important APIs developers can create as they ultimately offer the highest-level of software re-use possible whilst remaining programatically composable.
 
 ## Best-practices for remote services
 
@@ -33,16 +33,16 @@ If you look at an [example of Amazons EC2 Web Service APIs](http://docs.amazonwe
       <attachTime>2008-05-07T11:51:50.000Z</attachTime>
     </AttachVolumeResponse>
 
-From this we can attest Amazon maintains a Request DTO named `AttachVolume` and a Response DTO named `AttachVolumeResponse`. This is the same design ServiceStack encourages and with some minor customisations the Request can be easily made to be a bit more REST-ful with:
+From this we can attest Amazon maintains a Request DTO named `AttachVolume` and a Response DTO named `AttachVolumeResponse`. This is the same design ServiceStack encourages and with some minor customisations the Request can be easily made to be more REST-ful with:
 
     POST https://ec2.amazonaws.com/volumes/vol-4d826724/attach 
     FormData: InstanceId=i-6058a509&Device=/dev/sdh&AUTHPARAMS
 
-In-terms of accessibility and interoperability, ServiceStack 1-ups Amazon here since the same Request DTO can be populated with any combination of a Custom Route, QueryString, FormData or a POST'ed XML, JSON, JSV, SOAP 1.1/1.2 or ProtoBuf Request DTO payload. Although this is really inconsequential since both Amazon and ServiceStack also provide typed service clients so you're never required to manually construct the request by hand. 
+In-terms of accessibility and interoperability, ServiceStack 1-ups Amazon here since the same Request DTO can be populated with any combination of a [Custom Route, QueryString, FormData or a POST'ed XML, JSON, JSV, SOAP 1.1/1.2 or ProtoBuf Request DTO payload](https://github.com/ServiceStack/ServiceStack/wiki/Architecture-overview). Although this is really inconsequential since both Amazon and ServiceStack also provide **typed service clients** so you're never required to manually construct the request by hand. 
 
 ## A Productivity Win 
 
-We've been building SOA systems like this with ServiceStack for years: the productivity boost you get from using typed, end-to-end, resilient, message-based API is unmatched. One example of this was churning out over 100+ Web Services for the [Redis WebServices](http://www.servicestack.net/RedisAdminUI/redis/metadata) project in just 1 weekend. Others that have tried ServiceStack also agree the ease-of-development and **"pit of success"** design it promotes ultimately yields a productivity win - this positive sentiment is captured in [@ServiceStack's favourites](https://twitter.com/#!/ServiceStack/favorites) and throughout the [mailing group](https://groups.google.com/forum/?fromgroups#!forum/servicestack).
+We've been building SOA systems like this with ServiceStack for years: the productivity boost you get from using typed, end-to-end, resilient, message-based API is unmatched. Am example of this was having developed over 100+ Web Services for the [Redis WebServices](http://www.servicestack.net/RedisAdminUI/redis/metadata) project in just 1 weekend. Others that have tried ServiceStack also agree its ease-of-development and **"pit of success"** design it promotes ultimately yields a productivity win - this positive sentiment is captured in [@ServiceStack's favourites](https://twitter.com/#!/ServiceStack/favorites) and throughout the [mailing group](https://groups.google.com/forum/?fromgroups#!forum/servicestack).
 
 ### The anatomy of a ServiceStack service
 
@@ -50,25 +50,25 @@ For normal services, ServiceStack is an invisible library i.e. it lets you imple
 
 ### In contrast with SOAP
 
-By contrast we've watched over .NET devs struggling to implement very few SOAP web services in the same timeframe, especially when they're fighting unknown WCF interoperability issues. Not only is SOAP more verbose and slower, its less tolerant and version-able, was never a good choice for the open web and is now effectively deprecated.
+By contrast we've witnessed .NET devs struggling to implement much fewer SOAP web services within the same timeframe, especially when they're fighting un-expected and unknown WCF interoperability issues. Not only is SOAP more verbose and slower, its less tolerant and version-able, it was never a good choice for the open web and is now effectively deprecated.
 
 ## The many webservice frameworks of Microsoft
 
-Unfortunately despite Microsoft having hosted Martin Fowler's respected [Data Transfer Object](http://msdn.microsoft.com/en-us/library/ff649585.aspx) and [Service Gateway](http://msdn.microsoft.com/en-us/library/ff650101.aspx) patterns on MSDN for years - none of their web frameworks have encouraged their use. Instead in .NET we've been forced to code against the multiple different strategies and web service frameworks they've churned out over the years like .asmx, CSF, WCF, WCF/REST, WSE, WCF DataServices, RIA, MVC (escaping earlier cruft) and now WebApi. Each of these frameworks make the mistake of mapping to C# methods, which we believe is a terrible idea for remote service endpoints since it promotes chatty and brittle network interfaces, that fail to inspire the easy creation of SOA-like Apis. 
+Unfortunately despite Microsoft having hosted Martin Fowler's respected [Data Transfer Object](http://msdn.microsoft.com/en-us/library/ff649585.aspx) and [Service Gateway](http://msdn.microsoft.com/en-us/library/ff650101.aspx) patterns on MSDN for years - none of their web frameworks have encouraged their use. Instead in .NET we've been forced to code against the multiple generation of replacement web service frameworks they've churned out over the years like .asmx, CSF, WCF, WCF/REST, WSE, WCF DataServices, RIA, MVC (escaping earlier cruft) and now WebApi. Each of these frameworks share the same mistake of mapping to C# methods, which we believe is a terrible idea for network  services since it promotes chatty and brittle remote interfaces, that fail to facilitate the easy creation of SOA-like Apis. 
 
-Through all these generations of frameworks ServiceStack's underlying core [IService<T> interface](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/ServiceHost/IService.cs) has remained unchanged with its single, simple Execute method:
+Throughout all these generations of frameworks ServiceStack's underlying core [IService<T> interface](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/ServiceHost/IService.cs) has remained constant - with its simple Execute method:
 
     public interface IService<T> {
         object Execute(T request);
     }
 
-That simply takes a typed Request DTO and returns any Response DTO. If ever more customization/headers is needed you can return the decorated response inside a HttpResult or HttpError to maintain full control over the HTTP output.
+It simply accepts any user-defined Request DTO and returns any Response DTO - that you're given complete freedom to create. If ever more customization/headers is needed you can return the decorated response inside a HttpResult or HttpError to maintain full control over the HTTP output.
 
 ### Message APIs minimizes round-trips, creates fewer, more re-usable and extensible services
 
 Messages APIs are naturally batchful and promote the development of coarse-grained service interfaces. This encourages fewer, more re-usable services that are better positioned for extensibility - this is a key benefit, since well-defined (i.e. non RPC/client-specific) back-end services tend to out live the UIs and clients that consume them. 
 
-This is illustrated in this example between the [different style of services that WCF and ServiceStack encourages](https://gist.github.com/1386381). Another example showcasing the differences is in many of jQuery's APIs that take in an array of key/value pairs, like [$.ajax()](http://api.jquery.com/jQuery.ajax/). Imagine if every configuration permutation was a different or overloaded method? This gets unwieldy quickly. A coarse-grained interface enables richer functionality in a single call, whilst sharing the same well-tested code-path.
+This is illustrated in this example between the [different style of services that WCF and ServiceStack encourages](https://gist.github.com/1386381). Another example showcasing the differences is in many of jQuery's APIs that take in an array of key/value pairs, like [$.ajax()](http://api.jquery.com/jQuery.ajax/). Imagine if every configuration permutation was a different or overloaded method? This gets unwieldy, very quickly. A coarse-grained interface enables richer functionality in a single call, whilst sharing the same well-tested code-path.
 
 ### Code-first POCO's
 
@@ -82,7 +82,7 @@ Since it promotes clean, re-usable code, ServiceStack has always encouraged the 
   - Dropped and executed in [MQ's services](https://github.com/ServiceStack/ServiceStack/wiki/Messaging-and-redis)
   - Dehydrating [complex configurations](http://www.servicestack.net/mvc-powerpack/) into
 
-Building functionality around POCO's reduces friction when leveraging different technologies that support it and offers un-precedented levels of re-use. We'd also argue they promote cleaner, more usable and easier to rationale code-bases.
+Leveraging different technologies whose functionality is built around POCO's offer un-precedented levels of re-use, reduces friction, promotes consistent, more usable and easier to rationale code-bases.
 
 ## The case against mapping to method signatures
 
@@ -197,12 +197,12 @@ The natural choice would be to just document your services' uniform HTTP Interfa
 
 ### Native language client libraries
 
-A more productive option for clients however would be to provide a native client library for each of the popular languages you wish to support. This is generally the approach of companies who really, really want to help you use their services like [Amazon](https://developers.facebook.com/docs/sdks/), [Facebook](http://aws.amazon.com/sdkfornet/) and [Windows Azure](https://github.com/WindowsAzure). This is an especially good idea if you want to support static languages (i.e. C# and Java) where having typed client libraries saves end-users from reverse engineering the types and API calls. It also saves them having to look up documentation since a lot of it can be inferred from the type info. ServiceStack's and Amazons convention of having `ServiceName` and `ServiceNameResponse` for each service also saves users from continually checking documentation to work out what the response of each service will be.
+A more productive option for clients however would be to provide a native client library for each of the popular languages you wish to support. This is generally the approach of companies who really, really want to help you use their services - they tend to call their clients **SDK's** which abstract away the underlying connection transport behind optimal native language bindings. This is especially evident from companies whose business relies on the popular use of their APIs, like [Amazon](https://developers.facebook.com/docs/sdks/), [Facebook](http://aws.amazon.com/sdkfornet/) and [Windows Azure](https://github.com/WindowsAzure). This is an especially good idea if you want to support static languages (i.e. C# and Java) where having typed client libraries saves end-users from reverse engineering the types and API calls. It also saves them having to look up documentation since a lot of it can be inferred from the type info. ServiceStack's and Amazons convention of having `ServiceName` and `ServiceNameResponse` for each service also saves users from continually checking documentation to work out what the response of each service will be.
 
 ### Packaging client libraries
 
-In terms of packaging your client libraries, sticking a link to a zip file on your Websites APIs documentation page would be the easiest approach. If the zip file was a link to a master archive of a Github repository, that would be better as you'll be able to accept bug fixes and usability tips from the community. Finally we believe the best way to make your client libraries available would be to host them in the target languages native package manager - letting end-users issue 1-command to automatically add it to their project, and another to easily update it when your service has changed. 
+In terms of packaging your client libraries, sticking a link to a zip file on your Websites APIs documentation page would be the easiest approach. It would be better if the zip file was a link to a master archive of a Github repository as you'll be able to accept bug fixes and usability tips from the community. Finally we believe the best way to make your client libraries available would be to host them in the target languages native package manager - letting end-users issue 1-command to automatically add it to their project, and another to easily update it when your service has changed. 
 
-### Using NuGet
+### NuGet is the new Add Service Reference
 
-For .NET this means adding it to NuGet, and if you use ServiceStack your package would just need to contain your types with a reference to [ServiceStack.Common](http://nuget.org/packages/ServiceStack.Common) - which contains generic service clients for JSON, XML, JSV and SOAP 1.1/1.2 Clients - add a reference to [ServiceStack.Plugins.ProtoBuf](http://nuget.org/packages/ServiceStack.Plugins.ProtoBuf) if you want to support Protocol Buffers also. One of the benefits of using ServiceStack is that all your types are already created since it's what you used to define your web services with!
+For .NET this means adding it to NuGet. If you use ServiceStack your package would just need to contain your types with a reference to [ServiceStack.Common](http://nuget.org/packages/ServiceStack.Common) - which contains all ServiceStack's generic JSON, XML, JSV and SOAP 1.1/1.2 service clients. Add a reference to [ServiceStack.Plugins.ProtoBuf](http://nuget.org/packages/ServiceStack.Plugins.ProtoBuf) if you want to support Protocol Buffers as well. One of the benefits of using ServiceStack is that all your types are already created since it's what you used to define your web services with!
