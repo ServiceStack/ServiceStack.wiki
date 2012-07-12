@@ -1,5 +1,7 @@
 ### Blog posts
 
+  - [Servicestack, VB.Net and some easyhttp](http://blogs.lessthandot.com/index.php/DesktopDev/MSTech/VBNET/servicestack-vb-net-and-some)
+  - [MyMediaLite + ServiceStack](http://www.marrk.nl/post/mymedialite-servicestack/)
   - [Creating An ASP.NET MVC Blog With ServiceStack.OrmLite](http://eggheadcafe.com/tutorials/asp-net/285cbe96-9922-406a-b193-3a0b40e31c40/creating-an-aspnet-mvc-blog-with-servicestackormlite.aspx)
   - [MiniProfiler for AJAX calls with ServiceStack.Net](http://tunurgitr.blogspot.com/2012/04/miniprofiler-for-ajax-calls-with.html)
   - [Servicestack and PHP](http://www.majorsilence.com/servicestack_and_php)
