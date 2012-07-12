@@ -10,7 +10,7 @@ ServiceStack's [Message-based design](https://github.com/ServiceStack/ServiceSta
 
 ![ServiceStack HTTP Client Architecture](http://www.servicestack.net/files/servicestack-httpclients.png) 
 
-Having all clients share the same interface include allow them to be hot-swappable at run-time without code changes and keep them highly testable where the same unit test can also [serve as an XML, JSON, JSV, SOAP Integration Test](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.WebHost.IntegrationTests/Tests/WebServicesTests.cs).
+Having all clients share the same interface allow them to be hot-swappable at run-time without code changes and keep them highly testable where the same unit test can also [serve as an XML, JSON, JSV, SOAP Integration Test](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.WebHost.IntegrationTests/Tests/WebServicesTests.cs).
 
 By promoting clean (endpoint-ignorant and dependency-free) Service and DTO classes, your web services are instantly re-usable and can be hosted in non-http contexts as well. E.g. The client architecture when one of the [built-in MQ Host is enabled](https://github.com/ServiceStack/ServiceStack/wiki/Messaging-and-redis):
 
