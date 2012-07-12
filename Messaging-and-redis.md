@@ -9,6 +9,12 @@ There are 2 different Redis MQ Hosts you can use:
 
 Major kudos goes to Redis which thanks to its versatility, has Pub/Sub and Lists primitives that makes implementing a Queue trivial.
 
+## MQ Architecture in ServiceStack
+
+The logical architecture of how a MQ Publisher and MQ Host works together in ServiceStack:
+
+![ServiceStack MQ Client Architecture](http://www.servicestack.net/files/servicestack-mqclients.png) 
+
 ### Easily testable and swappable
 
 All MQ implementations share the same [IMessageService](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/Messaging/IMessageService.cs) so they're easily swappable and testable. There is also an [InMemoryTransientMessageService](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Common/Messaging/InMemoryTransientMessageService.cs) available, useful for development & testing.
