@@ -1,4 +1,4 @@
-Ultimately behind-the-scenes ServiceStack is just built on top of a set of Raw ASP.NET [IHttpHandler's](http://msdn.microsoft.com/en-us/library/system.web.ihttphandler.aspx). Existing [config-encumbered and legacy ASP.NET providers](http://www.servicestack.net/mvc-powerpack/) and abstractions have been abandoned, instead we start afresh with simple and clean [Caching](https://github.com/ServiceStack/ServiceStack/wiki/Caching), [Session](https://github.com/ServiceStack/ServiceStack/wiki/Sessions) and [Authentication](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization) providers, based on clean POCOs, supporting multiple back-ends that all work seamlessly with each other.
+Ultimately behind-the-scenes ServiceStack is just built on top of a set of Raw ASP.NET [IHttpHandler's](http://msdn.microsoft.com/en-us/library/system.web.ihttphandler.aspx). Existing [config-encumbered and legacy ASP.NET providers](http://www.servicestack.net/mvc-powerpack/) and abstractions are abandoned, replaced afresh with simple and clean [Caching](https://github.com/ServiceStack/ServiceStack/wiki/Caching), [Session](https://github.com/ServiceStack/ServiceStack/wiki/Sessions) and [Authentication](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization) providers, based on clean POCOs, supporting multiple back-ends that all work seamlessly with each other. Our best-practices architecture is purposely kept simple, introduces no new concepts or artificial constructs that can all be eloquently captured in the single diagram below:
 
 ### Server Architecture
 
@@ -10,9 +10,9 @@ ServiceStack's [Message-based design](https://github.com/ServiceStack/ServiceSta
 
 ![ServiceStack HTTP Client Architecture](http://www.servicestack.net/files/servicestack-httpclients.png) 
 
-Other benefits of all clients sharing the same interface include being hot-swappable at run-time without code changes and they're highly testable where the same unit test can also [serve as an XML, JSON, JSV, SOAP Integration Test](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.WebHost.IntegrationTests/Tests/WebServicesTests.cs).
+Having all clients share the same interface include allow them to be hot-swappable at run-time without code changes and keep them highly testable where the same unit test can also [serve as an XML, JSON, JSV, SOAP Integration Test](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.WebHost.IntegrationTests/Tests/WebServicesTests.cs).
 
-By promoting clean, endpoint-ignorant and dependency-free Service and DTO classes, your web services are instantly re-usable and can be hosted in non-http contexts as well. e.g. This is the client architecture when a [built-in MQ Host is enabled](https://github.com/ServiceStack/ServiceStack/wiki/Messaging-and-redis):
+By promoting clean (endpoint-ignorant and dependency-free) Service and DTO classes, your web services are instantly re-usable and can be hosted in non-http contexts as well. E.g. The client architecture when one of the [built-in MQ Host is enabled](https://github.com/ServiceStack/ServiceStack/wiki/Messaging-and-redis):
 
 ![ServiceStack MQ Client Architecture](http://www.servicestack.net/files/servicestack-mqclients.png) 
 
