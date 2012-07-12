@@ -40,6 +40,22 @@ From this we can attest Amazon maintains a Request DTO named `AttachVolume` and 
 
 In-terms of accessibility and interoperability, ServiceStack 1-ups Amazon here since the same Request DTO can be populated with any combination of a [Custom Route, QueryString, FormData or a POST'ed XML, JSON, JSV, SOAP 1.1/1.2 or ProtoBuf Request DTO payload](https://github.com/ServiceStack/ServiceStack/wiki/Architecture-overview). Although this is really inconsequential since both Amazon and ServiceStack also provide **typed service clients** so you're never required to manually construct the request by hand. 
 
+## Messaging at Google
+
+Although Amazon holds the SOA edge, Google, like Amazon also benefits from message-based design for nearly all their internal communications using their own Data Interchange Format - [Protocol Buffers](http://code.google.com/p/protobuf/), which like JSON is a compact and tolerant:
+
+>>Protocol Buffers are a way of encoding structured data in an efficient yet extensible format. Google uses Protocol Buffers for almost all of its internal RPC protocols and file formats.
+
+A simple DSL is used to define their Protocol Buffer message DTOs:
+
+    message Person {
+      required int32 id = 1;
+      required string name = 2;
+      optional string email = 3;
+    }
+
+From this they use their `protoc` command-line utility to generate native types in C++, Java and Python, which like Amazon and ServiceStack enables them to benefit from using a typed, end-to-end API.
+
 ## A Productivity Win 
 
 We've been building SOA systems like this with ServiceStack for years: the productivity boost you get from using typed, end-to-end, resilient, message-based API is unmatched. Am example of this was having developed over 100+ Web Services for the [Redis WebServices](http://www.servicestack.net/RedisAdminUI/redis/metadata) project in just 1 weekend. Others that have tried ServiceStack also agree its ease-of-development and **"pit of success"** design it promotes ultimately yields a productivity win - this positive sentiment is captured in [@ServiceStack's favourites](https://twitter.com/#!/ServiceStack/favorites) and throughout the [mailing group](https://groups.google.com/forum/?fromgroups#!forum/servicestack).
