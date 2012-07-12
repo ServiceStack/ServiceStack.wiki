@@ -7,11 +7,13 @@ The entry point for all ASP.NET and HttpListener requests is in the [ServiceStac
 
 ### Client Architecture
 
-ServiceStack's [Message-based design](https://github.com/ServiceStack/ServiceStack/wiki/Advantages-of-message-based-web-services) allows us to easily support typed, generic re-usable Service Clients:
+ServiceStack's [Message-based design](https://github.com/ServiceStack/ServiceStack/wiki/Advantages-of-message-based-web-services) allows us to easily support [typed, generic and re-usable Service Clients](https://github.com/ServiceStack/ServiceStack/wiki/Clients-overview) for all our popular formats:
 
 ![ServiceStack HTTP Client Architecture](http://www.servicestack.net/files/servicestack-httpclients.png) 
 
-By promoting clean, dependency-free and endpoint-ignorant Service and DTO classes we can also host your same web services on any endpoint. The client architecture with an [MQ Host is enabled](https://github.com/ServiceStack/ServiceStack/wiki/Messaging-and-redis):
+Other benefits of all clients sharing the same interface include being hot-swappable at run-time without code changes and they're highly testable where the same unit test can also [serve as an XML, JSON, JSV, SOAP Integration Test](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.WebHost.IntegrationTests/Tests/WebServicesTests.cs).
+
+By promoting clean, endpoint-ignorant and dependency-free Service and DTO classes, your web services are instantly re-usable and can be hosted in non-http contexts as well. e.g. This is the client architecture when a [built-in MQ Host is enabled](https://github.com/ServiceStack/ServiceStack/wiki/Messaging-and-redis):
 
 ![ServiceStack MQ Client Architecture](http://www.servicestack.net/files/servicestack-mqclients.png) 
 
