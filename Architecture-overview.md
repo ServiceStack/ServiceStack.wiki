@@ -1,5 +1,4 @@
-Ultimately behind-the-scenes ServiceStack is just built on top of a set of Raw ASP.NET [IHttpHandler's](http://msdn.microsoft.com/en-us/library/system.web.ihttphandler.aspx). 
-The entry point for all ASP.NET and HttpListener requests is in the [ServiceStackHttpHandlerFactory](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/WebHost.EndPoints/ServiceStackHttpHandlerFactory.cs) whose purpose is to return the appropriate IHttpHandler for the incoming request.
+Ultimately behind-the-scenes ServiceStack is just built on top of a set of Raw ASP.NET [IHttpHandler's](http://msdn.microsoft.com/en-us/library/system.web.ihttphandler.aspx). All existing config-encumbered and legacy ASP.NET providers and abstractions have been abandoned, instead we start afresh with simple and clean [Caching](https://github.com/ServiceStack/ServiceStack/wiki/Caching), [Session](https://github.com/ServiceStack/ServiceStack/wiki/Sessions) and [Authentication](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization) providers that are based on clean POCOs, support multiple back-ends and all work seamlessly with each other.
 
 ### Server Architecture
 
@@ -18,6 +17,8 @@ By promoting clean, endpoint-ignorant and dependency-free Service and DTO classe
 ![ServiceStack MQ Client Architecture](http://www.servicestack.net/files/servicestack-mqclients.png) 
 
 ## Implementation 
+
+The entry point for all ASP.NET and HttpListener requests is in the [ServiceStackHttpHandlerFactory](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/WebHost.EndPoints/ServiceStackHttpHandlerFactory.cs) whose purpose is to return the appropriate IHttpHandler for the incoming request.
 
 There are 2 distinct modes in any ServiceStack application:
 
