@@ -6,17 +6,19 @@ There are two interfaces which you have to implement in your custom attribute:
 
 - If you implement this interface, the method `RequestFilter` will be executed before the service gets called.
 ```csharp
-    public interface IHasRequestFilter
-    {
+    public interface IHasRequestFilter {
         void RequestFilter(IHttpRequest req, IHttpResponse res, object requestDto);
+	int Priority { get; }      // <0 Run before global filters. >=0 Run after
+        IHasRequestFilter Copy();  // Optimization: fast creation of new instances
     }
 ```
 
 - If you implement this interface, the method `ResponseFilter` will be executed after the service was called.
 ```csharp
-    public interface IHasResponseFilter
-    {
+    public interface IHasResponseFilter {
         void ResponseFilter(IHttpRequest req, IHttpResponse res, object responseDto);
+	int Priority { get; }      // <0 Run before global filters. >=0 Run after
+        IHasResponseFilter Copy();  // Optimization: fast creation of new instances
     }
 ```
 
@@ -25,8 +27,7 @@ There are two interfaces which you have to implement in your custom attribute:
 It's recommended that you create separate attributes for each interface, but of course you can implement both interfaces in one attribute, too.
 
 ```csharp
-    public class RequestFilterAttribute : Attribute, IHasRequestFilter
-    {
+    public class RequestFilterAttribute : Attribute, IHasRequestFilter {
         public void RequestFilter(IHttpRequest req, IHttpResponse res, object requestDto)
         {
             //This code is executed before the service
@@ -37,8 +38,7 @@ It's recommended that you create separate attributes for each interface, but of 
 ```
 
 ```csharp
-    public class ResponseFilterAttribute : Attribute, IHasResponseFilter
-    {
+    public class ResponseFilterAttribute : Attribute, IHasResponseFilter {
         public void ResponseFilter(IHttpRequest req, IHttpResponse res, object responseDto)
         {
             //This code is executed after the service
