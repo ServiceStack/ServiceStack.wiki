@@ -8,7 +8,7 @@ If you so wish, you can still elect to use your favourite IOC by creating an `IC
 
 For each of these features, dependencies are resolved for all parameters in the largest constructor as well as all public properties.
 
-## Auto-wire Registration
+## Autowire Registration
 
 You can register dependencies so that all the dependencies are automatically auto-wired. Just like the hooks above, once resolved Funq will create a new instance resolving dependencies for the largest constructor as well as all public properties.
 
@@ -86,11 +86,13 @@ IKernel kernel = new StandardKernel();
 container.Adapter = new NinjectIocAdapter(kernel);
 ```
 
-If you've registered a dependency repository (ie `IContainerAdapter`), the services itself are created by Funq, but the properties of the services are injected by your custom dependency repository (Windsor, Ninject, ...). So for every property on a service, the method `TryResolve<T>` is called. How the `IContainerAdapter` creates the type of the requested instance doesn't matter. Like for services, it work's the same with filter attributes and validators.
+Adding a custom ContainerAdapter allows your services to resolve its dependencies from an alternative IOC, in this way they act like a **dependency repository** where the services are still registered in Funq but all their dependencies are resolved by the ContainerAdapter specified. Dependencies in constructors are resolved by calling `IContainerAdapter.Resolve<T>()` whilst public property dependencies are resolved with `IContainerAdapter.TryResolve<T>()`, the idea is you can have missing constructor dependencies throw an exception whilst you can be more lax about property dependencies, where your service can continue to execute without them (should you wish).
 
-Of course custom attributes (like `[Ignore]` from Ninject which notify the Ninject container to not resolve the marked property) or something similar of your custom IoC container aren't noted in the services, because Funq is the one which creates a service. But for all types which are resolved by calling `IContainerAdapter` the behavior of your IoC container isn't changed. 
+Here are some example how to use some popular IoC containers side-by-side with Funq. Of course you're not only limited to the these IoC containers here:
 
-So here are some example how to use some popular IoC containers side-by-side with Funq. Of course you aren't limited to the these IoC containers, you can use any IoC container of your choice.
+### Available on NuGet
+
+  - [ServiceStack.ContainerAdapter.Ninject](https://nuget.org/packages/ServiceStack.ContainerAdapter.Ninject)
 
 ### Use Ninject
 ```csharp
