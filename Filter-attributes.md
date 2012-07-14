@@ -8,7 +8,7 @@ There are two interfaces which you have to implement in your custom attribute:
 ```csharp
     public interface IHasRequestFilter {
         void RequestFilter(IHttpRequest req, IHttpResponse res, object requestDto);
-	int Priority { get; }      // <0 Run before global filters. >=0 Run after
+        int Priority { get; }      // <0 Run before global filters. >=0 Run after
         IHasRequestFilter Copy();  // Optimization: fast creation of new instances
     }
 ```
@@ -17,7 +17,7 @@ There are two interfaces which you have to implement in your custom attribute:
 ```csharp
     public interface IHasResponseFilter {
         void ResponseFilter(IHttpRequest req, IHttpResponse res, object responseDto);
-	int Priority { get; }      // <0 Run before global filters. >=0 Run after
+        int Priority { get; }      // <0 Run before global filters. >=0 Run after
         IHasResponseFilter Copy();  // Optimization: fast creation of new instances
     }
 ```
