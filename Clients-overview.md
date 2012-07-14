@@ -6,6 +6,8 @@ Although in addition to this the [ServiceStack.Common](http://nuget.org/packages
 
 Their are multiple C# service clients included, each optimized for their respective formats:
 
+![ServiceStack HTTP Client Architecture](http://www.servicestack.net/files/servicestack-httpclients.png) 
+
 - [JSON Client](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Common/ServiceClient.Web/JsonServiceClient.cs)
 - [XML Client](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Common/ServiceClient.Web/XmlServiceClient.cs)
 - [JSV Client](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Common/ServiceClient.Web/JsvServiceClient.cs)
