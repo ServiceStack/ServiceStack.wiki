@@ -1,39 +1,49 @@
-ServiceStack uses a slightly modified version of [Funq](http://funq.codeplex.com/) - a very fast IoC container. Funq is also used internally for creating new service instances because of the high performance. Of course there's the possibility
-to use another IoC container as a dependency repository where Funq can try to access registered type which were not registered in Funq itself. So you aren't forced to use Funq as your IoC container.
+ServiceStack uses a slightly modified version of [Funq](http://funq.codeplex.com/) - which was adopted because of its excellent [performance and memory characteristics](http://www.servicestack.net/benchmarks/). ServiceStack's version of Funq has been enhanced with Expression-based Auto-wiring and lifetime Request Scope.
 
-So you can resolve any types from your custom IoC container except of:
+If you so wish, you can still elect to use your favourite IOC by creating an `IContainerAdapter` for them. See below for examples of adapters for popular IOC's. All ServiceStack's customizable hooks support Auto-wiring out-of-the-box, namely:
 
-- Services
-- Filter attributes _(are executed before a service gets called)_
-- Validators _(validates a request DTO before the service gets called)_
+- [Services](https://github.com/ServiceStack/ServiceStack/wiki/Your-first-webservice-explained)
+- [Request and Response Filter attributes](https://github.com/ServiceStack/ServiceStack/wiki/Filter-attributes) _(are executed before a service gets called)_
+- [Validators](https://github.com/ServiceStack/ServiceStack/wiki/Validation) _(validates a request DTO before the service gets called)_
 
-These are **main components of ServiceStack** which have very high performance requirements, so they need to be heavily cached. You'll read more about filter attributes and validators in the next documentation pages.
+For each of these features, dependencies are resolved for all parameters in the largest constructor as well as all public properties.
 
-### Register factories
+## Auto-wire Registration
 
-Funq has the option to register `Func<TType>` as factories. These functions can be anything which has the correct signature and are not limited to delegates of the form
-
-`c=> new MyType()`
-
-but could be
-
-`c => CreateAndInitialzeMyType(c.Resolve<IOne>(), c.Resolve<ITwo>)`
-
-
-The first is using the type-safe generic Register methods. There are versions for both named and un-named registrations. Both take as a parameter, a delegate which takes a Container as its single parameter and returns an instance of the type.
+You can register dependencies so that all the dependencies are automatically auto-wired. Just like the hooks above, once resolved Funq will create a new instance resolving dependencies for the largest constructor as well as all public properties.
 
 ```csharp
-public IRegistration Register<TType>(Func<Container, TType> func)
-public IRegistration Register<TType>(string name, Func<Container, TType>func)
+container.RegisterAutoWired<MyType>();
+container.RegisterAutoWiredAs<MyType,IMyType>();
+```
+
+There's also support for registration of run-time types with these APIs below:
+
+```csharp
+container.RegisterAutoWiredType(typeof(MyType));
+container.RegisterAutoWiredType(typeof(MyType),typeof(IMyType));
+container.RegisterAutoWiredTypes(typeof(MyType),typeof(MyType2),typeof(MyType3));
+```
+
+## Custom Registration
+Funq also supports custom creation of instances. When used no auto-wiring is performed and it's left up to you to explicitly resolve all your dependencies.
+
+### Using Custom Factories
+
+In addition to Auto-wiring Funq allows you to customize the creation of your instance with custom delegates. This is useful when your dependencies require custom configuration. E.g:
+
+```csharp
+container.Register(c => new MyType(c.Resolve<IDependency>(), connectionString));
+container.Register<IMyType>(c => new MyType(c.Resolve<IDependency>(), connectionString));
+container.Register(c => CreateAndInitialzeMyType(c.Resolve<IDependency1>(), c.Resolve<IDependency2>));
 ```
 
 ### Register instances
 
-The second method is using the type-safe generic register instance methods. There are versions for both named and un-named registrations. Both take as a parameter, an instance of the type.
+Other than factories, you can also register custom instances where instead of returning a lambda above you can 
 
 ```csharp
-public void Register<TType>(TType instance)
-public void Register<TType>(string name, TType instance)
+container.Register(new MyType(c.Resolve<IDependency>(), connectionString));
 ```
 
 > **Note:** When using the methods above, the properties and the constructor of the registered type aren't auto-wired (ie **the properties and the constructor are not injected**). You would need to do that manually like that:
@@ -41,39 +51,39 @@ public void Register<TType>(string name, TType instance)
 container.Register<T>(c => new Foo(c.Resolve<Some>(), c.Resolve<Other>(), c.Resolve<Dependencies>());
 ```
 
-### Register and auto-wire
-
-```csharp
-public IRegistration<T> RegisterAutoWired<T>();
-public IRegistration<TAs> RegisterAutoWiredAs<T, TAs>() where T : TAs;
-```
-
-If you are using one of these two methods, **the constructor and the properties of the registered type will be injected**, too. 
-
-Funq chooses the constructor with the most parameters to create a new auto-wired instance of an object.
- 
 ## Object lifetime
 
-By default all dependencies registered with Funq are singleton. If you want that a new dependency is created everytime (ie transient scope), you need to define the reuse scope manually:
+By default all dependencies registered in Funq have singleton scope, where the same instance is injected into all dependencies. This behaviour can be changed by defining the scope explicitly, which is supported with the following APIs:
 
 ```csharp
-container.Register(c => new TodoRepository()).ReusedWithin(ReuseScope.None);
+container.Register(c => new MyType()).ReusedWithin(ReuseScope.None); 
+container.RegisterAutoWired<MyType>().ReusedWithin(ReuseScope.None); 
+container.RegisterAutoWiredAs<MyType,IMyType>().ReusedWithin(ReuseScope.None); 
+container.RegisterAutoWiredType(typeof(MyType), ReuseScope.None); 
+container.RegisterAutoWiredType(typeof(MyType), typeof(IMyType), ReuseScope.None); 
 ```
 
-- `ReuseScope.None`: Transient scope (a new instance is created every time)
-- `ReuseScope.Request`: Request scope (a instance is used per request lifetime)
+### Supported Lifetime Scopes
+
 - `ReuseScope.Container`: Singleton scope (a instance is used per application lifetime)
+- `ReuseScope.Request`: Request scope (a instance is used per request lifetime)
+- `ReuseScope.None`: Transient scope (a new instance is created every time)
 
-> **Info:** Funq has a feature to create child containers. If `ReuseScope.Hierarchy` is specified, the dependency will also be available in child containers. However, most users should be fine without using this advanced feature. 
+> **Info:** Funq also supports child containers when `ReuseScope.Hierarchy` is specified, the dependency will also be available in child containers. However, most users will not require this advanced feature. 
 
-# Use another IoC container
+## Use another IoC container
 
+```csharp
+public interface IContainerAdapter {
+    T Resolve<T>();
+    T TryResolve<T>();
+}
 ```
-    public interface IContainerAdapter
-    {
-        T Resolve<T>();
-        T TryResolve<T>();
-    }
+
+#### Example Usage
+```csharp
+IKernel kernel = new StandardKernel();
+container.Adapter = new NinjectIocAdapter(kernel);
 ```
 
 If you've registered a dependency repository (ie `IContainerAdapter`), the services itself are created by Funq, but the properties of the services are injected by your custom dependency repository (Windsor, Ninject, ...). So for every property on a service, the method `TryResolve<T>` is called. How the `IContainerAdapter` creates the type of the requested instance doesn't matter. Like for services, it work's the same with filter attributes and validators.
