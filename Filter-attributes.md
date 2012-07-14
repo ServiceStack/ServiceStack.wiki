@@ -42,7 +42,7 @@ It's recommended that you create separate attributes for each interface, but of 
         public void ResponseFilter(IHttpRequest req, IHttpResponse res, object responseDto)
         {
             //This code is executed after the service
-            res.AddHeader("Cache-Control", "max-age=3600"
+            res.AddHeader("Cache-Control", "max-age=3600");
         }
     }
 ```
