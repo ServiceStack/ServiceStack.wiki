@@ -4,7 +4,8 @@ For example, ServiceStack internally uses filter attributes for `Authenticate` a
 
 There are two interfaces which you have to implement in your custom attribute: 
 
-- If you implement this interface, the method `RequestFilter` will be executed before the service gets called.
+If you implement this interface, the method `RequestFilter` will be executed before the service gets called.
+
 ```csharp
     public interface IHasRequestFilter {
         void RequestFilter(IHttpRequest req, IHttpResponse res, object requestDto);
@@ -13,7 +14,8 @@ There are two interfaces which you have to implement in your custom attribute:
     }
 ```
 
-- If you implement this interface, the method `ResponseFilter` will be executed after the service was called.
+If you implement this interface, the method `ResponseFilter` will be executed after the service was called.
+
 ```csharp
     public interface IHasResponseFilter {
         void ResponseFilter(IHttpRequest req, IHttpResponse res, object responseDto);
