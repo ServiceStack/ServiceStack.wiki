@@ -49,6 +49,8 @@ public IRegistration<TAs> RegisterAutoWiredAs<T, TAs>() where T : TAs;
 ```
 
 If you are using one of these two methods, **the constructor and the properties of the registered type will be injected**, too. 
+
+Funq chooses the constructor with the most parameters to create a new auto-wired instance of an object.
  
 ## Object lifetime
 
@@ -57,6 +59,12 @@ By default all dependencies registered with Funq are singleton. If you want that
 ```csharp
 container.Register(c => new TodoRepository()).ReusedWithin(ReuseScope.None);
 ```
+
+- `ReuseScope.None`: Transient scope (a new instance is created every time)
+- `ReuseScope.Request`: Request scope (a instance is used per request lifetime)
+- `ReuseScope.Container`: Singleton scope (a instance is used per application lifetime)
+
+> **Info:** Funq has a feature to create child containers. If `ReuseScope.Hierarchy` is specified, the dependency will also be available in child containers. However, most users should be fine without using this advanced feature. 
 
 # Use another IoC container
 
