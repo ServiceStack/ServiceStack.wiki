@@ -40,7 +40,7 @@ container.Register(c => CreateAndInitialzeMyType(c.Resolve<IDependency1>(), c.Re
 
 ### Register instances
 
-Other than factories, you can also register custom instances where instead of returning a lambda above you can 
+Other than factories, you can also register custom instances where instead of returning a lambda above you can return an instance:
 
 ```csharp
 container.Register(new MyType(c.Resolve<IDependency>(), connectionString));
