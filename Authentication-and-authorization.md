@@ -127,7 +127,7 @@ Then you need to register your custom credentials auth provider:
     ));
 ```
 
-By default the AuthFeature plugin automatically registers the following (overrideable) Service Routes by default:
+By default the AuthFeature plugin automatically registers the following (overrideable) Service Routes:
 ```csharp
 new AuthFeature = {
   ServiceRoutes = new Dictionary<Type, string[]> {
