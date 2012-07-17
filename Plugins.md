@@ -69,7 +69,7 @@ Enable the validation feature if you want to ensure all of ServiceStack's Fluent
 
 More information on ServiceStack's built-in Fluent Validation support is described on the [[Validation]] page.
 
-### Authentication
+### [Authentication](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization)
 The Authentication Feature enables the [Authentication and Authorization](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization) support in ServiceStack. It makes available the AuthService at the default route at `/auth/{provider}`, registers **AssignRoles** and **UnAssignRoles** services (at `/assignroles` and `/unassignroles` default routes) and auto-enables Session support if it's not added already.
 
 An example AuthFeature registration (taken from the [SocialBootstrapApi](https://github.com/ServiceStack/SocialBootstrapApi/blob/master/src/SocialBootstrapApi/App_Start/AppHost.cs#L161) project):
@@ -85,7 +85,7 @@ An example AuthFeature registration (taken from the [SocialBootstrapApi](https:/
 
 This registers and provides your ServiceStack host a myriad of different Authentication options as described above.
 
-### Session support
+### [Session support](https://github.com/ServiceStack/ServiceStack/wiki/Sessions)
 
 If you're **not** using the AuthFeature above and you still want Session support you need to enable it explicitly with:
 
@@ -106,7 +106,7 @@ Best way to enable [ProtoBuf support](https://github.com/ServiceStack/ServiceSta
 
     Plugins.Add(new ProtoBufFormat());
 
-### Request Logger
+### [Request Logger](https://github.com/ServiceStack/ServiceStack/wiki/Request-logger)
 
 Add an In-Memory `IRequestLogger` and service with the default route at `/requestlogs` which maintains a live log of the most recent requests (and their responses). Supports multiple config options incl. Rolling-size capacity, error and session tracking, hidden request bodies for sensitive services, etc.
 
