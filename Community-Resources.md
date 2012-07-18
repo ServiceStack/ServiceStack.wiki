@@ -1,5 +1,6 @@
 ### Blog posts
 
+  - [Getting started with Redis in ASP.NET under Windows](http://maxivak.com/getting-started-with-redis-and-asp-net-mvc-under-windows/)
   - [ServiceStack’s Markdown Razor Engine. Wow.](http://www.ipreferjim.com/2012/07/servicestacks-markdown-razor-engine-wow/)
   - [Servicestack, VB.Net and some easyhttp](http://blogs.lessthandot.com/index.php/DesktopDev/MSTech/VBNET/servicestack-vb-net-and-some)
   - [MyMediaLite + ServiceStack](http://www.marrk.nl/post/mymedialite-servicestack/)
