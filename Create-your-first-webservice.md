@@ -1,7 +1,7 @@
 ## Step 1: Install ServiceStack
 To install ServiceStack, you have two options to get the binaries:
 
-- NuGet
+### NuGet
 ![Install-Pacakage ServiceStack](http://servicestack.net/img/nuget-servicestack.png)
 
 > **Tip:** You can find an explanation about all NuGet packages which ServiceStack offers [here](https://github.com/ServiceStack/ServiceStack/wiki/NuGet). The package above only adds the binaries, but there also exist some packages which add the required configurations etc.
