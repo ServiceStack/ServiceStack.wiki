@@ -243,7 +243,7 @@ If you want, that authentication is only required for GET and PUT requests for e
 
 Of course `Authenticate` can also be placed on top of a service instead on top of a DTO, because it's a normal [filter attribute](https://github.com/ServiceStack/ServiceStack/wiki/Filter-attributes).
 
-## <a id="roles"></a>The `RequiredRole` and `RequiredPermission` attributes
+## The `RequiredRole` and `RequiredPermission` attributes
 
 ServiceStack also includes a built-in permission based authorization mechanism.
 
