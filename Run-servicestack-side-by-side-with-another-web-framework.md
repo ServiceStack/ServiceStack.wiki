@@ -44,3 +44,6 @@ public override void Configure(Container container)
 ```
 
 **To avoid conflicts with ASP.NET MVC add an ignore rule** in `Global.asax RegisterRoutes` method e.g: `routes.IgnoreRoute ("api/{*pathInfo}");`
+
+**See also:**
+* [Example config file for Asp.Net 3.5 in /api](https://github.com/ServiceStack/ServiceStack.Examples/blob/master/src/StarterTemplates/ApiPath35/Web.config#L22)
