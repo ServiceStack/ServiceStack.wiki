@@ -32,7 +32,7 @@ If you want to host ServiceStack at root path (`/`), you should use this configu
 
 > **Tip:** If you want to host your webservice on a custom path to avoid conflicts with another web framework (eg ASP.Net MVC), see https://github.com/ServiceStack/ServiceStack/wiki/Run-servicestack-side-by-side-with-another-web-framework.
 
-> **Note:** Due to limitations in IIS 6 - the `/custompath` must end with `.ashx`, e.g: `path="servicestack.ashx"`
+> **Note:** Due to limitations in IIS 6 - you should host [ServiceStack at a /custompath](http://www.servicestack.net/ServiceStack.Hello/#custompath) which must end with `.ashx`, e.g: `path="servicestack.ashx"`
 
 
 ## Step 2: Create your first webservice
