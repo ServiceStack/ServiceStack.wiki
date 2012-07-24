@@ -5,7 +5,6 @@ To install ServiceStack, you have two options to get the binaries:
 ![Install-Pacakage ServiceStack](http://servicestack.net/img/nuget-servicestack.png)
 
 > **Tip:** You can find an explanation about all NuGet packages which ServiceStack offers [here](https://github.com/ServiceStack/ServiceStack/wiki/NuGet). The package above only adds the binaries, but there also exist some packages which add the required configurations etc.
-> **Note:** Due to limitations in IIS 6 - the `/custompath` must end with `.ashx`, e.g: `path="servicestack.ashx"`
 
 - Download them [here](https://github.com/ServiceStack/ServiceStack/downloads) and add them manually to the project.
 
@@ -32,6 +31,8 @@ If you want to host ServiceStack at root path (`/`), you should use this configu
 ```
 
 > **Tip:** If you want to host your webservice on a custom path to avoid conflicts with another web framework (eg ASP.Net MVC), see https://github.com/ServiceStack/ServiceStack/wiki/Run-servicestack-side-by-side-with-another-web-framework.
+> **Note:** Due to limitations in IIS 6 - the `/custompath` must end with `.ashx`, e.g: `path="servicestack.ashx"`
+
 
 ## Step 2: Create your first webservice
 
