@@ -14,7 +14,7 @@ Of course there's always the option to use the SOAP endpoint.
 The possible requests for the following request DTO are:
 
 ```csharp
-[RestService("/hello")
+[RestService("/hello")]
 public class Hello
 {
     public string Name { get; set; }
