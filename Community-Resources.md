@@ -1,5 +1,6 @@
 ### Blog posts
 
+  - [ServiceStack adding to allowed file extensions](http://jaspreetchahal.org/servicestack-adding-to-allowed-file-extensions/)
   - [ServiceStack, Rest Service and EasyHttp](http://blogs.lessthandot.com/index.php/WebDev/ServerProgramming/servicestack-restservice-and-easyhttp)
   - [Getting started with Redis in ASP.NET under Windows](http://maxivak.com/getting-started-with-redis-and-asp-net-mvc-under-windows/)
   - [ServiceStack’s Markdown Razor Engine. Wow.](http://www.ipreferjim.com/2012/07/servicestacks-markdown-razor-engine-wow/)
