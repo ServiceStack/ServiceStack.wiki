@@ -161,6 +161,16 @@ ObjectFactory.Inject(typeof(IFoo), new Foo());
 ### Use Windsor
 
 ```csharp
+// The "ApplicationAssemblyFilter" is a custom class that just helps to 
+// automate registration to assemblies which match a particular pattern 
+// in the app path
+public class ApplicationAssemblyFilter : AssemblyFilter
+{
+    public ApplicationAssemblyFilter()
+        : base(AppDomain.CurrentDomain.BaseDirectory, Assembly.GetExecutingAssembly().GetName().Name + ".*.dll"){}
+}
+```
+```csharp
 public class WindsorContainerAdapter : IContainerAdapter, IDisposable 
 { 
     private readonly IWindsorContainer _container; 
