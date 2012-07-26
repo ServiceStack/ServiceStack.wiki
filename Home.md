@@ -1,10 +1,9 @@
 # Welcome to the ServiceStack wiki!
 
 ## Getting Started
-1. Get an overview in the [introduction slides](https://docs.google.com/present/view?id=dg3mcfb_208gv3kcnd8)
-2. Read the **documentation** down here.
-4. Download [ServiceStack's packages available on NuGet](https://github.com/ServiceStack/ServiceStack/wiki/NuGet) and start programming yourself!
-5. **The [Example projects](https://github.com/ServiceStack/ServiceStack.Examples) are highly recommended!**
+1. Read the **documentation** down here.
+2. Download [ServiceStack's packages available on NuGet](https://github.com/ServiceStack/ServiceStack/wiki/NuGet) and start programming yourself!
+3. **The [Example projects](https://github.com/ServiceStack/ServiceStack.Examples) are highly recommended!**
 
 ## Resources
 - [ServiceStack Release Notes](https://github.com/ServiceStack/ServiceStack/wiki/Release-Notes)
@@ -14,9 +13,9 @@
 
 ***
 
-- **[User group](https://groups.google.com/forum/#!forum/servicestack)** (Ask here if you need help!)
+- **[StackOverflow](http://stackoverflow.com/search?q=servicestack)** - hashtag ServiceStack (Ask here if you need help!)
 - **[JabbR ServiceStack chat room](http://jabbr.net/#/rooms/servicestack)** (Ask here if you need help!)
-
+- **[User group](https://groups.google.com/forum/#!forum/servicestack)** (Only general discussion!)
 
 ***
 
@@ -26,8 +25,7 @@
 # Documentation
 _This is the documentation about the core web service framework. The documentation for the Redis client, ORMLite etc can be found [here](http://www.servicestack.net/docs/)._
 
-> Before you start reading, you should know the basics about HTTP (HTTP methods/verbs, status codes etc) and REST/SOAP.
-Look at [[Prerequisites]] for a link list about these topics.
+> [[Prerequisites]] - Before you start reading, you should know the basics about HTTP (HTTP methods/verbs, status codes etc) and REST/SOAP
 
 0. **[Why ServiceStack?](https://github.com/ServiceStack/ServiceStack/wiki/Why-Servicestack)**
     1. [[Advantages of message based web services]]
@@ -74,6 +72,3 @@ Look at [[Prerequisites]] for a link list about these topics.
     2. [Authentication/authorization](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization) (new!)
     3. [[Request logger]]
 7. [HowTo write unit/integration tests](https://github.com/ServiceStack/ServiceStack/wiki/HowTo-write-unit-integration-tests)
-
-
-_The wiki index is currently under development, that's why not all tutorials exist._
