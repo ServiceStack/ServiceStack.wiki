@@ -155,7 +155,7 @@ container.Adapter = new StructureMapContainerAdapter();
 ObjectFactory.Inject(typeof(IFoo), new Foo());
 ```
 
-> **Note:** Due a behavior of StructureMap, you need your `AppHost` declare as `internal`, eg: 
+> **Note:** Due to a behavior of StructureMap, you need your `AppHost` declare as `internal`, eg: 
 `internal class AppHost : AppHostBase`
 
 ### Use Windsor
