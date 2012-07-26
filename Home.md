@@ -1,9 +1,10 @@
 # Welcome to the ServiceStack wiki!
+## Where can I ask questions?
 
-## Getting Started
-1. Read the **documentation** down here.
-2. Download [ServiceStack's packages available on NuGet](https://github.com/ServiceStack/ServiceStack/wiki/NuGet) and start programming yourself!
-3. **The [Example projects](https://github.com/ServiceStack/ServiceStack.Examples) are highly recommended!**
+- **[StackOverflow](http://stackoverflow.com/search?q=servicestack)** - hashtag ServiceStack (Ask here if you need help!)
+- **[JabbR ServiceStack chat room](http://jabbr.net/#/rooms/servicestack)** (Ask here if you need help!)
+- **[User group](https://groups.google.com/forum/#!forum/servicestack)** (Only general discussion!)
+- **The [Example projects](https://github.com/ServiceStack/ServiceStack.Examples) are highly recommended!**
 
 ## Resources
 - [ServiceStack Release Notes](https://github.com/ServiceStack/ServiceStack/wiki/Release-Notes)
@@ -13,9 +14,7 @@
 
 ***
 
-- **[StackOverflow](http://stackoverflow.com/search?q=servicestack)** - hashtag ServiceStack (Ask here if you need help!)
-- **[JabbR ServiceStack chat room](http://jabbr.net/#/rooms/servicestack)** (Ask here if you need help!)
-- **[User group](https://groups.google.com/forum/#!forum/servicestack)** (Only general discussion!)
+- **[ServiceStack's packages available on NuGet](https://github.com/ServiceStack/ServiceStack/wiki/NuGet)**
 
 ***
 
