@@ -18,7 +18,7 @@ The NuGet plugin registers and auto Enables ProtoBuf support in your local Servi
 
 The API for adding custom Formats and Content Types in ServiceStack is so easy we use it ourselves :) Where the CSV, HTML, Markdown and now ProtoBuf format are all registered in the same way by registering the new ContentType with your AppHost's **ContentTypeFilters**.
 
-Adding support for ProtoBuf is equally simple where you it can be added by calling a single method:
+Adding support for ProtoBuf is equally simple.  It can be added by calling a single method:
 
 	appHost.ContentTypeFilters.Register(ContentType.ProtoBuf,
 		(reqCtx, res, stream) => ProtoBuf.Serializer.NonGeneric.Serialize(stream, res),
