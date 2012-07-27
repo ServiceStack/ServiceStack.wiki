@@ -39,7 +39,7 @@ However simply registering ProtoBuf is not enough to ensure end-to-end happiness
 	{
 		public ProtoBufServiceClient(string baseUri)
 		{
-			SetBaseUri(baseUri, "x-protobuf");
+			SetBaseUri(baseUri);
 		}
 
 		public ProtoBufServiceClient(string syncReplyBaseUri, string asyncOneWayBaseUri)
@@ -64,6 +64,11 @@ However simply registering ProtoBuf is not enough to ensure end-to-end happiness
 		{
 			get { return Serializer.NonGeneric.Deserialize; }
 		}
+
+                public override string Format
+                {
+                    get { return "x-protobuf"; }
+                }
 	}
 ```
 
