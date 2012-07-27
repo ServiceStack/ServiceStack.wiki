@@ -65,10 +65,10 @@ However simply registering ProtoBuf is not enough to ensure end-to-end happiness
 			get { return Serializer.NonGeneric.Deserialize; }
 		}
 
-                public override string Format
-                {
-                    get { return "x-protobuf"; }
-                }
+          public override string Format
+          {
+                  get { return "x-protobuf"; }
+          }
 	}
 ```
 
