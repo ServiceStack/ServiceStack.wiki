@@ -23,9 +23,9 @@ There are 2 ways to deserialize your own custom format, via attaching a custom r
 
 ### Create a custom request dto binder
 
-You can register custom binders in your AppHost by using the extension method below:
+You can register custom binders in your AppHost by using the example below:
 
-    base.RegisterRequestBinder<MyRequest>(httpReq => ... requestDto);
+    base.RequestBinders.Add(typeof(MyRequest), httpReq => ... requestDto);
 
 This gives you access to the IHttpRequest object letting you parse it manually so you can construct and return the strong-typed request DTO manually which will be passed to the service instead.
 
