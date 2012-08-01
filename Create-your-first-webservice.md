@@ -126,12 +126,19 @@ eg http://www.servicestack.net/ServiceStack.Hello/servicestack/hello/Max.
 As you can see after clicking on this link, ServiceStack also contains a HTML response format, which makes the XML/Json (...) output human-readable. To change the return format to Json, simply add `?format=json` to the end of the URL. You'll learn more about formats, endpoints (URLs, etc) when you continue reading the documentation.
 
 ## Troubleshooting
-If you happen to generate requests from the wsdls with a tool like soapUI. You may end up with an incorrectly generated request like this:
+If you happen to generate requests from the wsdls with a tool like soapUI you may end up with an incorrectly generated request like this:
 ```xml
 <soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:typ="http://schemas.servicestack.net/types">
-<soap:Header/>
-<soap:Body>
-<typ:Hello/>
-</soap:Body>
+  <soap:Header/>
+  <soap:Body>
+    <typ:Hello/>
+  </soap:Body>
 </soap:Envelope>
+```
+
+You can resolve this issue by adding the following line to your AssemblyInfo file
+```csharp
+[assembly: ContractNamespace("http://schemas.servicestack.net/types", ClrNamespace = "<YOUR NAMESPACE>")]
+```
+
 	Next wikipage: [[Your first webservice explained]]
