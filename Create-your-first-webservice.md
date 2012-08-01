@@ -141,4 +141,17 @@ You can resolve this issue by adding the following line to your AssemblyInfo fil
 [assembly: ContractNamespace("http://schemas.servicestack.net/types", ClrNamespace = "<YOUR NAMESPACE>")]
 ```
 
+Rebuild and regenerate the request from the updated wsdl. You should get a correct request this time.
+```xml
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:typ="http://schemas.servicestack.net/types">
+   <soap:Header/>
+   <soap:Body>
+      <typ:Hello>
+         <!--Optional:-->
+         <typ:Name>?</typ:Name>
+      </typ:Hello>
+   </soap:Body>
+</soap:Envelope>
+```
+
 	Next wikipage: [[Your first webservice explained]]
