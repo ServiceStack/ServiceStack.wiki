@@ -105,7 +105,7 @@ public class HelloResponse {
 //Server
 
 public class HelloService : IService<Hello> {
-    public void Execute (Hello req) { 
+    public object Execute (Hello req) { 
     	return new HelloResponse { Result = "Hello, " + req.Name } 
    	}
 }
