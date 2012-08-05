@@ -112,10 +112,10 @@ public class HelloService : IService<Hello> {
  
 public class ServerAppHost : AppHostHttpListenerBase {
 	
-    public void ServerAppHost() 
+    public ServerAppHost() 
     	: base ("Hello Server Services", typeof(HelloService).Assembly) {}
     
-    public void Configure(Container container) {
+    public override void Configure(Container container) {
         
 		base.Routes
 		    .Add<Hello>("/hello")
