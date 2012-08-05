@@ -145,10 +145,10 @@ Console.ReadLine(); //Block the server from exiting (i.e. if running inside Cons
 
 public class ClientAppHost : AppHostHttpListenerBase {
 	
-    public void ClientAppHost() 
+    public ClientAppHost() 
     	: base ("Hello Client Services", typeof(HelloService).Assembly) {}
     
-    public void Configure(Container container) {
+    public override void Configure(Container container) {
 
 		var redisFactory = new PooledRedisClientManager("redishost:6379");
 		var mqHost = new RedisMqHost(redisFactory, noOfRetries:2, null);
