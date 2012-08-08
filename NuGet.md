@@ -25,7 +25,7 @@ Although we believe this to be a popular starting point, it is not the only one 
 
 ## NuGet ServiceStack.Text
 
-Downloadable separately from ServiceStack itself is it's string powers. Inside [ServiceStack.Text](https://github.com/ServiceStack/ServiceStack.Text) are some of .NET's fastest Text Serializers:
+Downloadable separately from ServiceStack itself is its string powers. Inside [ServiceStack.Text](https://github.com/ServiceStack/ServiceStack.Text) are some of .NET's fastest Text Serializers:
 
 * [JsonSerializer](http://www.servicestack.net/mythz_blog/?p=344)
 * [TypeSerializer (JSV-Format)](https://github.com/ServiceStack/ServiceStack.Text/wiki/JSV-Format)
