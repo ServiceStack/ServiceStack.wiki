@@ -15,6 +15,7 @@
 ***
 
 - **[ServiceStack's packages available on NuGet](https://github.com/ServiceStack/ServiceStack/wiki/NuGet)**
+- or, [the latest ServiceStack dll's](https://github.com/ServiceStack/ServiceStack/downloads)
 
 ***
 
