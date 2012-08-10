@@ -247,7 +247,7 @@ Of course `Authenticate` can also be placed on top of a service instead on top o
 
 ServiceStack also includes a built-in permission based authorization mechanism.
 
-Your request dto which requires specific permissions:
+Your request DTO can require specific permissions:
 
 ```csharp
 [Authenticate()]
