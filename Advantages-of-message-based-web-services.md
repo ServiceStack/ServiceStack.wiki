@@ -54,7 +54,9 @@ A simple DSL is used to define their Protocol Buffer message DTOs:
       optional string email = 3;
     }
 
-From this they use their `protoc` command-line utility to generate native types in C++, Java and Python, which like Amazon and ServiceStack, enables them to benefit from using an end-to-end, typed API.
+From this they use their `protoc` command-line utility to generate native types in C++, Java and Python, which like Amazon and ServiceStack, enables them to benefit from using an end-to-end, typed API. 
+
+> Add a reference to [ServiceStack.Plugins.ProtoBuf](http://nuget.org/packages/ServiceStack.Plugins.ProtoBuf)  to enable [@marcgravell's](http://stackoverflow.com/users/23354/marc-gravell) excellent implementation of Protocol Buffers: [protobuf-net](http://code.google.com/p/protobuf-net/).
 
 ## A Productivity Win 
 
