@@ -20,7 +20,7 @@ register it in your AppHost with:
         }
     });
 
-If a **WebHostUrl** is specified, it replaces all **&#126/** in all static website and Markdown 
+If a **WebHostUrl** is specified, it replaces all **~/** in all static website and Markdown 
 pages with it. The **MarkdownGlobalHelpers** allow you to define global helper methods 
 available to all your pages. This has the same effect of declaring it in your base class e.g:
 
@@ -28,7 +28,7 @@ available to all your pages. This has the same effect of declaring it in your ba
 	    public CustomStaticHelpers Ext = new CustomStaticHelpers();
 	}
 
-Which you can access in your pages via **&#64;Ext.MyHelper(Model)**. Declaring instance methods on
+Which you can access in your pages via **@Ext.MyHelper(Model)**. Declaring instance methods on
 your custom base class allows you to access them without any prefix.
 
 ## MarkdownViewBase base class
