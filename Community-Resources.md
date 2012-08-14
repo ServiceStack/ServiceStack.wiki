@@ -7,6 +7,7 @@
   - [ServiceStack’s Markdown Razor Engine. Wow.](http://www.ipreferjim.com/2012/07/servicestacks-markdown-razor-engine-wow/) by [@ipreferjim](https://twitter.com/ipreferjim) 
   - [Servicestack, VB.Net and some easyhttp](http://blogs.lessthandot.com/index.php/DesktopDev/MSTech/VBNET/servicestack-vb-net-and-some) by [@chrissie1](https://twitter.com/chrissie1)
   - [MyMediaLite + ServiceStack](http://www.marrk.nl/post/mymedialite-servicestack/) by [@TMSVmusic](https://twitter.com/TMSVmusic)
+  - [OrmLite Blobbing done with NHibernate and Serialized JSON](http://www.philliphaydon.com/2012/03/ormlite-blobbing-done-with-nhibernate-and-serialized-json/)
   - [Creating An ASP.NET MVC Blog With ServiceStack.OrmLite](http://eggheadcafe.com/tutorials/asp-net/285cbe96-9922-406a-b193-3a0b40e31c40/creating-an-aspnet-mvc-blog-with-servicestackormlite.aspx) by [@peterbromberg](https://twitter.com/peterbromberg)
   - [MiniProfiler for AJAX calls with ServiceStack.Net](http://tunurgitr.blogspot.com/2012/04/miniprofiler-for-ajax-calls-with.html) by [+Jeff Harris](https://plus.google.com/116988314718225555687/posts)
   - [Servicestack and PHP](http://www.majorsilence.com/servicestack_and_php) by [@majorsilence](https://github.com/majorsilence)
