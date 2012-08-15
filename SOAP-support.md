@@ -68,15 +68,9 @@ public class DeleteCustomerService : ServiceBase<DeleteCustomer> {
 
 The method `Run` gets executed on each HTTP verb and on each endpoint. 
 
-SOAP also expects that **each request always returns the same response DTO**. So you need to **follow the response DTO naming convention**, otherwise **ServiceStack won't be able to generate the WSDLs** and the SOAP endpoint won't work. 
+### REST-ful registration of multiple services
 
-> **Naming convention:**
-{Request DTO Name} + Response
-
-> **Example:**
-Request DTO: `DeleteCustomer` --> Response DTO: `DeleteCustomerResponse`.
-
-If you would leave the services as they are, the REST endpoint wouldn't exist. So you need to hook them all up on the same URL like that:
+Now that you have multiple web services you can register them all together to expose them as a single REST-ful resource (as seen with the REST service above):
 
 ```csharp
 //In the AppHost's configure method
@@ -90,3 +84,38 @@ Routes.Add<GetCustomers>("/customers", "GET")
 > **Note:** Don't forget to specify the HTTP verb filters!
 
 Now this webservice supports **REST and SOAP** and has the same REST endpoint as the above service, they equal 1:1.
+
+## SOAP Limitations
+
+SOAP expects that **each request always returns the same response DTO**. So you need to **follow the response DTO naming convention**, otherwise **ServiceStack won't be able to generate the WSDLs** and the SOAP endpoint won't work. 
+
+### DTO Naming Conventions
+
+> **Naming convention:**
+{Request DTO Name} + Response
+
+> **Example:**
+Request DTO: `DeleteCustomer` --> Response DTO: `DeleteCustomerResponse`.
+
+If you would leave the services as they are, the REST endpoint wouldn't exist. So you need to hook them all up on the same URL like that:
+
+### Single WSDL Namespace
+
+The other requirement with SOAP endpoints is for all DTO types to share the same single namespace which should match the `Config.WsdlServiceNamespace` if you want to change it from the default namespace: `http://schemas.servicestack.net/types`. 
+
+This can easily be done by using the `[assembly:ContractNamespace]` attribute usually defined in the DTO project's AssemblyInfo.cs file, here is how this is done in the [ServiceStack.Examples project](https://github.com/ServiceStack/ServiceStack.Examples/blob/master/src/ServiceStack.Examples/ServiceStack.Examples.ServiceModel/Properties/AssemblyInfo.cs#L39):
+
+    [assembly: ContractNamespace("http://schemas.servicestack.net/types",
+               ClrNamespace = "ServiceStack.Examples.ServiceModel.Operations")]
+    [assembly: ContractNamespace("http://schemas.servicestack.net/types",
+               ClrNamespace = "ServiceStack.Examples.ServiceModel.Types")]
+
+### Visual Studios Add Service Reference
+
+Since VS.NET's `Add Service Reference` is optimized for consuming **.asmx** or **WCF** RPC method calls it doesn't properly support multiple return values (e.g. when you also want a ResponseStatus property) where it will generate an ugly proxy API complete with **out** parameters.
+
+If you want to ensure a *pretty proxy* is generated you should only have 1 first-level property which contains all the data you want to return.
+
+### Using XSD.exe
+
+One way around it is to share your services DTO's and use any of the typed [Generic Service Clients](https://github.com/ServiceStack/ServiceStack/wiki/Clients-overview) that are in-built into ServiceStack. Alternatively you can use the `XSD.exe` command-line utility to generate your types on the client and use those in the typed Service Clients.
