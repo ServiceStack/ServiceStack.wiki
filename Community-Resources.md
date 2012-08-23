@@ -1,6 +1,6 @@
 ### Blog posts
 
-  - [ReST Web Services in .NET Framework](http://www.aminemami.com/blog/2011/09/rest-web-services-in-net-framework/)
+  - [ReST Web Services in .NET Framework](http://www.aminemami.com/blog/2011/09/rest-web-services-in-net-framework/) by [@amin_emami](https://twitter.com/amin_emami)
   - [using ServiceStack Bundler](http://antonkallenberg.com/2012/07/26/using-servicestack-bundler/) by [@antonkallenberg](https://twitter.com/antonkallenberg)
   - [ServiceStack adding to allowed file extensions](http://jaspreetchahal.org/servicestack-adding-to-allowed-file-extensions/) by [@jschahal](https://twitter.com/jschahal)
   - [ServiceStack, Rest Service and EasyHttp](http://blogs.lessthandot.com/index.php/WebDev/ServerProgramming/servicestack-restservice-and-easyhttp) by [@chrissie1](https://twitter.com/chrissie1)
