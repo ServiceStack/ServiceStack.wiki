@@ -9,6 +9,16 @@ public interface IPlugin
 }
 ```
 
+If your plugin also implements `IPreInitPlugin` it will get run before any plugins are registered:
+
+```csharp
+public interface IPreInitPlugin
+{
+    void Configure(IAppHost appHost);
+}
+```
+
+
 All built-in Plugins are Registered and available via **base.Plugins** before your **Configure()** script is run so you have a chance to modify the behaviour or remove un-used plugins which is exactly what the short-hand:
 
 ```csharp
