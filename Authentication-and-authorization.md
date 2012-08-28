@@ -96,6 +96,9 @@ You may also want to provide a different implementation of `ICacheClient`. Cache
 The classes in ServiceStack have been designed to provide default behaviour out the box (so-called convention over configuration). They are also highly customisable. Both the default [BasicAuthProvider](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/Auth/BasicAuthProvider.cs) and [CredentialsAuthProvider](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/Auth/CredentialsAuthProvider.cs) (which it extends) can be extended, and their behaviour over-ridden. An example is below:
 
 ```csharp
+using ServiceStack.ServiceInterface;
+using ServiceStack.ServiceInterface.Auth;
+
 public class CustomCredentialsAuthProvider : CredentialsAuthProvider
 {
     public override bool TryAuthenticate(IServiceBase authService, string userName, string password)
