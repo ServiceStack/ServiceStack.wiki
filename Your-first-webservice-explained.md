@@ -115,6 +115,8 @@ public class Hello
 - /hello/my/name/is/ServiceStack 
 - ...
 
+More details about Routing is explained in this [answer on StackOverflow](http://stackoverflow.com/questions/12164201/servicestack-routing-does-not-work-with-querystring/12165439#12165439)
+
 In the `Configure` method, you can also access the built-in IoC container and set other application-wide configurations. You can find out more about the IoC container in the next wiki page! 
 
 	Next wikipage: [[The IoC container]]
