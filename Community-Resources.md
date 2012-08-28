@@ -1,5 +1,6 @@
 ### Blog posts
 
+  - [ServiceStack: a good alternative to WCF (French)](http://sgbd.arbinada.com/node/77)
   - [ServiceStack: Reusing DTOs](http://korneliuk.blogspot.com/2012/08/servicestack-reusing-dtos.html) by [@korneliuk](https://twitter.com/korneliuk)
   - [ReST Web Services in .NET Framework](http://www.aminemami.com/blog/2011/09/rest-web-services-in-net-framework/) by [@amin_emami](https://twitter.com/amin_emami)
   - [using ServiceStack Bundler](http://antonkallenberg.com/2012/07/26/using-servicestack-bundler/) by [@antonkallenberg](https://twitter.com/antonkallenberg)
