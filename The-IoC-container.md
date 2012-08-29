@@ -248,7 +248,7 @@ container.Adapter = adapter;
 ### Disposing of your services
 
 The `AppHost.Release(instance)` method gets called for every resolved service right after it's used. 
-This is the default implementation in AppHost.Release():
+This is the [default implementation](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/WebHost.Endpoints/AppHostBase.cs#L114-125) (which can be overridden):
 
     var iocAdapterReleases = Container.Adapter as IRelease;
     if (iocAdapterReleases != null)
@@ -262,7 +262,7 @@ This is the default implementation in AppHost.Release():
             disposable.Dispose();
     }
 
-Which will first try to call your ContainerAdapter if it implements `IRelease` otherwise if the service is `IDisposable` it will dispose of it itself.
+Which will first try to call your ContainerAdapter if it implements `IRelease` otherwise if the service is `IDisposable` it will just dispose of it itself.
 
 So to have resolved services released back into your IOC, implement the `IRelease` interface on your IContainerAdapter, e.g:
 
