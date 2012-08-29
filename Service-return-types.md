@@ -6,10 +6,10 @@ From a birds-eye view SericeStack can return any of:
 ```csharp
 public class HelloService : RestServiceBase<Hello>
 { 
-    public object override OnGet(Hello request) 
+    public  override object OnGet(Hello request) 
     { 
         var responseDto;
-        return new HttpResult(responseDto, HttpStatusCode.Conflict)
+        return new HttpResult(responseDto, HttpStatusCode.Conflict);
 
         //or with HttpError:
         return new HttpError(System.Net.HttpStatusCode.Conflict, "SomeErrorCode");
@@ -60,5 +60,4 @@ If you want to customize the HTTP headers at the sametime you just need to imple
 ```
 
 Further than that, the IHttpResult allows even finer-grain control of the HTTP output (status code, headers, ...) where you can supply a custom Http Response status code. You can refer to the implementation of the [HttpResult](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Common/Web/HttpResult.cs) object for a real-world implementation of these above interfaces.
-
 
