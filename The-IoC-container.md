@@ -244,4 +244,40 @@ var builder = new ContainerBuilder();
 IContainerAdapter adapter = new AutofacIocAdapter(builder.Build())
 container.Adapter = adapter;
 ```
+
+### Disposing of your services
+
+The `AppHost.Release(instance)` method gets called for every resolved service right after it's used. 
+This is the default implementation in AppHost.Release():
+
+    var iocAdapterReleases = Container.Adapter as IRelease;
+    if (iocAdapterReleases != null)
+    {
+        iocAdapterReleases.Release(instance);
+    }
+    else 
+    {
+        var disposable = instance as IDisposable;
+        if (disposable != null)
+            disposable.Dispose();
+    }
+
+Which will first try to call your ContainerAdapter if it implements `IRelease` otherwise if the service is `IDisposable` it will dispose of it itself.
+
+So to have resolved services released back into your IOC, implement the `IRelease` interface on your IContainerAdapter, e.g:
+
+```csharp
+public class WindsorContainerAdapter : IContainerAdapter, IRelease
+{ 
+    private readonly IWindsorContainer _container; 
+
+    public void Release(object instance)
+    { 
+        _container.Release(instance);
+    }
+}
+```
+ 
+Otherwise you can override default implementation in your `AppHost.Release(instance)` if you want to do something other than the default implementation.
+
 	Next wikipage: [Metadata page](https://github.com/ServiceStack/ServiceStack/wiki/Metadata-page)
