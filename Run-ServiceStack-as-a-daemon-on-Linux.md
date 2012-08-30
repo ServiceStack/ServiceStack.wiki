@@ -142,3 +142,6 @@ Create a file at /etc/nginx/sites-available/example
 	}
 
 To enable the site simply symlink from sites-available to sites-enabled (nginx does not have an equivalent a2ensite tool) and then restart/reload nginx. (N.B. The trailing forward slash on the proxy pass URL is important).
+
+### Other hosting options on Linux / Mono
+This StackOverflow answer lists the different options for [hosting ServiceStack on Linux with Mono](http://stackoverflow.com/questions/12188356/what-is-the-best-way-to-run-servicestack-on-linux-mono/12188358#12188358).
