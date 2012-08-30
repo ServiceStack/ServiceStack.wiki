@@ -34,7 +34,7 @@ This is another example of ServiceStack's prescribed DTO-first architecture cont
 
 ## Future Roadmap
 
-Eventually (based on feedback) there will be posts/documentation/examples forthcoming covering how to use it, in the meantime you can Check out the Messaging API to see how simple it is to use. To see some some working code showing some of the capabilities listed above, view the tests.
+Eventually (based on feedback) there will be posts/documentation/examples forthcoming covering how to use it, in the meantime you can Check out the Messaging API to see how simple it is to use. To see some working code showing some of the capabilities listed above, view the tests.
 
 ## Example
 
