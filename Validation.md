@@ -1,6 +1,6 @@
 # Validation and Error Handling
 
-As validation and error handling is an essential part of developing services, ServiceStack provides an rich array of error handling options that work intuitively out-of-the-box. 
+As validation and error handling is an essential part of developing services, ServiceStack provides a rich array of error handling options that work intuitively out-of-the-box. 
 
 Optimized for developer happiness we allow you to idiomatically create exceptions in your services and trivially consume them on the client with minimal effort, in the most intuitive and consistent way possible - providing the opportunity to build generic error handling routines to handle errors for all your web services. 
 
