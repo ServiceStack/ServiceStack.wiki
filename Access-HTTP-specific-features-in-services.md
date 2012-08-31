@@ -6,7 +6,7 @@ If you don't need to access the HTTP Request context there is nothing stopping y
 ### Injecting the IRequestContext into your Service
 Although working in a clean-room can be ideal from re-usability and testability point of view, you stand the chance of missing out a lot of the features present in HTTP.
 
-Just like using built-in Funq IOC container, the way to tell ServiceStack to injected the request context is by implementing the [IRequiresRequestContext](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/ServiceHost/IRequiresRequestContext.cs) interface which will get the [IRequestContext](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/ServiceHost/IRequestContext.cs) inject before each request.
+Just like using built-in Funq IOC container, the way to tell ServiceStack to inject the request context is by implementing the [IRequiresRequestContext](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/ServiceHost/IRequiresRequestContext.cs) interface which will get the [IRequestContext](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/ServiceHost/IRequestContext.cs) injected before each request.
 
 ```csharp
 	public interface IRequestContext : IDisposable
