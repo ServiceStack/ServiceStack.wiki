@@ -186,7 +186,7 @@ container.Register<ICacheClient>(new MemoryCacheClient() { FlushOnDispose = fals
 //container.Register<IRedisClientsManager>(c => new PooledRedisClientManager("localhost:6379"));
 ```
 
-> **Tip:** If you've got multiple server which run the same ServiceStack service, you can use Redis to share the sessions between these servers.
+> **Tip:** If you've got multiple servers which run the same ServiceStack service, you can use Redis to share the sessions between these servers.
 
 ***
 
