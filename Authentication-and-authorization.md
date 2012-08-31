@@ -277,4 +277,4 @@ Normally ServiceStack calls the method `bool HasPermission(string permission)` i
 
 You can fill this list in the method `OnAuthenticated` you've overriden in the first part of this tutorial.
 
-As `Authenticate`, you can mark services (instead of DTO) with `RequiredPermission`, too.
+As with `Authenticate`, you can mark services (instead of DTO) with `RequiredPermission` attribute, too.
