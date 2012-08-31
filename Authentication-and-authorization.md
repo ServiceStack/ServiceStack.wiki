@@ -171,7 +171,7 @@ public class SecuredService : RestServiceBase<Secured>
 {
     public override object OnGet(Secured request)
     {
-        AuthUserSession session = this.GetSession();
+        IAuthSession session = this.GetSession();
         return new SecuredResponse() { Test = "You're" + session.FirstName };
     }
 }
