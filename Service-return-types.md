@@ -1,4 +1,4 @@
-From a birds-eye view SericeStack can return any of:
+From a birds-eye view ServiceStack can return any of:
 
   - Any DTO object -> serialized to Response ContentType
   - HttpResult, HttpError, CompressedResult (IHttpResult) for Customized HTTP response
