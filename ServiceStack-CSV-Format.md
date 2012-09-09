@@ -65,7 +65,7 @@ Alternative in following with the HTTP specification you can also specify conten
 ## Limitations
 As most readers familiar with the CSV format will know there are some inherent limitations with CSV-format namely it is a flat-structured tabular data format that really only supports serialization of a single resultset. 
 
-This limitation remains, although if you decorate your Response DTO with a `[Dto]` or standard .NET `[DataContract]/[DataMember]` attributes the CSV Serializer will change to use the following conventions: 
+This limitation remains, although if you decorate your Response DTO with a `[Csv(CsvBehavior.FirstEnumerable)]` or standard .NET `[DataContract]/[DataMember]` attributes the CSV Serializer will change to use the following conventions: 
 
 * If you only return one result in your DTO it will serialize that.
 * If you return multiple results it will pick the first IEnumerable<> property or if it doesn't exist picks the first property.
