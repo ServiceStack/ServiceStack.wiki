@@ -1,5 +1,6 @@
 ### Blog posts
 
+  - [A Usability Issue with ASP.NET Web Api with A Solution](http://amirrajan.net/blog/a-usability-issue-with-asp-net-web-api-with-a-solution) by [@amirrajan](https://twitter.com/amirrajan)
   - [ServiceStack: a good alternative to WCF (French)](http://sgbd.arbinada.com/node/77)
   - [ServiceStack: Reusing DTOs](http://korneliuk.blogspot.com/2012/08/servicestack-reusing-dtos.html) by [@korneliuk](https://twitter.com/korneliuk)
   - [ReST Web Services in .NET Framework](http://www.aminemami.com/blog/2011/09/rest-web-services-in-net-framework/) by [@amin_emami](https://twitter.com/amin_emami)
