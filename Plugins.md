@@ -50,7 +50,7 @@ Providing ServiceStack's [CSV Format](https://github.com/ServiceStack/ServiceSta
 
     Plugins.Add(new CsvFormat()); 
 
-Note: By default the CSV Format tries serialize the Response object directly into CSV which is only ideal if your responses return `List<Poco>`. If however you mark your Response DTO with the **[DataContract]/[DataMember]** attributes the CSV Format instead will only serialize the first `List<Poco>` it finds on your Response DTO e.g. if you had a `List<Poco> Results` property it will only serialize this list in the tabular CSV Format which is typically the behaviour you want.
+Note: By default the CSV Format tries serialize the Response object directly into CSV which is only ideal if your responses return `List<Poco>`. If however you mark your Response DTO with the **[Csv(CsvBehavior.FirstEnumerable)]** attribute the CSV Format instead will only serialize the first `List<Poco>` it finds on your Response DTO e.g. if you had a `List<Poco> Results` property it will only serialize this list in the tabular CSV Format which is typically the behaviour you want.
 
 ### [Html Format](https://github.com/ServiceStack/ServiceStack/wiki/HTML5ReportFormat)
 Providing ServiceStack's [Html Format](https://github.com/ServiceStack/ServiceStack/wiki/HTML5ReportFormat). 
@@ -58,7 +58,7 @@ Providing ServiceStack's [Html Format](https://github.com/ServiceStack/ServiceSt
     Plugins.Add(new HtmlFormat()); 
 
 ### [Razor Markdown Format](https://github.com/ServiceStack/ServiceStack/wiki/Markdown-Razor)
-This provides ServiceStack's [Razor Markdown Format](https://github.com/ServiceStack/ServiceStack/wiki/Markdown-Razor) and also enables ServiceStack to serve static **.md** or **.markdown** files in either plain text, rendered as HTML (partial), or rendered in HTML inside a static **default.shtml** HTML template. 
+This provides ServiceStack's [Razor Markdown Format](https://github.com/ServiceStack/ServiceStack/wiki/Markdown-Razor) and also enables ServiceStack to serve static **.md** or **.markdown** files in either plain text, rendered as HTML (partial), or rendered in HTML inside a static **_Layout.shtml** HTML template. 
 
     Plugins.Add(new MarkdownFormat()); 
 
