@@ -52,6 +52,13 @@ Providing ServiceStack's [CSV Format](https://github.com/ServiceStack/ServiceSta
 
 Note: By default the CSV Format tries serialize the Response object directly into CSV which is only ideal if your responses return `List<Poco>`. If however you mark your Response DTO with the **[Csv(CsvBehavior.FirstEnumerable)]** attribute the CSV Format instead will only serialize the first `List<Poco>` it finds on your Response DTO e.g. if you had a `List<Poco> Results` property it will only serialize this list in the tabular CSV Format which is typically the behaviour you want.
 
+### [Razor Format](http://razor.servicestack.net/)
+Provides ServiceStack's primary HTML story with support for the MVC Razor view engine.
+
+    Plugins.Add(new RazorFormat()); 
+
+It's an optional .NET 4.0 plugin that is available in the [ServiceStack.Razor](https://nuget.org/packages/ServiceStack.Razor) NuGet package.
+
 ### [Html Format](https://github.com/ServiceStack/ServiceStack/wiki/HTML5ReportFormat)
 Providing ServiceStack's [Html Format](https://github.com/ServiceStack/ServiceStack/wiki/HTML5ReportFormat). 
 
