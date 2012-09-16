@@ -4,6 +4,14 @@ To make it easier for developers to get started we're now maintaining NuGet pack
 
 If you have [NuGet](http://nuget.org) installed, the easiest way to get started is to install ServiceStack via NuGet:
 
+ServiceStack with Razor Support: Create an empty ASP.NET Web or Console Application and (.NET 4.0+)
+![Install-Pacakage ServiceStack.Razor](http://www.servicestack.net/img/nuget-servicestack.razor.png)
+
+If you want just the binaries added to your web application, you just need to install
+![Install-Pacakage ServiceStack](http://servicestack.net/img/nuget-servicestack.png)
+
+#### Pre-configured Starter template with AppHost + Basic REST service examples
+
 If you want to host ServiceStack Side-by-Side with MVC: Hosted at `/api` - Create an empty MVC Web Application and
 ![Install-Pacakage ServiceStack.Host.Mvc](http://www.servicestack.net/img/nuget-servicestack.host.mvc.png)
 
@@ -18,8 +26,7 @@ This automates the following manual steps:
 * Create a **[Hello](http://servicestack.net/ServiceStack.Hello/)** web service
 * Create a **[TODO](http://servicestack.net/Backbone.Todos/)** REST-ful web service
 
-The above NuGet packages include a simple Hello World service and a REST service back-end for a simple TODO application. If you want just the binaries added to your web application, you just need to install
-![Install-Pacakage ServiceStack](http://servicestack.net/img/nuget-servicestack.png)
+The above NuGet packages include a simple Hello World service and a REST service back-end for a simple TODO application. 
 
 Although we believe this to be a popular starting point, it is not the only one as we have examples of Windows Services, Stand-alone Console Hosts, Hosting together with an existing web framework at a Custom Path - Templates available in the **/StarterTemplates** folder in the [ServiceStack.Examples project](https://github.com/ServiceStack/ServiceStack.Examples/downloads).
 
