@@ -49,14 +49,15 @@ _This is the documentation about the core web service framework. The documentati
     1. [[JSON/JSV and XML]]
     1. [ServiceStack's new HTML5 Report Format](https://github.com/ServiceStack/ServiceStack/wiki/HTML5ReportFormat)
     2. [ServiceStack's new CSV Format](https://github.com/ServiceStack/ServiceStack/wiki/ServiceStack-CSV-Format)
-    4. [Markdown Razor](https://github.com/ServiceStack/ServiceStack/wiki/Markdown-Razor)
     5. [[ProtoBuf Format]]
-4. Hosts
+4. View Engines
+    4. [Razor & Markdown Razor](http://razor.servicestack.net/)
+5. Hosts
     1. [[IIS]]
     2. [[Self-hosting]]
     3. [[Mono]]
         1. [[Run ServiceStack as a daemon on Linux]]
-5. Advanced
+6. Advanced
     1. [Configuration options](https://github.com/ServiceStack/ServiceStack/wiki/Configuration-options)
         1. [[Run ServiceStack side-by-side with another web framework]]
     2. [[Access HTTP specific features in services]]
@@ -67,8 +68,8 @@ _This is the documentation about the core web service framework. The documentati
     9. [Built-in caching options](https://github.com/ServiceStack/ServiceStack/wiki/Caching)
     10. [Built-in profiling](https://github.com/ServiceStack/ServiceStack/wiki/Built-in-profiling)
     11. [[Messaging and Redis]]
-6. Plugins
+7. Plugins
     1. [[Sessions]]
     2. [Authentication/authorization](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization) (new!)
     3. [[Request logger]]
-7. [HowTo write unit/integration tests](https://github.com/ServiceStack/ServiceStack/wiki/HowTo-write-unit-integration-tests)
+8. [HowTo write unit/integration tests](https://github.com/ServiceStack/ServiceStack/wiki/HowTo-write-unit-integration-tests)
