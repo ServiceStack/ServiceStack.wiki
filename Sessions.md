@@ -8,7 +8,9 @@ If you're interested in the implementation, all the source code for ServiceStack
 
 ## Can be used with any [ICacheClient](https://github.com/ServiceStack/ServiceStack/wiki/Caching)
 
-ServiceStack's implementation of Sessions are clean, in that they work with all of [ServiceStack's Caching Providers](https://github.com/ServiceStack/ServiceStack/wiki/Caching) and are simply pointers to POCOs in your Cache. 
+ServiceStack's implementation of Sessions are clean, in that they work with all of [ServiceStack's Caching Providers](https://github.com/ServiceStack/ServiceStack/wiki/Caching) and are simply pointers to POCOs in your Cache. An example of getting ServiceStack to use an in-memory cache:
+
+    container.Register<ICacheClient>(new MemoryCacheClient());
 
 For typed or Custom AuthSession the [key is](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/SessionFeature.cs#L64): 
 
