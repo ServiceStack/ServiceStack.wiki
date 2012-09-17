@@ -12,6 +12,8 @@ ServiceStack's implementation of Sessions are clean, in that they work with all 
 
     container.Register<ICacheClient>(new MemoryCacheClient());
 
+### Formatting of Keys used in Cache Providers
+
 For typed or Custom AuthSession the [key is](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/SessionFeature.cs#L64): 
 
     urn:iauthsession:{sessionId}
