@@ -88,6 +88,7 @@ Pre request filters are called before deserialization (i. e. before ServiceStack
 
 ## Minor Features and Fixes
 
+  - Added support for Authentication in File uploads APIs of the Service Clients
   - We're now inferring ServiceStack's root handler path from the HttpListeners url in Self-hosts 
   - Support caching of Binary Content-Types
   - Split **UserHostAddress** and **RemoteIp** into different properties, the latter also looks at X-Forwarded-For, X-Real-IP HTTP Headers
