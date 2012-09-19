@@ -18,13 +18,13 @@ ServiceStack's Razor support comes conveniently packaged inside a [NuGet package
 
 	PM> Install-Package ServiceStack.Razor
 
-### Continious Integration Builds
+## Improved Mono Support
 
-Thanks to the stellar efforts by [@desunit](http://twitter.com/desunit), we now have internal CI builds for both Mono and Windows releases. Given all our tests take a long time to run, they've already been invaluable in increasing productivity and speeding up development. We plan to make successful nightly .NET and Mono release builds publically available soon.
+We continue to see providing first-class Mono Support as a core objective for the project as we expect our current strategy of Develop on VS.NET in Windows and deploy on Linux to become increasingly popular as it is able to take advantage of better scripting and automation, Value, infrastructure and Cloud environments that's continues to be invested in Linux-only environments today. Ensuring we continue to provide First-class Linux support influences the direction and technical implementation of the project:
 
 ### Specialized, Auto-correcting behaviour in Mono / Self-Hosts
 
-In our efforts to provide first-class Mono support we've added normalizing behaviour to maintain the same unified experience across IIS/ASP.NET to Mono/ASP.NET and Self-Host (Win/Mono). At times when it differs from normal IIS/ASP.NET behaviour we apply auto-correcting behaviour to Mono and self-hosts to imitate IIS/ASP.NET, e.g. we auto-redirect dirs without '/' suffixes [/stars/alive/Vedder](http://razor.servicestack.net/stars/alive/Vedder) and allow Mono to support case-insensitive urls [/stars/alive/vedder](http://razor.servicestack.net/stars/alive/vedder).
+We've added normalizing behaviour to maintain the same unified experience across IIS/ASP.NET to Mono/ASP.NET and Self-Host (Win/Mono). At times when it differs from normal IIS/ASP.NET behaviour we apply auto-correcting behaviour to Mono and self-hosts to imitate IIS/ASP.NET, e.g. we auto-redirect dirs without '/' suffixes [/stars/alive/Vedder](http://razor.servicestack.net/stars/alive/Vedder) and allow Mono to support case-insensitive urls [/stars/alive/vedder](http://razor.servicestack.net/stars/alive/vedder).
 
 Our normalisation efforts allows the same website to work as-is in each of the supported ServiceStack hosts:
 
@@ -38,6 +38,10 @@ As Mono only has limited support for Regular Expressions, the Reg-Ex based Markd
 We've since switched over to use the non-RegEx Markdown implementation [MarkdownDeep](http://www.toptensoftware.com/markdowndeep/) by [@toptensoftware](https://twitter.com/toptensoftware).
 
 Not only is Markdown Razor now working flawlessly across Windows / Linux, but it ended up being faster as well. The original MarkdownSharp is still included and can be swapped-in instead at start up.
+
+### Continious Integration Builds
+
+Thanks to the stellar efforts by [@desunit](http://twitter.com/desunit), we now have internal CI builds for both Mono and Windows releases. Given all our tests take a long time to run, they've already been invaluable in increasing productivity and speeding up development. We plan to make successful nightly .NET and Mono release builds publically available soon.
 
 ### Virtual FileSystem
 
