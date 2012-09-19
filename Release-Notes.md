@@ -1,5 +1,125 @@
 .
-# v3.78 Release Notes
+
+# v3.9.11 Release Notes
+
+### Growing OSS community
+
+Following in the heels of last months major [100k NuGet downloads](http://www.servicestack.net/100k-downloads/)  milestone, we've since **moved up 4 places** to now rank [**7th** on GitHub's all-time .NET OSS leaderboard!](https://github.com/languages/C%23/most_watched) We're ecstatic from the interest and it's proving to be a strong motivator to shipping even more innovative features in the coming releases!
+
+### Complete HTML story (Razor + Markdown)
+
+By far the biggest feature in this release is ServiceStack's much improved HTML story with Razor and Multi-View Engine support. There's too many features to even begin listing here, but you can read all about it in the live showcase demo:
+
+  - [http://razor.servicestack.net](http://razor.servicestack.net) 
+
+#### Getting Started 
+
+ServiceStack's Razor support comes conveniently packaged inside a [NuGet package](https://nuget.org/packages/ServiceStack.Razor) that you can immediately get going with after creating any empty ASP.NET or Console Application (.NET 4.0+) and running:
+
+	PM> Install-Package ServiceStack.Razor
+
+### Continious Integration Builds
+
+Thanks to the stellar efforts by [@desunit](http://twitter.com/desunit), we now have internal CI builds for both Mono and Windows releases. Given all our tests take a long time to run, they've already been invaluable in increasing productivity and speeding up development. We plan to make successful nightly .NET and Mono release builds publically available soon.
+
+### Specialized, Auto-correcting behaviour in Mono / Self-Hosts
+
+In our efforts to provide first-class Mono support we've added normalizing behaviour to maintain the same unified experience across IIS/ASP.NET to Mono/ASP.NET and Self-Host (Win/Mono). At times when it differs from normal IIS/ASP.NET behaviour we apply auto-correcting behaviour to Mono and self-hosts to imitate IIS/ASP.NET, e.g. we auto-redirect dirs without '/' suffixes [/stars/alive/Vedder](http://razor.servicestack.net/stars/alive/Vedder) and allow Mono to support case-insensitive urls [/stars/alive/vedder](http://razor.servicestack.net/stars/alive/vedder).
+
+Our normalisation efforts allows the same website to work as-is in each of the supported ServiceStack hosts:
+
+  - [razor.servicestack.net](http://razor.servicestack.net) - ASP.NET Host on Linux / MonoFastCGI (+ Win)
+  - [razor-console.servicestack.net](http://razor-console.servicestack.net) - Self-hosted console application behind Nginx Reverse proxy (+ Win)
+  - [Windows Service](https://github.com/ServiceStack/RazorRockstars/tree/master/src/RazorRockstars.WinService)
+
+### Switched to MarkdownDeep by default
+
+As Mono only has limited support for Regular Expressions, the Reg-Ex based MarkdownSharp was not working too well for large Markdown pages. 
+We've since switched over to use the non-RegEx Markdown implementation [MarkdownDeep](http://www.toptensoftware.com/markdowndeep/) by [@toptensoftware](https://twitter.com/toptensoftware).
+
+Not only is Markdown Razor now working flawlessly across Windows / Linux, but it ended up being faster as well. The original MarkdownSharp is still included and can be swapped-in instead at start up.
+
+### Virtual FileSystem
+
+We've switched over to use [@jrosskopf](https://github.com/jrosskopf) new virtual file system that now allows us to support multiple data sources for webserver resources. E.g. We use the same API to serve both external and embedded file resources. The VFS makes it easy to add additional data sources later, e.g. serving Razor views on the fly from a database :).
+
+### Request Scope in Funq
+
+We've extended the built-in [Funq IOC to support Request Scope](https://github.com/ServiceStack/ServiceStack/wiki/The-IoC-container).
+
+Container Adapters for Alternate IOC's can now implement `IRelease` or just continue to override `AppHost.Release()` to handle released resources. More details on the [IOC Wiki page](https://github.com/ServiceStack/ServiceStack/wiki/The-IoC-container)
+
+### Dynamic JSON
+
+Thanks to Daniel Crenna's recent contributions we've added his `DynamicJson` wrapper which provides an expressive dynamic API around ServiceStack's JSON serializer. As it requires .NET 4.0, it's been added to the .NET 4.0 ServiceStack.Razor Assembly. 
+
+### `[Route]` attribute
+
+The `[RestService]` attribute was replaced with the more-fitting `[Route]` attribute. `[RestService]` has been deprecated but can still be used. 
+
+### Global exception handling is overwriteable
+
+You can override the global exception handling strategy with `IAppHost.ExceptionHandler`. This is the default implementation:
+
+```csharp
+this.ExceptionHandler = (httpReq, httpRes, operationName, ex) => {
+	var errorMessage = string.Format("Error occured while Processing Request: {0}", ex.Message);
+	var statusCode = ex.ToStatusCode();
+
+  	if (!httpRes.IsClosed) {
+  		httpRes.WriteErrorToResponse(httpReq.ResponseContentType, operationName, errorMessage, ex, statusCode);
+  	}
+};
+```
+
+The global exception handling strategy is invoked for un-handled exceptions or you are using `ServiceBase<>` (without overwriting `HandleException()`) and aren't following the naming convention `{Request DTO Name}Response` or for error occurring outside of the service (i.e. in ServiceStack itself).
+
+### New CORS plugin
+
+We've added a flexible, yet easy to use **CorsFeature** that's effortless to add to any existing project or on a adhoc per-service basis. Full details are [on StackOverflow](http://stackoverflow.com/questions/8211930/servicestack-rest-api-and-cors)
+
+### Pre request filters (`IAppHost.PreRequestFilters`)
+
+Pre request filters are called before deserialization (i. e. before ServiceStack takes ownership of the request). 
+
+## Minor Features and Fixes
+
+  - We're now inferring ServiceStack's root handler path from the HttpListeners url in Self-hosts 
+  - Support caching of Binary Content-Types
+  - Split **UserHostAddress** and **RemoteIp** into different properties, the latter also looks at X-Forwarded-For, X-Real-IP HTTP Headers
+  - Made MimeTypes extensible to allow for user-defined Mime-Types
+  - Added **Routes** and **Plugins** properties to `IAppHost`
+  - Improved base service classes to allow for easy access to typed sessions with `base.SessionAs<TUserSession>`
+  - Fix IPv6 loopback parsing issue
+  - Added new `AppHostHttpListenerLongRunningBase` base class with benchmarks
+  - Enable [InMemoryRollingRequestLogger](https://github.com/ServiceStack/ServiceStack/wiki/Request-logger) to also handle non-HTTP requests
+  - Lots more tests and bug fixes
+
+## Significant updates to JSON, Redis and OrmLite
+
+Significant contributions have also been made on ServiceStack's sub projects: 
+
+  - [ServiceStack.Text](https://github.com/ServiceStack/ServiceStack.Text)
+  - [ServiceStack.Redis](https://github.com/ServiceStack/ServiceStack.Redis) and the built-in [Redis MQ Server](https://github.com/ServiceStack/ServiceStack/wiki/Messaging-and-redis)
+  - [ServiceStack.OrmLite](https://github.com/ServiceStack/ServiceStack.OrmLite)
+
+but they each deserve their own Release notes, which we hope to draft up soon.
+
+## Download v3.9.11
+
+  * **[Using Nuget to add ServiceStack with Razor Support (.NET 4.0+)](http://nuget.org/packages/ServiceStack.Razor)**
+  * [Using Nuget to add ServiceStack to an existing ASP.NET or MVC application (.NET 3.5+)](http://nuget.org/packages/ServiceStack)
+  * [Download ServiceStack.Examples projects and Starter Templates](https://github.com/ServiceStack/ServiceStack.Examples/downloads)
+  * [Download just the ServiceStack.dlls binaries](https://github.com/ServiceStack/ServiceStack/downloads)
+  * [Other ServiceStack projects available on NuGet](http://www.servicestack.net/docs/framework/nuget)
+
+.
+
+Follow [@ServiceStack](http://twitter.com/ServiceStack) or the Core Team: [@demisbellot](http://twitter.com/demisbellot), [@arxisos](http://twitter.com/arxisos), [@desunit](http://twitter.com/desunit) for project updates.
+
+*****
+
+## v3.78 Release Notes
 
 Although it's been a long time between formal releases - v3.78 marks our biggest release ever! Mostly as a result of being too busy to prepare these release notes containing all the effort that have gone into the framework (and supporting libraries) in the last 6 months :)
 
@@ -278,18 +398,7 @@ ServiceStack already has [existing HTML Support](http://stackoverflow.com/a/8200
 
 Nancy is another excellent OSS (ASP.NET MVC Replacement) Web Framework for .NET, that offers a simple, clean and terse programming model for websites (just the kind we like :). We hope to provide a good [Social Bootstrap API-like](https://github.com/ServiceStack/SocialBootstrapApi) template but replaced with a NancyFx host instead.
 
-## Download v3.78
-
-  * **[Using Nuget to add ServiceStack to an existing ASP.NET or MVC application](http://nuget.org/packages/ServiceStack)**
-  * [Download ServiceStack.Examples projects and Starter Templates](https://github.com/ServiceStack/ServiceStack.Examples/downloads)
-  * [Download just the ServiceStack.dlls binaries](https://github.com/ServiceStack/ServiceStack/downloads)
-  * [Other ServiceStack projects available on NuGet](http://www.servicestack.net/docs/framework/nuget)
-
-.
-
-Follow [@demisbellot](http://twitter.com/demisbellot) or [@ServiceStack](http://twitter.com/ServiceStack) for project updates
-
-*****
+****
 
 ##ServiceStack 3.09 Release Notes
 
