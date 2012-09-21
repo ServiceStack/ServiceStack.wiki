@@ -1,5 +1,6 @@
 ### Blog posts
 
+  - [ServiceStack the way I like it](http://tonyonsoftware.blogspot.co.uk/2012/09/lessons-learned-whilst-using.html) by [@tonydenyer](https://twitter.com/tonydenyer)
   - [A Usability Issue with ASP.NET Web Api with A Solution](http://amirrajan.net/blog/a-usability-issue-with-asp-net-web-api-with-a-solution) by [@amirrajan](https://twitter.com/amirrajan)
   - [ServiceStack: a good alternative to WCF (French)](http://sgbd.arbinada.com/node/77)
   - [ServiceStack: Reusing DTOs](http://korneliuk.blogspot.com/2012/08/servicestack-reusing-dtos.html) by [@korneliuk](https://twitter.com/korneliuk)
