@@ -1,6 +1,6 @@
 ## ServiceStack new API design
 
-We're excited to announce a brand new API design for ServiceStack that's essentially better in everyway than our previous API design:
+We're excited to announce a brand new API design for ServiceStack that's essentially better in every-way than our previous API design:
 
   - Promotes a more succinct, typed, end-to-end client API 
   - Works with all the existing JSON, XML and JSV Service Clients
@@ -34,7 +34,7 @@ That your clients can call with just:
 
 That makes a **GET** call to the custom `/reqstars` url, happily making it the **minimum effort required** for any Typed REST API in .NET! and if you choose to make use of ServiceStack's [pre-defined routes](http://www.servicestack.net/ServiceStack.Hello/#predefinedroutes) you can save an extra LOC for the `[Route]` config above :).
 
-We were heavily inspired by [Ivan Korneliuk's proposal](http://korneliuk.blogspot.com/2012/08/servicestack-reusing-dtos.html) on how he customized ServiceStack to provide an even more succint client API. We've embraced his idea and baked it into the heart of the framework which is now shipping in the latest release of ServiceStack (v3.9.13+). The beauty of this proposal was that it already fitted perfectly with ServiceStack's existing message-based semantics which meant we were able to implement it in record time without any disruption or breaking changes to the existing code-base. The result is that you can now start creating new services along side your existing services and they'll both continue to work seamlessly side-by-side.
+We were heavily inspired by [Ivan Korneliuk's proposal](http://korneliuk.blogspot.com/2012/08/servicestack-reusing-dtos.html) on how he customised ServiceStack to provide an even more succinct client API. We've embraced his idea and baked it into the heart of the framework which is now shipping in the latest release of ServiceStack (v3.9.13+). The beauty of this proposal was that it already fitted perfectly with ServiceStack's existing message-based semantics which meant we were able to implement it in record time without any disruption or breaking changes to the existing code-base. The result is that you can now start creating new services along side your existing services and they'll both continue to work seamlessly side-by-side.
 
 ### Recommended for future Web Service Development
 
@@ -75,7 +75,7 @@ The new API design simplifies the existing `IService<T>` and `IRestService<T>` w
 	public interface IService {}
 
 That is now able to handle both RPC Service and Rest Service requests in a single class.
-The interface is just used as a Marker interface that ServiceStack uses to find, regsiter and auto-wire your existing services.
+The interface is just used as a Marker interface that ServiceStack uses to find, register and auto-wire your existing services.
 A convenience concrete `Service` class is also included which contains easy access to ServiceStack's providers:
 
 	public class Service : IService {
@@ -152,7 +152,7 @@ All these APIs have async equivalents which you can use instead when you need th
 
 ## Everything Just Works
 
-The immediate benefit we were able to realize from designing the new API within ServiceStack's existing semantics was that everything else just works. You're able to re-use the same Routes, Filters, Views and Validators together and it will continue to work just as it did before. 
+The immediate benefit we were able to realise from designing the new API within ServiceStack's existing semantics was that everything else just works. You're able to re-use the same Routes, Filters, Views and Validators together and it will continue to work just as it did before. 
 
 E.g. you can take advantage of [ServiceStack's recent Razor support](http://razor.servicestack.net/) and create a web page for this service by just adding a [AllReqstars.cshtml](https://github.com/ServiceStack/ServiceStack/blob/master/tests/RazorRockstars.Console.Files/Views/AllReqstars.cshtml) in your views folder. Thanks to the built-in Content Negotiation you can fetch the HTML contents calling the same url: 
 
@@ -356,7 +356,7 @@ The Route on the Action that was declared first gets selected, i.e:
 
 ### Custom Hooks
 
-The ability to extend ServiceStack's service execution pipeline with Custom Hooks is an advanced customization feature that for most times is not needed as the preferred way to add composable functionality to your services is to use [Request / Response Filter attributes](https://github.com/ServiceStack/ServiceStack/wiki/Filter-attributes) or apply them globally with [Global Request/Response Filters](https://github.com/ServiceStack/ServiceStack/wiki/Request-and-response-filters).
+The ability to extend ServiceStack's service execution pipeline with Custom Hooks is an advanced customisation feature that for most times is not needed as the preferred way to add composable functionality to your services is to use [Request / Response Filter attributes](https://github.com/ServiceStack/ServiceStack/wiki/Filter-attributes) or apply them globally with [Global Request/Response Filters](https://github.com/ServiceStack/ServiceStack/wiki/Request-and-response-filters).
 
 Although this is another area we've improved on as you can now add your own custom hooks without needing to subclass any services. To do this we've introduced the concept of a [IServiceRunner](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/ServiceHost/IServiceRunner.cs) that decouples the execution of your service from the implementation of it.
 
