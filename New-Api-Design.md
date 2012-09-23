@@ -1,0 +1,326 @@
+## ServiceStack new API design
+
+We're excited to announce a whole new API design for ServiceStack that's essentially better in everyway than our previous API design:
+
+  - Creates a more succinct, typed, end-to-end client API 
+  - Works with all the existing JSON, XML and JSV Service Clients
+  - Typed client APIs uses user-defined 'Cool Uris' without having to build strings on the HTTP Client
+  - Supports any HTTP Verb 
+  - More flexible - allows for a 'pure responses' whilst retaining structured exceptions on the client
+  - A single class can now handle any number of different Requests and HTTP Verbs
+  - Easier to use - merges existing IService and IRestService concepts together
+  - Less restrictive and less opinionated 
+  - Provides finer-grained Action filters
+  - Easier to add custom hooks to, that's more decoupled and testable
+  - Smarter Routing
+  - Works with ServiceStack's existing features, e.g. Content Negotiation, Metadata pages, Razor views, Auto HTML report, etc.
+
+To give you a flavour of the new API, you can create a service with:
+
+    [Route("/reqstars")]
+    public class AllReqstars : IReturn<List<Reqstar>> { }
+
+	public class ReqstarsService : Service
+	{
+		public object Get(AllReqstars request) 
+		{
+			return Db.Select<Reqstar>();
+		}
+	}
+
+That your clients can call with just:
+
+    List<Reqstar> response = client.Get(new AllReqstars());
+
+That makes a **GET** call to the custom `/reqstars` url, happily making it the min amount of effort required for any Typed REST API in .NET! and if you use ServiceStack's pre-defined routes you can save an extra LOC of config above :).
+
+We were heavily inspired by [Ivan Korneliuk's proposal](http://korneliuk.blogspot.com/2012/08/servicestack-reusing-dtos.html) on how he customized ServiceStack to provide an even more succint client API, that we've ran with his idea and baked it into the latest release of ServiceStack. The beauty of this proposal was that it already fit perfectly with ServiceStack's existing message-based semantics that we were able to implement it in record time without any disruption or breaking changes to the existing code-base. The result is you can start creating new services side-by-side with your existing services and they'll both continue to work seamlessly.
+
+As the new API Design offers many benefits over the existing API, we're recommending its use for any new web service development. One reason 
+
+## Less invasive interface
+
+Since its inception all ServiceStack's services were based upon this simple interface:
+
+	public interface IService<TRequest>
+	{
+		public object Execute(object request);
+	}
+
+Where `Execute()` is called regardless of which Verb or Endpoint the request was received on.
+As REST services require different implementations for each HTTP Verb, we introduced a new `IRestService<T>` interface and base class which is used to provide different implementations for selected HTTP Methods:
+
+	public interface RestServiceBase<T>
+	{
+		object OnGet(T request);
+		object OnPost(T request);
+		object OnPut(T request);
+		object OnDelete(T request);
+		object OnPatch(T request);
+	}
+
+Service event hooks and built-in error handling routines were also contained on the `ServiceBase` and `RestServiceBase` base classes which you would need to subclass in order to override the built-in functionality.
+
+## The new API
+
+We'll walk through a few examples here but for a more detailed look into the usages and capabilities of the new API design checkout its
+[Comprehensive Test Suite](https://github.com/ServiceStack/ServiceStack/blob/master/tests/RazorRockstars.Console.Files/ReqStarsService.cs)
+
+The new API design simplifies the existing `IService<T>` and `IRestService<T>` with this single unified interface:
+
+	public interface IService {}
+
+That is now able to handle both RPC Service and Rest Service requests in a single class.
+The interface is just used as a Marker interface ServiceStack uses to find, regsiter and auto-wire your existing services.
+A convenience concrete `Service` class is also included which contains easy access to ServiceStack's providers:
+
+	public class Service : IService {
+		T TryResolve<T>(); 						//Resolve dependency at runtime
+		T ResolveService<T>();					//Resolve and delegate to an alternate, auto-wired service
+		IHttpRequest Request { get; }			//HTTP Request Wrapper
+		IHttpResponse Response { get; }			//HTTP Response Wrapper
+		ICacheClient Cache { get; }				//Registered caching provider
+		IDbConnection Db { get; }				//Registered ADO.NET IDbConnection (if any)
+		ISession Session { get; }				//Dynamic Session Bag
+		TUserSession SessionAs<TUserSession>(); //Type UserSession
+		void Dispose();							//Override to dispose any un-managed dependencies
+	}
+
+### Basic example - Handling Any HTTP Verb
+
+From here an equivalent example to the first `ServiceBase.Execute(TRequest)` shown at the start is:
+
+    [Route("/reqstars")]
+    public class AllReqstars : IReturn<List<Reqstar>> { }
+
+	public class ReqstarsService : Service
+	{
+		public object Any(AllReqstars request) 
+		{
+			return Db.Select<Reqstar>();
+		}
+	}
+
+The new API maps HTTP Requests to your services **Actions** which is any method that:
+
+  - Is public and only contains a single argument - the typed Request DTO
+  - Has a Method name matching a HTTP Method or **Any** which is used as a fallback if it exists
+  - Only returns `object` or `void` types
+
+The above example will handle any `AllReqstars` request made on any **HTTP Verb** or **endpoint** and will return the complete `List<Reqstar>` contained in your configured RDBMS. Code-First 
+
+### Micro ORMs and ADO.NET IDbConnection
+
+Micro ORMS like [OrmLite](https://github.com/ServiceStack/ServiceStack.OrmLite) and 
+[Dapper](http://code.google.com/p/dapper-dot-net/) both provide a pleasant development experience when working directly against ADO.NET's `IDbConnection`. They both support all major databases so you get a flexible RDBMS option out-of-the-box. At the same time your not limited to using the providers contained in the `Service` class and can continue to use your own register dependencies (inc. IOC). 
+
+### Micro ORM POCOs make good DTOs
+
+The POCOs used in Micro ORMS are particularly well suited for re-using as DTOs since they don't contain any circular references that the Heavy ORMs have (e.g. EF). OrmLite goes 1-step further and borrows pages from NoSQL's playbook where any complex property e.g. `List<MyPoco>` is transparently blobbed in a schema-less text field, promoting the design of frictionless **Pure POCOS** that are uninhibited by RDBMS concerns. In many cases these POCO data models already make good DTOs and can be returned instead of mapping to domain-specific DTOs.
+
+### Calling your service from a Typed C# client
+
+In Service development your services DTOs provides your technology agnostic **Service Layer** which you want to keep clean and as 'dependency-free' as possible for maximum accessibility and potential re-use. Our recommendation is to keep your service DTOs in a separate largely dep-free assembly.
+
+One of ServiceStack's strengths is its ability to re-use your Server DTOs on the client enableing ServiceStack's productive end-to-end typed API. The exact DTOs aren't needed, only the shape of the DTOs is important, you can even use partial DTOs on the client containing just the fields the clients use. 
+
+But lets say you take the normal route of copying the DTOs (in either source of binary form) so you have something like:
+
+    [Route("/reqstars")]
+    public class AllReqstars : IReturn<List<Reqstar>> { }
+
+The code on the client now just becomes:
+
+    var client = new JsonServiceClient(BaseUri);
+    List<Reqstar> response = client.Get(new AllReqstars());
+
+Which makes a **GET** web request to the `/reqstars` route.
+If you use the generic **Send** API, a custom route is not even needed as it will send a request to your services [pre-defined routes](http://www.servicestack.net/ServiceStack.Hello/#predefinedroutes), e.g:
+
+    List<Reqstar> response = client.Send(new AllReqstars());
+	
+Finally you can also fallback to using the previous more explicit client API:
+
+	var response = client.Get<List<Reqstar>>("/reqstars");
+
+All these APIs have async equivalents if you need them.
+
+## Everything else just works
+
+The immediate benefit we were able to realize from designing the new API within ServiceStack's existing semantics was that everything else just works. You're able to re-use the same Routes, Filters, Views and Validators together and it will continue to work just as it did before. 
+
+E.g. you can take advantage of [ServiceStack's recent Razor support](http://razor.servicestack.net/) and create a web page for this service by just adding a [AllReqstars.cshtml](https://github.com/ServiceStack/ServiceStack/blob/master/tests/RazorRockstars.Console.Files/Views/AllReqstars.cshtml) in your views folder. Thanks to the built-in Content Negotiation you can fetch the HTML contents calling the same url: 
+
+	var html = "{0}/reqstars".Fmt(BaseUri).GetStringFromUrl(acceptContentType:"text/html");
+
+This [feature is particularly nice](http://razor.servicestack.net/#unified-stack) as it lets you re-use your existing services to serve both Web and Native Mobile and Desktop clients.
+
+### Action Filters
+
+Service actions can also contain fine-grained application of Request and Response filters, e.g:
+
+	public class ReqstarsService : Service
+	{
+		[ClientCanSwapTemplates]
+		public object Any(AllReqstars request) 
+		{
+			return Db.Select<Reqstar>();
+		}
+	}
+
+This Request Filter allows the client to change the selected Razor **View** and **Template** used. By default the view with the same name of the Response and Request DTO is used.
+
+## Handling different HTTP Verbs
+
+The new API design now lets you handle any HTTP Verb. This lets you respond with CORS headers to a HTTP **OPTIONS** request with just:
+
+	public class ReqstarsService : Service
+	{
+		[CorsSupport]
+		public void Options(Reqstar request) {}
+	}
+
+### PATCH request example
+
+Handling a PATCH request is just as easy, e.g. here's an example of using PATCH to handle a partial update of a Resource:
+
+    [Route("/reqstars/{Id}", "PATCH")]
+    public class UpdateReqstar : IReturn<Reqstar>
+    {
+        public int Id { get; set; }
+        public int Age { get; set; }
+
+        public UpdateReqstar() { }
+        public UpdateReqstar(int id, int age)
+        {
+            Id = id;
+            Age = age;
+        }
+    }
+
+    public object Patch(UpdateReqstar request)
+    {
+        Db.Update<Reqstar>(request, x => x.Id == request.Id);
+        return Db.Id<Reqstar>(request.Id);
+    }
+
+And the client call is just as easy as you would expect:
+
+    var response = client.Patch(new UpdateReqstar(1, 18));
+
+Although sending different HTTP Verbs are unrestricted in native clients, they're unfortunately not allowed in web browsers and some proxies. So to simulate a PATCH from an AJAX request you need to set the **X-Http-Method-Override** HTTP Header.
+
+## Structured Error Handling
+
+In the previous API we had a restriction that if you wanted structured exceptions on the client you need to have a Response DTO with the same name as your Request DTO but with a 'Response' suffix. This restriction has now been lifted and we will now just use a generic `ErrorResponse` when a Request DTO can't be found. This is a transparent technical detail you don't need to know about.
+
+So Error Handling is effectively the same as it was before, but now can work without needing a Response DTO, e.g:
+
+    public object Post(Reqstar request)
+    {
+        if (!request.Age.HasValue)
+            throw new ArgumentException("Age is required");
+
+        Db.Insert(request.TranslateTo<Reqstar>());
+        return Db.Select<Reqstar>();
+    }
+
+Which will throw this Error if the client tried to create an empty Reqstar:
+
+    try
+    {
+        var response = client.Post(new Reqstar());
+    }
+    catch (WebServiceException webEx)
+    {
+    	webEx.StatusCode 					// 400
+    	webEx.StatusDescription 			// ArgumentException
+
+    	webEx.ResponseStatus.ErrorCode 		// ArgumentException
+    	webEx.ResponseStatus.Message 		// Age is required
+
+    	webEx.ResponseDto is ErrorResponse  // true
+    }
+
+When your Service does have a conventionally named Response DTO, thrown exceptions will continue to be injected into an instance of that as seen in the [invalid SearchReqstars request example](https://github.com/ServiceStack/ServiceStack/blob/master/tests/RazorRockstars.Console.Files/ReqStarsService.cs#L310).
+
+You can use the Service Clients Exception handling for handling any HTTP error generated in or outside of your service, e.g. here's how to detect if a HTTP Method isn't implemented or disallowed:
+
+    try
+    {
+        var response = client.Send(new SearchReqstars());
+    }
+    catch (WebServiceException webEx)
+    {
+        webEx.StatusCode 					// 405
+        webEx.StatusDescription 			// Method Not Allowed
+    }
+
+In addition to standard C# exceptions your services can also return multiple, rich and detailed validation errors as enforced by [Fluent Validation's validators](https://github.com/ServiceStack/ServiceStack/wiki/Validation).
+
+## Smart Routing
+
+For the most part you won't need to know about this as ServiceStack's routing works as you would expect. Although this should still serve as a good reference to describe the resolution order of ServiceStack's Routes:
+
+  1. Any exact Literal Matches are used first
+  2. Exact Verb match is preferred over All Verbs
+  3. The more variables in your route the less weighting it has
+  4. When Routes have the same weight, the order is determined by the position of the Action in the service or Order of Registration (FIFO)
+
+These Rules only come into play when there are multiple routes that matches the pathInfo of an incoming request.
+
+Lets see some examples of these rules in action using the routes defined in the [new API Design test suite](https://github.com/ServiceStack/ServiceStack/blob/master/tests/RazorRockstars.Console.Files/ReqStarsService.cs):
+
+    [Route("/reqstars")]
+    public class Reqstar {}
+
+    [Route("/reqstars", "GET")]
+    public class AllReqstars {}
+
+    [Route("/reqstars/{Id}", "GET")]
+    public class GetReqstar {}
+
+    [Route("/reqstars/{Id}/{Field}")]
+    public class ViewReqstar {}
+
+    [Route("/reqstars/{Id}/delete")]
+    public class DeleteReqstar {}
+
+    [Route("/reqstars/{Id}", "PATCH")]
+    public class UpdateReqstar {}
+
+    [Route("/reqstars/reset")]
+    public class ResetReqstar {}
+
+    [Route("/reqstars/search")]
+    [Route("/reqstars/aged/{Age}")]
+    public class SearchReqstars {}
+
+These are results for these HTTP Requests
+
+	GET   /reqstars 			=>	AllReqstars
+	POST  /reqstars 			=>	Reqstar
+	GET   /reqstars/search 		=>	SearchReqstars
+	GET   /reqstars/reset 		=>	ResetReqstar
+	PATCH /reqstars/reset 		=>	ResetReqstar
+	PATCH /reqstars/1 	 		=>	UpdateReqstar
+	GET   /reqstars/1 			=>	GetReqstar
+	GET   /reqstars/1/delete 	=>	DeleteReqstar
+	GET   /reqstars/1/foo 	 	=>	ViewReqstar
+
+And if there were multiple of the exact same routes declared like:
+
+    [Route("/req/{Id}", "GET")]
+    public class Req2 {}
+
+    [Route("/req/{Id}", "GET")]
+    public class Req1 {}
+
+	public class MyService : Service {
+		public object Get(Req1 request) { ... }		
+		public object Get(Req2 request) { ... }		
+	}
+
+The Route on the Action that was declared first gets selected, i.e:
+
+	GET /req/1 					=> Req1
