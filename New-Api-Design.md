@@ -1,6 +1,7 @@
+
 ## ServiceStack new API design
 
-We're excited to announce a whole new API design for ServiceStack that's essentially better in everyway than our previous API design:
+We're excited to announce a brand new API design for ServiceStack that's essentially better in everyway than our previous API design:
 
   - Creates a more succinct, typed, end-to-end client API 
   - Works with all the existing JSON, XML and JSV Service Clients
@@ -34,9 +35,9 @@ That your clients can call with just:
 
 That makes a **GET** call to the custom `/reqstars` url, happily making it the minimum effort required for any Typed REST API in .NET! and if you choose to make use of ServiceStack's [pre-defined routes](http://www.servicestack.net/ServiceStack.Hello/#predefinedroutes) you can save an extra LOC for the `[Route]` config above :).
 
-We were heavily inspired by [Ivan Korneliuk's proposal](http://korneliuk.blogspot.com/2012/08/servicestack-reusing-dtos.html) on how he customized ServiceStack to provide an even more succint client API. We've ran with his idea and baked it into the heart of the framework whihc is now shipping in the latest release of ServiceStack. The beauty of this proposal was that it already fitted perfectly with ServiceStack's existing message-based semantics which meant we were able to implement it in record time without any disruption or breaking changes to the existing code-base. The result is that you can now start creating new services along side your existing services and they'll both continue to work seamlessly side-by-side.
+We were heavily inspired by [Ivan Korneliuk's proposal](http://korneliuk.blogspot.com/2012/08/servicestack-reusing-dtos.html) on how he customized ServiceStack to provide an even more succint client API. We've embraced his idea and baked it into the heart of the framework which is now shipping in the latest release of ServiceStack (v3.9.13+). The beauty of this proposal was that it already fitted perfectly with ServiceStack's existing message-based semantics which meant we were able to implement it in record time without any disruption or breaking changes to the existing code-base. The result is that you can now start creating new services along side your existing services and they'll both continue to work seamlessly side-by-side.
 
-As the new API Design offers many benefits over the existing API, we're recommending its use for any new web service development. One reason to still prefer the older API is if you also wanted to [support SOAP clients and endpoints](https://github.com/ServiceStack/ServiceStack/wiki/SOAP-support) which requires the strict-ness enforced by the previous approach.
+As the new API Design offers many benefits over the existing API, we're recommending its use for any new web service development. It will take us some time, but we intend to port all the old examples to adopt the new API ourselves. One reason to still prefer the older API is if you also wanted to [support SOAP clients and endpoints](https://github.com/ServiceStack/ServiceStack/wiki/SOAP-support) which still requires the strict-ness enforced by the previous approach.
 
 ## Less invasive interfaces
 
@@ -63,7 +64,7 @@ As REST services require different implementations for each HTTP Verb, we introd
 
 Service event hooks and built-in error handling routines were also contained on the `ServiceBase` and `RestServiceBase` base classes which you would need to subclass in order to override the built-in functionality.
 
-## The new API
+## Introducing the New API
 
 We'll walk through a few examples here but for a more detailed look into the usages and capabilities of the new API design checkout its
 [Comprehensive Test Suite](https://github.com/ServiceStack/ServiceStack/blob/master/tests/RazorRockstars.Console.Files/ReqStarsService.cs)
@@ -103,7 +104,7 @@ From here an equivalent example to the first `ServiceBase.Execute(TRequest)` sho
 		}
 	}
 
-The new API maps HTTP Requests to your services **Actions** which is any method that:
+The new API maps HTTP Requests to your Services **Actions**. An Action is any method that:
 
   - Is public and only contains a single argument - the typed Request DTO
   - Has a Method name matching a HTTP Method or **Any** which is used as a fallback if it exists
@@ -111,7 +112,7 @@ The new API maps HTTP Requests to your services **Actions** which is any method 
 
 The above example will handle any `AllReqstars` request made on any **HTTP Verb** or **endpoint** and will return the complete `List<Reqstar>` contained in your configured RDBMS. 
 
-### Micro ORMs and ADO.NET IDbConnection
+### Micro ORMs and ADO.NET's IDbConnection
 
 Code-First Micro ORMS like [OrmLite](https://github.com/ServiceStack/ServiceStack.OrmLite) and 
 [Dapper](http://code.google.com/p/dapper-dot-net/) provide a pleasant dev experience when working directly against ADO.NET's `IDbConnection`. They both support all major databases so you get a flexible RDBMS option out-of-the-box. At the same time you're not limited to using the providers contained in the `Service` class and can continue to use your own register dependencies (inc. IOC). 
@@ -120,7 +121,7 @@ Code-First Micro ORMS like [OrmLite](https://github.com/ServiceStack/ServiceStac
 
 The POCOs used in Micro ORMS are particularly well suited for re-using as DTOs since they don't contain any circular references that the Heavy ORMs have (e.g. EF). OrmLite goes 1-step further and borrows pages from NoSQL's playbook where any complex property e.g. `List<MyPoco>` is transparently blobbed in a schema-less text field, promoting the design of frictionless **Pure POCOS** that are uninhibited by RDBMS concerns. In many cases these POCO data models already make good DTOs and can be returned directly instead of mapping to domain-specific DTOs.
 
-### Calling your service from a Typed C# client
+### Calling Services from a Typed C# Client
 
 In Service development your services DTOs provides your technology agnostic **Service Layer** which you want to keep clean and as 'dependency-free' as possible for maximum accessibility and potential re-use. Our recommendation is to keep your service DTOs in a separate largely dep-free assembly.
 
@@ -147,7 +148,7 @@ Finally (if you don't have the `IReturn<>` marker) you can also fallback to usin
 
 All these APIs have async equivalents which you can use instead if you need them.
 
-## Everything else just works
+## Everything Still Just Works
 
 The immediate benefit we were able to realize from designing the new API within ServiceStack's existing semantics was that everything else just works. You're able to re-use the same Routes, Filters, Views and Validators together and it will continue to work just as it did before. 
 
@@ -389,5 +390,17 @@ Where `MyServiceRunner<T>` is just a custom class implementing the custom hooks 
 
 	}
 
+## Limitations
 
+This should probably be spelled out (tho wasn't possible to do with the previous API) but we'll note it here as the new API imposes less restriction: You're still not able to split out the handling of a single Resource (i.e. Request DTO) amongst multiple service implementations. If you find you need to do this because your service is getting to big consider using partial classes to spread the implementation over multiple files. Another option is to encapsulate some of the re-usable functionality into Logic dependencies that get injected into your service.
 
+## Other Notes
+
+Although they're not needed or used anywhere [we've introduced new HTTP service interfaces](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/ServiceHost/IService.cs#L18) that enforce the correct signature required by the services, e.g:
+
+	public class MyService : Service, IAny<AllReqstars>, IGet<SearchReqstars>, IPost<Reqstar>
+	{
+		public object Any(AllReqstars request) { .. }
+		public object Get(SearchReqstars request) { .. }
+	    public object Post(Reqstar request) { .. }
+	}
