@@ -406,3 +406,5 @@ Although they're not needed or used anywhere [we've introduced new HTTP service 
 		public object Get(SearchReqstars request) { .. }
 	    public object Post(Reqstar request) { .. }
 	}
+
+This has no effect to runtime behaviour and your services will work the same way with or without the interfaces.
