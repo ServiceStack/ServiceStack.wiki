@@ -32,7 +32,7 @@ That your clients can call with just:
 
     List<Reqstar> response = client.Get(new AllReqstars());
 
-That makes a **GET** call to the custom `/reqstars` url, happily making it the **minimum effort required** for any Typed REST API in .NET! and if you choose to make use of ServiceStack's [pre-defined routes](http://www.servicestack.net/ServiceStack.Hello/#predefinedroutes) you can save an extra LOC for the `[Route]` config above :).
+That makes a **GET** call to the custom `/reqstars` url, happily making it the **minimum effort required** for any Typed REST API in .NET! and when the client doesn't contain the `[Route]` definition it automatically falls back to using ServiceStack's [pre-defined routes](http://www.servicestack.net/ServiceStack.Hello/#predefinedroutes) saving an extra LOC :)
 
 We were heavily inspired by [Ivan Korneliuk's proposal](http://korneliuk.blogspot.com/2012/08/servicestack-reusing-dtos.html) on how he customised ServiceStack to provide an even more succinct client API. We've embraced his idea and baked it into the heart of the framework which is now shipping in the latest release of ServiceStack (v3.9.13+). The beauty of this proposal was that it already fitted perfectly with ServiceStack's existing message-based semantics which meant we were able to implement it in record time without any disruption or breaking changes to the existing code-base. The result is that you can now start creating new services along side your existing services and they'll both continue to work seamlessly side-by-side.
 
@@ -140,15 +140,13 @@ The code on the client now just becomes:
     List<Reqstar> response = client.Get(new AllReqstars());
 
 Which makes a **GET** web request to the `/reqstars` route.
-If you use the generic **Send** API, a custom route is not even needed as it will send a request to your services [pre-defined routes](http://www.servicestack.net/ServiceStack.Hello/#predefinedroutes), e.g:
-
-    List<Reqstar> response = client.Send(new AllReqstars());
+When a custom route is not present on the client it automatically falls back to using ServiceStack's [pre-defined routes](http://www.servicestack.net/ServiceStack.Hello/#predefinedroutes).
 	
-Finally you can also fallback to using the previous more explicit client API (Good for when you don't have the `IReturn<>` marker):
+Finally you can also use the previous more explicit client API (ideal for when you don't have the `IReturn<>` marker):
 
 	var response = client.Get<List<Reqstar>>("/reqstars");
 
-All these APIs have async equivalents which you can use instead when you need them.
+All these APIs **have async equivalents** which you can use instead, when you need to.
 
 ## Everything Just Works
 
@@ -394,7 +392,7 @@ Where `MyServiceRunner<T>` is just a custom class implementing the custom hooks 
 
 ## Limitations
 
-This should probably be spelled out (tho wasn't possible to do with the previous API) but we'll note it here as the new API imposes less restriction: You're still not able to split out the handling of a single Resource (i.e. Request DTO) amongst multiple service implementations. If you find you need to do this because your service is getting to big consider using partial classes to spread the implementation over multiple files. Another option is to encapsulate some of the re-usable functionality into Logic dependencies that get injected into your service.
+This should probably be spelled out (even though wasn't possible with the previous API) but as the new API imposes less restriction we'll note it here: You're still not able to split the handling of a single Resource (i.e. Request DTO) over multiple service implementations. If you find you need to do this because your service is getting too big, consider using partial classes to spread the implementation over multiple files. Another option is encapsulating some of the re-usable functionality into Logic dependencies and inject them into your service.
 
 ## Other Notes
 
@@ -407,4 +405,4 @@ Although they're not needed or used anywhere [we've introduced new HTTP service 
 	    public object Post(Reqstar request) { .. }
 	}
 
-This has no effect to runtime behaviour and your services will work the same way with or without the interfaces.
+This has no effect to the runtime behaviour and your services will work the same way with or without the added interfaces.
