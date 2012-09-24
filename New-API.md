@@ -29,7 +29,7 @@ To give you a flavour of the new API design, you can now create a service with:
         }
     }
 
-That your clients can call with just:
+That your C# clients can call with just:
 
     List<Reqstar> response = client.Get(new AllReqstars());
 
@@ -205,13 +205,6 @@ Handling a PATCH request is just as easy, e.g. here's an example of using PATCH 
     {
         public int Id { get; set; }
         public int Age { get; set; }
-
-        public UpdateReqstar() { }
-        public UpdateReqstar(int id, int age)
-        {
-            Id = id;
-            Age = age;
-        }
     }
 
     public object Patch(UpdateReqstar request)
@@ -222,7 +215,7 @@ Handling a PATCH request is just as easy, e.g. here's an example of using PATCH 
 
 And the client call is just as easy as you would expect:
 
-    var response = client.Patch(new UpdateReqstar(1, 18));
+    var response = client.Patch(new UpdateReqstar { Id = 1, Age = 18 });
 
 Although sending different HTTP Verbs are unrestricted in native clients, they're unfortunately not allowed in some web browsers and proxies. So to simulate a PATCH from an AJAX request you need to set the **X-Http-Method-Override** HTTP Header.
 
@@ -547,3 +540,5 @@ The major omission that's no longer required in the Port is the using statement 
 The new introduction in this port is the `[DefaultView("Rockstars")]` Request Filter Attribute. This is required because we want the **text/html** format to use the **Rockstars.cshtml** Razor view to render the HTML page. In the old version when we only had 1 Request DTO named **Rockstars** this was able to inferred by the Razor View Engine. This is no longer the case now that we have multiple actions with different Request DTO's. Although if the Razor View was instead called **RockstarsResponse.cshtml** we wouldn't have needed the attribute since in all cases a populated **RockstarsResponse** DTO is returned. As we want this to be an exact port, rather than changing the name of the View we decided to specify the default view to be used in each action instead.
 
 Other interesting points in this port is now that the new API allows Action Filter attributes we could've instead placed the Attribute on each action, instead of on the service where it applies to all Actions. Also it's worth pointing out that the `[DefaultView]` is a Request Filter Attribute so is executed before the Action therefore doesn't clobber the values set by `[ClientCanSwapTemplates]` since it's a Response Filter which is executed after the Action.
+
+
