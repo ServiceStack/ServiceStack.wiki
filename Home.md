@@ -30,7 +30,7 @@ _This is the documentation about the core web service framework. The documentati
 0. **[Why ServiceStack?](https://github.com/ServiceStack/ServiceStack/wiki/Why-Servicestack)**
     1. [[Advantages of message based web services]]
 1. Getting Started
-    1. [[New-API]]
+    1. [ServiceStack's new API Design](New-API)
     2. [[Create your first webservice]]
     3. [[Your first webservice explained]]
     4. [[The IoC container]]
