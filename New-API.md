@@ -405,3 +405,145 @@ Although they're not needed or used anywhere [we've introduced new HTTP service 
     }
 
 This has no effect to the runtime behaviour and your services will work the same way with or without the added interfaces.
+
+## Refactoring existing services to use the new API Design
+
+For the most part it should be fairly straight forward to port an existing service to the new API. To ease the process I'll walk through the changes we made to our most recent [razor.servicestack.net](http://razor.servicestack.net) demo. The goal of this port is to retain exactly the same API and behaviour so all existing urls continue to work just as they did before. 
+
+The service that runs at the heart of the Razor Rockstars demo is the [/rockstars](http://razor.servicestack.net) uber-service which originally with old API that looked like:
+
+    [Route("/rockstars")]
+    [Route("/rockstars/aged/{Age}")]
+    [Route("/rockstars/delete/{Delete}")]
+    [Route("/rockstars/{Id}")]                      //All Routes on the single DTO
+    public class Rockstars                          //All Fields merged into a single DTO
+    {
+        public int Id { get; set; }
+        public string FirstName { get; set; }
+        public string LastName { get; set; }
+        public int? Age { get; set; }
+        public bool Alive { get; set; }
+        public string Delete { get; set; }
+    }
+
+    [Csv(CsvBehavior.FirstEnumerable)]
+    public class RockstarsResponse
+    {
+        public int Total { get; set; }
+        public int? Aged { get; set; }
+        public List<Rockstar> Results { get; set; }
+    }
+
+    [ClientCanSwapTemplates]
+    public class RockstarsService : RestServiceBase<Rockstars>
+    {
+        //Base class didn't include a IDbConnectionFactory
+        public IDbConnectionFactory DbFactory { get; set; }       
+
+        //Single implementation handling all GET requests
+        public override object OnGet(Rockstars request)           
+        {
+            using (var db = DbFactory.Open())
+            {
+                if (request.Delete == "reset")
+                {
+                    db.DeleteAll<Rockstar>();
+                    db.InsertAll(Rockstar.SeedData);
+                }
+                else if (request.Delete.IsInt())
+                {
+                    db.DeleteById<Rockstar>(request.Delete.ToInt());
+                }
+
+                return new RockstarsResponse {
+                    Aged = request.Age,
+                    Total = db.Scalar<int>("select count(*) from Rockstar"),
+                    Results = request.Id != default(int) ?
+                        db.Select<Rockstar>(q => q.Id == request.Id)
+                          : request.Age.HasValue ?
+                        db.Select<Rockstar>(q => q.Age == request.Age.Value)
+                          : db.Select<Rockstar>()
+                };
+            }
+        }
+
+        public override object OnPost(Rockstars request)
+        {
+            using (var db = DbFactory.Open())
+            {
+                db.Insert(request.TranslateTo<Rockstar>());
+                return OnGet(new Rockstars());
+            }
+        }
+    }
+
+I've added comments to all the attributes where the implementations differ with the new service.
+The biggest change is seen with the flexibility of the new API where it now allows a single service to handle multiple Request DTOs and lets you provide different implementations for each. This allows us to split existing operations in more cohesive parts and instead of a single merged Request DTO, we have more fine-grained DTOs with just the fields required for each operation:
+
+    [Route("/rockstars")]
+    [Route("/rockstars/aged/{Age}")]
+    public class Rockstars               //Include only fields used in the GET/Search action
+    {
+        public int? Age { get; set; }
+        public int Id { get; set; }
+    }
+
+    [Route("/rockstars/delete/{Id}")]
+    public class DeleteRockstar         //Specific Action to delete a Rockstar. Only Id field needed
+    {
+        public int Id { get; set; }
+    }
+
+    [Route("/rockstars/delete/reset")]  //The route for this can now be /rockstars/reset
+    public class ResetRockstars { }     //No fields required for this Action
+
+    [Csv(CsvBehavior.FirstEnumerable)]
+    public class RockstarsResponse
+    {
+        public int Total { get; set; }
+        public int? Aged { get; set; }
+        public List<Rockstar> Results { get; set; }
+    }
+
+    [ClientCanSwapTemplates]
+    [DefaultView("Rockstars")]                //Default View for each Action
+    public class RockstarsService : Service
+    {
+        public object Get(Rockstars request)  //Only concerned with GET/Search actions
+        {
+            return new RockstarsResponse {
+                Aged = request.Age,
+                Total = Db.Scalar<int>("select count(*) from Rockstar"),
+                Results = request.Id != default(int) 
+                    ? Db.Select<Rockstar>(q => q.Id == request.Id)
+                    : request.Age.HasValue 
+                        ? Db.Select<Rockstar>(q => q.Age == request.Age.Value)
+                        : Db.Select<Rockstar>()
+            };
+        }
+
+        public object Any(DeleteRockstar request) //Handles any HTTP Verb
+        {
+            Db.DeleteById<Rockstar>(request.Id);
+            return Get(new Rockstars());
+        }
+
+        public object Post(Rockstar request)
+        {
+            Db.Insert(request);
+            return Get(new Rockstars());
+        }
+
+        public object Any(ResetRockstars request) //Handles any HTTP Verb
+        {
+            Db.DeleteAll<Rockstar>();
+            Db.InsertAll(AppHost.SeedData);
+            return Get(new Rockstars());
+        }
+    }
+
+The major omission that's no longer required in the Port is the using statement around DB access since it's now available by default in the `Service` base class. If you have your own dependencies that a lot of your services use, it's a good idea to include them in your own custom base class as it reduces the amount of boilerplate needed.
+
+The new introduction in this port is the `[DefaultView("Rockstars")]` Request Filter Attribute. This is required because we want the **text/html** format to use the **Rockstars.cshtml** Razor view to render the HTML page. In the old version when we only had 1 Request DTO named **Rockstars** this was able to inferred by the Razor View Engine. This is no longer the case now that we have multiple actions with different Request DTO's. Although if the Razor View was instead called **RockstarsResponse.cshtml** we wouldn't have needed the attribute since in all cases a populated **RockstarsResponse** DTO is returned. As we want this to be an exact port, rather than changing the name of the View we decided to specify the default view to be used in each action instead.
+
+Other interesting points in this port is now that the new API allows Action Filter attributes we could've instead placed the Attribute on each action, instead of on the service where it applies to all Actions. Also it's worth pointing out that the `[DefaultView]` is a Request Filter Attribute so is executed before the Action therefore doesn't clobber the values set by `[ClientCanSwapTemplates]` since it's a Response Filter which is executed after the Action.
