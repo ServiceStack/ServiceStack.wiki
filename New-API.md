@@ -81,15 +81,15 @@ The interface is just used as a Marker interface that ServiceStack uses to find,
 A convenience concrete `Service` class is also included which contains easy access to ServiceStack's providers:
 
 	public class Service : IService {
-		T TryResolve<T>(); 						//Resolve dependency at runtime
-		T ResolveService<T>();					//Resolve an auto-wired service to delegate to
-		IHttpRequest Request { get; }			//HTTP Request Wrapper
-		IHttpResponse Response { get; }			//HTTP Response Wrapper
-		ICacheClient Cache { get; }				//Registered Caching Provider
-		IDbConnection Db { get; }				//Registered ADO.NET IDbConnection (if any)
-		ISession Session { get; }				//Dynamic Session Bag
-		TUserSession SessionAs<TUserSession>(); //Typed UserSession
-		void Dispose();							//Override to dispose of any un-managed dependencies
+      T TryResolve<T>();                        //Resolve dependency at runtime
+      T ResolveService<T>();                    //Resolve an auto-wired service to delegate to
+      IHttpRequest Request { get; }             //HTTP Request Wrapper
+      IHttpResponse Response { get; }           //HTTP Response Wrapper
+      ICacheClient Cache { get; }               //Registered Caching Provider
+      IDbConnection Db { get; }                 //Registered ADO.NET IDbConnection (if any)
+      ISession Session { get; }                 //Dynamic Session Bag
+      TUserSession SessionAs<TUserSession>();   //Typed UserSession
+      void Dispose();                           //Override to dispose of any un-managed dependencies
 	}
 
 ### Basic example - Handling Any HTTP Verb
@@ -101,10 +101,10 @@ From here an equivalent example to the first `ServiceBase.Execute(TRequest)` sho
 
     public class ReqstarsService : Service
     {
-    		public object Any(AllReqstars request) 
-    		{
-      			return Db.Select<Reqstar>();
-    		}
+        public object Any(AllReqstars request) 
+        {
+            return Db.Select<Reqstar>();
+        }
     }
 
 The new API maps HTTP Requests to your Services **Actions**. An Action is any method that:
@@ -146,7 +146,7 @@ When a custom route is not present on the client it automatically falls back to 
 	
 Finally you can also use the previous more explicit client API (ideal for when you don't have the `IReturn<>` marker):
 
-	var response = client.Get<List<Reqstar>>("/reqstars");
+    var response = client.Get<List<Reqstar>>("/reqstars");
 
 All these APIs **have async equivalents** which you can use instead, when you need to.
 
