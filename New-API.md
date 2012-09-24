@@ -1,4 +1,4 @@
-## ServiceStack new API design
+## ServiceStack's new API design
 
 We're excited to announce a brand new API design for ServiceStack that's essentially better in every-way than our previous API design:
 
@@ -6,16 +6,15 @@ We're excited to announce a brand new API design for ServiceStack that's essenti
   - Works with all the existing JSON, XML and JSV Service Clients
   - Typed client APIs use user-defined [Cool Uris](http://www.w3.org/TR/cooluris/) without needing to build strings on the HTTP Client
   - Supports handling of any HTTP Verb 
-  - More flexible - allows for a 'pure responses' whilst retaining structured exceptions on the client
-  - A single class can now handle any number of different Requests and HTTP Verbs
-  - Easier to use - merges existing IService and IRestService concepts together
-  - Less restrictive and less opinionated 
-  - Provides finer-grained Action filters
+  - Less Restrictive and Opinionated - Allows for 'Pure Responses' whilst retaining structured exceptions in the typed clients
+  - Each service can now handle any number of different Request types and HTTP Verbs
+  - Easier to use - Merges and simplifies existing IService and IRestService concepts and interfaces together
+  - Introduces finer-grained Action Request and Response filters
   - Smarter Routing
-  - Easier to add custom hooks to, that's more decoupled and testable
+  - Easier to add custom hooks that's more decoupled and testable
   - Works with ServiceStack's existing features, e.g. Content Negotiation, Metadata pages, Razor views, Auto HTML report, etc.
 
-To give you a flavour of the new API, you can create a service with:
+To give you a flavour of the new API design, you can now create a service with:
 
     [Route("/reqstars")]
     public class AllReqstars : IReturn<List<Reqstar>> { }
@@ -32,7 +31,8 @@ That your clients can call with just:
 
     List<Reqstar> response = client.Get(new AllReqstars());
 
-That makes a **GET** call to the custom `/reqstars` url, happily making it the **minimum effort required in any Typed REST API in .NET!** and when the client doesn't contain the `[Route]` definition it automatically falls back to using ServiceStack's [pre-defined routes](http://www.servicestack.net/ServiceStack.Hello/#predefinedroutes) saving an extra LOC!
+This will make a **GET** call to the custom `/reqstars` url, making it the **minimum effort required in any Typed REST API in .NET!** 
+When the client doesn't contain the `[Route]` definition it automatically falls back to using ServiceStack's [pre-defined routes](http://www.servicestack.net/ServiceStack.Hello/#predefinedroutes) - saving an extra LOC!
 
 We were heavily inspired by [Ivan Korneliuk's proposal](http://korneliuk.blogspot.com/2012/08/servicestack-reusing-dtos.html) on how he customised ServiceStack to provide an even more succinct client API. We've embraced his idea and baked it into the heart of the framework which is now shipping in the latest release of ServiceStack (v3.9.13+). The beauty of this proposal was that it already fitted perfectly with ServiceStack's existing message-based semantics which meant we were able to implement it in record time without any disruption or breaking changes to the existing code-base. The result is that you can now start creating new services along side your existing services and they'll both continue to work seamlessly side-by-side.
 
