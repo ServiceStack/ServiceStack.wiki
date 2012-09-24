@@ -18,16 +18,16 @@ All this and the existing API wasn't actually bad :) It still promoted one of th
 
 To give you a flavour of the new API design, you can now create a service with:
 
-  [Route("/reqstars")]
-  public class AllReqstars : IReturn<List<Reqstar>> { }
+    [Route("/reqstars")]
+    public class AllReqstars : IReturn<List<Reqstar>> { }
 
-	public class ReqstarsService : Service
-	{
-      public object Get(AllReqstars request) 
-      {
-          return Db.Select<Reqstar>();
-      }
-	}
+    public class ReqstarsService : Service
+    {
+        public object Get(AllReqstars request) 
+        {
+            return Db.Select<Reqstar>();
+        }
+    }
 
 That your clients can call with just:
 
