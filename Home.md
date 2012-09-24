@@ -30,15 +30,16 @@ _This is the documentation about the core web service framework. The documentati
 0. **[Why ServiceStack?](https://github.com/ServiceStack/ServiceStack/wiki/Why-Servicestack)**
     1. [[Advantages of message based web services]]
 1. Getting Started
-    1. [[Create your first webservice]]
-    2. [[Your first webservice explained]]
-    3. [[The IoC container]]
-    4. [Metadata page](https://github.com/ServiceStack/ServiceStack/wiki/Metadata-page)
-    5. [Rest, SOAP & default endpoints](https://github.com/ServiceStack/ServiceStack/wiki/Endpoints)
-    6. [[SOAP support]]
-    7. [[Service return types]]
-    8. [[Plugins]]
-    9. [Validation and Exception handling](https://github.com/ServiceStack/ServiceStack/wiki/Validation) (new!)
+    1. [[New-API]]
+    2. [[Create your first webservice]]
+    3. [[Your first webservice explained]]
+    4. [[The IoC container]]
+    5. [Metadata page](https://github.com/ServiceStack/ServiceStack/wiki/Metadata-page)
+    6. [Rest, SOAP & default endpoints](https://github.com/ServiceStack/ServiceStack/wiki/Endpoints)
+    7. [[SOAP support]]
+    8. [[Service return types]]
+    9. [[Plugins]]
+    10. [Validation and Exception handling](https://github.com/ServiceStack/ServiceStack/wiki/Validation) (new!)
 2. Clients
     1. [Overview](https://github.com/ServiceStack/ServiceStack/wiki/Clients-overview)
     2. [[C# client]]
