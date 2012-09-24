@@ -25,7 +25,7 @@ To give you a flavour of the new API design, you can now create a service with:
 	{
       public object Get(AllReqstars request) 
       {
-         return Db.Select<Reqstar>();
+          return Db.Select<Reqstar>();
       }
 	}
 
