@@ -121,7 +121,7 @@ The above example will handle any `AllReqstars` request made on any **HTTP Verb*
 ### Micro ORMs and ADO.NET's IDbConnection
 
 Code-First Micro ORMS like [OrmLite](https://github.com/ServiceStack/ServiceStack.OrmLite) and 
-[Dapper](http://code.google.com/p/dapper-dot-net/) provides a pleasant high-level experience whilst working directly against ADO.NET's low-level `IDbConnection`. They both support all major databases so you immediately have access to a flexible RDBMS option out-of-the-box. At the same time you're not limited to using the providers contained in the `Service` class and can continue to use your own register IOC dependencies (inc. and alternate IOC itself). 
+[Dapper](http://code.google.com/p/dapper-dot-net/) provides a pleasant high-level experience whilst working directly against ADO.NET's low-level `IDbConnection`. They both support all major databases so you immediately have access to a flexible RDBMS option out-of-the-box. At the same time you're not limited to using the providers contained in the `Service` class and can continue to use your own register IOC dependencies (inc. an alternate IOC itself). 
 
 ### Micro ORM POCOs make good DTOs
 
@@ -129,7 +129,7 @@ The POCOs used in Micro ORMS are particularly well suited for re-using as DTOs s
 
 ### Calling Services from a Typed C# Client
 
-In Service development your services DTOs provides your technology agnostic **Service Layer** which you want to keep clean and as 'dependency-free' as possible for maximum accessibility and potential re-use. Our recommendation is to keep your service DTOs in a separate largely dep-free assembly. We intend to improve this story with a commercial VS.NET extension to enable a 'Add ServiceStack Reference' which will provide a familiar development experience to SOAP Web Service developers.
+In Service development your services DTOs provides your technology agnostic **Service Layer** which you want to keep clean and as 'dependency-free' as possible for maximum accessibility and potential re-use. Our recommendation is to keep your service DTOs in a separate largely dep-free assembly. We intend to improve this story further with a commercial VS.NET extension to enable 'Add ServiceStack Reference' like behaviour providing a familiar productive development experience for existing VS.NET SOAP WebService developers.
 
 One of ServiceStack's strengths is its ability to re-use your Server DTOs on the client enabling ServiceStack's productive end-to-end typed API. The exact DTOs aren't needed, only the shape of the DTOs is important, ServiceStack's message-based design means you can even use partial DTOs on the client containing just the fields they're interested in. 
 
@@ -542,4 +542,5 @@ The major omission that's no longer required in the Port is the using statement 
 The new introduction in this port is the `[DefaultView("Rockstars")]` Request Filter Attribute. This is required because we want the **text/html** format to use the **Rockstars.cshtml** Razor view to render the HTML page. In the old version when we only had 1 Request DTO named **Rockstars** this was able to inferred by the Razor View Engine. This is no longer the case now that we have multiple actions with different Request DTO's. Although if the Razor View was instead called **RockstarsResponse.cshtml** we wouldn't have needed the attribute since in all cases a populated **RockstarsResponse** DTO is returned. As we want this to be an exact port, rather than changing the name of the View we decided to specify the default view to be used in each action instead.
 
 Other interesting points in this port is now that the new API allows Action Filter attributes we could've instead placed the Attribute on each action, instead of on the service where it applies to all Actions. Also it's worth pointing out that the `[DefaultView]` is a Request Filter Attribute so is executed before the Action therefore doesn't clobber the values set by `[ClientCanSwapTemplates]` since it's a Response Filter which is executed after the Action.
+
 
