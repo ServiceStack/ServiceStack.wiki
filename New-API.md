@@ -166,11 +166,11 @@ Service actions can also contain fine-grained application of Request and Respons
 
     public class ReqstarsService : Service
     {
-      	[ClientCanSwapTemplates]
-      	public object Any(AllReqstars request) 
-      	{
-        		return Db.Select<Reqstar>();
-      	}
+        [ClientCanSwapTemplates]
+        public object Any(AllReqstars request) 
+        {
+            return Db.Select<Reqstar>();
+        }
     }
 
 This Request Filter allows the client to [change the selected Razor **View** and **Template**](http://razor.servicestack.net/#unified-stack) used at runtime. By default the view with the same name as the **Request** or **Response** DTO is used.
@@ -179,22 +179,22 @@ This Request Filter allows the client to [change the selected Razor **View** and
 
 The new API design now lets you handle any HTTP Verb. This lets you respond with CORS headers to a HTTP **OPTIONS** request with just:
 
-  	public class ReqstarsService : Service
-  	{
-    		[CorsSupport]
-    		public void Options(Reqstar request) {}
-  	}
+    public class ReqstarsService : Service
+    {
+        [CorsSupport]
+        public void Options(Reqstar request) {}
+    }
 
 Which if you now make an OPTIONS request to the above service, will emit the default `[CorsSupport]` headers:
 
-  	var webReq = (HttpWebRequest)WebRequest.Create(Host + "/reqstars");
-  	webReq.Method = "OPTIONS";
-  	using (var webRes = webReq.GetResponse())
-  	{
-    		webRes.Headers["Access-Control-Allow-Origin"]     // *
-    		webRes.Headers["Access-Control-Allow-Methods"]    // GET, POST, PUT, DELETE, OPTIONS
-    		webRes.Headers["Access-Control-Allow-Headers"]    // Content-Type
-  	}
+    var webReq = (HttpWebRequest)WebRequest.Create(Host + "/reqstars");
+    webReq.Method = "OPTIONS";
+    using (var webRes = webReq.GetResponse())
+    {
+        webRes.Headers["Access-Control-Allow-Origin"]     // *
+        webRes.Headers["Access-Control-Allow-Methods"]    // GET, POST, PUT, DELETE, OPTIONS
+        webRes.Headers["Access-Control-Allow-Headers"]    // Content-Type
+    }
 
 ### PATCH request example
 
@@ -249,13 +249,11 @@ Which will throw this Error if the client tried to create an empty Reqstar:
     }
     catch (WebServiceException webEx)
     {
-      	webEx.StatusCode 					// 400
-      	webEx.StatusDescription 			// ArgumentException
-
-      	webEx.ResponseStatus.ErrorCode 		// ArgumentException
-      	webEx.ResponseStatus.Message 		// Age is required
-
-      	webEx.ResponseDto is ErrorResponse  // true
+        webEx.StatusCode                    // 400
+        webEx.StatusDescription             // ArgumentException
+        webEx.ResponseStatus.ErrorCode      // ArgumentException
+        webEx.ResponseStatus.Message        // Age is required
+        webEx.ResponseDto is ErrorResponse  // true
     }
 
 When your Service does have a conventionally named Response DTO, thrown exceptions will continue to be injected into an instance of that as seen in the [invalid SearchReqstars request example](https://github.com/ServiceStack/ServiceStack/blob/master/tests/RazorRockstars.Console.Files/ReqStarsService.cs#L310).
@@ -268,8 +266,8 @@ You can use the Service Clients Exception handling for handling any HTTP error g
     }
     catch (WebServiceException webEx)
     {
-        webEx.StatusCode 					// 405
-        webEx.StatusDescription 			// Method Not Allowed
+        webEx.StatusCode                   // 405
+        webEx.StatusDescription            // Method Not Allowed
     }
 
 In addition to standard C# exceptions your services can also return multiple, rich and detailed validation errors as enforced by [Fluent Validation's validators](https://github.com/ServiceStack/ServiceStack/wiki/Validation).
@@ -278,11 +276,12 @@ In addition to standard C# exceptions your services can also return multiple, ri
 
 Overriding the default exception handling in ServiceStack just got a lot easier as well, you now no longer need to provide your own base class to do this and can easily just override it in your AppHost with:
 
-	void Configure(Container container) {
-  		this.ServiceExceptionHandler = (request, ex) => {
-    			return ...;
-  		}
-	}
+    void Configure(Container container) 
+    {
+        this.ServiceExceptionHandler = (request, ex) => {
+            return ...;
+        }
+    }
 
 
 ## Smart Routing
@@ -343,14 +342,14 @@ And if there were multiple of the exact same routes declared like:
     [Route("/req/{Id}", "GET")]
     public class Req1 {}
 
-  	public class MyService : Service {
-    		public object Get(Req1 request) { ... }		
-    		public object Get(Req2 request) { ... }		
-  	}
+    public class MyService : Service {
+        public object Get(Req1 request) { ... }		
+        public object Get(Req2 request) { ... }		
+    }
 
 The Route on the Action that was declared first gets selected, i.e:
 
-  	GET /req/1              => Req1
+    GET /req/1              => Req1
 
 ## Advanced Usages
 
