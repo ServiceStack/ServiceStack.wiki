@@ -1,5 +1,6 @@
 ### Blog posts
 
+  - [Libraries and components used by DiceFeud](http://dicefeud.blogspot.se/2012/08/libraries-and-components.html) by [John Hård](http://www.blogger.com/profile/17364481663076074340)
   - [Atomic Mono deployment with capistrano and nginx under debian](http://blogs.7digital.com/dev/2012/09/25/atomic-mono-deployment-with-capistrano-and-nginx-under-debian/) by [@7digital](https://twitter.com/7digital)
   - [Lessons learnt whilst using ServiceStack](http://blogs.7digital.com/dev/2012/09/20/lessons-learnt-whilst-using-servicestack-on-mono-and-debian/) by [@7digital](https://twitter.com/7digital)
   - [Setting UserAgent in ServiceStack JsonServiceClient](http://www.serverside-developer.com/2012/09/setting-useragent-in-servicestack.html) by [@hjmeulekamp](https://twitter.com/hjmeulekamp)
