@@ -63,7 +63,7 @@
   - [ServiceStack NHibernate Sample](https://github.com/phillip-haydon/ServiceStack-NHibernate-Sample) by [@philliphaydon](https://twitter.com/philliphaydon)
   - [ServiceStack Sencha Touch Example](https://github.com/assaframan/ServiceStack.MovieRest.Sencha.Touch.Example) by [@assaframan](https://twitter.com/assaframan)
   - [Integration Testing template for ServiceStack](https://github.com/JonCanning/ServiceStackIntegrationTesting) by [@JonCanning](https://twitter.com/JonCanning)
-  - [Razor Rockstars - Showcase of Razor and Markdown views, including AngularJS SinglePageApp]
+  - [Razor Rockstars - Showcase of Razor and Markdown views, inc. AngularJS SinglePageApp]
 (http://razor.servicestack.net) by [@ServiceStack](https://twitter.com/ServiceStack)
   - [Social Bootstrap Api: ASP.NET MVC + Bootstrap + Backbone template]
 (https://github.com/ServiceStack/SocialBootstrapApi) by [@ServiceStack](https://twitter.com/ServiceStack)
