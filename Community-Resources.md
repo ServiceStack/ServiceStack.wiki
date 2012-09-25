@@ -1,5 +1,7 @@
 ### Blog posts
 
+  - [Atomic Mono deployment with capistrano and nginx under debian](http://blogs.7digital.com/dev/2012/09/25/atomic-mono-deployment-with-capistrano-and-nginx-under-debian/) by [@7digital](https://twitter.com/7digital)
+  - [Lessons learnt whilst using ServiceStack](http://blogs.7digital.com/dev/2012/09/20/lessons-learnt-whilst-using-servicestack-on-mono-and-debian/) by [@7digital](https://twitter.com/7digital)
   - [Setting UserAgent in ServiceStack JsonServiceClient](http://www.serverside-developer.com/2012/09/setting-useragent-in-servicestack.html) by [@hjmeulekamp](https://twitter.com/hjmeulekamp)
   - [ServiceStack the way I like it](http://tonyonsoftware.blogspot.co.uk/2012/09/lessons-learned-whilst-using.html) by [@tonydenyer](https://twitter.com/tonydenyer)
   - [A Usability Issue with ASP.NET Web Api with A Solution](http://amirrajan.net/blog/a-usability-issue-with-asp-net-web-api-with-a-solution) by [@amirrajan](https://twitter.com/amirrajan)
