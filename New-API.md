@@ -57,7 +57,7 @@ Since its inception all ServiceStack's services were based upon this simple inte
 ```csharp
 public interface IService<TRequest>
 {
-	public object Execute(object request);
+    public object Execute(object request);
 }
 ```
 
@@ -67,11 +67,11 @@ As REST services require different implementations for each HTTP Verb, we introd
 ```csharp
 public class RestServiceBase<T>
 {
-	object OnGet(T request) { .. }
-	object OnPost(T request) { .. }
-	object OnPut(T request) { .. }
-	object OnDelete(T request) { .. }
-	object OnPatch(T request) { .. }
+    object OnGet(T request) { .. }
+    object OnPost(T request) { .. }
+    object OnPut(T request) { .. }
+    object OnDelete(T request) { .. }
+    object OnPatch(T request) { .. }
 }
 ```
 
@@ -94,15 +94,15 @@ A convenience concrete `Service` class is also included which contains easy acce
 
 ```csharp
 public class Service : IService {
-	T TryResolve<T>();                        //Resolve dependency at runtime
-	T ResolveService<T>();                    //Resolve an auto-wired service to delegate to
-	IHttpRequest Request { get; }             //HTTP Request Wrapper
-	IHttpResponse Response { get; }           //HTTP Response Wrapper
-	ICacheClient Cache { get; }               //Registered Caching Provider
-	IDbConnection Db { get; }                 //Registered ADO.NET IDbConnection (if any)
-	ISession Session { get; }                 //Dynamic Session Bag
-	TUserSession SessionAs<TUserSession>();   //Typed UserSession
-	void Dispose();                           //Override to dispose of any un-managed dependencies
+    T TryResolve<T>();                        //Resolve dependency at runtime
+    T ResolveService<T>();                    //Resolve an auto-wired service to delegate to
+    IHttpRequest Request { get; }             //HTTP Request Wrapper
+    IHttpResponse Response { get; }           //HTTP Response Wrapper
+    ICacheClient Cache { get; }               //Registered Caching Provider
+    IDbConnection Db { get; }                 //Registered ADO.NET IDbConnection (if any)
+    ISession Session { get; }                 //Dynamic Session Bag
+    TUserSession SessionAs<TUserSession>();   //Typed UserSession
+    void Dispose();                           //Override to dispose of any un-managed dependencies
 }
 ```
 
