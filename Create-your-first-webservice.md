@@ -92,7 +92,7 @@ public class Global : System.Web.HttpApplication
         public override void Configure(Container container)
         {
             //register any dependencies your services use, e.g:
-            container.Register<ICacheClient>(new MemoryCacheClient());
+            //container.Register<ICacheClient>(new MemoryCacheClient());
         }
     }
 
