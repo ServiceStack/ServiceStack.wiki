@@ -50,13 +50,13 @@ public class HelloService : Service
 Let's look at the `AppHost`'s `Configure` method:
 
 ```csharp
-        public override void Configure(Container container)
-        {
-            //register user-defined REST-ful urls (Optional):
-            Routes
-              .Add<Hello>("/hello")
-              .Add<Hello>("/hello/{Name}");
-        }
+public override void Configure(Container container)
+{
+    //register user-defined REST-ful urls (Optional):
+    Routes
+        .Add<Hello>("/hello")
+        .Add<Hello>("/hello/{Name}");
+}
 ```
 
 To register your custom REST URLs, you can either use the `Route` attribute on the request DTO instead of `Routes.Add` in the `AppHost`:
