@@ -50,6 +50,8 @@ That's the core philosophy in ServiceStack. Each service has a strongly-typed, c
 
 1. Create the name of your Web Service (i.e. the Request DTO)
 ```csharp
+[Route("/hello")]
+[Route("/hello/{Name}")]
 public class Hello
 {
     public string Name { get; set; }
@@ -66,9 +68,9 @@ public class HelloResponse
 
 3. Create your Web Service implementation
 ```csharp
-public class HelloService : IService<Hello>
+public class HelloService : Service
 {
-    public object Execute(Hello request)
+    public object Any(Hello request)
     {
         return new HelloResponse { Result = "Hello, " + request.Name };
     }
@@ -89,10 +91,8 @@ public class Global : System.Web.HttpApplication
 
         public override void Configure(Container container)
         {
-            //register user-defined REST-ful urls
-            Routes
-              .Add<Hello>("/hello")
-              .Add<Hello>("/hello/{Name}");
+            //register any dependencies your services use, e.g:
+            container.Register<ICacheClient>(new MemoryCacheClient());
         }
     }
 
