@@ -21,53 +21,27 @@ public class HelloResponse
 }
 ```
 
-The service implementation you created inherits from `IService<>`. That's the base interface for all services in ServiceStack.
+At the lowest level all services inherit from the empty `IService` interface. Although you generally will want to inherit from the convenient `Service` base class which provides easy access to the most common functionality. 
 
 ```csharp
-public class HelloService : IService<Hello>
+public class HelloService : Service
 {
-    public object Execute(Hello request)
+    public object Any(Hello request)
     {
         return new HelloResponse { Result = "Hello, " + request.Name };
     }
 }
 ```
 
-There also exists [IRestService<T>](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/ServiceHost/IRestService.cs), but the philosophy for this interface is the same as with `IService<T>` except that there are specific methods for each HTTP method (GET, POST...). When using `IService<T>` always the same method will be called, no matter what `HTTP method`.
-
-ServiceStack provides two base classes which implement these interfaces:
-
-- [ServiceBase](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/ServiceBase.cs) implements `IService<T>`
-
-- [RestServiceBase](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/RestServiceBase.cs) implements `IRestService<T>`.
-
-We **highly recommend to use one of these two base classes**, because they already provide automatic exception handling and add possibilities to access HTTP specific features - without creating a hard dependency to HTTP, so your services still stay highly-reusable/testable even if you use features HTTP provides!
-
-Here's an example of the Hello World service you created using `ServiceBase<>`:
+The above service will get called with **Any** HTTP Verb (e.g. GET, POST,..) from any endpoint or format (e.g. JSON, XML, etc). You can also choose to handle a specific Verb by changing the method name to suit, e.g. here's how to change it so you only handle HTTP **GET** requests:
 
 ```csharp
-public class HelloService : ServiceBase<Hello> 
+public class HelloService : Service
 {
-   public override object Run(Hello  request)
+   public object Get(Hello  request)
    {
    	return new HelloResponse { Result = "Hello, " + request.Name };
    }
-}
-```
-
-...and `RestServiceBase<>`:
-
-```csharp
-public class HelloService : RestServiceBase<Hello>
-{
-    //Called on GET request
-    public override object OnGet(Hello request) 
-    {
-    	return new HelloResponse { Result = "Hello, " + request.Name };
-    }
-    
-    //Called on DELETE request
-    public override object OnDelete(Hello request) { ... }
 }
 ```
 
@@ -76,30 +50,56 @@ public class HelloService : RestServiceBase<Hello>
 Let's look at the `AppHost`'s `Configure` method:
 
 ```csharp
-	      public override void Configure(Container container)
+        public override void Configure(Container container)
         {
-            //register user-defined REST-ful urls
+            //register user-defined REST-ful urls (Optional):
             Routes
               .Add<Hello>("/hello")
               .Add<Hello>("/hello/{Name}");
         }
 ```
 
-To register your custom REST URLs, you can also use the `RestService` attribute on the request DTO instead of `Routes.Add` in the `AppHost`:
+To register your custom REST URLs, you can either use the `Route` attribute on the request DTO instead of `Routes.Add` in the `AppHost`:
 
 ```csharp
 //Request DTO
-[RestService("/hello")]
-[RestService("/hello/{Name}")]
+[Route("/hello")]
+[Route("/hello/{Name}")]
 public class Hello
 {
     public string Name { get; set; }
 }
 ```
 
-> **Tip:** 
+## Calling your web service
 
->     [RestService("/hello/{Name}")]
+The above service can now be called with:
+
+```csharp
+var client = new JsonServiceClient(BaseUri);
+HelloResponse response = client.Get<HelloResponse>("/hello/World!"); 
+```
+
+You can also make it even easier for your C# clients if you also provide the expected return type. E.g. if you add the `IReturn<T>` interface marker to your Request DTO like:
+
+```csharp
+public class Hello : IReturn<HelloResponse>
+{
+    public string Name { get; set; }
+}
+```
+
+Your clients will now also be able to make the same call above but with a fully-typed C# API, i.e:
+
+```csharp
+HelloResponse response = client.Get(new Hello { Name = "World!" });
+```
+
+In general we think you should look to decorate your Request DTO's with the above marker as it will give your clients the choice on which C# client API they prefer to use.
+
+> **Routing Tips:** 
+
+>     [Route("/hello/{Name}")]
 
 > only matches:
 
@@ -107,7 +107,7 @@ public class Hello
 
 >where as:
 
->     [RestService("/hello/{Name*}")]
+>     [Route("/hello/{Name*}")]
 > matches:
 
 > - /hello
