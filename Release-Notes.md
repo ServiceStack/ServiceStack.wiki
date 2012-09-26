@@ -2,7 +2,7 @@
 
 ## ServiceStack's new API design
 
-This was an exciting release where we've delivered an alternative [brand new API design](https://github.com/ServiceStack/ServiceStack/wiki/Release-Notes) that:
+This was an exciting release where we've added an alternative [brand new API design](https://github.com/ServiceStack/ServiceStack/wiki/Release-Notes) that made significant improvements to structure and surface of ServiceStack's Client and Server Side APIs that:
 
   - Promotes a more succinct, typed, end-to-end client API
   - Works with all the existing JSON, XML and JSV Service Clients
@@ -16,7 +16,7 @@ This was an exciting release where we've delivered an alternative [brand new API
   - Easier to add custom hooks that's more decoupled and testable
   - Works with ServiceStack's existing features, e.g. Content Negotiation, Metadata pages, Razor views, Auto HTML report, etc.
 
-The wiki contains [full details on the new API](https://github.com/ServiceStack/ServiceStack/wiki/Release-Notes) and as it's more flexible and much nicer than the previous one, it's now our recommended option for designing new services with. We've already started work on porting the existing examples across, some of which will give you a good feel for it in action:
+See the wiki for [full details on the new API](https://github.com/ServiceStack/ServiceStack/wiki/Release-Notes). As it's much nicer and more flexible than the previous one, it's now stands as our recommended option for designing new services with. We've already started work on porting the existing examples across, some of which will give you a good feel of its development experience in action:
 
   - [The Razor Rockstars Service](http://razor.servicestack.net/rockstars)
   - [The Home Page TODOs example](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.WebHost.Endpoints.Tests/NewApiTodos.cs)
