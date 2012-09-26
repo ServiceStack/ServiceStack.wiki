@@ -1,6 +1,43 @@
+# v3.9.17 Release Notes
+
+## ServiceStack's new API design
+
+This was an exciting release where we've delivered an alternative [brand new API design](https://github.com/ServiceStack/ServiceStack/wiki/Release-Notes) that:
+
+  - Promotes a more succinct, typed, end-to-end client API
+  - Works with all the existing JSON, XML and JSV Service Clients
+  - Typed client APIs use user-defined Cool Uris without needing to build strings on the HTTP Client
+  - Supports handling of any HTTP Verb
+  - Less Restrictive and Opinionated - Allows for 'Pure Responses' whilst retaining structured exceptions in the typed clients
+  - Each service can now handle any number of different Request types and HTTP Verbs
+  - Easier to use - Merges and simplifies existing IService and IRestService concepts and interfaces together
+  - Introduces finer-grained Action Request and Response filters
+  - Smarter Routing
+  - Easier to add custom hooks that's more decoupled and testable
+  - Works with ServiceStack's existing features, e.g. Content Negotiation, Metadata pages, Razor views, Auto HTML report, etc.
+
+The wiki contains [full details on the new API](https://github.com/ServiceStack/ServiceStack/wiki/Release-Notes) and as it's more flexible and much nicer than the previous one, it's now our recommended option for designing new services with. We've already started work on porting the existing examples across, some of which will give you a good feel for it in action:
+
+  - [The Razor Rockstars Service](http://razor.servicestack.net/rockstars)
+  - [The Home Page TODOs example](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.WebHost.Endpoints.Tests/NewApiTodos.cs)
+  - [The Comprehensive test suite](https://github.com/ServiceStack/ServiceStack/blob/master/tests/RazorRockstars.Console.Files/ReqStarsService.cs)
+
+
+## Download v3.9.17
+
+  * **[Using Nuget to add ServiceStack with Razor Support (.NET 4.0+)](http://nuget.org/packages/ServiceStack.Razor)**
+  * [Using Nuget to add ServiceStack to an existing ASP.NET or MVC application (.NET 3.5+)](http://nuget.org/packages/ServiceStack)
+  * [Download ServiceStack.Examples projects and Starter Templates](https://github.com/ServiceStack/ServiceStack.Examples/downloads)
+  * [Download just the ServiceStack.dlls binaries](https://github.com/ServiceStack/ServiceStack/downloads)
+  * [Other ServiceStack projects available on NuGet](http://www.servicestack.net/docs/framework/nuget)
+
 .
 
-# v3.9.11 Release Notes
+Follow [@ServiceStack](http://twitter.com/ServiceStack) or the Core Team: [@demisbellot](http://twitter.com/demisbellot), [@arxisos](http://twitter.com/arxisos), [@desunit](http://twitter.com/desunit) for project updates.
+
+*****
+
+## v3.9.11 Release Notes
 
 ### Growing OSS community
 
@@ -110,19 +147,7 @@ Significant contributions have also been made on ServiceStack's sub projects:
 
 but they each deserve their own Release notes, which we hope to draft up soon.
 
-## Download v3.9.11
-
-  * **[Using Nuget to add ServiceStack with Razor Support (.NET 4.0+)](http://nuget.org/packages/ServiceStack.Razor)**
-  * [Using Nuget to add ServiceStack to an existing ASP.NET or MVC application (.NET 3.5+)](http://nuget.org/packages/ServiceStack)
-  * [Download ServiceStack.Examples projects and Starter Templates](https://github.com/ServiceStack/ServiceStack.Examples/downloads)
-  * [Download just the ServiceStack.dlls binaries](https://github.com/ServiceStack/ServiceStack/downloads)
-  * [Other ServiceStack projects available on NuGet](http://www.servicestack.net/docs/framework/nuget)
-
 .
-
-Follow [@ServiceStack](http://twitter.com/ServiceStack) or the Core Team: [@demisbellot](http://twitter.com/demisbellot), [@arxisos](http://twitter.com/arxisos), [@desunit](http://twitter.com/desunit) for project updates.
-
-*****
 
 ## v3.78 Release Notes
 
