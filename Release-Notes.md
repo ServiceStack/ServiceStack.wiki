@@ -18,7 +18,7 @@ This was an exciting release where we've added an alternative [brand new API des
   - Easier to add custom hooks that's more decoupled and testable
   - Works with ServiceStack's existing features, e.g. Content Negotiation, Metadata pages, Razor views, Auto HTML report, etc.
 
-See the wiki for [full details on the new API](https://github.com/ServiceStack/ServiceStack/wiki/Release-Notes). As it's much nicer and more flexible than the previous one, it's now stands as our recommended option for designing new services with. We've already started work on porting the existing examples across, some of which will give you a good feel of its development experience in action:
+See the wiki for [full details on the new API](https://github.com/ServiceStack/ServiceStack/wiki/New-API). As it's much nicer and more flexible than the previous one, it's now stands as our recommended option for designing new services with. We've already started work on porting the existing examples across, some of which will give you a good feel of its development experience in action:
 
   - [The Razor Rockstars Service](http://razor.servicestack.net/rockstars)
   - [The Home Page TODOs example](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.WebHost.Endpoints.Tests/NewApiTodos.cs)
