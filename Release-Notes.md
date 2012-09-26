@@ -1,3 +1,5 @@
+.
+
 # v3.9.17 Release Notes
 
 ## ServiceStack's new API design
