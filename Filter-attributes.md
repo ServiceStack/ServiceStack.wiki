@@ -57,7 +57,7 @@ These two attributes have to be added to a request/response DTO or to the servic
 
 ```csharp
     //Request DTO
-    [RestService("/aspect")]
+    [Route("/aspect")]
     [RequestFilter]
     public class User
     {
@@ -81,9 +81,9 @@ These two attributes have to be added to a request/response DTO or to the servic
 ```csharp
     [RequestFilter]
     [ResponseFilter]
-    public class AspectService : RestServiceBase<User>
+    public class AspectService : Service
     {
-        public override object OnGet(Aspect request)
+        public object Get(Aspect request)
         {
             ...
         }
