@@ -456,7 +456,7 @@ This has no effect to the runtime behaviour and your services will work the same
 
 For the most part it should be fairly straight forward to port an existing service to the new API. To ease the process I'll walk through the changes we made to our most recent [razor.servicestack.net](http://razor.servicestack.net) demo. The goal of this port is to retain exactly the same API and behaviour so all existing urls continue to work just as they did before. 
 
-The service that runs at the heart of the Razor Rockstars demo is the [/rockstars](http://razor.servicestack.net) uber-service which originally with old API that looked like:
+The service that runs at the heart of the Razor Rockstars demo is the [/rockstars](http://razor.servicestack.net/rockstars) uber-service which originally with old API that looked like:
 
 ```csharp
 [Route("/rockstars")]
