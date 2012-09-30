@@ -12,7 +12,11 @@ As it requires an external **protobuf-net.dll** dependency ProtoBuf support is n
 
 ### Install-Package [ServiceStack.Plugins.ProtoBuf](https://nuget.org/packages/ServiceStack.Plugins.ProtoBuf)
 
-The NuGet plugin registers and auto Enables ProtoBuf support in your local ServiceStack host. It also includes the **ProtoBufServiceClient** client below so you can easily call it from any C# Client.
+After the NuGet Package is added to your Project, enable the ProtoBuf format with:
+
+    Plugins.Add(new ProtoBufFormat());
+
+The NuGet plugin also includes the **ProtoBufServiceClient** client below so you can easily call it from any C# Client.
 
 ## Registering ProtoBuf Manually
 
