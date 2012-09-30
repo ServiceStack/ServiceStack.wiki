@@ -10,7 +10,7 @@ Message Pack is easily installed with the [ServiceStack.Plugins.MsgPack](https:/
 
 ### Install-Package [ServiceStack.Plugins.MsgPack](https://nuget.org/packages/ServiceStack.Plugins.MsgPack)
 
-After the NuGet Package is added to your Project, enable the ProtoBuf format with:
+After the NuGet Package is added to your Project, enable the MsgPack format with:
 
     Plugins.Add(new MsgPackFormat());
 
