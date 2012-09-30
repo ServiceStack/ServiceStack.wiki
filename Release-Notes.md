@@ -23,6 +23,7 @@ See the wiki for [full details on the new API](https://github.com/ServiceStack/S
   - [The Razor Rockstars Service](http://razor.servicestack.net/rockstars)
   - [The Home Page TODOs example](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.WebHost.Endpoints.Tests/NewApiTodos.cs)
   - [The Comprehensive test suite](https://github.com/ServiceStack/ServiceStack/blob/master/tests/RazorRockstars.Console.Files/ReqStarsService.cs)
+  - [Social Bootstrap Api project](https://github.com/ServiceStack/SocialBootstrapApi/) - See the [Old vs New Api Pull Request](https://github.com/ServiceStack/SocialBootstrapApi/commit/3b63651c13187ab93f5cefcb3d94fc3667b0fcd9)
 
 
 ## Download v3.9.17
