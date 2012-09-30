@@ -50,7 +50,7 @@ _This is the documentation about the core web service framework. The documentati
     2. [[JSON/JSV and XML]]
     3. [ServiceStack's new HTML5 Report Format](https://github.com/ServiceStack/ServiceStack/wiki/HTML5ReportFormat)
     4. [ServiceStack's new CSV Format](https://github.com/ServiceStack/ServiceStack/wiki/ServiceStack-CSV-Format)
-    5. [[MessagePack-Format]]
+    5. [[MessagePack Format]]
     6. [[ProtoBuf Format]]
 4. View Engines
     4. [Razor & Markdown Razor](http://razor.servicestack.net/)
