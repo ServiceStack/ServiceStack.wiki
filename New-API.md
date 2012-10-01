@@ -208,12 +208,12 @@ The new API design now lets you handle any HTTP Verb. This lets you respond with
 ```csharp
 public class ReqstarsService : Service
 {
-    [CorsSupport]
+    [EnableCors]
     public void Options(Reqstar request) {}
 }
 ```
 
-Which if you now make an OPTIONS request to the above service, will emit the default `[CorsSupport]` headers:
+Which if you now make an OPTIONS request to the above service, will emit the default `[EnableCors]` headers:
 
 ```csharp
 var webReq = (HttpWebRequest)WebRequest.Create(Host + "/reqstars");
