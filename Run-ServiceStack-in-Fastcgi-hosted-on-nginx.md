@@ -44,10 +44,13 @@ then restart nginx
 sudo /etc/init.d/nginx restart 
 ```
 ## fastcgi
-You need to launch fastcgi from within the directory that has your web.config. You can run fastcgi with the following command
+You need to launch fastcgi from within the directory that has your web.config. 
+You can run fastcgi with the following command
 ```
 fastcgi-mono-server4 /applications=/:. /filename=/tmp/SOCK-ServiceStack /socket=unix
 ```
+Alternatively you provide the path /applications=/:/path/to/web_config_directory
+
 This will run fastcgi-mono-server4 as the current user and will change the permissions on the socket to be that of the current user. You will need to setup your permissions so that the www-data group/user has read-write access to /tmp/SOCK-ServiceStack. To get up and running you can do the following
 ```
 sudo chgrp www-data /tmp/SOCK-ServiceStack 
