@@ -69,7 +69,25 @@ ASP.NET's Session Provider model still maintains its old legacy .NET 1.0 roots w
 
 ServiceStack gets around these limitations by providing its own de-coupled, testable and dependency-free [ICacheClient](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/CacheAccess/ICacheClient.cs) and [ISession](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/CacheAccess/ISession.cs) APIs - which all work simply together as they're just plain Guid Session Keys stored in Caches pointing to POCOs.
 
-### Saving
+The method SessionFeature.GetSessionKey allows you to get a Session Key for a current request if you are trying to access it in ASP.NET Web Forms or MVC web host. Using a Session Key you can have a full control over Session object:
+
+```
+// CacheClient is instance of ICacheClient
+
+var sessionKey = SessionFeature.GetSessionKey();
+
+// geting an existing User Session or create a new one 
+var userSession = SessionFeature.GetOrCreateSession<AuthUserSession>(CacheClient); 
+// or SessionFeature.GetOrCreateSession<CustomUserSession>(CacheClient); 
+
+// modifying User Session
+userSession.UserAuthId = model.UserName;
+
+// saving User Session
+CacheClient.CacheSet(sessionKey , userSession);
+```
+
+### Saving in Service
 
 As a typed session is just a disconnected POCO, it needs to explicitly saved to be persisted - which you can do with the [base.SaveSession()](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/ServiceExtensions.cs#L93) Extension method.
 
