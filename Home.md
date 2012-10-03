@@ -59,7 +59,9 @@ _This is the documentation about the core web service framework. The documentati
     2. [[Self-hosting]]
     3. [[Mono]]
         1. [[Run ServiceStack as a daemon on Linux]]
-        2. [[Linux-Hosting-Options]]
+        2. [[Run ServiceStack in Fastcgi hosted on nginx]]
+        3. [[Linux-Hosting-Options]]
+
 6. Advanced
     1. [Configuration options](https://github.com/ServiceStack/ServiceStack/wiki/Configuration-options)
         1. [[Run ServiceStack side-by-side with another web framework]]
