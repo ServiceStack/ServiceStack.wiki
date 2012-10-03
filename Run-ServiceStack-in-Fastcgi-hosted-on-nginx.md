@@ -5,9 +5,9 @@ FastCGI is a protocoal for interfacing programs with a web server. In this case 
 ## Install prerequisites 
 The tutorial is written using Ubuntu 12.04. At the time of writing I using the following versions.
 
-* nginx 1.1.19-1
-* mono 2.10.8.1
-* mono-fastcgi-server4 2.10.0.0
+* nginx - 1.1.19-1
+* mono - 2.10.8.1
+* mono-fastcgi-server4 - 2.10.0.0
 
 The easiest way to get started is using apt-get
 
