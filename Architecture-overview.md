@@ -31,6 +31,6 @@ The implementation of this can be visualized below:
 
 After the IHttpHandler is returned, it gets executed with the current ASP.NET or HttpListener request wrapped in a common [IHttpRequest](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/ServiceHost/IHttpRequest.cs) instance. 
 
-The implementation of [RestHandler](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/WebHost.EndPoints/RestHandler.cs) shows what happens during a typical ServiceStack request:
+The implementation of [RestHandler](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/WebHost.Endpoints/RestHandler.cs) shows what happens during a typical ServiceStack request:
 
 ![ServiceStack Request Pipeline](http://www.servicestack.net/files/servicestack-overview-02.png)
