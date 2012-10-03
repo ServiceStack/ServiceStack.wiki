@@ -61,4 +61,4 @@ And that's it you should be up and running. You can now visit your site running 
 * [Mono Fast Cgi] (http://www.mono-project.com/FastCGI)
 * [Mono Fast Cgi with Nginx] (http://www.mono-project.com/FastCGI_Nginx)
 * [nginx] (http://wiki.nginx.org/Main)
-* [stack overflow] (http://stackoverflow.com/questions/12188356/what-is-the-best-way-to-run-servicestack-on-linux-mono)
+* [What is the best way to run ServiceStack on Linux / Mono?](http://stackoverflow.com/questions/12188356/what-is-the-best-way-to-run-servicestack-on-linux-mono) answered on [StackOverflow](http://stackoverflow.com)
