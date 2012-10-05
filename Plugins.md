@@ -42,7 +42,7 @@ You can easily use LINQ to fetch any specific plugin:
 
 A list of all of the plugins available on ServiceStack and how to add them:
 
-## Already registered by default
+## Auto-registered plugins
 These plugins below **are already added by default**, you can remove or customize them using the methods described above.
 
 ### Metadata Feature
@@ -102,7 +102,7 @@ Provides ServiceStack's primary HTML story with support for the MVC Razor view e
 
 It's an optional .NET 4.0 plugin that is available in the [ServiceStack.Razor](https://nuget.org/packages/ServiceStack.Razor) NuGet package.
 
-### Validation
+### [Validation](https://github.com/ServiceStack/ServiceStack/wiki/Validation)
 Enable the validation feature if you want to ensure all of ServiceStack's Fluent validators for Request DTOs `IValidator<TRequestDto>` are automatically validated on every request. 
 
     Plugins.Add(new ValidationFeature());
