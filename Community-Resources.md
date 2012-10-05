@@ -2,6 +2,7 @@
 
   - [Servicestack Credentials Authentication and EasyHttp of course: Part 1](http://blogs.lessthandot.com/index.php/DesktopDev/MSTech/servicestack-credentialsauthentication-and-easyhtpp-of) by [@chrissie1](https://twitter.com/chrissie1)
   - [Servicestack Credentials Authentication and EasyHttp of course: Part 2](http://blogs.lessthandot.com/index.php/DesktopDev/MSTech/servicestack-credentialsauthentication-and-easyhtpp-of-1) by [@chrissie1](https://twitter.com/chrissie1)
+  - [Servicestack Credentials Authentication and EasyHttp of course: Part 3](http://blogs.lessthandot.com/index.php/DesktopDev/MSTech/servicestack-credentialsauthentication-and-easyhtpp-of-2) by [@chrissie1](https://twitter.com/chrissie1)
   - [Libraries and components used by DiceFeud](http://dicefeud.blogspot.se/2012/08/libraries-and-components.html) by [John Hård](http://www.blogger.com/profile/17364481663076074340)
   - [Atomic Mono deployment with capistrano and nginx under debian](http://blogs.7digital.com/dev/2012/09/25/atomic-mono-deployment-with-capistrano-and-nginx-under-debian/) by [@7digital](https://twitter.com/7digital)
   - [Lessons learnt whilst using ServiceStack](http://blogs.7digital.com/dev/2012/09/20/lessons-learnt-whilst-using-servicestack-on-mono-and-debian/) by [@7digital](https://twitter.com/7digital)
