@@ -74,6 +74,7 @@
 (https://github.com/ServiceStack/SocialBootstrapApi) by [@ServiceStack](https://twitter.com/ServiceStack)
 
 ### Podcasts and Videos
+  - [Introduction to MonoTouch and ServiceStack at Silicon valley code camp 2012](http://ashvil.net/2012/10/08/introduction-to-monotouch-and-servicestack-at-silicon-valley-code-camp-2012/) by [@softwareweaver](https://twitter.com/softwareweaver)
   - [No more magical webservices feat. ServiceStack](http://vimeo.com/43808788) by [@cyberzeddk](https://twitter.com/cyberzeddk)
   - [ServiceStack up and running with ASP.NET MVC in under 2 minutes!](http://www.youtube.com/watch?v=a3HzSvUCbeI) by [@ienablemuch](https://twitter.com/ienablemuch)
   - [FRAMEWORK SERIES: ServiceStack with Demis Bellot](http://hanselminutes.com/300/framework-series-service-stack-with-demis-bellot) by [@shanselman](https://twitter.com/shanselman)
