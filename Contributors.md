@@ -46,7 +46,7 @@ There have been too many valuable contributions, enhancements and fixes to list 
   - [Shawn Neal](https://github.com/sneal) - Embeddeding of external resources
   - [Damian Hickey](https://github.com/damianh) - VS.NET 2012 and OWIN support
 
-They've been so many contributions that many of the features listed above are still yet to be documented - something we hope to rectify soon. No doubt there are many more valuable contributions we've missed, but so we don't forget, we're maintaining a live list of contributors on the [GitHub Project's Home Page](https://github.com/ServiceStack/ServiceStack).
+They've been so many contributions that many of the features listed above are still yet to be documented - something we hope to rectify soon. No doubt there are many more valuable contributions we've missed, but so we don't forget, we're maintaining a live list of contributors on the [GitHub Project's Home Page](https://github.com/ServiceStack/ServiceStack#contributors).
 
 ## Why Contributors are important
 
