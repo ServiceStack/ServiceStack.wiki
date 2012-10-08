@@ -54,7 +54,7 @@ Maintaining a healthy contributor base is vital for the project as it provides u
 
 ## Starting from ideal C# and projecting out
 
-A healthy contributor base is especially important for ServiceStack as our [Message-based Design](github.com/ServiceStack/ServiceStack/wiki/Advantages-of-message-based-web-services) lets you implement your service with minimal C# that's unaffected by endpoint concerns. At this level where we **start from ideal C# and project out** your service is in it's most re-usable form, and it's up to our active users and contributor base to determine which contexts are the most important to host your services logic in.
+A healthy contributor base is especially important for ServiceStack as our [Message-based Design](https://github.com/ServiceStack/ServiceStack/wiki/Advantages-of-message-based-web-services) lets you implement your service with minimal C# that's unaffected by endpoint concerns. At this level where we **start from ideal C# and project out** your service is in it's most re-usable form, and it's up to our active users and contributor base to determine which contexts are the most important to host your services logic in.
 
 The feedback we've received has led us to implement the most popular use-cases, increasing the re-usability and accessibility of your services - where it's now possible to host the same implementation available on the number of different Host configurations, endpoints and formats below:
 
