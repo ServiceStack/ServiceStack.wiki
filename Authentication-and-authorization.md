@@ -16,10 +16,15 @@ From the overview we can see the built-in AuthProviders that are included:
   * Custom Credentials - By inheriting CredentialAuthProvider and providing your own Username/Password `TryAuthenticate` implementation
   * Twitter OAuth ([open standard for authorization](http://en.wikipedia.org/wiki/OAuth)) - Allow users to Register and Authenticate with Twitter
   * Facebook OAuth - Allow users to Register and Authenticate with Facebook 
-  * Google OAuth - Allow users to Register and Authenticate with Google
-  * Yahoo OAuth - Allow users to Register and Authenticate with Yahoo
-  * MyOpenId OAuth - Allow users to Register and Authenticate with MyOpenId
-  * OpenId - Allow users to Register and Authenticate with any OpenId provider
+
+### OpenId Auth Providers
+
+The [ServiceStack.Authentication.OpenId](https://nuget.org/packages/ServiceStack.Authentication.OpenId) NuGet package provides OpenId Auth Providers support to ServiceStack that includes:
+
+  * Google OpenId - Allow users to Register and Authenticate with Google
+  * Yahoo OpenId - Allow users to Register and Authenticate with Yahoo
+  * MyOpenId OpenId - Allow users to Register and Authenticate with MyOpenId
+  * OpenId - Allow users to Register and Authenticate with **any** custom OpenId provider
 
 By default the `CredentialsAuthProvider` and `BasicAuthProvider` validate against users stored in the UserAuth repository. The registration service at `/register` allow users to register new users with your service and stores them in your preferred `IUserAuthRepository` provider (below). The [SocialBootstrapApi](https://github.com/ServiceStack/SocialBootstrapApi) uses this to allow new users (without Twitter/Facebook accounts) to register with the website.
 
