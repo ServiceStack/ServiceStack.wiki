@@ -216,7 +216,7 @@ You simply have to mark your request dto with this attribute:
 
 ```csharp
 //Authentication for all HTTP methods (GET, POST...) required
-[Authenticate()]
+[Authenticate]
 public class Secured
 {
     public bool Test { get; set; }
@@ -226,25 +226,25 @@ public class Secured
 Now this service can only be accessed if the client is authenticated:
 
 ```csharp
-public class SecuredService : RestServiceBase<Secured>
+public class SecuredService : Service
 {
-    public override object OnGet(Secured request)
+    public object Get(Secured request)
     {
         IOAuthSession session = this.GetSession();
         return new SecuredResponse() { Test = "You're" + session.FirstName };
     }
 
-    public override object OnPut(Secured request)
+    public object Put(Secured request)
     {
         return new SecuredResponse() { Test = "Valid!" };
     }
 
-    public override object OnPost(Secured request)
+    public object Post(Secured request)
     {
         return new SecuredResponse() { Test = "Valid!" };
     }
 
-    public override object OnDelete(Secured request)
+    public object Delete(Secured request)
     {
         return new SecuredResponse() { Test = "Valid!" };
     }
@@ -266,7 +266,7 @@ ServiceStack also includes a built-in permission based authorization mechanism. 
 Your request DTO can require specific permissions:
 
 ```csharp
-[Authenticate()]
+[Authenticate]
 //All HTTP (GET, POST...) methods need "CanAccess"
 [RequiredRole("Admin")]
 [RequiredPermission("CanAccess")]
