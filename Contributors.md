@@ -85,8 +85,8 @@ There are more useful endpoints and hosts in the pipeline: expanded MQ options, 
 
 ## Where new contributors can add the most value
 
-We're always looking for new Contributors and there's still a plenty of room to fill: more tutorials, posts and example projects to add to the [Community Resources](github.com/ServiceStack/ServiceStack/wiki/Community-Resources) are always welcomed, as well as expanding the [community wiki documentation](github.com/ServiceStack/ServiceStack/wiki/) with real-world tips and solutions to common use-cases. 
+We're always looking for new Contributors and there's still a plenty of room to fill: more tutorials, posts and example projects to add to the [Community Resources](github.com/ServiceStack/ServiceStack/wiki/Community-Resources) are always welcomed, as well as expanding the [community wiki documentation](https://github.com/ServiceStack/ServiceStack/wiki/) with real-world tips and solutions to common use-cases. 
 
 ### Possible Development enhancements
 
-Code-wise more Formats/Endpoints, MQ Hosts, [Caching](github.com/ServiceStack/ServiceStack/wiki/Caching) and [Authentication Providers](github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization) will provide instant utility to all our users, expanding the supported environments and configurations where ServiceStack services can be hosted in.
+Code-wise more Formats/Endpoints, MQ Hosts, [Caching](https://github.com/ServiceStack/ServiceStack/wiki/Caching) and [Authentication Providers](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization) will provide instant utility to all our users, expanding the supported environments and configurations where ServiceStack services can be hosted in.
