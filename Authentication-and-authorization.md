@@ -13,9 +13,13 @@ From the overview we can see the built-in AuthProviders that are included:
   * Credentials - For authenticating with username/password credentials by posting to the `/auth/credentials` service
   * Basic Auth - Allowing users to authenticate with Basic Authentication
   * Digest Auth - Allowing users to authenticate with HTTP Digest Authentication 
+  * Custom Credentials - By inheriting CredentialAuthProvider and providing your own Username/Password `TryAuthenticate` implementation
   * Twitter OAuth ([open standard for authorization](http://en.wikipedia.org/wiki/OAuth)) - Allow users to Register and Authenticate with Twitter
   * Facebook OAuth - Allow users to Register and Authenticate with Facebook 
-  * Custom Credentials - By inheriting CredentialAuthProvider and providing your own Username/Password `TryAuthenticate` implementation
+  * Google OAuth - Allow users to Register and Authenticate with Google
+  * Yahoo OAuth - Allow users to Register and Authenticate with Yahoo
+  * MyOpenId OAuth - Allow users to Register and Authenticate with MyOpenId
+  * OpenId - Allow users to Register and Authenticate with any OpenId provider
 
 By default the `CredentialsAuthProvider` and `BasicAuthProvider` validate against users stored in the UserAuth repository. The registration service at `/register` allow users to register new users with your service and stores them in your preferred `IUserAuthRepository` provider (below). The [SocialBootstrapApi](https://github.com/ServiceStack/SocialBootstrapApi) uses this to allow new users (without Twitter/Facebook accounts) to register with the website.
 
@@ -146,6 +150,10 @@ e.g. The `AuthService` is registered at paths `/auth` and `/auth/{provider}` whe
   * /auth/basic - BasicAuthProvider
   * /auth/twitter - TwitterAuthProvider
   * /auth/facebook - FacebookAuthProvider
+  * /auth/googleopenid - GoogleOpenIdOAuthProvider
+  * /auth/yahooopenid - YahooOpenIdOAuthProvider
+  * /auth/myopenid - MyOpenIdOAuthProvider
+  * /auth/openid - OpenIdOAuthProvider (Any Custom OpenId provider)
 
 ***
 e.g. to Authenticate with your CustomCredentialsAuthProvider (which inherits from CredentialsAuthProvider) you would POST:
