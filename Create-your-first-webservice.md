@@ -21,7 +21,7 @@ If you want to host ServiceStack at root path (`/`), you should use this configu
   </httpHandlers>
 </system.web>
 
-<!-- Required for IIS 7.0 -->
+<!-- Required for IIS 7.0 (and above?) -->
 <system.webServer>
   <validation validateIntegratedModeConfiguration="false" />
   <handlers>
