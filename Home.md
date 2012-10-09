@@ -18,7 +18,7 @@
 - or, [the latest ServiceStack dll's](https://github.com/ServiceStack/ServiceStack/downloads)
 
 ***
-
+- **[[Contributors]]** Special thanks to all of ServiceStack's Contributors
 - **[[Community-Resources]]** (Blog Posts, Gists, StackOverflow, Pod casts...)
 - **[How to contribute](https://github.com/ServiceStack/ServiceStack/wiki/How-to-contribute)** (say thanks to ServiceStack!)
 
