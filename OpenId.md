@@ -19,7 +19,7 @@ As you might expect adding OpenId support works seamlessly with ServiceStack's e
             new CredentialsAuthProvider(),              //HTML Form post of UserName/Password credentials
             new TwitterAuthProvider(appSettings),       //Sign-in with Twitter
             new FacebookAuthProvider(appSettings),      //Sign-in with Facebook
-            new DigestAuthProvider(appSettings),        //Sign-in with Basic Auth
+            new DigestAuthProvider(appSettings),        //Sign-in with Digest Auth
             new BasicAuthProvider(),                    //Sign-in with Basic Auth
 
             //Register new OpenId providers you want to allow authentication with
