@@ -12,6 +12,7 @@ Contained in the [ServiceStack.Authentication.OpenId](http://nuget.org/packages/
 
 As you might expect adding OpenId support works seamlessly with ServiceStack's existing [Auth Providers](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization) where you can enable support for any Specific OpenId 2.0 provider with just **1-line of registration** each. Below is the example taken from [SocialBootstrapApi's AppHost](https://github.com/ServiceStack/SocialBootstrapApi/blob/master/src/SocialBootstrapApi/App_Start/AppHost.cs#L171) showing how to extend their existing Auth Providers with new OpenId 2.0 options:
 
+```csharp
     var appSettings = new AppSettings(); //Access Web.Config AppSettings
     Plugins.Add(new AuthFeature(() => new CustomUserSession(), 
         //Add all the Auth Providers you want to 
@@ -27,9 +28,11 @@ As you might expect adding OpenId support works seamlessly with ServiceStack's e
             new YahooOpenIdOAuthProvider(appSettings),  //Sign-in with Yahoo OpenId
             new OpenIdOAuthProvider(appSettings),       //Sign-in with any Custom OpenId Provider
         }));
+```
 
 Creating a custom OpenId provider can be trivially done by just inheriting from `OpenIdOAuthProvider` and providing a unique Id and Auth Realm Url for the provider. This is the source code for [GoogleOpenIdOAuthProvider](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Authentication.OpenId/GoogleOpenIdOAuthProvider.cs):
 
+```csharp
     public class GoogleOpenIdOAuthProvider : OpenIdOAuthProvider {
         public const string Name = "GoogleOpenId";
         public static string Realm = "https://www.google.com/accounts/o8/id";
@@ -37,25 +40,32 @@ Creating a custom OpenId provider can be trivially done by just inheriting from 
         public GoogleOpenIdOAuthProvider(IResourceManager appSettings)
             : base(appSettings, Name, Realm) { }
     }
+```
 
 With just `GoogleOpenIdOAuthProvider` class and it's registration above we can now enable authentication for our websites by just adding a HTML Form to **POST** to the `/auth/{AuthProviderName}` AuthService, e.g:
 
+```html
     <form action="/api/auth/googleopenid" method="POST">
         <input type="image" src="/Content/img/sign-in-with-google.png" alt="Sign in with Google">
     </form>
+```
 
 Any other custom OpenId provider can be added in the same way, here is the HTML Form for Yahoo OpenId:
 
+```html
     <form action="/api/auth/yahooopenid" method="POST">
         <input type="image" src="/Content/img/sign-in-with-yahoo.png" alt="Sign in with Yahoo!">
     </form>
+```
 
 Finally you can registration via any other OpenId 2.0 provider at run-time by simply including their Url in the **OpenIdUrl** Form POST variable, i.e:
 
+```html
     <form action="/api/auth/openid" method="POST">
         <input type="text" name="OpenIdUrl" value="http://myopenid.com" />
         <input type="submit" class="btn" value="Sign In"/>
     </form>
+```
 
 The above sample markup from the [Bootstrap Api project Index.cshtml](https://github.com/ServiceStack/SocialBootstrapApi/blob/master/src/SocialBootstrapApi/Views/Shared/Index.cshtml#L366) page, which when rendered looks like:
 
