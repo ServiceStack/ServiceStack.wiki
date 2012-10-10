@@ -28,7 +28,7 @@ As you might expect adding OpenId support works seamlessly with ServiceStack's e
             new OpenIdOAuthProvider(appSettings),       //Sign-in with any Custom OpenId Provider
         }));
 
-Creating a custom OpenId provider is easy, you just inherit from `OpenIdOAuthProvider` and provide a unique Id as well as the Auth Realm for the provider, this is all the code for [GoogleOpenIdOAuthProvider](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Authentication.OpenId/GoogleOpenIdOAuthProvider.cs):
+Creating a custom OpenId provider can be trivially done by just inheriting from `OpenIdOAuthProvider` and providing a unique Id and Auth Realm Url for the provider. This is the source code for [GoogleOpenIdOAuthProvider](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Authentication.OpenId/GoogleOpenIdOAuthProvider.cs):
 
     public class GoogleOpenIdOAuthProvider : OpenIdOAuthProvider {
         public const string Name = "GoogleOpenId";
@@ -38,19 +38,19 @@ Creating a custom OpenId provider is easy, you just inherit from `OpenIdOAuthPro
             : base(appSettings, Name, Realm) { }
     }
 
-With just `GoogleOpenIdOAuthProvider` class and it's registration above we can now enable authentication for our websites by just adding a HTML Form that POST's to the `/auth/{AuthProviderName}` AuthService, e.g:
+With just `GoogleOpenIdOAuthProvider` class and it's registration above we can now enable authentication for our websites by just adding a HTML Form to **POST** to the `/auth/{AuthProviderName}` AuthService, e.g:
 
     <form action="/api/auth/googleopenid" method="POST">
         <input type="image" src="/Content/img/sign-in-with-google.png" alt="Sign in with Google">
     </form>
 
-Any other custom OpenId provider can be added in exactly the same way, here is the HTML Form for Yahoo:
+Any other custom OpenId provider can be added in the same way, here is the HTML Form for Yahoo OpenId:
 
     <form action="/api/auth/yahooopenid" method="POST">
         <input type="image" src="/Content/img/sign-in-with-yahoo.png" alt="Sign in with Yahoo!">
     </form>
 
-Finally you can registration via any other OpenId 2.0 provider by simply supplying a Url in the **OpenIdUrl** Form POST variable, i.e:
+Finally you can registration via any other OpenId 2.0 provider at run-time by simply including their Url in the **OpenIdUrl** Form POST variable, i.e:
 
     <form action="/api/auth/openid" method="POST">
         <input type="text" name="OpenIdUrl" value="http://myopenid.com" />
