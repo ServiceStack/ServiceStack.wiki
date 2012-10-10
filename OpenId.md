@@ -4,6 +4,10 @@
 
 Contained in the [ServiceStack.Authentication.OpenId](http://nuget.org/packages/ServiceStack.Authentication.OpenId) NuGet package is ServiceStack's support of OpenId 2.0 Authentication. This allows ServiceStack-enabled ASP.NET / MVC sites and web services to authenticate and accept registration from any OpenId 2.0 Authentication provider. Like most .NET OpenId libraries, we leverage the de-facto and excellent [DotNetOpenAuth](http://www.dotnetopenauth.net/) library to enable our OpenId support. 
 
+### Install via NuGet
+
+    PM> Install-Package ServiceStack.Authentication.OpenId
+
 ## Easy configuration, plugs into ServiceStack's Auth Provider model
 
 As you might expect adding OpenId support works seamlessly with ServiceStack's existing [Auth Providers](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization) where you can enable support for any Specific OpenId 2.0 provider with just **1-line of registration** each. Below is the example taken from [SocialBootstrapApi's AppHost](https://github.com/ServiceStack/SocialBootstrapApi/blob/master/src/SocialBootstrapApi/App_Start/AppHost.cs#L171) showing how to extend their existing Auth Providers with new OpenId 2.0 options:
