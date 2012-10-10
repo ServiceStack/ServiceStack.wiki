@@ -1,0 +1,62 @@
+#ServiceStack's OpenId 2.0 Authentication Support
+
+Contained in the [ServiceStack.Authentication.OpenId](http://nuget.org/packages/ServiceStack.Authentication.OpenId) NuGet package is ServiceStack's support of OpenId 2.0 Authentication. This allows ServiceStack-enabled ASP.NET / MVC sites and web services to authenticate and accept registration from any OpenId 2.0 Authentication provider. Like most .NET OpenId libraries, we leverage the de-facto and excellent [DotNetOpenAuth](http://www.dotnetopenauth.net/) library to enable our OpenId support. 
+
+## Easy configuration, plugs into ServiceStack's Auth Provider model
+
+As you might expect adding OpenId support works seamlessly with ServiceStack's existing [Auth Providers](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization) where you can enable support for any Specific OpenId 2.0 provider with just **1-line of registration** each. Below is the example taken from [SocialBootstrapApi's AppHost](https://github.com/ServiceStack/SocialBootstrapApi/blob/master/src/SocialBootstrapApi/App_Start/AppHost.cs#L171) showing how to extend their existing Auth Providers with new OpenId 2.0 options:
+
+    var appSettings = new AppSettings(); //Access Web.Config AppSettings
+    Plugins.Add(new AuthFeature(() => new CustomUserSession(), 
+        //Add all the Auth Providers you want to 
+        new IAuthProvider[] {
+            new CredentialsAuthProvider(),              //HTML Form post of UserName/Password credentials
+            new TwitterAuthProvider(appSettings),       //Sign-in with Twitter
+            new FacebookAuthProvider(appSettings),      //Sign-in with Facebook
+            new DigestAuthProvider(appSettings),        //Sign-in with Basic Auth
+            new BasicAuthProvider(),                    //Sign-in with Basic Auth
+
+            //Register new OpenId providers you want to allow authentication with
+            new GoogleOpenIdOAuthProvider(appSettings), //Sign-in with Goolge OpenId
+            new YahooOpenIdOAuthProvider(appSettings),  //Sign-in with Yahoo OpenId
+            new OpenIdOAuthProvider(appSettings),       //Sign-in with any Custom OpenId Provider
+        }));
+
+Creating a custom OpenId provider is easy, you just inherit from `OpenIdOAuthProvider` and provide a unique Id as well as the Auth Realm for the provider, this is all the code for [GoogleOpenIdOAuthProvider](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Authentication.OpenId/GoogleOpenIdOAuthProvider.cs):
+
+    public class GoogleOpenIdOAuthProvider : OpenIdOAuthProvider {
+        public const string Name = "GoogleOpenId";
+        public static string Realm = "https://www.google.com/accounts/o8/id";
+
+        public GoogleOpenIdOAuthProvider(IResourceManager appSettings)
+            : base(appSettings, Name, Realm) { }
+    }
+
+With just `GoogleOpenIdOAuthProvider` class and it's registration above we can now enable authentication for our websites by just adding a HTML Form that POST's to the `/auth/{AuthProviderName}` AuthService, e.g:
+
+    <form action="/api/auth/googleopenid" method="POST">
+        <input type="image" src="/Content/img/sign-in-with-google.png" alt="Sign in with Google">
+    </form>
+
+Any other custom OpenId provider can be added in exactly the same way, here is the HTML Form for Yahoo:
+
+    <form action="/api/auth/yahooopenid" method="POST">
+        <input type="image" src="/Content/img/sign-in-with-yahoo.png" alt="Sign in with Yahoo!">
+    </form>
+
+Finally you can registration via any other OpenId 2.0 provider by simply supplying a Url in the **OpenIdUrl** Form POST variable, i.e:
+
+    <form action="/api/auth/openid" method="POST">
+        <input type="text" name="OpenIdUrl" value="http://myopenid.com" />
+        <input type="submit" class="btn" value="Sign In"/>
+    </form>
+
+The above sample markup from the [Bootstrap Api project Index.cshtml](https://github.com/ServiceStack/SocialBootstrapApi/blob/master/src/SocialBootstrapApi/Views/Shared/Index.cshtml#L366) page, which when rendered looks like:
+
+![ServiceStack OpenId 2.0 Providers](http://www.servicestack.net/files/openid-form.png)
+
+For a live demo of ServiceStack's Auth Providers in action check out the MVC + ServiceStack enabled [Bootstrap API project](http://bootstrapapi.apphb.com).
+
+## Automatically Merges Registration and Authentication information from multiple Auth Providers
+
+One of the benefits of using [ServiceStack's Auth Providers](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization) is that it allows a single user to login via multiple Auth Providers and it takes care of merging authentication and registration info from multiple Authentication sources into the same UserAuth Account. It also automatically maintains updates of users latest registration information on each login and their session is automatically populated with all of their previously authenticated providers, e.g. If a user logs in the 2nd time with Facebook, their session is also populated with their earlier Twitter account information.
