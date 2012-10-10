@@ -15,8 +15,9 @@ As you might expect adding OpenId support works seamlessly with ServiceStack's e
 ```csharp
     var appSettings = new AppSettings(); //Access Web.Config AppSettings
     Plugins.Add(new AuthFeature(() => new CustomUserSession(), 
-        //Add all the Auth Providers you want to 
+        //Add all the Auth Providers you want to allow registration with
         new IAuthProvider[] {
+            //Existing Auth Providers
             new CredentialsAuthProvider(),              //HTML Form post of UserName/Password credentials
             new TwitterAuthProvider(appSettings),       //Sign-in with Twitter
             new FacebookAuthProvider(appSettings),      //Sign-in with Facebook
@@ -30,7 +31,7 @@ As you might expect adding OpenId support works seamlessly with ServiceStack's e
         }));
 ```
 
-Creating a custom OpenId provider can be trivially done by just inheriting from `OpenIdOAuthProvider` and providing a unique Id and Auth Realm Url for the provider. This is the source code for [GoogleOpenIdOAuthProvider](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Authentication.OpenId/GoogleOpenIdOAuthProvider.cs):
+Creating a custom OpenId provider is trivially done by just inheriting from `OpenIdOAuthProvider` and providing a unique Id and Auth Realm Url for the provider. This is the source code for [GoogleOpenIdOAuthProvider](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Authentication.OpenId/GoogleOpenIdOAuthProvider.cs):
 
 ```csharp
     public class GoogleOpenIdOAuthProvider : OpenIdOAuthProvider {
@@ -58,7 +59,7 @@ Any other custom OpenId provider can be added in the same way, here is the HTML 
     </form>
 ```
 
-Finally you can registration via any other OpenId 2.0 provider at run-time by simply including their Url in the **OpenIdUrl** Form POST variable, i.e:
+Finally you can allow registration of any other OpenId 2.0 provider at run-time by including their Url in the **OpenIdUrl** Form POST variable, e.g:
 
 ```html
     <form action="/api/auth/openid" method="POST">
