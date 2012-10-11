@@ -336,7 +336,7 @@ Or by inheriting from a base class
 
 ### Using a Global Request Filter
 
-Otherwise if you can use a [global Request Filter](https://github.com/ServiceStack/ServiceStack/wiki/Request-and-response-filters) if you wanted to restrict all requests any other way, e.g something like:
+Otherwise you can use a [global Request Filter](https://github.com/ServiceStack/ServiceStack/wiki/Request-and-response-filters) if you wanted to restrict all requests any other way, e.g something like:
 
 ```csharp
     appHost.RequestFilters.Add((httpReq, httpResp, requestDto) =>
