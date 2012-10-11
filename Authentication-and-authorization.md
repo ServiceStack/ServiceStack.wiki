@@ -293,3 +293,58 @@ Normally ServiceStack calls the method `bool HasPermission(string permission)` i
 You can fill this list in the method `OnAuthenticated` you've overriden in the first part of this tutorial.
 
 As with `Authenticate`, you can mark services (instead of DTO) with `RequiredPermission` attribute, too.
+
+## Enabling Authentication at different levels
+
+### Using the [Authenticate] Attribute
+
+You can protect services by adding the `[Authenticate]` attribute on either the Action:
+
+```csharp
+    class MyService : Service {
+        [Authenticate] 
+        public object Get(Protected request) { ... }
+    }
+```
+
+The Request DTO
+
+```csharp
+    [Authenticate] 
+    class Protected { ... }
+```
+
+Or the service implementation
+
+```csharp
+    [Authenticate] 
+    class MyService : Service {
+        public object Get(Protected request) { ... }
+    }
+```
+
+Or by inheriting from a base class
+
+```csharp
+    [Authenticate] 
+    class MyServiceBase : Service { ... }
+
+    class MyService : MyServiceBase {
+        public object Get(Protected request) { ... }
+    }
+```
+
+### Using a Global Request Filter
+
+Otherwise if you can use a [global Request Filter][1] if you wanted to restrict all requests any other way, e.g something like:
+
+```csharp
+    appHost.RequestFilters.Add((httpReq, httpResp, requestDto) =>
+    {
+        if (IsAProtectedPath(httpReq.PathInfo)) {
+           new AuthenticateAttribute()
+             .Execute(httpReq, httpResp, requestDto);
+        }
+    });
+```
+
