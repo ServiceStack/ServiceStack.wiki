@@ -111,30 +111,30 @@ public class HelloService : IService<Hello> {
 }
  
 public class ServerAppHost : AppHostHttpListenerBase {
-	
-    public ServerAppHost() 
-    	: base ("Hello Server Services", typeof(HelloService).Assembly) {}
-    
-    public override void Configure(Container container) {
-        
+
+	public ServerAppHost() : base ("Hello Server Services", typeof(HelloService).Assembly) {}
+
+	public override void Configure(Container container) 
+	{
 		base.Routes
-		    .Add<Hello>("/hello")
-		    .Add<Hello>("/hello/{Name}");
+			.Add<Hello>("/hello")
+			.Add<Hello>("/hello/{Name}");
 
 		var redisFactory = new PooledRedisClientManager("localhost:6379");
 		var mqHost = new RedisMqHost(redisFactory, noOfRetries:2, null);
 
 		//Server - MQ Service Impl:
 
-		 //Listens for 'Hello' messages sent with 'mqClient.Publish(new Hello { Name = "Client" });'
+		//Listens for 'Hello' messages sent with 'mqClient.Publish(new Hello { Name = "Client" });'
 		mqHost.RegisterHandler<Hello>(m =>
-            {
-                container.Resolve<HelloService>().Execute(m.GetBody());
-                return null;
-            });
+			{
+			    this.ServiceController.ExecuteMessage(m);
+			    return null;
+			});
 		mqHost.Start(); //Starts listening for messages
-    }
+	}
 }
+
 var serverAppHost = new ServerAppHost();
 serverAppHost.Init(); 
 serverAppHost.Start("http://serverhost:81"); //Starts HttpListener listening on 81
@@ -158,9 +158,10 @@ public class ClientAppHost : AppHostHttpListenerBase {
 		mqHost.RegisterHandler<HelloResponse>(m => {  
 		    Consle.Log("Received: " + m.GetBody().Result);  //Fired 
 		});
+
                 //or to call an existing service with:
 		//mqHost.RegisterHandler<HelloResponse>(m =>   
-		//    container.Resolve<HelloService>().ExecuteMessage);
+		//    this.ServiceController.ExecuteMessage(m));
 
 		mqHost.Start(); //Starts listening for messages
     }
