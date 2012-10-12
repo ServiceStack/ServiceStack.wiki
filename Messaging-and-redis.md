@@ -143,11 +143,10 @@ Console.ReadLine(); //Block the server from exiting (i.e. if running inside Cons
 //Client
 
 public class ClientAppHost : AppHostHttpListenerBase {
-	
-    public ClientAppHost() 
-    	: base ("Hello Client Services", typeof(HelloService).Assembly) {}
-    
-    public override void Configure(Container container) {
+
+	public ClientAppHost() : base ("Hello Client Services", typeof(HelloService).Assembly) {}
+
+	public override void Configure(Container container) {
 
 		var redisFactory = new PooledRedisClientManager("redishost:6379");
 		var mqHost = new RedisMqHost(redisFactory, noOfRetries:2, null);
@@ -158,13 +157,14 @@ public class ClientAppHost : AppHostHttpListenerBase {
 		    Consle.Log("Received: " + m.GetBody().Result);  //Fired 
 		});
 
-                //or to call an existing service with:
+		        //or to call an existing service with:
 		//mqHost.RegisterHandler<HelloResponse>(m =>   
 		//    this.ServiceController.ExecuteMessage(m));
 
 		mqHost.Start(); //Starts listening for messages
-    }
+	}
 }
+
 var clientAppHost = new ClientAppHost();
 clientAppHost.Init(); 
 clientAppHost.Start("http://clienthost:82"); //Starts HttpListener listening on 81
