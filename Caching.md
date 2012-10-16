@@ -39,25 +39,18 @@ To cache a response you simply have to call `ToOptimizedResultUsingCache` which 
 In your service:
 
 ```csharp
-public class CachedOrdersService : RestServiceBase<CachedOrders>
+public class OrdersService : Service
 {
-        //Injected by the IoC container
-	public ICacheClient CacheClient { get; set; }
-
-        public override object OnGet(CachedOrders request)
+        public object Get(CachedOrders request)
         {
-        	var cacheKey = "some_unique_key_for_order";
-        	return base.RequestContext.ToOptimizedResultUsingCache(this.CacheClient, cacheKey, () =>
-        		{
-        		        //This delegate will be executed if the cache doesn't have an item
-        		        //with the provided key
+        	var cacheKey = "unique_key_for_this_request";
+        	return base.RequestContext.ToOptimizedResultUsingCache(base.Cache, cacheKey, () =>
+        	{
+        	    //Delegate is executed if item doesn't exist in cache
         		    
-        			//Return here your response DTO
-        			//It will be cached automatically
-        		});
+        	    //Any response DTO returned here will be cached automatically
+        	});
         }
-	
-	...
 }
 ```
 
