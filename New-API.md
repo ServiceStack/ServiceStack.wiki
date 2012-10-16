@@ -312,9 +312,19 @@ Overriding the default exception handling in ServiceStack just got a lot easier 
 ```csharp
 void Configure(Container container) 
 {
-    this.ServiceExceptionHandler = (request, ex) => {
-        return ...;
-    }
+    this.ServiceExceptionHandler = (req, ex) =>
+    {
+        //Assume you implement all the request dtos with IReturn<someResponse>
+        Type t = req.GetType().GetInterfaces()[0].GetGenericArguments()[0];
+        var r = (IHasResponseStatus)Activator.CreateInstance(t);
+        r.ResponseStatus = new ResponseStatus()
+        {
+            ErrorCode = "Error",
+            Message = "Not available",
+            StackTrace = "Not available"
+        };
+        return r;
+    };
 }
 ```
 
