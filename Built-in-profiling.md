@@ -28,8 +28,11 @@ protected void Application_EndRequest(object src, EventArgs e)
     Profiler.Stop();
 }
 ```
-
-That's it! Now everytime you view a web service in your browser (locally) you'll see a profiler view of your service broken down in different stages:
+To enable it in the ServiceStack Razor views:
+```csharp
+@ServiceStack.MiniProfiler.Profiler.RenderIncludes().AsRaw() 
+```
+That's it! Now everytime you view a web service or a razor page in your browser (locally) you'll see a profiler view of your service broken down in different stages:
 
 ![Hello MiniProfiler](http://www.servicestack.net/files/miniprofiler-hello.png)
 
