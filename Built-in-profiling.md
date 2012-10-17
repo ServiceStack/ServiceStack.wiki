@@ -28,7 +28,7 @@ protected void Application_EndRequest(object src, EventArgs e)
     Profiler.Stop();
 }
 ```
-Now if you also have ServiceStack Razor views you can enable it by putting this into your _Layout.cshtml page:
+Now if you also have ServiceStack Razor views you can enable the profiler by putting this into your _Layout.cshtml page:
 ```csharp
 @ServiceStack.MiniProfiler.Profiler.RenderIncludes().AsRaw() 
 ```
