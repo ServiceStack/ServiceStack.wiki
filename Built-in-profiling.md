@@ -28,7 +28,7 @@ protected void Application_EndRequest(object src, EventArgs e)
     Profiler.Stop();
 }
 ```
-To enable it in the ServiceStack Razor views:
+Now if you also have ServiceStack Razor views you can enable this by calling:
 ```csharp
 @ServiceStack.MiniProfiler.Profiler.RenderIncludes().AsRaw() 
 ```
