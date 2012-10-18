@@ -312,23 +312,8 @@ Overriding the default exception handling in ServiceStack just got a lot easier 
 ```csharp
 void Configure(Container container) 
 {
-    //Here is an example how to return your own unhandled error message
-    this.ServiceExceptionHandler = (req, ex) =>
-    {
-        //Assume all your request dtos implements someReq : IReturn<someResponse>
-        //and assume your response implements someResponse : IHasResponseStatus
-        //we can go to IReturn interface, get the generic response type
-        Type t = req.GetType().GetInterfaces()[0].GetGenericArguments()[0];
-        //now, create this response
-        var r = (IHasResponseStatus)Activator.CreateInstance(t);
-        //handle the response status error message
-        r.ResponseStatus = new ResponseStatus()
-        {
-            ErrorCode = "Error",
-            Message = "Not available",
-            StackTrace = "Not available"
-        };
-        return r;
+    this.ServiceExceptionHandler = (req, ex) => {
+        return ...;
     };
 }
 ```
