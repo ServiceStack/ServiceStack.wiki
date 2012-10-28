@@ -39,4 +39,4 @@ Examples:
 
 The SOAP endpoint only supports XML of course.
 
-> Tip: If you have forgotten the details about the specific endpoints, you can re-read [this](https://github.com/ServiceStack/ServiceStack/wiki/Accessing-REST-services) tutorial
+> Tip: If you have forgotten the details about the specific endpoints, you can re-read [this article](https://github.com/ServiceStack/ServiceStack/wiki/Endpoints)
