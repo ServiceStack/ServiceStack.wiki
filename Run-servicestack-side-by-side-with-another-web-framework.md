@@ -45,5 +45,7 @@ public override void Configure(Container container)
 
 **To avoid conflicts with ASP.NET MVC add an ignore rule** in `Global.asax RegisterRoutes` method e.g: `routes.IgnoreRoute ("api/{*pathInfo}");`
 
+**Due to mono bug you need to set up explicitly ASP.NET auth to 'windows' mode** when using ServiceStack auth on mono, otherwise auth will be always redirected to /login.aspx insted of getting nice 401 (invalid username or password) response.
+
 **See also:**
 * [Example config file for Asp.Net 3.5 in /api](https://github.com/ServiceStack/ServiceStack.Examples/blob/master/src/StarterTemplates/ApiPath35/Web.config#L22)
