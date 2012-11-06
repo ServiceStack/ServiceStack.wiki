@@ -41,10 +41,9 @@ Another benefit of dispatching messages into multiple sub tasks is if the Email 
 The RedisMqServer also supports spawning any number of background threads for individual requests, so if Posting to twitter was an IO intensive operation you can double the throughput by simply assigning 2 or more worker threads, e.g:
 
 ```csharp
-mqService.RegisterHandler<SMessage>(ServiceController.ExecuteMessage);
+mqService.RegisterHandler<PostStatusTwitter>(ServiceController.ExecuteMessage, noOfThreads:2);
 mqService.RegisterHandler<CallFacebook>(ServiceController.ExecuteMessage);
 mqService.RegisterHandler<EmailMessage>(ServiceController.ExecuteMessage);
-mqService.RegisterHandler<PostStatusTwitter>(ServiceController.ExecuteMessage, noOfThreads:2);
 ```
 
 ## Redis MQ Client / Server
