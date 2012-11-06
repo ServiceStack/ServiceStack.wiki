@@ -20,7 +20,7 @@ public class HelloService : Service
 > **Tip:** You can also throw an HttpError everywhere in your code and it will behave the same as returning the http error:
 `throw new HttpError(System.Net.HttpStatusCode.Conflict, "SomeErrorCode");`
 
-The following types are not converted and get written directly to the Response Stream:
+The following types are not converted (to different Content-Types) but get written directly to the Response Stream:
 
   - `String`
   - `Stream`
@@ -32,19 +32,19 @@ From the [HelloWorld ServiceStack.UseCase](https://github.com/ServiceStack/Servi
 ```csharp
 public class HelloService : Service
 {
-    public object Get(HelloHtml request)
+    public string Get(HelloHtml request)
     {
         return "<h1>Hello, {0}!</h1>".Fmt(request.Name);
     }
 
     [AddHeader(ContentType = "text/plain")]
-    public object Get(HelloText request)
+    public string Get(HelloText request)
     {
         return "<h1>Hello, {0}!</h1>".Fmt(request.Name);
     }
 
     [AddHeader(ContentType = "image/png")]
-    public object Get(HelloImage request)
+    public Stream Get(HelloImage request)
     {
         var width = request.Width.GetValueOrDefault(640);
         var height = request.Height.GetValueOrDefault(360);
@@ -73,7 +73,7 @@ public class HelloService : Service
         }
     }
 
-    public object Get(Hello request)
+    public HelloResponse Get(Hello request)
     {
         return new HelloResponse { Result = "Hello, {0}!".Fmt(request.Name) };
 
