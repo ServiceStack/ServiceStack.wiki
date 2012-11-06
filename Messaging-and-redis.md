@@ -1,3 +1,52 @@
+## MQ Examples
+
+The [Reusability ServiceStack.UseCase](https://github.com/ServiceStack/ServiceStack.UseCases/tree/master/Reusability) contains a good introductory demo of using MQ's in ServiceStack where the same services can be called via Web Service of via MQ. Using MQ's provide instant response times, in addition to reliable and durable execution of your services. 
+
+
+### The [SMessage service](https://github.com/ServiceStack/ServiceStack.UseCases/blob/master/Reusability/SMessageService.cs#L63) 
+
+The [SMessage service](https://github.com/ServiceStack/ServiceStack.UseCases/blob/master/Reusability/SMessageService.cs#L63) shows an example of dividing a service into multiple subtasks and dispatching them for instant response times and parallel processing of blocking operations without needing any multi-threading code in your application logic, e.g:
+
+```csharp
+public object Any(SMessage request)
+{
+    var sw = Stopwatch.StartNew();
+    if (!request.Defer) //Process sequentially or Defer execution
+    {
+        //Executes service sequentially: N+1 service calls, will timeout if N is too big
+        var results = new List<SMessageReceipt>();
+        results.AddRange(Email.Send(request));
+        results.AddRange(Facebook.Send(request));
+        results.AddRange(Twitter.Send(request));
+        Db.InsertAll(results);
+    }
+    else
+    {
+        //Split service into smaller tasks and defers messages in MQ broker for processing in parallel
+        Email.CreateMessages(request).ForEach(MessageProducer.Publish);
+        Facebook.CreateMessages(request).ForEach(MessageProducer.Publish);
+        Twitter.CreateMessages(request).ForEach(MessageProducer.Publish);
+    }
+
+    return new SMessageResponse {
+        TimeTakenMs = sw.ElapsedMilliseconds,
+    };
+}
+```
+
+### Process each service concurrently without holding up the processing of other tasks
+Another benefit of dispatching messages into multiple sub tasks is if the Email API is slow, it doesn't hold up the processing of the other tasks which are all running concurrently in the background each individually processing messages as fast as they can.
+
+### Easily Parallelize and Multiply your services throughput
+The RedisMqServer also supports spawning any number of background threads for individual requests, so if Posting to twitter was an IO intensive operation you can double the throughput by simply assigning 2 or more worker threads, e.g:
+
+```csharp
+mqService.RegisterHandler<SMessage>(ServiceController.ExecuteMessage);
+mqService.RegisterHandler<CallFacebook>(ServiceController.ExecuteMessage);
+mqService.RegisterHandler<EmailMessage>(ServiceController.ExecuteMessage);
+mqService.RegisterHandler<PostStatusTwitter>(ServiceController.ExecuteMessage, noOfThreads:2);
+```
+
 ## Redis MQ Client / Server
 
 A redis-based message queue client/server that can be hosted in any .NET or ASP.NET application. All Redis MQ Hosts lives in the [ServiceStack.Redis](https://github.com/ServiceStack/ServiceStack.Redis/) project and brings the many benefits of using a Message Queue. 
