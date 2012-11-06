@@ -4,9 +4,9 @@ From a birds-eye view ServiceStack can return any of:
   - HttpResult, HttpError, CompressedResult (IHttpResult) for Customized HTTP response
   
 ```csharp
-public class HelloService : RestServiceBase<Hello>
+public class HelloService : Service
 { 
-    public  override object OnGet(Hello request) 
+    public object Get(Hello request) 
     { 
         var responseDto;
         return new HttpResult(responseDto, HttpStatusCode.Conflict);
@@ -27,14 +27,60 @@ The following types are not converted and get written directly to the Response S
   - `IStreamWriter`
   - `byte[]` - with the `application/octet-stream` Content Type.
   
+From the [HelloWorld ServiceStack.UseCase](https://github.com/ServiceStack/ServiceStack.UseCases/blob/master/HelloWorld/Global.asax.cs) demo:
+
 ```csharp
-public class HelloService : RestServiceBase<Hello>
-{ 
-    public object override OnGet(Hello request) 
-    { 
-        return "Hello string";
-    } 
-} 
+public class HelloService : Service
+{
+    public object Get(HelloHtml request)
+    {
+        return "<h1>Hello, {0}!</h1>".Fmt(request.Name);
+    }
+
+    [AddHeader(ContentType = "text/plain")]
+    public object Get(HelloText request)
+    {
+        return "<h1>Hello, {0}!</h1>".Fmt(request.Name);
+    }
+
+    [AddHeader(ContentType = "image/png")]
+    public object Get(HelloImage request)
+    {
+        var width = request.Width.GetValueOrDefault(640);
+        var height = request.Height.GetValueOrDefault(360);
+        var bgColor = request.Background != null ? Color.FromName(request.Background) : Color.ForestGreen;
+        var fgColor = request.Foreground != null ? Color.FromName(request.Foreground) : Color.White;
+
+        var image = new Bitmap(width, height);
+        using (var g = Graphics.FromImage(image))
+        {
+            g.Clear(bgColor);
+
+            var drawString = "Hello, {0}!".Fmt(request.Name);
+            var drawFont = new Font("Times", request.FontSize.GetValueOrDefault(40));
+            var drawBrush = new SolidBrush(fgColor);
+            var drawRect = new RectangleF(0, 0, width, height);
+
+            var drawFormat = new StringFormat {
+                LineAlignment = StringAlignment.Center,
+                Alignment = StringAlignment.Center };
+
+            g.DrawString(drawString, drawFont, drawBrush, drawRect, drawFormat);
+
+            var ms = new MemoryStream();
+            image.Save(ms, ImageFormat.Png);
+            return ms;
+        }
+    }
+
+    public object Get(Hello request)
+    {
+        return new HelloResponse { Result = "Hello, {0}!".Fmt(request.Name) };
+
+        //C# client can call with:
+        //var response = client.Get(new Hello { Name = "ServiceStack" });
+    }
+}
 ```
 
 ### Details
@@ -60,4 +106,3 @@ If you want to customize the HTTP headers at the sametime you just need to imple
 ```
 
 Further than that, the IHttpResult allows even finer-grain control of the HTTP output (status code, headers, ...) where you can supply a custom Http Response status code. You can refer to the implementation of the [HttpResult](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Common/Web/HttpResult.cs) object for a real-world implementation of these above interfaces.
-
