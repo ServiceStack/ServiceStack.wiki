@@ -54,7 +54,7 @@ _This is the documentation about the core web service framework. The documentati
     6. [[ProtoBuf Format]]
 4. View Engines
     4. [Razor & Markdown Razor](http://razor.servicestack.net/)
-    5. [Markdown Razor](http://www.servicestack.net/docs/markdown/markdown-razor)
+    5. [[Markdown Razor]]
 5. Hosts
     1. [[IIS]]
     2. [[Self-hosting]]
@@ -62,7 +62,6 @@ _This is the documentation about the core web service framework. The documentati
         - [[Run ServiceStack as a daemon on Linux]]
         - [[Run ServiceStack in Fastcgi hosted on nginx]]
         - [[Linux-Hosting-Options]]
-
 6. Advanced
     1. [Configuration options](https://github.com/ServiceStack/ServiceStack/wiki/Configuration-options)
         - [[Run ServiceStack side-by-side with another web framework]]
