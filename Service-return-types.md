@@ -29,6 +29,8 @@ public class HelloService : Service
 > **Tip:** You can also throw an HttpError everywhere in your code and it will behave the same as returning the http error:
 `throw new HttpError(System.Net.HttpStatusCode.Conflict, "SomeErrorCode");`
 
+
+### Different Return Types
 The following types are not converted (to different Content-Types) but get written directly to the Response Stream:
 
   - `String`
