@@ -2,8 +2,9 @@ From a birds-eye view ServiceStack can return any of:
 
   - Any DTO object -> serialized to Response ContentType
   - HttpResult, HttpError, CompressedResult (IHttpResult) for Customized HTTP response
-  
-You can customize the HTTP response of your service by decorating it inside a `HttpResult` or `HttpError` object, or by using a [Request Filter Attribute](https://github.com/ServiceStack/ServiceStack/wiki/Filter-attributes) like the built-in `[AddHeader]` or your own e.g:
+
+### Customizing the HTTP Response  
+You have complete control and can customize the HTTP response of your service by decorating it inside a `HttpResult` or `HttpError` object, or by using a [Request Filter Attribute](https://github.com/ServiceStack/ServiceStack/wiki/Filter-attributes) like the built-in `[AddHeader]` or your own e.g:
 
 ```csharp
 public class HelloService : Service
