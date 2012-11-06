@@ -33,6 +33,7 @@ _This is the documentation about the core web service framework. The documentati
     1. [ServiceStack's new API Design](https://github.com/ServiceStack/ServiceStack/wiki/New-API)
     2. [[Create your first webservice]]
     3. [[Your first webservice explained]]
+    4. [[Order of Operations]]
     4. [[The IoC container]]
     5. [Metadata page](https://github.com/ServiceStack/ServiceStack/wiki/Metadata-page)
     6. [Rest, SOAP & default endpoints](https://github.com/ServiceStack/ServiceStack/wiki/Endpoints)
