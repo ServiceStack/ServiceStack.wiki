@@ -13,8 +13,11 @@ For each of these features, dependencies are resolved for all parameters in the 
 You can register dependencies so that all the dependencies are automatically auto-wired. Just like the hooks above, once resolved Funq will create a new instance resolving dependencies for the largest constructor as well as all public properties.
 
 ```csharp
-container.RegisterAutoWired<MyType>();
-container.RegisterAutoWiredAs<MyType,IMyType>();
+public override void Configure(Container container)
+{
+   container.RegisterAutoWired<MyType>();
+   container.RegisterAutoWiredAs<MyType,IMyType>();
+}
 ```
 
 There's also support for registration of run-time types with these APIs below:
