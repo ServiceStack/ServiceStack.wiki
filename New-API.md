@@ -24,7 +24,7 @@ public class AllReqstars : IReturn<List<Reqstar>> { }
 
 public class ReqstarsService : Service
 {
-    public object Get(AllReqstars request) 
+    public List<Reqstar> Get(AllReqstars request) 
     {
         return Db.Select<Reqstar>();
     }
@@ -116,7 +116,7 @@ public class AllReqstars : IReturn<List<Reqstar>> { }
 
 public class ReqstarsService : Service
 {
-    public object Any(AllReqstars request) 
+    public List<Reqstar> Any(AllReqstars request) 
     {
         return Db.Select<Reqstar>();
     }
@@ -128,7 +128,6 @@ The new API maps HTTP Requests to your Services **Actions**. An Action is any me
   - Is public 
   - Only contains a single argument - the typed Request DTO
   - Has a Method name matching a HTTP Method or **Any** which is used as a fallback if it exists
-  - Only returns `object` or `void` types
 
 The above example will handle any `AllReqstars` request made on any **HTTP Verb** or **endpoint** and will return the complete `List<Reqstar>` contained in your configured RDBMS. 
 
@@ -192,7 +191,7 @@ Service actions can also contain fine-grained application of Request and Respons
 public class ReqstarsService : Service
 {
     [ClientCanSwapTemplates]
-    public object Any(AllReqstars request) 
+    public List<Reqstar> Any(AllReqstars request) 
     {
         return Db.Select<Reqstar>();
     }
@@ -238,7 +237,7 @@ public class UpdateReqstar : IReturn<Reqstar>
     public int Age { get; set; }
 }
 
-public object Patch(UpdateReqstar request)
+public Reqstar Patch(UpdateReqstar request)
 {
     Db.Update<Reqstar>(request, x => x.Id == request.Id);
     return Db.Id<Reqstar>(request.Id);
@@ -260,7 +259,7 @@ In the previous API we had a restriction that if you wanted structured exception
 So Error Handling is effectively the same as it was before, but now can work without needing a Response DTO, e.g:
 
 ```csharp
-public object Post(Reqstar request)
+public List<Reqstar> Post(Reqstar request)
 {
     if (!request.Age.HasValue)
         throw new ArgumentException("Age is required");
