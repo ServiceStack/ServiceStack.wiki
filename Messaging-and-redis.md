@@ -228,6 +228,8 @@ mqClient.Publish(new Hello { Name = "Client 1" });
 The first RedisMQ host listening to the 'Hello' message (i.e. the server) will receive the message. 
 When the server returns a 'HelloResponse' message it gets put on the 'HelloResponse' Inbox Queue and the first RedisMQ Host listening to the 'HelloResponse' message (i.e. Client) will have their callback fired.
 
+### Request + Reply MQ Pattern
+
 However MQ's are normally used for async OneWay messages as any client host listening to 'HelloResponse' could receive the response message, and only 1 will, which is not guaranteed to be the client that sent the original message. For this reason you want to make use of the ReplyTo field of the Message for Request/Reply responses.
 
 ```csharp
