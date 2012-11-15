@@ -94,7 +94,7 @@ public class Hello { public string Name { get; set; } }
 public class HelloResponse { public string Result { get; set; } }
 
 var redisFactory = new PooledRedisClientManager("localhost:6379");
-var mqHost = new RedisMqHost(redisFactory, noOfRetries:2);
+var mqHost = new RedisMqHost(redisFactory, retryCount:2);
 
 //Server - MQ Service Impl:
 mqHost.RegisterHandler<Hello>(m =>
@@ -154,7 +154,7 @@ public class HelloResponse {
 
 public class HelloService : IService<Hello> {
     public object Execute (Hello req) { 
-    	return new HelloResponse { Result = "Hello, " + req.Name } 
+    	return new HelloResponse { Result = "Hello, " + req.Name }; 
    	}
 }
  
@@ -169,7 +169,7 @@ public class ServerAppHost : AppHostHttpListenerBase {
 			.Add<Hello>("/hello/{Name}");
 
 		var redisFactory = new PooledRedisClientManager("localhost:6379");
-		var mqHost = new RedisMqHost(redisFactory, noOfRetries:2, null);
+		var mqHost = new RedisMqHost(redisFactory, retryCount:2);
 
 		//Server - MQ Service Impl:
 
@@ -197,12 +197,12 @@ public class ClientAppHost : AppHostHttpListenerBase {
 	public override void Configure(Container container) {
 
 		var redisFactory = new PooledRedisClientManager("redishost:6379");
-		var mqHost = new RedisMqHost(redisFactory, noOfRetries:2, null);
+		var mqHost = new RedisMqHost(redisFactory, retryCount:2);
 
 		//Client - MQ Service Impl:
 		//Listens for 'HelloResponse' as returned by the 'Hello' service on the server
 		mqHost.RegisterHandler<HelloResponse>(m => {  
-		    Consle.Log("Received: " + m.GetBody().Result);  //Fired 
+		    Console.WriteLine("Received: " + m.GetBody().Result);  //Fired 
 		});
 
 		        //or to call an existing service with:
