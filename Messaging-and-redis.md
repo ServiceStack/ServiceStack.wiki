@@ -175,8 +175,7 @@ public class ServerAppHost : AppHostHttpListenerBase {
 
 		//Listens for 'Hello' messages sent with 'mqClient.Publish(new Hello { Name = "Client" });'
 		mqHost.RegisterHandler<Hello>(m => {
-                    this.ServiceController.ExecuteMessage(m);
-                    return null;
+                    return this.ServiceController.ExecuteMessage(m);
                 });
 		mqHost.Start(); //Starts listening for messages
 	}
