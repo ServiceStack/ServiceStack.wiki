@@ -169,6 +169,7 @@ public class ServerAppHost : AppHostHttpListenerBase {
 			.Add<Hello>("/hello/{Name}");
 
 		var redisFactory = new PooledRedisClientManager("localhost:6379");
+		container.Register<IRedisClientsManager>(redisFactory); // req. to log exceptions in redis
 		var mqHost = new RedisMqHost(redisFactory, retryCount:2);
 
 		//Server - MQ Service Impl:
