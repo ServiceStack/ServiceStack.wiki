@@ -1,5 +1,6 @@
 ### Blog posts
 
+  - [Anonymous type + Dynamic + ServiceStack == Consuming cloud have never been easier](http://www.ienablemuch.com/2012/05/anonymous-type-dynamic-servicestack.html) by [@ienablemuch](http://twitter.com/ienablemuch)
   - [Silverlight, GZip and ServiceStack](http://skov-boisen.dk/?p=214) by [@ssboisen](https://twitter.com/ssboisen)
   - [Handful of examples of using ServiceStack based on the ServiceStack.Hello Tutorial](https://github.com/jfoshee/TryServiceStack) by [@82unpluggd](https://twitter.com/82unpluggd)
   - [Implementing ServiceStack.Redis.RedisClient (.NET Client for Redis)](http://www.narizwallace.com/2012/10/implementing-servicestack-redis-redisclient-net-client-for-redis/) by [@NarizWallace](https://twitter.com/NarizWallace)
