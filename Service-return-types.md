@@ -3,34 +3,7 @@ From a birds-eye view ServiceStack can return any of:
   - Any DTO object -> serialized to Response ContentType
   - HttpResult, HttpError, CompressedResult (IHttpResult) for Customized HTTP response
 
-### Customizing the HTTP Response  
-You have complete control and can customize the HTTP response of your service by decorating it inside a `HttpResult` or `HttpError` object, or by using a [Request Filter Attribute](https://github.com/ServiceStack/ServiceStack/wiki/Filter-attributes) like the built-in `[AddHeader]` or your own e.g:
-
-```csharp
-public class HelloService : Service
-{ 
-    public object Get(Hello request) 
-    { 
-        var responseDto;
-        return new HttpResult(responseDto, HttpStatusCode.Conflict);
-
-        //return or throw HttpError:
-        return new HttpError(System.Net.HttpStatusCode.Conflict, "SomeErrorCode");
-    }
-
-    [AddHeader(ContentType = "text/plain")]
-    public string Get(Hello request)
-    {
-        return "Hello, {0}!".Fmt(request.Name);
-    }
-}
-```
-  
-> **Tip:** You can also throw an HttpError everywhere in your code and it will behave the same as returning the http error:
-`throw new HttpError(System.Net.HttpStatusCode.Conflict, "SomeErrorCode");`
-
-
-### Different Return Types
+## Different Return Types
 The following types are not converted (to different Content-Types) but get written directly to the Response Stream:
 
   - `String`
@@ -117,3 +90,7 @@ If you want to customize the HTTP headers at the sametime you just need to imple
 ```
 
 Further than that, the IHttpResult allows even finer-grain control of the HTTP output (status code, headers, ...) where you can supply a custom Http Response status code. You can refer to the implementation of the [HttpResult](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Common/Web/HttpResult.cs) object for a real-world implementation of these above interfaces.
+
+### Further customizing the HTTP Response
+
+See the [[Customize HTTP Responses]] wiki page for more ways of customizing the HTTP Response.
