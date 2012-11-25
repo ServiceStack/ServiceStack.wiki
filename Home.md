@@ -45,8 +45,9 @@ _This is the documentation about the core web service framework. The documentati
 2. Clients
     1. [Overview](https://github.com/ServiceStack/ServiceStack/wiki/Clients-overview)
     2. [[C# client]]
-    3. [[JavaScript client]]
-    4. [Silverlight client](https://github.com/ServiceStack/ServiceStack/wiki/SilverlightServiceClient)
+    3. [Silverlight client](https://github.com/ServiceStack/ServiceStack/wiki/SilverlightServiceClient)
+    4. [[JavaScript client]]
+    5. [[Dart Clients]]
 3. Formats
     1. [Overview](https://github.com/ServiceStack/ServiceStack/wiki/Formats)
     2. [[JSON/JSV and XML]]
