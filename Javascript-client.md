@@ -16,3 +16,11 @@ $.getJSON("http://localhost/Backbone.Todo/todos", function(todos) {
 
 $.post("questions", { UserId: authUser.Id, Title: title, Content: body, Tags: dtoTags }, refresh);
 ```
+
+## JSV Service Client
+
+In our pursuit to provide the fastest end-to-end communication we've also developed a JsvServiceClient in JavaScript that uses the [fast JSV Format](http://www.servicestack.net/mythz_blog/?p=176):  
+
+  - [JsvServiceClient.js](https://github.com/ServiceStack/ServiceStack/blob/master/release/latest/js/JSV.js)
+
+JSV is marginally faster than **safe JSON** in modern browsers (marginally slower than Eval) but because of the poor JS and String Performance in IE7/8 it performs over **20x** slower than IE's native `eval()`.
