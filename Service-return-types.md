@@ -16,6 +16,14 @@ From the [HelloWorld ServiceStack.UseCase](https://github.com/ServiceStack/Servi
 ```csharp
 public class HelloService : Service
 {
+    public HelloResponse Get(Hello request)
+    {
+        return new HelloResponse { Result = "Hello, {0}!".Fmt(request.Name) };
+
+        //C# client can call with:
+        //var response = client.Get(new Hello { Name = "ServiceStack" });
+    }
+
     public string Get(HelloHtml request)
     {
         return "<h1>Hello, {0}!</h1>".Fmt(request.Name);
@@ -56,18 +64,18 @@ public class HelloService : Service
             return ms;
         }
     }
-
-    public HelloResponse Get(Hello request)
-    {
-        return new HelloResponse { Result = "Hello, {0}!".Fmt(request.Name) };
-
-        //C# client can call with:
-        //var response = client.Get(new Hello { Name = "ServiceStack" });
-    }
 }
 ```
 
-### Details
+#### Live Examples of the above Hello Service:
+
+  - [/hello/ServiceStack](http://bootstrapapi.apphb.com/api/hello/ServiceStack)
+    - [/hello/ServiceStack?format=json](http://bootstrapapi.apphb.com/api/hello/ServiceStack?format=json)
+  - [/hellotext/ServiceStack](http://bootstrapapi.apphb.com/api/hellotext/ServiceStack)
+  - [/hellohtml/ServiceStack](http://bootstrapapi.apphb.com/api/hellohtml/ServiceStack)
+  - [/helloimage/ServiceStack?Width=600&height=300&Foreground=Yellow](http://bootstrapapi.apphb.com/api/helloimage/ServiceStack?Width=600&height=300&Foreground=Yellow)
+
+## Writing directly to the Response Stream
 
 In addition to returning plain C# objects, ServiceStack allows you to return any **Stream** or IStreamWriter (which is a bit more flexible on how you write to the response stream):
 
@@ -79,6 +87,8 @@ In addition to returning plain C# objects, ServiceStack allows you to return any
 ```
 
 Both though allow you to write directly to the Response OutputStream without any additional conversion overhead.
+
+### Customizing HTTP Headers
 
 If you want to customize the HTTP headers at the sametime you just need to implement [IHasOptions](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/ServiceHost/IHasOptions.cs) where any Dictionary Entry is written to the Response HttpHeaders.
 
