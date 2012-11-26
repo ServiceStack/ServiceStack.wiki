@@ -8,6 +8,7 @@ for the following cache providers:
   * [Memcached](https://nuget.org/packages/ServiceStack.Caching.Memcached) - The tried and tested most widely used cache provider.
   * [In Memory Cache](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/CacheAccess.Providers/MemoryCacheClient.cs) - Useful for single host web services and enabling unit tests to run without needing access to a cache server.
   * [Azure Cache Client](https://nuget.org/packages/ServiceStack.Caching.Azure) - For using the Azure DataCache client when your application is hosted on Azure.
+  * [Aws Cache Client](https://github.com/ServiceStack/ServiceStack.Contrib/tree/master/src/ServiceStack.CacheAccess.AwsDynamoDb) - For using with Amazon's Dynamo DB backend hosted on Amazon Web Services
 
 To configure which cache should be used, the particular client has to be registered in the IoC container:
 
