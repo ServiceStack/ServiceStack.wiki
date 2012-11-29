@@ -17,12 +17,12 @@ If you have old services you still can handle all exceptions in one single place
 ```csharp
 public class MyServiceBase<TRequest> : RestService<TRequest>
 {
-   public override object HandleException(TRequest request, Exception ex)
+   public override object HandleException(TRequest request, Exception exception)
    {
        //log your exceptions here
        ...
        //call default exception handler or prepare your own custom response
-       return DtoUtils.HandleException(this, request, exception);
+       return base.HandleException(request, exception);
    }
 }
 ```
