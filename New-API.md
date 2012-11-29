@@ -1,6 +1,6 @@
 ## ServiceStack's new API design
 
-We're excited to announce a brand new API design for ServiceStack that's essentially better in every-way than our previous API design:
+We're excited to announce a brand new API design for ServiceStack that's essentially better in every way than our previous API design:
 
   - Promotes a more succinct, typed, end-to-end client API 
   - Works with all the existing JSON, XML and JSV Service Clients
