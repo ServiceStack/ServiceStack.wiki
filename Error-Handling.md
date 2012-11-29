@@ -21,8 +21,9 @@ public class MyServiceBase<TRequest> : RestService<TRequest>
    {
        //log your exceptions here
        ...
-       //call default exception handler or prepare your own custom response
+       //call default exception handler or prepare your own custom response with 
        return base.HandleException(request, exception);
+       // or prepare new customer response with new HttpError(...)
    }
 }
 ```
