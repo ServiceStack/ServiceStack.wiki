@@ -2,7 +2,7 @@ ServiceStack provides flexible way to intercept exceptions. If you need a single
 
     public override void Configure(Container container)
     {
-        ServiceExceptionHandler += (req, ex) => {
+        ServiceExceptionHandler += (request, exception) => {
             //log your exceptions here
 
             //call default exception handler or prepare your own custom response
