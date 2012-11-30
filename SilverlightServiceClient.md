@@ -121,7 +121,7 @@ The conditional if statment will ensure that a dummy attribute is created for Si
 
 ### Example Usage
 
-The following shows an example of posting to the HelloService registered at /api/hello using an inline lambda for the response.  While this is the simplest usage, you could also use a traditional event handling method, or some other technique.  *Note that the ServiceClient already makes sure that the Completed event is thrown on Silverlight's UI thread.*
+The following shows an example of posting to the HelloService registered at /api/hello using an inline lambda for the response.  While this is the simplest usage, you could also use a traditional event handling method, or some other technique.  *Note that the ServiceClient already makes sure that the Completed event is fired on Silverlight's UI thread.*
 
 ```csharp
 // create a service client in the current scope
