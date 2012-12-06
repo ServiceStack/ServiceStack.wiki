@@ -23,7 +23,9 @@ Although it is recommended to use the published binaries above, for illustrative
 
 The [Silverlight REST Services Quickstart](http://www.silverlight.net/learn/data-networking/network-services-%28soap,-rest-and-more%29/rest-services-%28silverlight-quickstart%29) describes the different mechanisms of how http calls can be made from Silverlight.  There is the easier-but-heavier WebClient implementation, and the lighter-but-harder HttpWebRequest implementation.  The code below uses the HttpWebRequest implementation, primarily because you cannot manipulate cookies with the WebClient version, but also because it provides better hooks for serializing and deserializing the JSON we want to send to our ServiceStack service.
 
-It also uses the ClientHttp handling instead of BrowserHttp handling. [See the differences here.](http://msdn.microsoft.com/en-us/library/dd920295%28VS.95%29.aspx)
+It also uses the ClientHttp handling instead of BrowserHttp handling. [See the differences here.](http://msdn.microsoft.com/en-us/library/dd920295%28VS.95%29.aspx)  
+
+You may need to put a clientaccesspolicy.xml file in the root of your host.  It depends on the domains of the host and client, and the trust level of the particular Silverlight client application (differs between out-of-browser and between Silverlight versions).  [See MSDN documentation for more info.](http://msdn.microsoft.com/en-us/library/cc645032%28v=VS.95%29.aspx).
 
 ### Is Cookie-Aware
 
