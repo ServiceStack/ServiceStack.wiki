@@ -25,7 +25,7 @@ The [Silverlight REST Services Quickstart](http://www.silverlight.net/learn/data
 
 It also uses the ClientHttp handling instead of BrowserHttp handling. [See the differences here.](http://msdn.microsoft.com/en-us/library/dd920295%28VS.95%29.aspx)  
 
-You may need to put a clientaccesspolicy.xml file in the root of your host.  It depends on the domains of the host and client, and the trust level of the particular Silverlight client application (differs between out-of-browser and between Silverlight versions).  [See MSDN documentation for more info.](http://msdn.microsoft.com/en-us/library/cc645032%28v=VS.95%29.aspx).
+You may need to put a clientaccesspolicy.xml file in the root of your host.  It depends on the domains of the host and client, and the trust level of the particular Silverlight client application (differs between out-of-browser and between Silverlight versions).  [See MSDN documentation for more info.](http://msdn.microsoft.com/en-us/library/cc645032%28v=VS.95%29.aspx)
 
 ### Is Cookie-Aware
 
