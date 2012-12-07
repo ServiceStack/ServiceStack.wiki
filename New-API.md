@@ -254,7 +254,7 @@ Although sending different HTTP Verbs are unrestricted in native clients, they'r
 
 ## Structured Error Handling
 
-In the previous API we had a restriction that if you wanted structured exceptions on the client you need to have a Response DTO with the same name as your Request DTO but with a 'Response' suffix. This restriction has now been lifted and we will now just use a generic `ErrorResponse` when a Request DTO can't be found. This is a transparent technical detail you don't need to know about.
+In the previous API we had a restriction that if you wanted structured exceptions on the client you need to have a Response DTO with the same name as your Request DTO but with a 'Response' suffix. This restriction has now been lifted and we will now just use a generic `ErrorResponse` when a Response DTO can't be found. This is a transparent technical detail you don't need to know about.
 
 So Error Handling is effectively the same as it was before, but now can work without needing a Response DTO, e.g:
 
