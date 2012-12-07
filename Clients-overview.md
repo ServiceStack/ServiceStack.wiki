@@ -2,7 +2,7 @@ As ServiceStack is just a pure HTTP web service it can be accessed with any HTTP
 
 Although in addition to this the [ServiceStack.Common](http://nuget.org/packages/ServiceStack.Common) library and NuGet package also include multiple service clients which are optimized for ServiceStack in aspects like exception handling etc. 
 
-## Clients for ServiceStack
+## ServiceStack Clients
 
   1. [[C# client]]
   2. [Silverlight client](https://github.com/ServiceStack/ServiceStack/wiki/SilverlightServiceClient)
