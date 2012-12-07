@@ -4,11 +4,11 @@ Although in addition to this the [ServiceStack.Common](http://nuget.org/packages
 
 ## ServiceStack Clients
 
-  1. [[C# client]]
-  2. [Silverlight client](https://github.com/ServiceStack/ServiceStack/wiki/SilverlightServiceClient)
-  3. [[JavaScript client]]
-  4. [[Dart Client]]
-  5. [MQ Clients](https://github.com/ServiceStack/ServiceStack/wiki/Messaging-and-redis)
+  * [[C# client]]
+  * [Silverlight client](https://github.com/ServiceStack/ServiceStack/wiki/SilverlightServiceClient)
+  * [[JavaScript client]]
+  * [[Dart Client]]
+  * [MQ Clients](https://github.com/ServiceStack/ServiceStack/wiki/Messaging-and-redis)
 
 ***
 
