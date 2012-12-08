@@ -85,7 +85,7 @@ There are more useful endpoints and hosts in the pipeline: expanded MQ options, 
 
 ## Where new contributors can add the most value
 
-We're always looking for new Contributors and there's still a plenty of room to fill: more tutorials, posts and example projects to add to the [Community Resources](github.com/ServiceStack/ServiceStack/wiki/Community-Resources) are always welcomed, as well as expanding the [community wiki documentation](https://github.com/ServiceStack/ServiceStack/wiki/) with real-world tips and solutions to common use-cases. 
+We're always looking for new Contributors and there's still a plenty of room to fill: more tutorials, posts and example projects to add to the [Community Resources](https://github.com/ServiceStack/ServiceStack/wiki/Community-Resources) are always welcomed, as well as expanding the [community wiki documentation](https://github.com/ServiceStack/ServiceStack/wiki/) with real-world tips and solutions to common use-cases. 
 
 ### Possible Development enhancements
 
