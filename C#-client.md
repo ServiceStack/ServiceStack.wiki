@@ -28,7 +28,7 @@ Here's a list of all built-in clients:
 
 ***
 
-## REST Api
+## REST API
 
 In addition, the service clients also provide HTTP verbs (Get, Post & PostFile, Put, Delete) letting you call your custom user-defined routes REST-fully e.g:
 
