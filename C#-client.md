@@ -28,6 +28,40 @@ Here's a list of all built-in clients:
 
 ***
 
+## REST Api
+
+In addition, the service clients also provide HTTP verbs (Get, Post & PostFile, Put, Delete) letting you call your custom user-defined routes REST-fully e.g:
+
+### Using the [[New Api]]
+
+```csharp
+HelloResponse response = client.Get("/hello/World!");
+response.Result.Print();
+```
+**Async Example**
+
+```csharp
+client.GetAsync("/hello/World!",
+    r => r.Result.Print(), (r, ex) => { throw ex; });
+```
+
+### Alternative API
+
+```csharp
+var response = client.Get<HelloResponse>("/hello/World!");
+response.Result.Print();
+```
+**Async Example**
+
+```csharp
+client.GetAsync<HelloResponse>("/hello/World!",
+    r => r.Result.Print(), (r, ex) => { throw ex; });
+```
+
+***
+
+## Service Client API
+
 C#/.NET Clients can call the above Hello Service using any of the JSON, JSV, XML or SOAP Service Clients with the code below:
 
 ### Using the [[New Api]]
@@ -59,33 +93,3 @@ client.SendAsync<HelloResponse>(new Hello { Name = "World!" },
 ```
 
 The service clients use the automatic [pre-defined routes](https://github.com/ServiceStack/ServiceStack/wiki/Endpoints#) for each service.
-
-***
-
-In addition, the service clients also provide HTTP verbs (Get, Post & PostFile, Put, Delete) letting you call your custom user-defined routes REST-fully e.g:
-
-### Using the [[New Api]]
-
-```csharp
-HelloResponse response = client.Get("/hello/World!");
-response.Result.Print();
-```
-**Async Example**
-
-```csharp
-client.GetAsync("/hello/World!",
-    r => r.Result.Print(), (r, ex) => { throw ex; });
-```
-
-### Alternative API
-
-```csharp
-var response = client.Get<HelloResponse>("/hello/World!");
-response.Result.Print();
-```
-**Async Example**
-
-```csharp
-client.GetAsync<HelloResponse>("/hello/World!",
-    r => r.Result.Print(), (r, ex) => { throw ex; });
-```
