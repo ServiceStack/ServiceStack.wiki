@@ -123,7 +123,7 @@ Here's a list of all built-in clients:
     (uses default endpoint with **Message-Pack**)
     - [ProtoBufServiceClient](https://github.com/ServiceStack/ServiceStack/wiki/Protobuf-format)
     (uses default endpoint with **Protocol Buffers**)
-  - implements `IServiceClient` only:
+- implements `IServiceClient` only:
     - [Soap11ServiceClient](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Common/ServiceClient.Web/Soap11ServiceClient.cs) (uses **SOAP 11** endpoint)
     - [Soap12ServiceClient](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Common/ServiceClient.Web/Soap12ServiceClient.cs)
     (uses **SOAP 12** endpoint)
