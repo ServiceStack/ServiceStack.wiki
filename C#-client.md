@@ -93,3 +93,41 @@ client.SendAsync<HelloResponse>(new Hello { Name = "World!" },
 ```
 
 The service clients use the automatic [pre-defined routes](https://github.com/ServiceStack/ServiceStack/wiki/Endpoints#) for each service.
+
+## Authentication
+
+ServiceStack's [Auth Tests](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.WebHost.Endpoints.Tests/AuthTests.cs#L108) shows different ways of authenticating when using the C# Service Clients. By default BasicAuth and DigestAuth is built into the clients, e.g:
+
+```csharp
+var client = new JsonServiceClient(baseUri) {
+    UserName = UserName,
+    Password = Password,
+};
+
+var request = new Secured { Name = "test" };
+var response = client.Send<SecureResponse>(request);    
+```
+
+Behind the scenes ServiceStack will attempt to send the request normally but when the request is rejected and challenged by the Server the clients will automatically retry the same request but this time with the Basic/Digest Auth headers.
+
+To skip the extra hop when you know you're accessing a secure service, you can tell the clients to always send the BasicAuth header with:
+
+```csharp
+client.AlwaysSendBasicAuthHeader = true;
+```
+
+The alternative way to Authenticate is to make an explicit call to the `Auth` service (this requires CredentialsAuthProvider enabled) e.g:
+
+```csharp
+var authResponse = client.Send<AuthResponse>(new Auth {
+    provider = CredentialsAuthProvider.Name,
+    UserName = "user",
+    Password = "p@55word",
+    RememberMe = true,  //important tell client to retain permanent cookies
+});
+
+var request = new Secured { Name = "test" };
+var response = client.Send<SecureResponse>(request);    
+```
+
+After a successful call to the `Auth` service the client is Authenticated and if **RememberMe** is set, the client will retain the Session Cookies added by the Server on subsequent requests which is what enables future requests from that client to be authenticated.
