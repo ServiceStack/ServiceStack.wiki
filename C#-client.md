@@ -112,12 +112,9 @@ All REST and ServiceClients share the same interfaces (`IServiceClient`, `IRestC
 
 Here's a list of all built-in clients:
 
-- `IServiceClient`
-    - [Soap11ServiceClient](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Common/ServiceClient.Web/Soap11ServiceClient.cs) (uses **SOAP 11** endpoint)
-    - [Soap12ServiceClient](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Common/ServiceClient.Web/Soap12ServiceClient.cs)
-    (uses **SOAP 12** endpoint)
+- implements both `IRestClient` and `IServiceClient`:
     - [JsonServiceClient](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Common/ServiceClient.Web/JsonServiceClient.cs)
-    (uses default endpoint with **JSON**)
+    (uses default endpoint with **JSON**) - recommended
     - [JsvServiceClient](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Common/ServiceClient.Web/JsvServiceClient.cs)
     (uses default endpoint with **JSV**)
     - [XmlServiceClient](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Common/ServiceClient.Web/XmlServiceClient.cs)
@@ -126,18 +123,7 @@ Here's a list of all built-in clients:
     (uses default endpoint with **Message-Pack**)
     - [ProtoBufServiceClient](https://github.com/ServiceStack/ServiceStack/wiki/Protobuf-format)
     (uses default endpoint with **Protocol Buffers**)
-- `IRestClient`
-    - [JsonServiceClient](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Common/ServiceClient.Web/JsonServiceClient.cs)
-    (uses custom REST endpoint with **JSON**) - recommended
-    - [JsvServiceClient](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Common/ServiceClient.Web/JsvServiceClient.cs)
-    (uses custom REST endpoint with **JSV**)
-    - [XmlServiceClient](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Common/ServiceClient.Web/XmlServiceClient.cs)
-    (uses custom REST endpoint with **XML**)
-    - [MsgPackServiceClient](https://github.com/ServiceStack/ServiceStack/wiki/MessagePack-Format)
-    (uses default endpoint with **Message-Pack**)
-    - [ProtoBufServiceClient](https://github.com/ServiceStack/ServiceStack/wiki/Protobuf-format)
-    (uses default endpoint with **Protocol Buffers**)
-- `IRestClientAsync`
-    - [JsonRestClientAsync](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Common/ServiceClient.Web/JsonRestClientAsync.cs) (uses custom REST endpoint with **JSON**) - recommended
-    - [JsvRestClientAsync](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Common/ServiceClient.Web/JsvRestClientAsync.cs) (uses custom REST endpoint with **JSV**)
-    - [XmlRestClientAsync](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Common/ServiceClient.Web/XmlRestClientAsync.cs) (uses custom REST endpoint with **XML**)
+  - implements `IServiceClient` only:
+    - [Soap11ServiceClient](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Common/ServiceClient.Web/Soap11ServiceClient.cs) (uses **SOAP 11** endpoint)
+    - [Soap12ServiceClient](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Common/ServiceClient.Web/Soap12ServiceClient.cs)
+    (uses **SOAP 12** endpoint)
