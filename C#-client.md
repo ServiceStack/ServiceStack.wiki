@@ -1,31 +1,5 @@
 Using DTOs to define your web service interface makes it possible to provide strong-typed generic service clients without any code-gen or extra build-steps, leading to a productive end-to-end type-safe communication gateway from client to server.
 
-All REST and ServiceClients share the same interfaces (`IServiceClient`, `IRestClient` and `IRestClientAsync`) so they can easily be replaced (for increased perf/debuggability/etc) with a single line of code.
-
-Here's a list of all built-in clients:
-
-- `IServiceClient`
-    - [Soap11ServiceClient](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Common/ServiceClient.Web/Soap11ServiceClient.cs) (uses **SOAP 11** endpoint)
-    - [Soap12ServiceClient](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Common/ServiceClient.Web/Soap12ServiceClient.cs)
-    (uses **SOAP 12** endpoint)
-    - [JsonServiceClient](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Common/ServiceClient.Web/JsonServiceClient.cs)
-    (uses default endpoint with **JSON**)
-    - [JsvServiceClient](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Common/ServiceClient.Web/JsvServiceClient.cs)
-    (uses default endpoint with **JSV**)
-    - [XmlServiceClient](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Common/ServiceClient.Web/XmlServiceClient.cs)
-    (uses default endpoint with **XML**)
-- `IRestClient`
-    - [JsonServiceClient](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Common/ServiceClient.Web/JsonServiceClient.cs)
-    (uses custom REST endpoint with **JSON**) - recommended
-    - [JsvServiceClient](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Common/ServiceClient.Web/JsvServiceClient.cs)
-    (uses custom REST endpoint with **JSV**)
-    - [XmlServiceClient](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Common/ServiceClient.Web/XmlServiceClient.cs)
-    (uses custom REST endpoint with **XML**)
-- `IRestClientAsync`
-    - [JsonRestClientAsync](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Common/ServiceClient.Web/JsonRestClientAsync.cs) (uses custom REST endpoint with **JSON**) - recommended
-    - [JsvRestClientAsync](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Common/ServiceClient.Web/JsvRestClientAsync.cs) (uses custom REST endpoint with **JSV**)
-    - [XmlRestClientAsync](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Common/ServiceClient.Web/XmlRestClientAsync.cs) (uses custom REST endpoint with **XML**)
-
 ***
 
 ## REST API
@@ -131,3 +105,41 @@ var response = client.Send<SecureResponse>(request);
 ```
 
 After a successful call to the `Auth` service the client is Authenticated and if **RememberMe** is set, the client will retain the Session Cookies added by the Server on subsequent requests which is what enables future requests from that client to be authenticated.
+
+*** 
+
+## Built-in Clients
+
+All REST and ServiceClients share the same interfaces (`IServiceClient`, `IRestClient` and `IRestClientAsync`) so they can easily be replaced (for increased perf/debuggability/etc) with a single line of code.
+
+Here's a list of all built-in clients:
+
+- `IServiceClient`
+    - [Soap11ServiceClient](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Common/ServiceClient.Web/Soap11ServiceClient.cs) (uses **SOAP 11** endpoint)
+    - [Soap12ServiceClient](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Common/ServiceClient.Web/Soap12ServiceClient.cs)
+    (uses **SOAP 12** endpoint)
+    - [JsonServiceClient](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Common/ServiceClient.Web/JsonServiceClient.cs)
+    (uses default endpoint with **JSON**)
+    - [JsvServiceClient](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Common/ServiceClient.Web/JsvServiceClient.cs)
+    (uses default endpoint with **JSV**)
+    - [XmlServiceClient](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Common/ServiceClient.Web/XmlServiceClient.cs)
+    (uses default endpoint with **XML**)
+    - [MsgPackServiceClient](https://github.com/ServiceStack/ServiceStack/wiki/MessagePack-Format)
+    (uses default endpoint with **Message-Pack**)
+    - [ProtoBufServiceClient](https://github.com/ServiceStack/ServiceStack/wiki/Protobuf-format)
+    (uses default endpoint with **Protocol Buffers**)
+- `IRestClient`
+    - [JsonServiceClient](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Common/ServiceClient.Web/JsonServiceClient.cs)
+    (uses custom REST endpoint with **JSON**) - recommended
+    - [JsvServiceClient](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Common/ServiceClient.Web/JsvServiceClient.cs)
+    (uses custom REST endpoint with **JSV**)
+    - [XmlServiceClient](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Common/ServiceClient.Web/XmlServiceClient.cs)
+    (uses custom REST endpoint with **XML**)
+    - [MsgPackServiceClient](https://github.com/ServiceStack/ServiceStack/wiki/MessagePack-Format)
+    (uses default endpoint with **Message-Pack**)
+    - [ProtoBufServiceClient](https://github.com/ServiceStack/ServiceStack/wiki/Protobuf-format)
+    (uses default endpoint with **Protocol Buffers**)
+- `IRestClientAsync`
+    - [JsonRestClientAsync](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Common/ServiceClient.Web/JsonRestClientAsync.cs) (uses custom REST endpoint with **JSON**) - recommended
+    - [JsvRestClientAsync](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Common/ServiceClient.Web/JsvRestClientAsync.cs) (uses custom REST endpoint with **JSV**)
+    - [XmlRestClientAsync](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Common/ServiceClient.Web/XmlRestClientAsync.cs) (uses custom REST endpoint with **XML**)
