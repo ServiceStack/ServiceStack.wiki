@@ -1,4 +1,4 @@
-## Big thanks to our 126 .NET Open Source Contributors!
+## Big thanks to our 135 .NET Open Source Contributors!
 
 These last few weeks have been the most eventful in ServiceStack's history where we've delivered [considerable enhancements](https://github.com/ServiceStack/ServiceStack/wiki/Release-Notes) to the framework that includes our [compelling new HTML Story](http://razor.servicestack.net) followed shortly after by our [new API Design](https://github.com/ServiceStack/ServiceStack/wiki/New-Api) which promotes an even more flexible and enjoyable server and client apis that we we're happy to see was [well received by the Hacker Community](http://news.ycombinator.com/item?id=4564416). 
 
