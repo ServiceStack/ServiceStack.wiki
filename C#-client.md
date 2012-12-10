@@ -7,13 +7,13 @@ In addition, the service clients also provide HTTP verbs (Get, Post & PostFile, 
 ### Using the [[New Api]]
 
 ```csharp
-HelloResponse response = client.Get(new Hello { Name="World" });
+HelloResponse response = client.Get(new Hello { Name = "World!" });
 response.Result.Print();
 ```
 **Async Example**
 
 ```csharp
-client.GetAsync(new Hello { Name="World" },
+client.GetAsync(new Hello { Name = "World!" },
     r => r.Result.Print(), (r, ex) => { throw ex; });
 ```
 
