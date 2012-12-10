@@ -4,7 +4,7 @@ These last few weeks have been the most eventful in ServiceStack's history where
 
 ### Our most important milestone yet!
 
-During this time we quietly surpassed another important milestone for the project where we've now ammassed contributions from more than **100+ different contributors** to the [ServiceStack projects](https://github.com/ServiceStack). The total at this time stands at **126** putting ServiceStack in rarified air as one of the top active and contributed to Open Source .NET projects! 
+During this time we quietly surpassed another important milestone for the project where we've now ammassed contributions from more than **100+ different contributors** to the [ServiceStack projects](https://github.com/ServiceStack). The total at this time stands at **135** putting ServiceStack in rarified air as one of the top active and contributed to Open Source .NET projects! 
 
 ### Helping .NET Open Source 
 
