@@ -38,6 +38,7 @@ SOAP only supports `POST` requests. But the REST example makes use of `GET`, `DE
 
 ```csharp
 //Request DTO
+[DataContract]
 public class GetCustomers {...}
 //Service
 public class GetCustomersService : ServiceBase<GetCustomers> {
@@ -45,6 +46,7 @@ public class GetCustomersService : ServiceBase<GetCustomers> {
 }
 
 //Request DTO
+[DataContract]
 public class AddCustomer {...}
 //Service
 public class AddCustomerService : ServiceBase<AddCustomer>  {
@@ -52,6 +54,7 @@ public class AddCustomerService : ServiceBase<AddCustomer>  {
 }
 
 //Request DTO
+[DataContract]
 public class UpdateCustomer {...}
 //Service
 public class UpdateCustomerService : ServiceBase<UpdateCustomer> {
@@ -59,6 +62,7 @@ public class UpdateCustomerService : ServiceBase<UpdateCustomer> {
 }
 
 //Request DTO
+[DataContract]
 public class DeleteCustomer {...}
 //Service
 public class DeleteCustomerService : ServiceBase<DeleteCustomer> {
@@ -66,7 +70,7 @@ public class DeleteCustomerService : ServiceBase<DeleteCustomer> {
 }
 ```
 
-The method `Run` gets executed on each HTTP verb and on each endpoint. 
+The method `Run` gets executed on each HTTP verb and on each endpoint. Make sure that DTO objects have `[DataContract]` attribute otherwise scheme won't be generated correctly.  
 
 ### REST-ful registration of multiple services
 
