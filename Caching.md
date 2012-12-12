@@ -80,17 +80,11 @@ So there are two options:
 So if the order gets updated, you should delete the cache manually:
 
 ```csharp
-public class CachedOrdersService : RestServiceBase<CachedOrders>
+public class CachedOrdersService : Service
 {
-        //Injected by the IoC container
-	public ICacheClient CacheClient { get; set; }
-	
-	...
-
-	public override object OnPut(CachedOrders request)
+	public object Put(CachedOrders request)
 	{
 	    //The order gets updated...
-	    
 	    var cacheKey = "some_unique_key_for_order";
 	    return base.RequestContext.RemoveFromCache(this.CacheClient, cacheKey);
 	}
