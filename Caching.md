@@ -82,12 +82,12 @@ So if the order gets updated, you should delete the cache manually:
 ```csharp
 public class CachedOrdersService : Service
 {
-	public object Put(CachedOrders request)
-	{
-	    //The order gets updated...
-	    var cacheKey = "some_unique_key_for_order";
-	    return base.RequestContext.RemoveFromCache(this.CacheClient, cacheKey);
-	}
+    public object Put(CachedOrders request)
+    {
+        //The order gets updated...
+        var cacheKey = "some_unique_key_for_order";
+        return base.RequestContext.RemoveFromCache(this.CacheClient, cacheKey);
+    }
 }
 ```
 
