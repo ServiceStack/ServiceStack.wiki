@@ -48,7 +48,7 @@ It's up to the client how to handle this service error.
 The easiest way to generate an Error in ServiceStack is to simply throw a C# Exception:
 
 ```csharp 
-public override object OnPost(User request) 
+public object Post(User request) 
 {
 	if (string.IsNullOrEmpty(request.Name))
 		throw new ArgumentNullException("Name");
@@ -94,7 +94,7 @@ By default display StackTraces in your Response DTOs are disabled, but they're a
 If you want even finer grained control of your HTTP errors you can either **throw** or **return** a **HttpError** letting you customize the **Http Headers** and **Status Code** and HTTP Response **body** to get exactly what you want on the wire:
 
 ```csharp 
-public override object OnGet(User request) {
+public object Get(User request) {
        throw HttpError.NotFound("User {0} does not exist".Fmt(requst.Name));
 }
 ```
@@ -108,7 +108,7 @@ For more complex validation and to be able to return multiple validation errors 
 The example below uses this request dto for validation:
 
 ```csharp
-[RestService("/users")]
+[Route("/users")]
 public class User
 {
     public string Name { get; set; }
@@ -272,12 +272,12 @@ public class TestClassValidator : AbstractValidator<TestClass>
 Inside some service code you can validate an instance of this class:
 
 ```csharp
-public class SomeService : RestServiceBase<Validated>
+public class SomeService : Service
 {
     //You should have registered your validator in the IoC container to inject the validator into this property
     public IValidator<TestClass> Validator { get; set; }
 
-    public override object OnGet(Validated request)
+    public object Get(Validated request)
     {
         TestClass instance = new TestClass();
 
