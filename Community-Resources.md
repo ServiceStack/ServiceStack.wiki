@@ -89,6 +89,7 @@
   - [No more magical webservices feat. ServiceStack](http://vimeo.com/43808788) by [@cyberzeddk](https://twitter.com/cyberzeddk)
   - [ServiceStack up and running with ASP.NET MVC in under 2 minutes!](http://www.youtube.com/watch?v=a3HzSvUCbeI) by [@ienablemuch](https://twitter.com/ienablemuch)
   - [FRAMEWORK SERIES: ServiceStack with Demis Bellot](http://hanselminutes.com/300/framework-series-service-stack-with-demis-bellot) by [@shanselman](https://twitter.com/shanselman)
+  - [More on Service Stack with John Sonmez](http://www.hanselminutes.com/348/more-on-service-stack-with-john-sonmez) by [@shanselman](https://twitter.com/shanselman)
   - [F# - Building Single Page Applications with Pit FW and ServiceStack](http://fpish.net/view/133) by [@fahadsuhaib](https://twitter.com/fahadsuhaib)
 
 ### Presentations
