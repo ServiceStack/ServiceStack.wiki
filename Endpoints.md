@@ -4,7 +4,7 @@ When you create a service, there are by default three endpoints:
 - SOAP endpoint: `/[soap11|soap12]`
 - Default endpoint: `/[xml|json|html|jsv|csv]/[syncreply|asynconeway]/[servicename]`
 
-The preferred way to call the webservice is mostly using the REST endpoint. As you have seen, user-defined REST endpoints can be configured with the `RestService` attribute for each request DTO.
+The preferred way to call the webservice is mostly using the REST endpoint. As you have seen, user-defined REST endpoints can be configured with the `Route` attribute for each request DTO.
 
 But you can also call your service by using the default endpoint, without configuring a REST url with the default endpoint.
 Of course there's always the option to use the SOAP endpoint.
@@ -14,7 +14,7 @@ Of course there's always the option to use the SOAP endpoint.
 The possible requests for the following request DTO are:
 
 ```csharp
-[RestService("/hello")]
+[Route("/hello")]
 public class Hello
 {
     public string Name { get; set; }
@@ -74,7 +74,7 @@ Last but not least there exists another way to set the value of `Name`! But this
 If you add the following mapping to the request DTO above:
 
 ```csharp
-[RestService("/hello/{Name}")]
+[Route("/hello/{Name}")]
 ```
 
 ...you will be able to set the name in the URL itself, without any URL parameters:
