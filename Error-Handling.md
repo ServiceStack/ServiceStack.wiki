@@ -12,6 +12,31 @@ ServiceStack and it's [[new API]] provides flexible way to intercept exceptions.
     }
 ```
 
+### Fine grain error handling using the New API's ServiceRunner
+
+If you want to provide different error handlers for different actions and services you can just tell ServiceStack to run your services in your own custom [IServiceRunner](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/ServiceHost/IServiceRunner.cs) and implement the **HandleExcepion** event hook in your AppHost:
+
+```csharp
+public override IServiceRunner<TRequest> CreateServiceRunner<TRequest>(
+    ActionContext actionContext)
+{           
+    return new MyServiceRunner<TRequest>(this, actionContext); 
+}
+```
+
+Where **MyServiceRunner** is just a just custom class implementing the custom hooks you're interested in, e.g:
+
+```csharp
+public class MyServiceRunner<T> : ServiceRunner<T> {
+    public override object HandleException(IRequestContext requestContext, 
+        TRequest request, Exception ex) {
+      // Called whenever an exception is thrown in your Services Action
+    }
+}
+```
+
+## Using Old API - inherit a custom base class
+
 If you have old services you still can handle all exceptions in one single place. Create base class for  your services and override ```HandleException``` method like shown below. 
 
 ```csharp
