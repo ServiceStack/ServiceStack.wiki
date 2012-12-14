@@ -182,9 +182,9 @@ A cache client is actually a simple key/value-store. When the cache client is us
 The [IAuthSession](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/Auth/IAuthSession.cs) can be accessed inside a ServiceStack service:
 
 ```csharp
-public class SecuredService : RestServiceBase<Secured>
+public class SecuredService : Service
 {
-    public override object OnGet(Secured request)
+    public object Get(Secured request)
     {
         IAuthSession session = this.GetSession();
         return new SecuredResponse() { Test = "You're" + session.FirstName };
