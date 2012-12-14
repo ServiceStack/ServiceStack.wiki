@@ -10,26 +10,26 @@ public class Customers {...}
 ```
 
 ```csharp
-public class CustomersService : RestServiceBase<Customers>
+public class CustomersService : Service
 {
     //Get customers
-    public override object OnGet(Customers request) {...}
+    public object Get(Customers request) {...}
     
     //Add customer
-    public override object OnPost(Customers request) {...}
+    public object Post(Customers request) {...}
     
     //Update customer
-    public override object OnPut(Customers request) {...}
+    public object Put(Customers request) {...}
     
     //Delete customer
-    public override object OnDelete(Customers request) {...}
+    public object Delete(Customers request) {...}
 }
 ```
 
 ```csharp
 //In the AppHost's configure method
 Routes.Add<Customers>("/customers")
-    .Add<Customers>("/customers/{Id}");
+      .Add<Customers>("/customers/{Id}");
 ```
 
 ## Soap + Rest
@@ -41,32 +41,32 @@ SOAP only supports `POST` requests. But the REST example makes use of `GET`, `DE
 [DataContract]
 public class GetCustomers {...}
 //Service
-public class GetCustomersService : ServiceBase<GetCustomers> {
-   object Run(GetCustomers request){...}
+public class GetCustomersService : Service {
+   public object Any(GetCustomers request){...}
 }
 
 //Request DTO
 [DataContract]
 public class AddCustomer {...}
 //Service
-public class AddCustomerService : ServiceBase<AddCustomer>  {
-   object Run(AddCustomer request){...}
+public class AddCustomerService : Service {
+   public object Any(AddCustomer request){...}
 }
 
 //Request DTO
 [DataContract]
 public class UpdateCustomer {...}
 //Service
-public class UpdateCustomerService : ServiceBase<UpdateCustomer> {
-   object Run(UpdateCustomer request){...}
+public class UpdateCustomerService : Service {
+   public object Any(UpdateCustomer request){...}
 }
 
 //Request DTO
 [DataContract]
 public class DeleteCustomer {...}
 //Service
-public class DeleteCustomerService : ServiceBase<DeleteCustomer> {
-   object Run( DeleteCustomer  request){...}
+public class DeleteCustomerService : Service {
+   public object Any(DeleteCustomer  request){...}
 }
 ```
 
@@ -79,10 +79,10 @@ Now that you have multiple web services you can register them all together to ex
 ```csharp
 //In the AppHost's configure method
 Routes.Add<GetCustomers>("/customers", "GET")
-  .Add<GetCustomers>("/customers/{Id}", "GET")
-  .Add<AddCustomer>("/customers", "POST")
-  .Add<UpdateCustomer>("/customers/{Id}", "PUT")
-  .Add<DeleteCustomer>("/customers/{Id}", "DELETE")
+      .Add<GetCustomers>("/customers/{Id}", "GET")
+      .Add<AddCustomer>("/customers", "POST")
+      .Add<UpdateCustomer>("/customers/{Id}", "PUT")
+      .Add<DeleteCustomer>("/customers/{Id}", "DELETE")
 ```
 
 > **Note:** Don't forget to specify the HTTP verb filters!
