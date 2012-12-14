@@ -40,27 +40,11 @@ By inheriting [AuthUserSession](https://github.com/ServiceStack/ServiceStack/blo
 
 To provide a typed, Convenient API for your service you can add the following to a base class, here's SocialBootstrapApi's [AppServiceBase](https://github.com/ServiceStack/SocialBootstrapApi/blob/master/src/SocialBootstrapApi/ServiceInterface/AppServiceBase.cs) example:
 
-	public abstract class AppServiceBase<T> : ServiceBase<T> {
-		//Injected in IOC - defaults to InMemory Cache if not defined in AppHost
-		public ICacheClient Cache { get; set; } 
-
+	public abstract class AppServiceBase : Service {
 		private CustomUserSession userSession;
 		protected CustomUserSession UserSession {
 			get {
-				if (userSession != null) return userSession;
-				if (SessionKey != null)
-					userSession = this.Cache.Get<CustomUserSession>(SessionKey);
-				else
-					SessionFeature.CreateSessionIds();
-				var unAuthorizedSession = new CustomUserSession();
-				return userSession ?? (userSession = unAuthorizedSession);
-			}
-		}
-
-		protected string SessionKey {
-			get {
-				var sessionId = SessionFeature.GetSessionId();
-				return sessionId == null ? null : SessionFeature.GetSessionKey(sessionId);
+			    return base.SessionAs<CustomUserSession>();
 			}
 		}
 	}
