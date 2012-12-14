@@ -16,9 +16,9 @@ It's very easy to host ServiceStack in a console app or in a windows service. Yo
 			public string Result { get; set; }
 		}
 
-		public class HelloService : ServiceBase<Hello> 
+		public class HelloService : Service
 		{
-			protected override object Run(Hello request) 
+			public object Any(Hello request) 
 			{
 				return new HelloResponse { Result = "Hello, " + request.Name };
 			}
@@ -60,8 +60,8 @@ It's very easy to host ServiceStack in a console app or in a windows service. Yo
 	type Hello = { mutable Name: string; }
 	type HelloResponse = { mutable Result: string; }
 	type HelloService() =
-	    interface IService<Hello> with
-	        member this.Execute (req:Hello) = { Result = "Hello, " + req.Name } :> Object
+	    interface IService with
+	        member this.Any (req:Hello) = { Result = "Hello, " + req.Name }
 	 
 	//Define the Web Services AppHost
 	type AppHost =
