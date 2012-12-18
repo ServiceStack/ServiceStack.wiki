@@ -123,7 +123,7 @@ mqClient.Publish(new Hello { Name = "ServiceStack" });
 
 Redis is a  NoSQL datastore that runs as a network server. To start it you need to run an instance of redis-server either locally or remotely accessible.
 
-Probably help to understand a bit of background behind Redis so you can get a better idea of how it works. 
+Probably will help to understand the background concepts behind Redis so you can get a better idea of how it works. 
 A good start is this brief overview of Redis which also includes as how you can install it: 
 http://stackoverflow.com/a/2760282/85785
 
