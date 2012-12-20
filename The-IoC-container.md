@@ -244,7 +244,7 @@ var builder = new ContainerBuilder();
 //...
 
 //Register Autofac IoC container adapter, so ServiceStack can use it
-IContainerAdapter adapter = new AutofacIocAdapter(builder.Build())
+IContainerAdapter adapter = new AutofacIocAdapter(builder.Build());
 container.Adapter = adapter;
 ```
 
