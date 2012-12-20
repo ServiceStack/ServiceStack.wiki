@@ -74,12 +74,15 @@
   - [ServiceStack.net](http://fir3pho3nixx.blogspot.com/2011/04/servicestacknet.html)
   - [Redis vs RavenDB – Benchmarks for .NET Client NoSQL Solutions](http://www.servicestack.net/mythz_blog/?p=474) by [@demisbellot](https://twitter.com/demisbellot)
 
+### Related Community Projects
+  - [Example deploying ServiceStack using Capistrano and capistrano-mono-deploy](https://github.com/antonydenyer/servicestack-mono-capistrano) by [@tonydenyer](https://twitter.com/tonydenyer)
+  - [Integration Testing template for ServiceStack](https://github.com/JonCanning/ServiceStackIntegrationTesting) by [@JonCanning](https://twitter.com/JonCanning)
+  - [ServiceStack NHibernate Sample](https://github.com/phillip-haydon/ServiceStack-NHibernate-Sample) by [@philliphaydon](https://twitter.com/philliphaydon)
+  - [ServiceStack Sencha Touch Example](https://github.com/assaframan/ServiceStack.MovieRest.Sencha.Touch.Example) by [@assaframan](https://twitter.com/assaframan)
+
 ### Examples and Demos
 
   - [An API created in 2 days at govhack 2012. Exposes BoM public Acorn dataset via RESTful services.](http://www.govhack.org/2012/06/02/weatheredoak/) by [@layoric](https://twitter.com/layoric)
-  - [ServiceStack NHibernate Sample](https://github.com/phillip-haydon/ServiceStack-NHibernate-Sample) by [@philliphaydon](https://twitter.com/philliphaydon)
-  - [ServiceStack Sencha Touch Example](https://github.com/assaframan/ServiceStack.MovieRest.Sencha.Touch.Example) by [@assaframan](https://twitter.com/assaframan)
-  - [Integration Testing template for ServiceStack](https://github.com/JonCanning/ServiceStackIntegrationTesting) by [@JonCanning](https://twitter.com/JonCanning)
   - [Razor Rockstars - Showcase of Razor and Markdown views, inc. AngularJS SinglePageApp]
 (http://razor.servicestack.net) by [@ServiceStack](https://twitter.com/ServiceStack)
   - [Social Bootstrap Api: ASP.NET MVC + Bootstrap + Backbone template]
