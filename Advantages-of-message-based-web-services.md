@@ -33,7 +33,7 @@ If you look at an [example of Amazons EC2 Web Service APIs](http://docs.amazonwe
       <attachTime>2008-05-07T11:51:50.000Z</attachTime>
     </AttachVolumeResponse>
 
-From this we can attest Amazon maintains a Request DTO named `AttachVolume` and a Response DTO named `AttachVolumeResponse`. This is the same design ServiceStack encourages and with some minor customisations the Request can be easily made to be more REST-ful with:
+From this we can attest Amazon maintains a Request [DTO](http://en.wikipedia.org/wiki/Data_Transfer_Object) named `AttachVolume` and a Response DTO named `AttachVolumeResponse`. This is the same design ServiceStack encourages and with some minor customisations the Request can be easily made to be more REST-ful with:
 
     POST https://ec2.amazonaws.com/volumes/vol-4d826724/attach 
     FormData: InstanceId=i-6058a509&Device=/dev/sdh&AUTHPARAMS
@@ -90,7 +90,7 @@ This is illustrated in this example between the [different style of services tha
 
 ### Code-first POCO's
 
-Since it promotes clean, re-usable code, ServiceStack has always encouraged the use of code-first POCO's for just about everything. i.e. the same POCO can be used: 
+Since it promotes clean, re-usable code, ServiceStack has always encouraged the use of code-first [POCO](http://en.wikipedia.org/wiki/Plain_Old_CLR_Object)'s for just about everything. i.e. the same POCO can be used: 
 
   - In Request and Response DTO's (on client and server) 
   - In [JSON, JSV and CSV Text Serializers](https://github.com/ServiceStack/ServiceStack.Text)
