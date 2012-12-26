@@ -31,9 +31,10 @@ _This is the documentation about the core web service framework. The documentati
 0. **[Why ServiceStack?](https://github.com/ServiceStack/ServiceStack/wiki/Why-Servicestack)**
     1. [[Advantages of message based web services]]
 1. Getting Started
-    1. [ServiceStack's new API Design](https://github.com/ServiceStack/ServiceStack/wiki/New-API)
-    2. [[Create your first webservice]]
-    3. [[Your first webservice explained]]
+    1. [[Create your first webservice]]
+    2. [[Your first webservice explained]]
+    3. [ServiceStack's new API Design](https://github.com/ServiceStack/ServiceStack/wiki/New-API)
+2. Reference
     4. [[Order of Operations]]
     4. [[The IoC container]]
     5. [Metadata page](https://github.com/ServiceStack/ServiceStack/wiki/Metadata-page)
@@ -44,31 +45,31 @@ _This is the documentation about the core web service framework. The documentati
     10. [[Plugins]]
     11. [Validation](https://github.com/ServiceStack/ServiceStack/wiki/Validation) (new!)
     12. [[Error Handling]]
-2. Clients
+3. Clients
     1. [Overview](https://github.com/ServiceStack/ServiceStack/wiki/Clients-overview)
     2. [[C# client]]
     3. [Silverlight client](https://github.com/ServiceStack/ServiceStack/wiki/SilverlightServiceClient)
     4. [[JavaScript client]]
     5. [[Dart Client]]
     6. [MQ Clients](https://github.com/ServiceStack/ServiceStack/wiki/Messaging-and-redis)
-3. Formats
+4. Formats
     1. [Overview](https://github.com/ServiceStack/ServiceStack/wiki/Formats)
     2. [[JSON/JSV and XML]]
     3. [ServiceStack's new HTML5 Report Format](https://github.com/ServiceStack/ServiceStack/wiki/HTML5ReportFormat)
     4. [ServiceStack's new CSV Format](https://github.com/ServiceStack/ServiceStack/wiki/ServiceStack-CSV-Format)
     5. [[MessagePack Format]]
     6. [[ProtoBuf Format]]
-4. View Engines
+5. View Engines
     4. [Razor & Markdown Razor](http://razor.servicestack.net/)
     5. [[Markdown Razor]]
-5. Hosts
+6. Hosts
     1. [[IIS]]
     2. [[Self-hosting]]
     3. [[Mono]]
         - [[Run ServiceStack as a daemon on Linux]]
         - [[Run ServiceStack in Fastcgi hosted on nginx]]
         - [[Linux-Hosting-Options]]
-6. Advanced
+7. Advanced
     1. [Configuration options](https://github.com/ServiceStack/ServiceStack/wiki/Configuration-options)
         - [[Run ServiceStack side-by-side with another web framework]]
     2. [[Access HTTP specific features in services]]
@@ -79,9 +80,9 @@ _This is the documentation about the core web service framework. The documentati
     9. [Built-in caching options](https://github.com/ServiceStack/ServiceStack/wiki/Caching)
     10. [Built-in profiling](https://github.com/ServiceStack/ServiceStack/wiki/Built-in-profiling)
     11. [[Messaging and Redis]]
-7. Plugins
+8. Plugins
     1. [[Sessions]]
     2. [Authentication/authorization](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization) (new!)
        - [Open Id 2.0 Support](https://github.com/ServiceStack/ServiceStack/wiki/OpenId)
     3. [[Request logger]]
-8. [HowTo write unit/integration tests](https://github.com/ServiceStack/ServiceStack/wiki/HowTo-write-unit-integration-tests)
+9. [HowTo write unit/integration tests](https://github.com/ServiceStack/ServiceStack/wiki/HowTo-write-unit-integration-tests)
