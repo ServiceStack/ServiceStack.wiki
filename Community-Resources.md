@@ -1,7 +1,7 @@
 ### Blog posts
 
-  - [Interview with ServiceStack on InfoQ. pt.1](http://www.infoq.com/articles/interview-servicestack)
-    / [Part II](http://www.infoq.com/articles/interview-servicestack) by [@infoq](http://twitter.com/infoq)
+  - [Interview with ServiceStack on InfoQ](http://www.infoq.com/articles/interview-servicestack)
+    / [Part II](http://www.infoq.com/articles/interview-servicestack-2) by [@infoq](http://twitter.com/infoq)
   - [Self-hosting ServiceStack serving razor'd HTML](http://www.ienablemuch.com/2012/12/self-hosting-servicestack-serving.html) by [@ienablemuch](http://twitter.com/ienablemuch)
   - [Authenticating ServiceStack REST API using HMAC](http://jokecamp.wordpress.com/2012/12/16/authenticating-servicestack-rest-api-using-hmac/) by [@jokecamp](https://twitter.com/jokecamp)
   - ["Service Stack" framework ](http://dragansr.blogspot.com/2012/12/service-stack-framework.html) by [@dragansr](https://twitter.com/dragansr)
