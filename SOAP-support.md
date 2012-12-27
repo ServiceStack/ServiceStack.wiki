@@ -55,7 +55,12 @@ public class AddCustomerService : Service {
 
 //Request DTO
 [DataContract]
-public class UpdateCustomer {...}
+public class UpdateCustomer {
+   // Put DataMember attribute for properties.
+   [DataMember]  
+   public int Id {get; set;}
+   ...
+}
 //Service
 public class UpdateCustomerService : Service {
    public object Any(UpdateCustomer request){...}
@@ -70,7 +75,7 @@ public class DeleteCustomerService : Service {
 }
 ```
 
-The method `Run` gets executed on each HTTP verb and on each endpoint. Make sure that DTO objects have `[DataContract]` attribute otherwise scheme won't be generated correctly.  
+The method `Run` gets executed on each HTTP verb and on each endpoint. Make sure that DTO objects have `[DataContract]` attribute (and `[DataMember]` attribute for object properties) otherwise scheme won't be generated correctly.  
 
 ### REST-ful registration of multiple services
 
