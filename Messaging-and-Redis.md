@@ -254,3 +254,5 @@ var clientMsg = new Message<Hello>(new Hello { Name = "Client 1" }) {
 In this case the server wont put the response message on the back on the MQ and will instead send the response directly to your client web service host.
 
 There's a few MQ concepts covered above here, I invite you to do your own reading on MQ's in general as it works a little different to normal request/reply web services.
+
+See Also: [Redis Commands (PDF)](http://masonoise.files.wordpress.com/2010/03/redis-cheatsheet-v1.pdf)
