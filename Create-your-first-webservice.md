@@ -1,12 +1,20 @@
-## Step 1: Install ServiceStack
-To install ServiceStack, you have two options to get the binaries:
+## Step 1: Create an application
+
+ServiceStack can be hosted in a few ways: console application, windows service, ASP.NET Web Form or MVC in IIS, etc.
+
+For this tutorial, an empty ASP.NET Web Application (non MVC) is assumed.
+
+## Step 2: Install ServiceStack
+To install ServiceStack into your application, you have two options to get the binaries:
 
 ### NuGet
 ![Install-Pacakage ServiceStack](http://servicestack.net/img/nuget-servicestack.png)
 
 > **Tip:** You can find an explanation about all NuGet packages which ServiceStack offers [here](https://github.com/ServiceStack/ServiceStack/wiki/NuGet). The package above only adds the binaries, but there also exist some packages which add the required configurations etc.
 
-- Download them [here](https://github.com/ServiceStack/ServiceStack/downloads) and add them manually to the project.
+### Manual Download
+
+Download them [here](https://github.com/ServiceStack/ServiceStack/downloads) and add them manually to the project.
 
 ***
 
@@ -35,7 +43,7 @@ If you want to host ServiceStack at root path (`/`), you should use this configu
 > **Note:** Due to limitations in IIS 6 - host [ServiceStack at a /custompath](http://www.servicestack.net/ServiceStack.Hello/#custompath) which must end with `.ashx`, e.g: `path="servicestack.ashx"`
 
 
-## Step 2: Create your first webservice
+## Step 3: Create your first webservice
 
 If  `Global.asax.cs` doesn't already exist you have to add it manually. To do this **Right-click** on your project and go 
 **Add -> New Item**, then select the **Global Application** class.
@@ -77,7 +85,7 @@ public class HelloService : Service
 } 
 ```
 
-## Step 3: Registering your web services and starting your application
+## Step 4: Registering your web services and starting your application
 
 The final step is to configure setup to tell ServiceStack where to find your web services. To do that, add this code to your `Global.asax.cs`:
 
