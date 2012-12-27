@@ -62,7 +62,7 @@ _This is the documentation about the core web service framework. The documentati
     6. [[ProtoBuf Format]]
 5. View Engines
     4. [Razor & Markdown Razor](http://razor.servicestack.net/)
-       1. [Self-Hosted Razor Views](http://www.ienablemuch.com/2012/12/self-hosting-servicestack-serving.html) 
+      - [Self-Hosted Razor Views](http://www.ienablemuch.com/2012/12/self-hosting-servicestack-serving.html) 
     5. [[Markdown Razor]]
 6. Hosts
     1. [[IIS]]
