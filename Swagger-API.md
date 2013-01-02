@@ -63,7 +63,7 @@ Request DTO properties could be decorated with `ApiMethod` attribute to specify 
 		public string Name { get; set; }
 ```
 
-The full list of available types could be find in [Swagger documentation](https://github.com/wordnik/swagger-core/wiki/Datatypes).
+The complete list of available types could be find in [Swagger documentation](https://github.com/wordnik/swagger-core/wiki/Datatypes).
 
 
 
