@@ -31,8 +31,36 @@ Enable Swagger plugin in AppHost.cs with:
 
 Compile it. Now you can access swagger UI with:
 
-(http://localost:port/swagger-ui/index.html)
+[http://localost:port/swagger-ui/index.html](http://localost:port/swagger-ui/index.html)
 
 or
 
-(http://yoursite/swagger-ui/index.html)
+[http://yoursite/swagger-ui/index.html](http://yoursite/swagger-ui/index.html)
+
+## Swagger Attributes
+
+Each route could have a separate summary and description. You can set it with Route attribute:
+
+```csharp 
+[Route("/hello", Summary = @"Default hello service.", Notes = "Longer description for hello service.")]
+```
+
+You can set specific description for each HTTP method like shown below:
+
+```csharp
+    [Route("/hello/{Name}", "GET", Summary = @"Says ""Hello"" to provided Name with GET.", 
+        Notes = "Longer description of the GET method which says \"Hello\"")]
+    [Route("/hello/{Name}", "POST", Summary = @"Says ""Hello"" to provided Name with POST.", 
+        Notes = "Longer description of the POST method which says \"Hello\"")]
+```
+
+Request DTO properties could be decorated with `ApiMethod` attribute to specify what this attribute means.
+
+```csharp
+        [ApiMember(Name = "Name", Description = "Name Description", ParameterType = "path", 
+            DataType = "string", IsRequired = true)]
+		public string Name { get; set; }
+```
+
+The full list of available types could be find in [Swagger documentation](https://github.com/wordnik/swagger-core/wiki/Datatypes).
+
