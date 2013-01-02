@@ -1,4 +1,4 @@
-[Swagger](http://swagger.wordnik.com/) is a specification and complete framework implementation for describing, producing, consuming, and visualizing RESTful web services. ServiceStack implements basic API and available as a separate NuGet package: [ServiceStack.Api.Swagger](http://nuget.org/packages/ServiceStack.Api.Swagger/) or [StackExpress.Api.Swagger](http://nuget.org/packages/StackExpress.Api.Swagger/) (unstable build).
+[Swagger](http://swagger.wordnik.com/) is a specification and complete framework implementation for describing, producing, consuming, and visualizing RESTful web services. ServiceStack implements basic API in separate plugin which is available in NuGet package: [ServiceStack.Api.Swagger](http://nuget.org/packages/ServiceStack.Api.Swagger/) or [StackExpress.Api.Swagger](http://nuget.org/packages/StackExpress.Api.Swagger/) (unstable build).
 
 ## Installation
 
