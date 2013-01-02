@@ -1,4 +1,4 @@
-[Swagger](http://swagger.wordnik.com/) is a specification and complete framework implementation for describing, producing, consuming, and visualizing RESTful web services. ServiceStack implements basic API in separate plugin which is available in NuGet package: [ServiceStack.Api.Swagger](http://nuget.org/packages/ServiceStack.Api.Swagger/) or [StackExpress.Api.Swagger](http://nuget.org/packages/StackExpress.Api.Swagger/) (unstable build).
+[Swagger](http://swagger.wordnik.com/) is a specification and complete framework implementation for describing, producing, consuming, and visualizing RESTful web services. ServiceStack implements basic API in  a separate plugin which is available under NuGet package: [ServiceStack.Api.Swagger](http://nuget.org/packages/ServiceStack.Api.Swagger/) or [StackExpress.Api.Swagger](http://nuget.org/packages/StackExpress.Api.Swagger/) (unstable build).
 
 ## Installation
 
@@ -40,7 +40,7 @@ or
 
 ## Swagger Attributes
 
-Each route could have a separate summary and description. You can set it with Route attribute:
+Each route could have a separate summary and description. You can set it with `Route` attribute:
 
 ```csharp 
 [Route("/hello", Summary = @"Default hello service.", Notes = "Longer description for hello service.")]
