@@ -52,8 +52,8 @@ A redis-based message queue client/server that can be hosted in any .NET or ASP.
 
 There are 2 different Redis MQ Hosts you can use:
 
+  - [RedisMqServer](https://github.com/ServiceStack/ServiceStack.Redis/blob/master/src/ServiceStack.Redis/Messaging/RedisMqServer.cs) - Uses a background thread for **each service**. This allows you to process messages from different services concurrently. Recommended if you have any long-running services so other services can still run in parallel (Recommended).
   - [RedisMqHost](https://github.com/ServiceStack/ServiceStack.Redis/blob/master/src/ServiceStack.Redis/Messaging/RedisMqHost.cs) - Uses only a **single background thread**. Initial benchmarks shows it can send/receive a promising 5k messages /sec when accessing a local redis instance (on my dev workstation).
-  - [RedisMqServer](https://github.com/ServiceStack/ServiceStack.Redis/blob/master/src/ServiceStack.Redis/Messaging/RedisMqServer.cs) - Uses a background thread for **each service**. This allows you to process messages from different services concurrently. Recommended if you have any long-running services so other services can still run in parallel.
 
 Major kudos goes to Redis which thanks to its versatility, has Pub/Sub and Lists primitives that makes implementing a Queue trivial.
 
@@ -76,7 +76,7 @@ MQ/Web Services that don't return any output have their Request DTOs sent to a r
 
 ## Re-use your existing Web Services!
 
-Although you can host RedisMqHost in any ASP.NET web app, the benefit of hosting inside ServiceStack is that your web services are **already capable** of processing Redis MQ messages **without any changes required** since they're already effectively designed to work like a Message service to begin with, i.e. C# POCO-in -> C# POCO-out.
+Although you can host RedisMqServer in any ASP.NET web app, the benefit of hosting inside ServiceStack is that your web services are **already capable** of processing Redis MQ messages **without any changes required** since they're already effectively designed to work like a Message service to begin with, i.e. C# POCO-in -> C# POCO-out.
 
 This is another example of how ServiceStack's prescribed DTO-first architecture continues to pay dividends since each web service is a DI clean-room allowing your C# logic to be kept pure as it only has to deal with untainted POCO DTOs, allowing your same web service to be re-used in: SOAP, REST (JSON,XML,JSV,CSV,HTML) web services, view models for dynamic HTML pages and now as a MQ service!
 
@@ -94,7 +94,7 @@ public class Hello { public string Name { get; set; } }
 public class HelloResponse { public string Result { get; set; } }
 
 var redisFactory = new PooledRedisClientManager("localhost:6379");
-var mqHost = new RedisMqHost(redisFactory, retryCount:2);
+var mqHost = new RedisMqServer(redisFactory, retryCount:2);
 
 //Server - MQ Service Impl:
 mqHost.RegisterHandler<Hello>(m =>
@@ -170,7 +170,7 @@ public class ServerAppHost : AppHostHttpListenerBase {
 
 		var redisFactory = new PooledRedisClientManager("localhost:6379");
 		container.Register<IRedisClientsManager>(redisFactory); // req. to log exceptions in redis
-		var mqHost = new RedisMqHost(redisFactory, retryCount:2);
+		var mqHost = new RedisMqServer(redisFactory, retryCount:2);
 
 		//Server - MQ Service Impl:
 
@@ -197,7 +197,7 @@ public class ClientAppHost : AppHostHttpListenerBase {
 	public override void Configure(Container container) {
 
 		var redisFactory = new PooledRedisClientManager("redishost:6379");
-		var mqHost = new RedisMqHost(redisFactory, retryCount:2);
+		var mqHost = new RedisMqServer(redisFactory, retryCount:2);
 
 		//Client - MQ Service Impl:
 		//Listens for 'HelloResponse' as returned by the 'Hello' service on the server
