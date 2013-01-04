@@ -1,5 +1,6 @@
 ### Blog posts
 
+  - [ServiceStack.Text has a nice extension method called Dump and it has a few friends](http://blogs.lessthandot.com/index.php/DesktopDev/MSTech/servicestack-text-has-a-nice) by [@chrissie1](https://twitter.com/chrissie1)
   - [Interview with ServiceStack on InfoQ](http://www.infoq.com/articles/interview-servicestack)
     / [Part II](http://www.infoq.com/articles/interview-servicestack-2) by [@infoq](http://twitter.com/infoq)
   - [Self-hosting ServiceStack serving razor'd HTML](http://www.ienablemuch.com/2012/12/self-hosting-servicestack-serving.html) by [@ienablemuch](http://twitter.com/ienablemuch)
