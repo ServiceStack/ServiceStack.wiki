@@ -1,5 +1,6 @@
 ### Blog posts
 
+  - [Simple ServiceStack OrmLite Example](http://www.curlette.com/?p=1068) by [@robrtc](https://twitter.com/robrtc)
   - [ServiceStack.Text has a nice extension method called Dump and it has a few friends](http://blogs.lessthandot.com/index.php/DesktopDev/MSTech/servicestack-text-has-a-nice) by [@chrissie1](https://twitter.com/chrissie1)
   - [Interview with ServiceStack on InfoQ](http://www.infoq.com/articles/interview-servicestack)
     / [Part II](http://www.infoq.com/articles/interview-servicestack-2) by [@infoq](http://twitter.com/infoq)
