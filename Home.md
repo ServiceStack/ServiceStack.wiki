@@ -44,7 +44,7 @@ _This is the documentation about the core web service framework. The documentati
     8. [[Service return types]]
     9. [[Customize HTTP Responses]]
     10. [[Plugins]]
-    11. [Validation](https://github.com/ServiceStack/ServiceStack/wiki/Validation) (new!)
+    11. [Validation](https://github.com/ServiceStack/ServiceStack/wiki/Validation)
     12. [[Error Handling]]
 3. Clients
     1. [Overview](https://github.com/ServiceStack/ServiceStack/wiki/Clients-overview)
@@ -78,13 +78,13 @@ _This is the documentation about the core web service framework. The documentati
     3. [Logging](https://github.com/ServiceStack/ServiceStack/wiki/Logging)
     4. [[Serialization/deserialization]]
     5. [Request/response filters](https://github.com/ServiceStack/ServiceStack/wiki/Request-and-response-filters)
-    8. [Filter attributes](https://github.com/ServiceStack/ServiceStack/wiki/Filter-attributes) _(new!)_
+    8. [Filter attributes](https://github.com/ServiceStack/ServiceStack/wiki/Filter-attributes)
     9. [Built-in caching options](https://github.com/ServiceStack/ServiceStack/wiki/Caching)
     10. [Built-in profiling](https://github.com/ServiceStack/ServiceStack/wiki/Built-in-profiling)
     11. [[Messaging and Redis]]
 8. Plugins
     1. [[Sessions]]
-    2. [Authentication/authorization](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization) (new!)
+    2. [Authentication/authorization](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization)
        - [Open Id 2.0 Support](https://github.com/ServiceStack/ServiceStack/wiki/OpenId)
     3. [[Request logger]]
     4. [[Swagger API]]
