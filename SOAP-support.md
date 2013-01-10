@@ -64,6 +64,7 @@ public class UpdateCustomer {
 //Service
 public class UpdateCustomerService : Service {
    public object Any(UpdateCustomer request){...}
+   public object Post(UpdateCustomer request){...}
 }
 
 //Request DTO
@@ -76,6 +77,8 @@ public class DeleteCustomerService : Service {
 ```
 
 The method `Run` gets executed on each HTTP verb and on each endpoint. Make sure that DTO objects have `[DataContract]` attribute (and `[DataMember]` attribute for object properties) otherwise scheme won't be generated correctly.  
+
+> **Note**: SOAP uses HTTP POST verb. Therefore, each service must have `Any()` or `Post()` methods to support SOAP.
 
 ### REST-ful registration of multiple services
 
