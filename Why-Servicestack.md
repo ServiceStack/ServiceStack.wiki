@@ -42,7 +42,7 @@ The Request and Response DTO's used to define web services in ServiceStack are s
 Service Stack re-uses the custom artefacts above and with zero-config and without imposing any extra burden on the developer adds discover-ability and provides hosting of your web service on a number of different physical end-points which as of today includes: **XML (+REST), JSON (+REST), JSV (+REST) and SOAP 1.1 / SOAP 1.2.**
 
 ### WCF the anti-DTO Web Services Framework
-Unfortunately this best-practices convention is effectively discouraged by Microsoft's WCF SOAP Web Services framework as they encourage you to develop API-specific RPC method calls by mandating the use method signatures to define your web services API. This results in less re-usable, more client-sepcfic APIs that encourages more remote method calls. 
+Unfortunately this best-practices convention is effectively discouraged by Microsoft's WCF SOAP Web Services framework as they encourage you to develop API-specific RPC method calls by mandating the use method signatures to define your web services API. This results in less re-usable, more client-specific APIs that encourages more remote method calls. 
 
 Unhappy with this perceived anit-pattern in WCF, ServiceStack was born providing a Web Sevice framework that embraces best-practices for calling remote services, using config-free, convention-based DTO's.
 
@@ -86,4 +86,4 @@ Batch-full, message-based web services are ideally suited in development of SOA 
 Fewer and more batch-full services require less maintenance and promote the development of more re-usable and efficient services. 
 In addition, message APIs are much more resilient to changes as you're able to safely add more functionality or return more data without breaking or needing to re-gen existing clients. Message-based APIs also lend them better for cached, asynchronous, deferred, proxied and reliable execution with the use of brokers and proxies.
 
-Comparatively there is almost no win for a remote RPC API, except to maybe [hide a remote service even exists](http://en.wikipedia.org/wiki/Fallacies_of_Distributed_Computing) by making a remote call look like a method call even though they're millions of times slower, leading new developers to develop in-efficient, brittle systems from the start. 
+Comparatively there is almost no win for a remote RPC API, except to maybe [hide a remote service even exists](http://en.wikipedia.org/wiki/Fallacies_of_Distributed_Computing) by making a remote call look like a method call even though they're millions of times slower, leading new developers to develop inefficient, brittle systems from the start. 
