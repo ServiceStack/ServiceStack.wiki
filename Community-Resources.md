@@ -1,5 +1,6 @@
 ### Blog posts
 
+  - [Using ServiceStack.Redis Part 2: Sets and Hashes](http://michaelsarchet.com/using-the-servicestack-redis-client/) by [@msarchet](http://twitter.com/msarchet)
   - [Web Service Performance](http://www.binaryforge-software.com/wpblog/?p=217) by [@spunkmaster](https://twitter.com/spunkmaster)
   - [Simple ServiceStack OrmLite Example](http://www.curlette.com/?p=1068) by [@robrtc](https://twitter.com/robrtc)
   - [ServiceStack.Text has a nice extension method called Dump and it has a few friends](http://blogs.lessthandot.com/index.php/DesktopDev/MSTech/servicestack-text-has-a-nice) by [@chrissie1](https://twitter.com/chrissie1)
