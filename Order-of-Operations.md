@@ -3,17 +3,18 @@
 This list shows the order in which any user-defined custom hooks are executed:
 
   1. `EndointHostConfig.RawHttpHandlers` are executed before anything else, i.e. returning any ASP.NET `IHttpHandler` by-passes ServiceStack completely and processes your custom `IHttpHandler` instead.
-  2. The `IAppHost.PreRequestFilters` gets executed before the Request DTO is deserialized
-  3. Default Request DTO Binding or [Custom Request Binding][4] _(if registered)_
-  4. [Request Filter Attributes][3] with **Priority < 0** gets executed
-  5. Then any [Global Request Filters][1] get executed
-  6. Followed by [Request Filter Attributes][3] with **Priority >= 0**
-  7. Action Request Filters _(New API only)_
-  8. Then your **Service is executed**
-  9. Action Response Filters _(New API only)_
-  10. Followed by [Response Filter Attributes][3] with **Priority < 0** 
-  11. Then [Global Response Filters][1] 
-  12. Followed by [Response Filter Attributes][3] with **Priority >= 0** 
+  2. If the Request doesn't match any existing Routes it will search `IAppHost.CatchAllHandlers` for a match
+  3. The `IAppHost.PreRequestFilters` gets executed before the Request DTO is deserialized
+  4. Default Request DTO Binding or [Custom Request Binding][4] _(if registered)_
+  5. [Request Filter Attributes][3] with **Priority < 0** gets executed
+  6. Then any [Global Request Filters][1] get executed
+  7. Followed by [Request Filter Attributes][3] with **Priority >= 0**
+  8. Action Request Filters _(New API only)_
+  9. Then your **Service is executed**
+  10. Action Response Filters _(New API only)_
+  11. Followed by [Response Filter Attributes][3] with **Priority < 0** 
+  12. Then [Global Response Filters][1] 
+  13. Followed by [Response Filter Attributes][3] with **Priority >= 0** 
 
 Any time you close the Response in any of your filters, i.e. `httpRes.Close()` the processing of the response is short-circuited and no further processing is done on that request.
 
