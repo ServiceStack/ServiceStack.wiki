@@ -83,6 +83,7 @@
   - [Redis vs RavenDB – Benchmarks for .NET Client NoSQL Solutions](http://www.servicestack.net/mythz_blog/?p=474) by [@demisbellot](https://twitter.com/demisbellot)
 
 ### Related Community Projects
+  - [A boilerplate solution for an N-tiered Servicestack, MVC, Bootstrap application](http://manuelnelson.github.com/BoilerPlateMVC/) by [@manuelnelson](https://twitter.com/manuelnelson)
   - [Example deploying ServiceStack using Capistrano and capistrano-mono-deploy](https://github.com/antonydenyer/servicestack-mono-capistrano) by [@tonydenyer](https://twitter.com/tonydenyer)
   - [Integration Testing template for ServiceStack](https://github.com/JonCanning/ServiceStackIntegrationTesting) by [@JonCanning](https://twitter.com/JonCanning)
   - [ServiceStack NHibernate Sample](https://github.com/phillip-haydon/ServiceStack-NHibernate-Sample) by [@philliphaydon](https://twitter.com/philliphaydon)
