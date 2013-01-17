@@ -98,8 +98,7 @@
 
 ### Podcasts and Videos
 
-  - [ServiceStack ALL THE THINGS!](http://www.slideshare.net/cyberzeddk/service-stack-all-the-things), [demo source code](https://github.com/cyberzed/ServiceStack_Intro) by [@cyberzeddk](https://twitter.com/cyberzeddk)
-  - [What is the ServiceStack?](http://vimeo.com/55817065), [slides](http://www.slideshare.net/newmovie/what-istheservicestack-14819151?ref=http://www.servicestack.net/) by [@demisbellot](https://twitter.com/demisbellot)
+  - [What is the ServiceStack?](http://vimeo.com/55817065) by [@demisbellot](https://twitter.com/demisbellot)
   - [Introduction to MonoTouch and ServiceStack at Silicon valley code camp 2012](http://ashvil.net/2012/10/08/introduction-to-monotouch-and-servicestack-at-silicon-valley-code-camp-2012/) by [@softwareweaver](https://twitter.com/softwareweaver)
   - [No more magical webservices feat. ServiceStack](http://vimeo.com/43808788) by [@cyberzeddk](https://twitter.com/cyberzeddk)
   - [ServiceStack up and running with ASP.NET MVC in under 2 minutes!](http://www.youtube.com/watch?v=a3HzSvUCbeI) by [@ienablemuch](https://twitter.com/ienablemuch)
@@ -108,6 +107,8 @@
   - [F# - Building Single Page Applications with Pit FW and ServiceStack](http://fpish.net/view/133) by [@fahadsuhaib](https://twitter.com/fahadsuhaib)
 
 ### Presentations
+  - [ServiceStack ALL THE THINGS!](http://www.slideshare.net/cyberzeddk/service-stack-all-the-things), [demo source code](https://github.com/cyberzed/ServiceStack_Intro) by [@cyberzeddk](https://twitter.com/cyberzeddk)
+  - [What is the ServiceStack?](http://www.slideshare.net/newmovie/what-istheservicestack-14819151?ref=http://www.servicestack.net/)
   - [ServiceStack web service framework overview](https://docs.google.com/present/view?id=dg3mcfb_208gv3kcnd8)
   - [Creating Rest Services with ServiceStack](https://docs.google.com/present/view?id=dg3mcfb_213gsvvmmfk)
   - [ServiceStack Lightning Talk](http://speakerdeck.com/u/gibbensr/p/servicestack-lightning-talk-february-2012) by [@RobGibbens](https://twitter.com/RobGibbens)
