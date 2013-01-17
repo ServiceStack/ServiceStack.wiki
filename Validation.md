@@ -139,7 +139,7 @@ public class AddressValidator : IAddressValidator
     }
 }
 
-public class UserValidator : AbstractValidator<Validated>
+public class UserValidator : AbstractValidator<User>
 {
     public IAddressValidator AddressValidator { get; set; }
     
