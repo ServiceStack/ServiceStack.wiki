@@ -107,7 +107,7 @@
   - [F# - Building Single Page Applications with Pit FW and ServiceStack](http://fpish.net/view/133) by [@fahadsuhaib](https://twitter.com/fahadsuhaib)
 
 ### Presentations
-  - [ServiceStack ALL THE THINGS!](http://www.slideshare.net/cyberzeddk/service-stack-all-the-things), [demo source code](https://github.com/cyberzed/ServiceStack_Intro) by [@cyberzeddk](https://twitter.com/cyberzeddk)
+  - [ServiceStack ALL THE THINGS!](http://www.slideshare.net/cyberzeddk/service-stack-all-the-things) [(demo src)](https://github.com/cyberzed/ServiceStack_Intro) by [@cyberzeddk](https://twitter.com/cyberzeddk)
   - [What is the ServiceStack?](http://www.slideshare.net/newmovie/what-istheservicestack-14819151?ref=http://www.servicestack.net/)
   - [ServiceStack web service framework overview](https://docs.google.com/present/view?id=dg3mcfb_208gv3kcnd8)
   - [Creating Rest Services with ServiceStack](https://docs.google.com/present/view?id=dg3mcfb_213gsvvmmfk)
