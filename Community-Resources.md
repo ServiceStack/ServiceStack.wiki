@@ -1,5 +1,6 @@
 ### Blog posts
 
+  - [How to unit test your database code when using ServiceStack OrmLite](http://www.rickardnilsson.net/post/2013/01/19/how-to-unit-test-your-database-code-when-using-servicestack-ormlite.aspx) by [@rickardn](https://twitter.com/rickardn)
   - [CORS BasicAuth on ServiceStack with custom authentication](http://joeriks.com/2013/01/12/cors-basicauth-on-servicestack-with-custom-authentication/) by [@joeriks](https://twitter.com/joeriks)
   - [Using ServiceStack.Redis Part 2: Sets and Hashes](http://michaelsarchet.com/using-the-servicestack-redis-client/) by [@msarchet](http://twitter.com/msarchet)
   - [Web Service Performance](http://www.binaryforge-software.com/wpblog/?p=217) by [@spunkmaster](https://twitter.com/spunkmaster)
