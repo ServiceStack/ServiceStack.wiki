@@ -24,7 +24,7 @@ public override IServiceRunner<TRequest> CreateServiceRunner<TRequest>(
 }
 ```
 
-Where **MyServiceRunner** is just a just custom class implementing the custom hooks you're interested in, e.g:
+Where **MyServiceRunner** is just a custom class implementing the custom hooks you're interested in, e.g:
 
 ```csharp
 public class MyServiceRunner<T> : ServiceRunner<T> {
