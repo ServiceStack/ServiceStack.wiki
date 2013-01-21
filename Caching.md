@@ -63,7 +63,7 @@ public class OrdersService : Service
 var cacheKey = "some_unique_key";
 //Cache should be deleted in 1h
 var expireInTimespan = new TimeSpan(1, 0, 0);
-return base.RequestContext.ToOptimizedResultUsingCache(this.CacheClient, cacheKey, expireInTimespan, ...)
+return base.RequestContext.ToOptimizedResultUsingCache(base.Cache, cacheKey, expireInTimespan, ...)
 ```
 
 ## Delete cached responses
@@ -86,7 +86,7 @@ public class CachedOrdersService : Service
     {
         //The order gets updated...
         var cacheKey = "some_unique_key_for_order";
-        return base.RequestContext.RemoveFromCache(this.CacheClient, cacheKey);
+        return base.RequestContext.RemoveFromCache(base.Cache, cacheKey);
     }
 }
 ```
