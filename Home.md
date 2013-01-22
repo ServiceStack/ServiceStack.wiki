@@ -6,7 +6,7 @@
 - **The [Example projects](https://github.com/ServiceStack/ServiceStack.Examples) and [Common UseCases](https://github.com/ServiceStack/ServiceStack.UseCases) are highly recommended!**
 
 ## Resources
-- [G+ Community](https://groups.google.com/forum/#!forum/servicestack) (Talk to the ServiceStack Community)
+- [G+ Community](https://plus.google.com/communities/112445368900682590445) (Talk to the ServiceStack Community)
 - [User group](https://groups.google.com/forum/#!forum/servicestack) (General discussion only)
 - [ServiceStack Release Notes](https://github.com/ServiceStack/ServiceStack/wiki/Release-Notes)
 - [[Architecture Overview]]
