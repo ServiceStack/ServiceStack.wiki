@@ -35,6 +35,32 @@ public class MyServiceRunner<T> : ServiceRunner<T> {
 }
 ```
 
+### Error Configuration and Customizations
+
+Use `Config.MapExceptionToStatusCode` to change what error codes are returned for different exceptions, e.g:
+
+    SetConfig(new EndpointHostConfig { 
+        MapExceptionToStatusCode = {
+            { typeof(CustomInvalidRoleException), 403 },
+            { typeof(CustomerNotFoundException), 404 },
+        }
+    });
+
+Use `Config.CustomHttpHandlers` for specifying custom HttpHandlers to use with specific error status codes, e.g:
+
+    SetConfig(new EndpointHostConfig {
+        CustomHttpHandlers = {
+            { HttpStatusCode.NotFound, new RazorHandler("/notfound") },
+            { HttpStatusCode.Unauthorized, new RazorHandler("/login") },
+        }
+    });
+
+Use `Config.GlobalHtmlErrorHttpHandler` for specifying a **fallback HttpHandler** for all error status codes, e.g:
+
+    SetConfig(new EndpointHostConfig {
+        GlobalHtmlErrorHttpHandler = new RazorHandler("/oops"),
+    });
+
 ## Using Old API - inherit a custom base class
 
 If you have old services you still can handle all exceptions in one single place. Create base class for  your services and override ```HandleException``` method like shown below. 
