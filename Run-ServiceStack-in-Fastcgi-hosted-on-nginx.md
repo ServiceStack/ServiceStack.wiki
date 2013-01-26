@@ -53,7 +53,8 @@ Alternatively you can provide the path /applications=/:/path/to/web_config_direc
 
 This will run fastcgi-mono-server4 as the current user and will change the permissions on the socket to be that of the current user. You will need to setup your permissions so that the www-data group/user has read-write access to /tmp/SOCK-ServiceStack. To get up and running you can do the following
 ```
-sudo chgrp www-data /tmp/SOCK-ServiceStack 
+sudo chgrp www-data /tmp/SOCK-ServiceStack
+sudo chmod g+rw /tmp/SOCK-ServiceStack
 ```
 And that's it you should be up and running. You can now visit your site running on [localhost](http://localhost/hello/service%20stack%20running%20in%20mono%20on%20nginx) 
 
