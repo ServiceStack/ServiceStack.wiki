@@ -65,25 +65,37 @@ and to match only **GET** request for `/Customers?Key=Value` and `/Customers/{Id
         .Add<GetContact>("/Contacts", "GET")
         .Add<GetContact>("/Contacts/{ContactId}", "GET");
 
-### How to Auto Register Convention-based Routes for all services
+### Auto Register Convention-based Routes
 
 Also related to this is registering Auto routes via the [Routes.AddFromAssembly](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/ServiceRoutesExtensions.cs#L26) extension method, where this single call:
 
-    Routes.AddFromAssembly(typeof(MyService).Assembly)
+    Routes.AddFromAssembly(typeof(FooService).Assembly)
 
-Goes through and scans all your services (in the Assemblies specified) and registers convention-based routes based on all the HTTP methods you have implemented. E.g. if your `GetContact` and `UpdateContact` services had `Id` properties it would automatically register the following routes:
+Goes through and scans all your services (in the Assemblies specified) and registers convention-based routes based on all the HTTP methods you have implemented. 
 
-    Routes
-        .Add<GetContact>("/Contacts", "GET")
-        .Add<GetContact>("/Contacts/{Id}", "GET")
-        .Add<UpdateContact>("/Contacts", "POST PUT")
-        .Add<UpdateContact>("/Contacts/{Id}", "POST PUT")
+E.g. With the following Services:
+ 
+    public class Foo
+    {
+    	public int Id { get; set; }
+    }
+    public class Bar {}
     
-And if you just had a single `Contacts` REST Service with implementations for all the HTTP Verbs it would register these routes:
+    public class FooService : Service {    	
+    	public object Get(Foo request) { ... }
+    	public object Post(Foo request) { ... }
+    	public object Get(Bar request) { ... }
+    }
 
-    Routes
-        .Add<Contacts>("/Contacts", "GET POST PUT DELETE PATCH")
-        .Add<Contacts>("/Contacts/{Id}", "GET POST PUT DELETE PATCH")
+Adding this in your `AppHost.Configure()`:
+
+    Routes.AddFromAssembly(typeof(FooService).Assembly);
+
+Is equivalent to manually adding these route registrations:
+
+    Routes.Add<Foo>("/foo", "GET POST");
+    Routes.Add<Foo>("/foo/{Id}", "GET POST");
+    Routes.Add<Bar>("/bar", "GET");
 
 ## Routing Resolution Order
 
