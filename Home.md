@@ -42,13 +42,14 @@ _This is the documentation about the core web service framework. The documentati
     5. [Metadata page](https://github.com/ServiceStack/ServiceStack/wiki/Metadata-page)
     6. [Rest, SOAP & default endpoints](https://github.com/ServiceStack/ServiceStack/wiki/Endpoints)
     7. [[SOAP support]]
-    8. [[Service return types]]
-    9. [[Customize HTTP Responses]]
-    10. [[Plugins]]
-    11. [Validation](https://github.com/ServiceStack/ServiceStack/wiki/Validation)
-    12. [[Error Handling]]
-    13. [[Concurrency Model]]
-    14. [[Security]]
+    8. [[Routing]]
+    9. [[Service return types]]
+    10. [[Customize HTTP Responses]]
+    11. [[Plugins]]
+    12. [Validation](https://github.com/ServiceStack/ServiceStack/wiki/Validation)
+    13. [[Error Handling]]
+    14. [[Concurrency Model]]
+    15. [[Security]]
 3. Clients
     1. [Overview](https://github.com/ServiceStack/ServiceStack/wiki/Clients-overview)
     2. [[C# client]]
