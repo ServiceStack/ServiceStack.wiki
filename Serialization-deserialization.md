@@ -59,3 +59,13 @@ public class Hello : IRequiresRequestStream
     Stream RequestStream { get; set; }
 }
 ```
+
+To access raw WCF Message when accessed with the SOAP endpoints use `IRequiresSoapMessage` instead, e.g:
+
+    public class RawWcfMessage : IRequiresSoapMessage {
+    	public Message Message { get; set; }
+    }
+
+    public object Post(RawWcfMessage request) { 
+    	request.Message... //Raw WCF SOAP Message
+    }
