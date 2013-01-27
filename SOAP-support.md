@@ -97,6 +97,18 @@ Routes.Add<GetCustomers>("/customers", "GET")
 
 Now this webservice supports **REST and SOAP** and has the same REST endpoint as the above service, they equal 1:1.
 
+### Raw Access to WCF SOAP Message
+
+`IRequiresSoapMessage` works similar to [IRequiresRequestStream](https://github.com/ServiceStack/ServiceStack/wiki/Serialization-deserialization) interface to tell ServiceStack to skip de-serialization of the request and instead pass the raw WCF Message to the Service instead for manual processing, e.g:
+
+    public class RawWcfMessage : IRequiresSoapMessage {
+    	public Message Message { get; set; }
+    }
+
+    public object Post(RawWcfMessage request) { 
+    	request.Message... //Raw WCF SOAP Message
+    }
+
 ## SOAP Limitations
 
 SOAP expects that **each request always returns the same response DTO**. So you need to **follow the response DTO naming convention**, otherwise **ServiceStack won't be able to generate the WSDLs** and the SOAP endpoint won't work. 
