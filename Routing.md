@@ -1,7 +1,7 @@
 In its most basic form, a Route is just any string literal attributed on your Request DTO:
 
     [Route("/hello")]
-    public class Hello {}
+    public class Hello { ... }
 
 which matches: 
 
