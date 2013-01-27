@@ -37,19 +37,18 @@ _This is the documentation about the core web service framework. The documentati
     2. [[Your first webservice explained]]
     3. [ServiceStack's new API Design](https://github.com/ServiceStack/ServiceStack/wiki/New-API)
 2. Reference
-    4. [[Order of Operations]]
-    4. [[The IoC container]]
-    5. [Metadata page](https://github.com/ServiceStack/ServiceStack/wiki/Metadata-page)
-    6. [Rest, SOAP & default endpoints](https://github.com/ServiceStack/ServiceStack/wiki/Endpoints)
-    7. [[SOAP support]]
-    8. [[Routing]]
-    9. [[Service return types]]
-    10. [[Customize HTTP Responses]]
-    11. [[Plugins]]
-    12. [Validation](https://github.com/ServiceStack/ServiceStack/wiki/Validation)
-    13. [[Error Handling]]
-    14. [[Concurrency Model]]
-    15. [[Security]]
+    1. [[Order of Operations]]
+    2. [[The IoC container]]
+    3. [Metadata page](https://github.com/ServiceStack/ServiceStack/wiki/Metadata-page)
+    4. [Rest, SOAP & default endpoints](https://github.com/ServiceStack/ServiceStack/wiki/Endpoints)
+    5. [[SOAP support]]
+    6. [[Routing]]
+    7. [[Service return types]]
+    8. [[Customize HTTP Responses]]
+    9. [[Plugins]]
+    10. [Validation](https://github.com/ServiceStack/ServiceStack/wiki/Validation)
+    11. [[Error Handling]]
+    12. [[Security]]
 3. Clients
     1. [Overview](https://github.com/ServiceStack/ServiceStack/wiki/Clients-overview)
     2. [[C# client]]
@@ -82,10 +81,11 @@ _This is the documentation about the core web service framework. The documentati
     3. [Logging](https://github.com/ServiceStack/ServiceStack/wiki/Logging)
     4. [[Serialization/deserialization]]
     5. [Request/response filters](https://github.com/ServiceStack/ServiceStack/wiki/Request-and-response-filters)
-    8. [Filter attributes](https://github.com/ServiceStack/ServiceStack/wiki/Filter-attributes)
-    9. [Built-in caching options](https://github.com/ServiceStack/ServiceStack/wiki/Caching)
-    10. [Built-in profiling](https://github.com/ServiceStack/ServiceStack/wiki/Built-in-profiling)
-    11. [[Messaging and Redis]]
+    6. [Filter attributes](https://github.com/ServiceStack/ServiceStack/wiki/Filter-attributes)
+    7. [[Concurrency Model]]
+    8. [Built-in caching options](https://github.com/ServiceStack/ServiceStack/wiki/Caching)
+    9. [Built-in profiling](https://github.com/ServiceStack/ServiceStack/wiki/Built-in-profiling)
+    10. [[Messaging and Redis]]
 8. Plugins
     1. [[Sessions]]
     2. [Authentication/authorization](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization)
