@@ -1,4 +1,4 @@
-ServiceStack supports running on Mono.
+ServiceStack supports running on [Mono](http://www.mono-project.com).
 
   - [[Run ServiceStack as a daemon on Linux]]
   - [[Run ServiceStack in Fastcgi hosted on nginx]]
