@@ -98,7 +98,7 @@ You can further document your services in the Swagger UI with the new `[Api]` an
 
 We've added 2 new "Cloud-Ready" [Caching Providers](https://github.com/ServiceStack/ServiceStack/wiki/Caching) for Amazon's AWS Dynamo DB and Windows Azure Caching services:
 
-  - [ServiceStack.Caching.AwsAmazonDb](https://nuget.org/packages/ServiceStack.Caching.AwsAmazonDb/) on NuGet
+  - [ServiceStack.Caching.AwsDynamoDb](https://nuget.org/packages/ServiceStack.Caching.AwsDynamoDb/) on NuGet
   - [ServiceStack.Caching.Azure](https://nuget.org/packages/ServiceStack.Caching.Azure/) on NuGet
 
 ### Authentication
