@@ -47,7 +47,7 @@ public override void Configure(Container container)
 
 **Due to Mono bug you need to set up explicitly ASP.NET auth to 'windows' mode** when using ServiceStack auth on Mono, otherwise auth will be always redirected to /login.aspx insted of getting nice 401 (invalid username or password) response.
 
-Add to `web.config`
+Add to `web.config` under `system.web` section.
 
 ```xml
 <!-- Required to use ServiceStack auth under Mono -->
