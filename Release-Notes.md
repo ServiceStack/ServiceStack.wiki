@@ -102,7 +102,7 @@ We've added 2 new "Cloud-Ready" [Caching Providers](https://github.com/ServiceSt
 
 ### Authentication
 
-We've added RavenDB to our list of supported Auth Provider backends and extended our [OpenId support](https://github.com/ServiceStack/ServiceStack/wiki/OpenId) to include DotNetAuth's support for Google, Yahoo and alternate Custom OpenId providers:
+We've added RavenDB to our list of supported [Auth Provider backends](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization) and extended our [OpenId support](https://github.com/ServiceStack/ServiceStack/wiki/OpenId) to include DotNetAuth's support for Google, Yahoo and alternate Custom OpenId providers:
 
   - [ServiceStack.Authentication.RavenDb](https://nuget.org/packages/ServiceStack.Authentication.RavenDb/) on NuGet
   - [Google, Yahoo, MyOpenId and Custom OpenId](https://nuget.org/packages/ServiceStack.Authentication.OpenId/) on NuGet
