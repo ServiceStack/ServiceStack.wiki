@@ -45,9 +45,8 @@ Likewise you can add any combination of Endpoint Attributes together, E.g. this 
 
 It also supports multiple restriction scenarios, E.g. This service is only accessible by **internal JSON** clients or **External XML** clients:
 
-    [Restrict(
-        EndpointAttributes.InternalNetworkAccess | EndpointAttributes.Json,
-        EndpointAttributes.External | EndpointAttributes.Xml)]
+    [Restrict(EndpointAttributes.InternalNetworkAccess | EndpointAttributes.Json,
+              EndpointAttributes.External | EndpointAttributes.Xml)]
     public class JsonInternalOrXmlExternalOnly { }
 
 A popular configuration that takes advantage of this feature would be to only allow HTTP plain-text traffic from Internal Networks and only allow external access via secure HTTPS, which you can enforce with:
