@@ -24,12 +24,12 @@ This is equivalent to using the underlying granular form of specifying individua
     [Restrict(AccessTo = EndpointAttributes.Localhost, VisibilityTo = EndpointAttributes.Localhost)]
     public class LocalAdmin { }
 
-There are many more named configurations available. You can use **VisibleInternalOnly** to only have a service listed on internally viewed `/metadata` pages with:
+There are many more named configurations available. E.g. you can use **VisibleInternalOnly** to only have a service listed on internally viewed `/metadata` pages with:
 
     [Restrict(VisibleInternalOnly = true)]
     public class InternalAdmin { }
 
-Services can be restricted on any EndpointAttribute, e.g. to ensure this service is only called by XML clients, do:
+Services can be restricted on any EndpointAttribute, so you can ensure this service is only called by XML clients by simply adding:
 
     [Restrict(EndpointAttributes.Xml)]
     public class XmlOnly { }
