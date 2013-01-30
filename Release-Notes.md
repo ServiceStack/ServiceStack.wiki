@@ -1,4 +1,360 @@
 .
+# v3.9.35 Release Notes
+
+This was our biggest ever release which saw refinements across the board to most of ServiceStack's major components with a number of new features, enhancements, modularizations, custom hooks and extensibility points making this the most feature-packed, modular and extensible ServiceStack ever!
+
+The big ticket feature items in this release are the declarative security restrictions, new Swagger Support as well as all the other plugins we've added since our last v3.9.17 release: inc. Azure and Amazon DynamoDb Caching providers, Support for OpenId, Raven DB AuthProvider, EnterpriseLibrary5 logging and support for the MsgPack Format.
+
+## Restrict Services
+
+You can now declaratively specify the **Access** and **Visibility** restrictions on any service using the new `[Restrict]` attribute.
+Access restrictions limits the accessibility of your services whilst Visibility affects whether or not the service shows up on the public `/metadata` pages. 
+
+### Named Configurations
+
+The Restrict attribute includes a number of Named configurations for common use-cases. E.g You can specify a Service should only be available from your local machine with:
+
+    [Restrict(LocalhostOnly = true)]
+    public class LocalAdmin { }
+
+Which ensures access to this service is only allowed from localhost clients and the details of this service will only be visible on `/metadata` pages that are viewed locally.
+
+This is equivalent to using the underlying granular form of specifying individual `EndpointAttributes`, e.g:
+
+    [Restrict(AccessTo = EndpointAttributes.Localhost, VisibilityTo = EndpointAttributes.Localhost)]
+    public class LocalAdmin { }
+
+There are many more named configurations available. You can use **VisibleInternalOnly** to only have a service listed on internally viewed `/metadata` pages with:
+
+    [Restrict(VisibleInternalOnly = true)]
+    public class InternalAdmin { }
+
+Services can be restricted on any EndpointAttribute, e.g. to ensure this service is only called by XML clients, do:
+
+    [Restrict(EndpointAttributes.Xml)]
+    public class XmlOnly { }
+
+### Restriction Combinations 
+
+Likewise you can add any combination of Endpoint Attributes together, E.g. this restricts access to service to Internal JSON clients only:
+
+    [Restrict(EndpointAttributes.InternalNetworkAccess | EndpointAttributes.Json)]
+    public class JsonInternalOnly { }
+
+### Multiple restriction scenarios
+
+It also supports multiple restriction scenarios, E.g. This service is only accessible by **internal JSON** clients or **External XML** clients:
+
+    [Restrict(
+        EndpointAttributes.InternalNetworkAccess | EndpointAttributes.Json,
+        EndpointAttributes.External | EndpointAttributes.Xml)]
+    public class JsonInternalOrXmlExternalOnly { }
+
+A popular configuration that takes advantage of this feature would be to only allow HTTP plain-text traffic from Internal Networks and only allow external access via secure HTTPS, which you can enforce with:
+
+```csharp
+[Restrict(EndpointAttributes.InSecure | EndpointAttributes.InternalNetworkAccess,
+          EndpointAttributes.Secure   | EndpointAttributes.External)]
+public class InternalHttpAndExternalHttps { }
+```
+
+In Debug Mode the metdata pages shows all services including restricted ones, whilst when not in Debug mode the restricted services are hidden from the publically viewable list, which lets you hide the existence of internal services from the external metadata pages.
+
+
+## [Other Security](https://github.com/ServiceStack/ServiceStack/wiki/Security)
+
+  - Invalid Roles and Permissions access now returns the non-recoverable **403 Forbidden** instead of the earlier **401 Unauthorized**
+  - Added **OnRegistered** and **OnLogout** custom event hooks on AuthUserSession
+  - Updated all built-in Auth and Registration DTOs with numerical field indexes so all built-in services now work with ProtoBuf
+
+
+## [Plugins](https://github.com/ServiceStack/ServiceStack/wiki/Plugins)
+
+### Caching Providers 
+
+We've added 2 new "Cloud-Ready" [Caching Providers](https://github.com/ServiceStack/ServiceStack/wiki/Caching) for Amazon's AWS Dynamo DB and Windows Azure Caching services:
+
+  - Added the [ServiceStack.Caching.AwsAmazonDb](https://nuget.org/packages/ServiceStack.Caching.AwsAmazonDb/) NuGet package
+  - Added the [ServiceStack.Caching.Azure](https://nuget.org/packages/ServiceStack.Caching.Azure/) NuGet package
+
+### Authentication
+
+We've added RavenDB to our list of supported Auth Provider backends and extended our [OpenId support](https://github.com/ServiceStack/ServiceStack/wiki/OpenId) to include DotNetAuth's support for Google, Yahoo and alternate Custom OpenId providers:
+
+  - [ServiceStack.Authentication.RavenDb](https://nuget.org/packages/ServiceStack.Authentication.RavenDb/) NuGet package
+  - [Google, Yahoo, MyOpenId and Custom OpenId](https://nuget.org/packages/ServiceStack.Authentication.OpenId/) NuGet package
+
+An adapter for Microsoft's Enterprise Library5 Logging application block has joined our growing list of [Logging Providers](https://github.com/ServiceStack/ServiceStack.Logging) whilst support for the [Message Pack Format](https://github.com/ServiceStack/ServiceStack/wiki/MessagePack-Format) joins Protocol Buffers as our fastest binary formats: 
+
+  - [ServiceStack.Logging.EnterpriseLibrary5](https://nuget.org/packages/ServiceStack.Logging.EnterpriseLibrary5/) NuGet package
+  - [ServiceStack.Plugins.MsgPack](https://nuget.org/packages/ServiceStack.Plugins.MsgPack/) NuGet package
+
+### Swagger support
+
+We've packaged Swagger support for ServiceStack in an optional and convenient [ServiceStack.Api.Swagger](https://nuget.org/packages/ServiceStack.Api.Swagger/) NuGet package.
+
+### [New API](https://github.com/ServiceStack/ServiceStack/wiki/New-API) Changes
+
+  - Moved in-built the Auth, AssignRoles and UnAssignRoles Services to use the new API
+  - Deprecated the old API ServiceBase<T> and RestServiceBase<T> classes
+  - New API methods also supports typed (i.e. non-object) return types, e.g instead of:
+
+```csharp
+public object Get(AllReqstars request) 
+{
+    return Db.Select<Reqstar>();
+}
+```
+
+You can now optionally specify the strong return type:
+
+```csharp
+public List<Reqstar> Get(AllReqstars request) 
+{
+    return Db.Select<Reqstar>();
+}
+```
+
+ **Redis** and **MessageProducer** now added to New API's convenient **Service** base class.
+ E.g. The example below defers the execution of every 100th request to the registered MessageProducer:
+
+```csharp
+public class MyService : Service 
+{
+    public void Post(CreateCustomer request) 
+    {
+        if (Redis.Incr("CreateCustomerCount") % 100 == 0)
+        {
+            MessageProducer.Publish(request);
+        }
+        else 
+        {
+            Db.Insert(request.TranslateTo<Customer>());
+        }
+      }
+}
+```
+
+Added support for enumerable params using custom pretty urls with C# Service Clients:
+
+```csharp
+[Route("/customers/{Ids}")]
+public class Customers {
+    public int[] Ids { get; set; }
+}
+
+// GET /customers/1,2,3
+var customers = client.Get(new Customers { Ids = new[] { 1, 2, 3 } }); 
+```
+
+### New [SetStatus and AddHeader](https://github.com/ServiceStack/ServiceStack/wiki/Customize-HTTP-Responses) [Request Filters](https://github.com/ServiceStack/ServiceStack/wiki/Filter-attributes)
+
+We've added some more ways to [Custom the HTTP Response](https://github.com/ServiceStack/ServiceStack/wiki/Customize-HTTP-Responses) with new `[AddHeader]` and `[SetStatus]` Request [Filter attribues](https://github.com/ServiceStack/ServiceStack/wiki/Filter-attributes).
+
+E.g. If we wanted to defer execution of a CustomerOrder request by publishing the Request DTO to the configured MQ Broker, we can use SetStatus to notify the HTTP Client that their CustomerOrder has been accepted but not processed yet:
+
+```csharp
+[SetStatus(HttpStatusCode.Accepted, "Customer Order Accepted")]
+public void Post(CustomerOrder request) { 
+    PublishMessage(request);    
+}
+```
+
+Which is equivalent to returning a customized HttpResult:
+
+```csharp
+public object Post(CustomerOrder request) { 
+    PublishMessage(request);
+    return new HttpResult(HttpStatusCode.Accepted, "Customer Order Accepted");
+}
+```
+
+In the same way, the `[AddHeader]` attribute allows you to set custom HTTP Response Headers.
+E.g. Here's a CSV Service that returns the System's Contact Info and a X-CustomHeader HTTP Response header:
+
+```csharp
+[AddHeader(ContentType = "text/csv")]
+[AddHeader("X-CustomHeader", "Value")]
+public string Get(ContactInfo request) { 
+    return "Key,Value\n"
+         + "AdminEmail,admin@email.com\n"
+         + "AdminPhone,555-1234\n";
+}
+```
+
+### [SOAP Support](https://github.com/ServiceStack/ServiceStack/wiki/SOAP-support)
+
+Added `IRequiresSoapMessage` which works similar to `IRequiresRequestStream` interface to tell ServiceStack to skip de-serialization of the request and instead pass the raw WCF Message to the Service instead for manual processing, e.g:
+
+```csharp
+public class RawWcfMessage : IRequiresSoapMessage {
+    public Message Message { get; set; }
+}
+
+public object Post(RawWcfMessage request) { 
+    request.Message... //Raw WCF SOAP Message
+}
+```
+
+### [Metadata pages](https://github.com/ServiceStack/ServiceStack/wiki/Metadata-page)
+
+The metadata pages have undergone a significant re-factor to support new Security features, format/verb detection, annotation attributes and unified metadata configuration object model:
+
+  - Functionality for /metadata pages have been packaged into an optional `MetadataFeature` modular plugin
+  - Added `Config.MetadataVisibility` to restrict visibility of the auto-generated `/metadata` pages
+  - Re-factored all ServiceStack metadata on Services into unified `Config.Metadata` object model
+    - Added new `/operations/metadata` debug route added for viewing metadata stored on available services 
+  - Metadata operations page now disables links to formats on restricted and hidden operations
+    - E.g. Services that don't support HTTP POST will show as disabled for SOAP endpoints
+  - Replaced old unused client example links with single link to GitHub Clients Overview wiki page
+  - Added `[Api]` and `[ApiMember]` annotation attributes for use in /metadata pages and Swagger API
+
+### [Pre-defined Routes](http://www.servicestack.net/ServiceStack.Hello/#predefinedroutes)
+
+  - Refactored support for ServiceStack's pre-defined routes into an optional `PredefinedRoutesFeature` plugin
+  - Added new pre-defined route `/reply/{Operation}` as a shorter alias for `/syncreply/{Operation}`
+  - Added new pre-defined route `/oneway/{Operation}` as a shorter alias for `/asynconeway/{Operation}`
+
+### [Razor Support](http://razor.servicestack.net/)
+
+  - Razor Format now looks for a view with the same name as the Request DTO first, before the Response DTO name
+  - Service Errors now stored in `@ModelError` and typed Exception details available in `@ResponseStatus`
+  - Added `RazorFormat.SkipPaths` setting to skip searching views in `/obj` and `/bin` folders by default
+
+### Configuration
+
+  - Support for overriding soapAction namespace in WSDL with `Config.WsdlSoapActionNamespace`
+
+### [Error Configuration and Customizations](https://github.com/ServiceStack/ServiceStack/wiki/Error-Handling)
+
+Use `Config.MapExceptionToStatusCode` to change what error codes are returned for different exceptions, e.g:
+
+```csharp
+SetConfig(new EndpointHostConfig { 
+    MapExceptionToStatusCode = {
+        { typeof(CustomInvalidRoleException), 403 },
+        { typeof(CustomerNotFoundException), 404 },
+    }
+});
+```
+
+Use `Config.CustomHttpHandlers` for specifying custom HttpHandlers to use with specific error status codes, e.g:
+
+```csharp
+SetConfig(new EndpointHostConfig {
+    CustomHttpHandlers = {
+        { HttpStatusCode.NotFound, new RazorHandler("/notfound") },
+        { HttpStatusCode.Unauthorized, new RazorHandler("/login") },
+    }
+});
+```
+
+Use `Config.GlobalHtmlErrorHttpHandler` for specifying a **fallback HttpHandler** for all error status codes, e.g:
+
+```csharp
+SetConfig(new EndpointHostConfig {
+    GlobalHtmlErrorHttpHandler = new RazorHandler("/oops"),
+});
+```
+
+### Debugging / Diagnostics
+
+  - Automatically adding RequestLogsInfo feature for DebugBuilds
+  - Only return detailed 404 info pages on DebugBuilds
+  - Enable `__requestinfo` path info flag showing full dump of request details in DebugBuilds
+
+### [Route Helpers](https://github.com/ServiceStack/ServiceStack/wiki/Routing)
+
+Added New API support to the convention-based auto-route `Route.AddFromAssembly()` utility which scans supplied Assemblies 
+registering the inferred REST paths and HTTP verbs for all Old and New API services it finds.
+
+E.g. With the following Services:
+ 
+```csharp
+public class Foo
+{
+    public int Id { get; set; }
+}
+public class Bar {}
+
+public class FooService : Service {     
+    public object Get(Foo request) { ... }
+    public object Post(Foo request) { ... }
+    public object Get(Bar request) { ... }
+}
+```
+
+Adding this in your `AppHost.Configure()`:
+
+```csharp
+Routes.AddFromAssembly(typeof(FooService).Assembly);
+```
+
+Is equivalent to manually adding these route registrations:
+
+```csharp
+Routes.Add<Foo>("/foo", "GET POST");
+Routes.Add<Foo>("/foo/{Id}", "GET POST");
+Routes.Add<Bar>("/bar", "GET");
+```
+
+### Mapping Helpers
+
+Our built-in Mappers now support mapping between fields, properties and methods of the same name. 
+They also now support mapping from Dynamic proxies (e.g. NHibernate) and will coerce properties of different types, e.g. strings to ints, doubles, enums, etc and vice-versa.
+The built-in mappers can be accessed with the `TSrc.TranslateTo<TDest>()` and `TDest.PopulateWith(TSrc)` family of methods, e.g:
+    
+```csharp
+var bar = foo.TranslateTo<Bar>();
+
+var foo = new Foo();
+foo.PopulateWith(bar);
+
+foo.PopulateWithNonDefaultValues(bar);
+
+//Only populate properties marked with [DataMember]
+foo.PopulateFromPropertiesWithAttribute(bar, typeof(DataMemberAttribute));  
+```
+    
+### URL Helpers
+
+Added the `HttpResult.Redirect(newUrl)` helper method.
+Added the `httpReq.GetBaseUrl()` extension method.
+Added the SetQueryParam string extension method to help build urls, e.g: 
+
+```csharp
+var url = "http://host.com/path"
+  .SetQueryParam("key", "value")
+  .SetQueryParam("foo", "bar")
+  .SetQueryParam("key", "override");
+
+url.Print(); //= http://host.com/path?key=override&foo=bar
+```
+
+### Misc
+
+  - Added `HttpContext.ToRequestContext()` extension method to convert an ASP.NET HTTP Context into a ServiceStack `HttpRequestContext`
+  - SOAP endpoints now supported in self-hosted HttpListener hosts
+  - Added custom client build for Windows Phone
+  - Empty responses now return **204** StatusCode by default (overrideable with Config.Return204NoContentForEmptyResponse)
+  - Added static `AppHostBase.ResolveService<T>()` method for resolving an auto-wired ServiceStack service as used in MVC
+  - Deprecated Old API classes in favour of New API
+  - Rename embedded files (e.g. for MiniProfiler) to use a `ssr-` prefix
+
+## Download ServiceStack
+
+  * **[Using Nuget to add ServiceStack with Razor Support (.NET 4.0+)](http://nuget.org/packages/ServiceStack.Razor)**
+  * [Using Nuget to add ServiceStack to an existing ASP.NET or MVC application (.NET 3.5+)](http://nuget.org/packages/ServiceStack)
+  * [Download ServiceStack.Examples projects and Starter Templates](https://github.com/ServiceStack/ServiceStack.Examples/downloads)
+  * [Other ServiceStack projects available on NuGet](http://www.servicestack.net/docs/framework/nuget)
+
+.
+
+Follow [@ServiceStack](http://twitter.com/ServiceStack) or the Core Team: [@demisbellot](http://twitter.com/demisbellot), [@arxisos](http://twitter.com/arxisos), [@desunit](http://twitter.com/desunit) for project updates.
+
+*****
+
+.
 
 # v3.9.17 Release Notes
 
@@ -24,19 +380,6 @@ See the wiki for [full details on the new API](https://github.com/ServiceStack/S
   - [The Home Page TODOs example](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.WebHost.Endpoints.Tests/NewApiTodos.cs)
   - [The Comprehensive test suite](https://github.com/ServiceStack/ServiceStack/blob/master/tests/RazorRockstars.Console.Files/ReqStarsService.cs)
   - [Social Bootstrap Api project](https://github.com/ServiceStack/SocialBootstrapApi/) - See the [Old vs New Api Pull Request](https://github.com/ServiceStack/SocialBootstrapApi/commit/3b63651c13187ab93f5cefcb3d94fc3667b0fcd9)
-
-
-## Download v3.9.17
-
-  * **[Using Nuget to add ServiceStack with Razor Support (.NET 4.0+)](http://nuget.org/packages/ServiceStack.Razor)**
-  * [Using Nuget to add ServiceStack to an existing ASP.NET or MVC application (.NET 3.5+)](http://nuget.org/packages/ServiceStack)
-  * [Download ServiceStack.Examples projects and Starter Templates](https://github.com/ServiceStack/ServiceStack.Examples/downloads)
-  * [Download just the ServiceStack.dlls binaries](https://github.com/ServiceStack/ServiceStack/downloads)
-  * [Other ServiceStack projects available on NuGet](http://www.servicestack.net/docs/framework/nuget)
-
-.
-
-Follow [@ServiceStack](http://twitter.com/ServiceStack) or the Core Team: [@demisbellot](http://twitter.com/demisbellot), [@arxisos](http://twitter.com/arxisos), [@desunit](http://twitter.com/desunit) for project updates.
 
 *****
 
