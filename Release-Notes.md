@@ -82,7 +82,7 @@ Now you can enjoy your shiny new Swagger UI at: `http://yoursite/swagger-ui/inde
 
 ### Annotating your services
 
-You can further document your services in the Swagger UI with the new `[Api]` and `[ApiMember]` annotation attribues, e,g: Here's an example of a fully documented service:
+You can further document your services in the Swagger UI with the new `[Api]` and `[ApiMember]` annotation attributes, e,g: Here's an example of a fully documented service:
 
     [Api("Service Description")]
     [Route("/swagger/{Name}", "GET", Summary = @"GET Summary", Notes = "GET Notes")]
