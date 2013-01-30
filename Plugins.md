@@ -94,6 +94,29 @@ The entire [www.servicestack.net/docs](http://www.servicestack.net/docs) website
 
 The rest of ServiceStack's plugins are not enabled by default by can easily be added on adhoc basis, as and when needed.
 
+### Swagger support
+
+Swagger support an optional add-on available in the [ServiceStack.Api.Swagger](https://nuget.org/packages/ServiceStack.Api.Swagger/) NuGet package.
+
+After installing the NuGet package enable the Swagger with:
+
+    Plugins.Add(new SwaggerFeature());
+
+Now you can enjoy your shiny new Swagger UI at: `http://yoursite/swagger-ui/index.html`
+
+#### Annotating your services
+
+You can further document your services in the Swagger UI with the new `[Api]` and `[ApiMember]` annotation attributes, e,g: Here's an example of a fully documented service:
+
+    [Api("Service Description")]
+    [Route("/swagger/{Name}", "GET", Summary = @"GET Summary", Notes = "GET Notes")]
+    [Route("/swagger/{Name}", "POST", Summary = @"POST Summary", Notes = "POST Notes")]
+    public class MyRequestDto
+    {
+        [ApiMember(Name="Name", Description = "Name Description", 
+                   ParameterType = "path", DataType = "string", IsRequired = true)]
+        public string Name { get; set; }
+    }
 
 ### [Razor Format](http://razor.servicestack.net/)
 Provides ServiceStack's primary HTML story with support for the MVC Razor view engine.
