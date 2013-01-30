@@ -49,7 +49,7 @@ public override void Configure(Container container)
 
 Add to `web.config`
 
-```
+```xml
 <!-- Required to use ServiceStack auth under Mono -->
 <authentication mode="Windows" />
 ```
