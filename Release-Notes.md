@@ -70,28 +70,48 @@ In Debug Mode the metdata pages shows all services including restricted ones, wh
 
 ## [Plugins](https://github.com/ServiceStack/ServiceStack/wiki/Plugins)
 
+### Swagger support
+
+We've packaged Swagger support for ServiceStack into an optional and convenient [ServiceStack.Api.Swagger](https://nuget.org/packages/ServiceStack.Api.Swagger/) NuGet package.
+
+After installing the NuGet package enable the Swagger feature with:
+
+    Plugins.Add(new SwaggerFeature());
+
+Now you can enjoy your shiny new Swagger UI at: `http://yoursite/swagger-ui/index.html`
+
+### Annotating your services
+
+You can further document your services in the Swagger UI with the new `[Api]` and `[ApiMember]` annotation attribues, e,g: Here's an example of a fully documented service:
+
+    [Api("Service Description")]
+    [Route("/swagger/{Name}", "GET", Summary = @"GET Summary", Notes = "GET Notes")]
+    [Route("/swagger/{Name}", "POST", Summary = @"POST Summary", Notes = "POST Notes")]
+    public class MyRequestDto
+    {
+        [ApiMember(Name="Name", Description = "Name Description", 
+            ParameterType = "path", DataType = "string", IsRequired = true)]
+        public string Name { get; set; }
+    }
+
 ### Caching Providers 
 
 We've added 2 new "Cloud-Ready" [Caching Providers](https://github.com/ServiceStack/ServiceStack/wiki/Caching) for Amazon's AWS Dynamo DB and Windows Azure Caching services:
 
-  - Added the [ServiceStack.Caching.AwsAmazonDb](https://nuget.org/packages/ServiceStack.Caching.AwsAmazonDb/) NuGet package
-  - Added the [ServiceStack.Caching.Azure](https://nuget.org/packages/ServiceStack.Caching.Azure/) NuGet package
+  - [ServiceStack.Caching.AwsAmazonDb](https://nuget.org/packages/ServiceStack.Caching.AwsAmazonDb/) on NuGet
+  - [ServiceStack.Caching.Azure](https://nuget.org/packages/ServiceStack.Caching.Azure/) on NuGet
 
 ### Authentication
 
 We've added RavenDB to our list of supported Auth Provider backends and extended our [OpenId support](https://github.com/ServiceStack/ServiceStack/wiki/OpenId) to include DotNetAuth's support for Google, Yahoo and alternate Custom OpenId providers:
 
-  - [ServiceStack.Authentication.RavenDb](https://nuget.org/packages/ServiceStack.Authentication.RavenDb/) NuGet package
-  - [Google, Yahoo, MyOpenId and Custom OpenId](https://nuget.org/packages/ServiceStack.Authentication.OpenId/) NuGet package
+  - [ServiceStack.Authentication.RavenDb](https://nuget.org/packages/ServiceStack.Authentication.RavenDb/) on NuGet
+  - [Google, Yahoo, MyOpenId and Custom OpenId](https://nuget.org/packages/ServiceStack.Authentication.OpenId/) on NuGet
 
 An adapter for Microsoft's Enterprise Library5 Logging application block has joined our growing list of [Logging Providers](https://github.com/ServiceStack/ServiceStack.Logging) whilst support for the [Message Pack Format](https://github.com/ServiceStack/ServiceStack/wiki/MessagePack-Format) joins Protocol Buffers as our fastest binary formats: 
 
-  - [ServiceStack.Logging.EnterpriseLibrary5](https://nuget.org/packages/ServiceStack.Logging.EnterpriseLibrary5/) NuGet package
-  - [ServiceStack.Plugins.MsgPack](https://nuget.org/packages/ServiceStack.Plugins.MsgPack/) NuGet package
-
-### Swagger support
-
-We've packaged Swagger support for ServiceStack in an optional and convenient [ServiceStack.Api.Swagger](https://nuget.org/packages/ServiceStack.Api.Swagger/) NuGet package.
+  - [ServiceStack.Logging.EnterpriseLibrary5](https://nuget.org/packages/ServiceStack.Logging.EnterpriseLibrary5/) on NuGet
+  - [ServiceStack.Plugins.MsgPack](https://nuget.org/packages/ServiceStack.Plugins.MsgPack/) on NuGet
 
 ### [New API](https://github.com/ServiceStack/ServiceStack/wiki/New-API) Changes
 
