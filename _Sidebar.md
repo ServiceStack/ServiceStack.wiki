@@ -8,6 +8,8 @@
   - [[What is a message based web service?]]
   - [[Advantages of message based web services]]
 
+***
+
 1. Getting Started
     1. [[Create your first webservice]]
     2. [[Your first webservice explained]]
