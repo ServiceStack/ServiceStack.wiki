@@ -1,5 +1,6 @@
 ### Navigation
 
+  - [Wiki home](https://github.com/ServiceStack/ServiceStack/wiki)
   - **[Why ServiceStack?](https://github.com/ServiceStack/ServiceStack/wiki/Why-Servicestack)**
   - [[What is a message based web service?]]
   - [[Advantages of message based web services]]
