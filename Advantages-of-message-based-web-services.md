@@ -1,7 +1,9 @@
 ### This is in response to a recent question from [mailing group](https://groups.google.com/forum/?fromgroups#!topic/servicestack/qkV5fzdnzt8):
 
-    It seems like ServiceStack is designed for use primarily in a [greenfield] SOA implementation where the technology environment 
-    is quite homogeneous, and more or less the same people have ownership of the servers and all the clients.  Is that correct?
+    It seems like ServiceStack is designed for use primarily in a greenfield 
+    SOA implementation where the technology environment is quite homogeneous, 
+    and more or less the same people have ownership of the servers and all the clients.  
+    Is that correct?
 
 ServiceStack's message-based design is optimal for the design of **any remote service**. We believe .NET has never gotten web services right, which was the inspiration for starting ServiceStack. If .NET was lucky enough to have had someone like Martin Fowler (or just someone following his decade-old guidance) at the helm of the Microsoft Patterns & Practices and VS.NET tools teams from the start we would've likely been able to avoid the multiple replacement web service frameworks from Microsoft that .NET web service developers have endured over the years - and still haven't got right. This is unfortunate considering remote services are the most important APIs developers can create as they ultimately offer the highest-level of software re-use possible whilst remaining programatically composable.
 
