@@ -8,7 +8,7 @@
 ## Resources
 - [G+ Community](https://plus.google.com/communities/112445368900682590445) (Talk to the ServiceStack Community)
 - [User group](https://groups.google.com/forum/#!forum/servicestack) (General discussion only)
-- [ServiceStack Release Notes](https://github.com/ServiceStack/ServiceStack/wiki/Release-Notes)
+- [Release Notes](https://github.com/ServiceStack/ServiceStack/wiki/Release-Notes)
 - [[Architecture Overview]]
 - [Official ServiceStack website](http://www.servicestack.net/)
 - [Trello board](https://trello.com/board/servicestack-features-bugs/4e9fbbc91065f8e9c805641c) (View current project status | To-do/Doing)
