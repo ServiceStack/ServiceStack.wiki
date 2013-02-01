@@ -29,11 +29,10 @@ SetConfig(new EndpointHostConfig {
 > Note: `DebugMode` should be set to false in production because of security reasons!
 
 ## Logging
-```csharp
- SetConfig(new EndpointHostConfig { LogFactory = new DebugLogFactory() } ); 
-```
 
-Or you can do it globally
+To ensure every ServiceStack service uses the same Global Logger, set it before you initialize ServiceStack's AppHost, e.g:
+
 ```csharp
   LogManager.LogFactory = new DebugLogFactory(); 
+  new AppHost().Init();
 ```
