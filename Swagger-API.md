@@ -55,18 +55,21 @@ You can set specific description for each HTTP method like shown below:
         Notes = "Longer description of the POST method which says \"Hello\"")]
 ```
 
-Request DTO properties could be decorated with `ApiMethod` attribute to specify what this attribute means.
+You can further document your services in the Swagger UI with the new `[Api]` and `[ApiMember]` annotation attributes, e,g: Here's an example of a fully documented service:
 
-```csharp
-        [ApiMember(Name = "Name", Description = "Name Description", ParameterType = "path", 
-            DataType = "string", IsRequired = true)]
-		public string Name { get; set; }
-```
+    [Api("Service Description")]
+    [Route("/swagger/{Name}", "GET", Summary = @"GET Summary", Notes = "GET Notes")]
+    [Route("/swagger/{Name}", "POST", Summary = @"POST Summary", Notes = "POST Notes")]
+    public class MyRequestDto
+    {
+        [ApiMember(Name="Name", Description = "Name Description", 
+                   ParameterType = "path", DataType = "string", IsRequired = true)]
+        public string Name { get; set; }
+    }
 
 The complete list of available types could be find in [Swagger documentation](https://github.com/wordnik/swagger-core/wiki/Datatypes).
 
 ## Demo Project
 
 ServiceStack.UseCases project contains example [SwaggerHelloWorld](https://github.com/ServiceStack/ServiceStack.UseCases/tree/master/SwaggerHelloWorld). It demonstrates how to use and integrate [ServiceStack.Api.Swagger](http://nuget.org/packages/ServiceStack.Api.Swagger/). Take a look at [README.txt](https://github.com/ServiceStack/ServiceStack.UseCases/blob/master/SwaggerHelloWorld/README.txt) for more details. 
-
 
