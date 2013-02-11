@@ -4,34 +4,35 @@ This will allow you to use ServiceStack together with an existing web framework 
 The location configuration (to your root Web.config file) below hosts your webservices at custom path: `/api`
 
 ```xml
-<location path="api">
+<configuration>
+  <location path="api">
+    <system.web>
+      <httpHandlers>
+        <add path="*" type="ServiceStack.WebHost.Endpoints.ServiceStackHttpHandlerFactory, ServiceStack" verb="*"/>
+      </httpHandlers>
+    </system.web>
+
+    <!-- Required for IIS 7.0 -->
+    <system.webServer>
+      <modules runAllManagedModulesForAllRequests="true"/>
+      <validation validateIntegratedModeConfiguration="false" />
+      <handlers>
+        <add path="*" name="ServiceStack.Factory" type="ServiceStack.WebHost.Endpoints.ServiceStackHttpHandlerFactory, ServiceStack" verb="*" preCondition="integratedMode" resourceType="Unspecified" allowPathInfo="true" />
+      </handlers>
+    </system.webServer>
+  </location>
+
+  <!-- Required for MONO -->
   <system.web>
     <httpHandlers>
-      <add path="*" type="ServiceStack.WebHost.Endpoints.ServiceStackHttpHandlerFactory, ServiceStack" verb="*"/>
+      <add path="api*" type="ServiceStack.WebHost.Endpoints.ServiceStackHttpHandlerFactory, ServiceStack" verb="*"/>
     </httpHandlers>
   </system.web>
-
-  <!-- Required for IIS 7.0 -->
   <system.webServer>
-    <modules runAllManagedModulesForAllRequests="true"/>
     <validation validateIntegratedModeConfiguration="false" />
-    <handlers>
-      <add path="*" name="ServiceStack.Factory" type="ServiceStack.WebHost.Endpoints.ServiceStackHttpHandlerFactory, ServiceStack" verb="*" preCondition="integratedMode" resourceType="Unspecified" allowPathInfo="true" />
-    </handlers>
   </system.webServer>
-</location>
-
-<!-- Required for MONO -->
-<system.web>
-  <httpHandlers>
-    <add path="api*" type="ServiceStack.WebHost.Endpoints.ServiceStackHttpHandlerFactory, ServiceStack" verb="*"/>
-  </httpHandlers>
-</system.web>
-<system.webServer>
-  <validation validateIntegratedModeConfiguration="false" />
-</system.webServer>
+</configuration>
 ```
-
 > **Note:** Due to limitations in IIS 6 - the `/custompath` must end with `.ashx`, e.g: `path="servicestack.ashx"`
 
 You also need to configure the root path in your AppHost.
