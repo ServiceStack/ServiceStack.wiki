@@ -76,7 +76,7 @@ public class HelloResponse
 
 3. Create your Web Service implementation
 ```csharp
-public class HelloService : Service
+public class HelloService : ServiceStack.ServiceInterface.Service
 {
     public object Any(Hello request)
     {
