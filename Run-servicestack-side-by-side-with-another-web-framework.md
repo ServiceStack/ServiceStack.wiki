@@ -5,6 +5,7 @@ The location configuration (to your root Web.config file) below hosts your webse
 
 ```xml
 <configuration>
+  . . . 
   <location path="api">
     <system.web>
       <httpHandlers>
@@ -21,8 +22,12 @@ The location configuration (to your root Web.config file) below hosts your webse
       </handlers>
     </system.webServer>
   </location>
+  . . . 
+</configuration>
 
-  <!-- Required for MONO -->
+<!-- Required for MONO -->
+<configuration>
+  . . . 
   <system.web>
     <httpHandlers>
       <add path="api*" type="ServiceStack.WebHost.Endpoints.ServiceStackHttpHandlerFactory, ServiceStack" verb="*"/>
@@ -31,6 +36,7 @@ The location configuration (to your root Web.config file) below hosts your webse
   <system.webServer>
     <validation validateIntegratedModeConfiguration="false" />
   </system.webServer>
+  . . . 
 </configuration>
 ```
 > **Note:** Due to limitations in IIS 6 - the `/custompath` must end with `.ashx`, e.g: `path="servicestack.ashx"`
