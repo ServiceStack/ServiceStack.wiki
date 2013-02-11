@@ -58,6 +58,7 @@ That's the core philosophy in ServiceStack. Each service has a strongly-typed, c
 
 1. Create the name of your Web Service (i.e. the Request DTO)
 ```csharp
+using ServiceStack.ServiceHost;
 [Route("/hello")]
 [Route("/hello/{Name}")]
 public class Hello
@@ -76,7 +77,8 @@ public class HelloResponse
 
 3. Create your Web Service implementation
 ```csharp
-public class HelloService : ServiceStack.ServiceInterface.Service
+using ServiceStack.ServiceInterface;
+public class HelloService : Service
 {
     public object Any(Hello request)
     {
