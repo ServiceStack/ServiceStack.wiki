@@ -41,11 +41,7 @@ SOAP only supports `POST` requests. But the REST example makes use of `GET`, `DE
 [DataContract]
 public class GetCustomers {...}
 [DataContract]
-public class UpdateCustomer {
-   [DataMember]  
-   public int Id {get; set;}
-   ...
-}
+public class UpdateCustomer {...}
 [DataContract]
 public class AddCustomer {...}
 [DataContract]
