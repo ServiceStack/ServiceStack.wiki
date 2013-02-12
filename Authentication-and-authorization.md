@@ -11,20 +11,20 @@ The high-level overview below shows how all the different parts fit together, wh
 From the overview we can see the built-in AuthProviders that are included:
 
   * Credentials - For authenticating with username/password credentials by posting to the `/auth/credentials` service
-  * Basic Auth - Allowing users to authenticate with Basic Authentication
-  * Digest Auth - Allowing users to authenticate with HTTP Digest Authentication 
-  * Custom Credentials - By inheriting CredentialAuthProvider and providing your own Username/Password `TryAuthenticate` implementation
-  * Twitter OAuth ([open standard for authorization](http://en.wikipedia.org/wiki/OAuth)) - Allow users to Register and Authenticate with Twitter
-  * Facebook OAuth - Allow users to Register and Authenticate with Facebook 
+  * **Basic Auth** - Allowing users to authenticate with Basic Authentication
+  * **Digest Auth** - Allowing users to authenticate with HTTP Digest Authentication 
+  * **Custom Credentials** - By inheriting CredentialAuthProvider and providing your own Username/Password `TryAuthenticate` implementation
+  * **Twitter OAuth** ([open standard for authorization](http://en.wikipedia.org/wiki/OAuth)) - Allow users to Register and Authenticate with Twitter
+  * **Facebook OAuth** - Allow users to Register and Authenticate with Facebook 
 
 ### [OpenId Auth Providers](https://github.com/ServiceStack/ServiceStack/wiki/OpenId)
 
 The [ServiceStack.Authentication.OpenId](https://nuget.org/packages/ServiceStack.Authentication.OpenId) NuGet package provides OpenId Auth Providers support to ServiceStack that includes:
 
-  * Google OpenId - Allow users to Register and Authenticate with Google
-  * Yahoo OpenId - Allow users to Register and Authenticate with Yahoo
-  * MyOpenId - Allow users to Register and Authenticate with MyOpenId
-  * OpenId - Allow users to Register and Authenticate with **any** custom OpenId provider
+  * **Google OpenId** - Allow users to Register and Authenticate with Google
+  * **Yahoo OpenId** - Allow users to Register and Authenticate with Yahoo
+  * **MyOpenId** - Allow users to Register and Authenticate with MyOpenId
+  * **OpenId** - Allow users to Register and Authenticate with **any** custom OpenId provider
 
 Find more info about [OpenId 2.0 providers on the wiki](https://github.com/ServiceStack/ServiceStack/wiki/OpenId).
 
@@ -36,21 +36,21 @@ A good starting place to create your own Auth provider that relies on username/p
 
 The Authentication module allows you to use your own persistence back-ends but for the most part you should be able to use one of the existing InMemory, Redis, OrmLite, MongoDB or NHibernate adapters. Use the OrmLite or NHibernate adapter if you want to store the Users Authentication information in any of the RDBMS's that [OrmLite](https://github.com/ServiceStack/ServiceStack.OrmLite) supports, which as of this writing includes Sql Server, Sqlite, MySql, PostgreSQL and Firebird. 
 
-  - OrmLite: `OrmLiteAuthRepository` in [ServiceStack](https://nuget.org/packages/ServiceStack)
-  - Redis: `RedisAuthRepository` in [ServiceStack](https://nuget.org/packages/ServiceStack)
-  - In Memory: `InMemoryAuthRepository` in [ServiceStack](https://nuget.org/packages/ServiceStack)
-  - Mongo DB: `MongoDBAuthRepository` in [ServiceStack.Authentication.MongoDB](https://nuget.org/packages/ServiceStack.Authentication.MongoDB)
-  - Raven DB: `RavenUserAuthRepository` in [ServiceStack.Authentication.RavenDB](https://nuget.org/packages/ServiceStack.Authentication.RavenDB)
-  - NHibernate: `NHibernateUserAuthRepository` in [ServiceStack.Authentication.NHibernate](https://nuget.org/packages/ServiceStack.Authentication.NHibernate)
+  - **OrmLite**: `OrmLiteAuthRepository` in [ServiceStack](https://nuget.org/packages/ServiceStack)
+  - **Redis**: `RedisAuthRepository` in [ServiceStack](https://nuget.org/packages/ServiceStack)
+  - **In Memory**: `InMemoryAuthRepository` in [ServiceStack](https://nuget.org/packages/ServiceStack)
+  - **Mongo DB**: `MongoDBAuthRepository` in [ServiceStack.Authentication.MongoDB](https://nuget.org/packages/ServiceStack.Authentication.MongoDB)
+  - **Raven DB**: `RavenUserAuthRepository` in [ServiceStack.Authentication.RavenDB](https://nuget.org/packages/ServiceStack.Authentication.RavenDB)
+  - **NHibernate**: `NHibernateUserAuthRepository` in [ServiceStack.Authentication.NHibernate](https://nuget.org/packages/ServiceStack.Authentication.NHibernate)
 
 ### Caching / Sessions - the [ICacheClient](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/CacheAccess/ICacheClient.cs)
 
 Once authenticated the **AuthUserSession** model is populated and stored in the Cache using one of ServiceStack's [supported Caching providers](https://github.com/ServiceStack/ServiceStack/wiki/Caching). ServiceStack's Sessions simply uses the `ICacheClient` API so any new provider added can be used for both Session and Caching options. Which currently include the following implementations:
 
-  - In Memory: `MemoryCacheClient` in [ServiceStack](https://nuget.org/packages/ServiceStack)
-  - Redis: `RedisClient`, `PooledRedisClientManager` or `BasicRedisClientManager` in [ServiceStack.Redis](https://nuget.org/packages/ServiceStack.Redis)
-  - Memcached: `MemcachedClientCache` in [ServiceStack.Caching.Memcached](https://nuget.org/packages/ServiceStack.Caching.Memcached)
-  - Azure: `AzureCacheClient` in [ServiceStack.Caching.Azure](https://nuget.org/packages/ServiceStack.Caching.Azure)
+  - **In Memory**: `MemoryCacheClient` in [ServiceStack](https://nuget.org/packages/ServiceStack)
+  - **Redis**: `RedisClient`, `PooledRedisClientManager` or `BasicRedisClientManager` in [ServiceStack.Redis](https://nuget.org/packages/ServiceStack.Redis)
+  - **Memcached**: `MemcachedClientCache` in [ServiceStack.Caching.Memcached](https://nuget.org/packages/ServiceStack.Caching.Memcached)
+  - **Azure**: `AzureCacheClient` in [ServiceStack.Caching.Azure](https://nuget.org/packages/ServiceStack.Caching.Azure)
 
 The Auth Feature also allows you to specify your own custom `IUserAuthSession` type so you can attach additional metadata to your users session which will also get persisted and hydrated from the cache. 
 
