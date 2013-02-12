@@ -38,26 +38,22 @@ SOAP only supports `POST` requests. But the REST example makes use of `GET`, `DE
 
 ```csharp
 //Request DTO - Add DataMember attribute for all properties.
-
 [DataContract]
 public class GetCustomers {...}
-
 [DataContract]
 public class UpdateCustomer {
    [DataMember]  
    public int Id {get; set;}
    ...
 }
-
 [DataContract]
 public class AddCustomer {...}
-
 [DataContract]
 public class DeleteCustomer {...}
 
-
 //Service
-public class CustomersService : Service {
+public class CustomersService : Service 
+{
    public object Any(GetCustomers request){...}
    public object Any(AddCustomer request){...}
    public object Any(UpdateCustomer request){...}
