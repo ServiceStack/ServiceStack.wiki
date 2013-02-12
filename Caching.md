@@ -49,9 +49,9 @@ public class OrdersService : Service
     public object Get(CachedOrders request)
     {
         var cacheKey = "unique_key_for_this_request";
-        return base.RequestContext.ToOptimizedResultUsingCache(base.Cache, cacheKey,
-            () => {
-                //Delegate is executed if item doesn't exist in cache        		    
+        return base.RequestContext.ToOptimizedResultUsingCache(base.Cache,cacheKey,()=> 
+            {
+                //Delegate is executed if item doesn't exist in cache 
                 //Any response DTO returned here will be cached automatically
             });
     }
