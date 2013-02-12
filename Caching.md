@@ -46,16 +46,16 @@ In your service:
 ```csharp
 public class OrdersService : Service
 {
-        public object Get(CachedOrders request)
+    public object Get(CachedOrders request)
+    {
+        var cacheKey = "unique_key_for_this_request";
+        return base.RequestContext.ToOptimizedResultUsingCache(base.Cache, cacheKey, () =>
         {
-        	var cacheKey = "unique_key_for_this_request";
-        	return base.RequestContext.ToOptimizedResultUsingCache(base.Cache, cacheKey, () =>
-        	{
-        	    //Delegate is executed if item doesn't exist in cache
+            //Delegate is executed if item doesn't exist in cache
         		    
-        	    //Any response DTO returned here will be cached automatically
-        	});
-        }
+            //Any response DTO returned here will be cached automatically
+        });
+    }
 }
 ```
 
