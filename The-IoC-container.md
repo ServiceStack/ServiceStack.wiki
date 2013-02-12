@@ -6,11 +6,11 @@ If you so wish, you can still elect to use your favourite IOC by creating an `IC
 - [Request and Response Filter attributes](https://github.com/ServiceStack/ServiceStack/wiki/Filter-attributes) _(are executed before a service gets called)_
 - [Validators](https://github.com/ServiceStack/ServiceStack/wiki/Validation) _(validates a request DTO before the service gets called)_
 
-For each of these features, dependencies are resolved for all parameters in the largest constructor as well as all public properties.
+For each of these features, dependencies are resolved for all parameters in the constructor that has the most arguments as well as all public properties.
 
 ## Autowire Registration
 
-You can register dependencies so that all the dependencies are automatically auto-wired. Just like the hooks above, once resolved Funq will create a new instance resolving dependencies for the largest constructor as well as all public properties.
+You can register dependencies so that all the dependencies are automatically auto-wired. Just like the hooks above, once resolved Funq will create a new instance resolving dependencies for the constructor that has the most arguments as well as all public properties.
 
 ```csharp
 public override void Configure(Container container)
