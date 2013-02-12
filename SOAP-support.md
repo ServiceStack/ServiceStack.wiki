@@ -37,41 +37,31 @@ Routes.Add<Customers>("/customers")
 SOAP only supports `POST` requests. But the REST example makes use of `GET`, `DELETE` (...) requests, which aren't available with SOAP. So if you want to support SOAP and REST, you need to create one service for each operation:
 
 ```csharp
-//Request DTO
+//Request DTO - Add DataMember attribute for all properties.
+
 [DataContract]
 public class GetCustomers {...}
-//Service
-public class GetCustomersService : Service {
-   public object Any(GetCustomers request){...}
-}
 
-//Request DTO
-[DataContract]
-public class AddCustomer {...}
-//Service
-public class AddCustomerService : Service {
-   public object Any(AddCustomer request){...}
-}
-
-//Request DTO
 [DataContract]
 public class UpdateCustomer {
-   // Put DataMember attribute for properties.
    [DataMember]  
    public int Id {get; set;}
    ...
 }
-//Service
-public class UpdateCustomerService : Service {
-   public object Any(UpdateCustomer request){...}
-   public object Post(UpdateCustomer request){...}
-}
 
-//Request DTO
+[DataContract]
+public class AddCustomer {...}
+
 [DataContract]
 public class DeleteCustomer {...}
+
+
 //Service
-public class DeleteCustomerService : Service {
+public class CustomersService : Service {
+   public object Any(GetCustomers request){...}
+   public object Any(AddCustomer request){...}
+   public object Any(UpdateCustomer request){...}
+   public object Post(UpdateCustomer request){...}
    public object Any(DeleteCustomer  request){...}
 }
 ```
