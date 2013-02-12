@@ -19,18 +19,22 @@ container.Register<ICacheClient>(new MemoryCacheClient());
 
 #### Redis
 ```csharp 
-container.Register<IRedisClientsManager>(c => new PooledRedisClientManager("localhost:6379"));
-container.Register<ICacheClient>(c => (ICacheClient)c.Resolve<IRedisClientsManager>().GetCacheClient());
+container.Register<IRedisClientsManager>(c => 
+    new PooledRedisClientManager("localhost:6379"));
+container.Register<ICacheClient>(c => 
+    (ICacheClient)c.Resolve<IRedisClientsManager>().GetCacheClient());
 ```
 
 #### Memcached:
 ```csharp 
-container.Register<ICacheClient>(new MemcachedClientCache("127.0.0.0[:11211]"); //Add your Memcached hosts
+container.Register<ICacheClient>(
+    new MemcachedClientCache("127.0.0.0[:11211]"); //Add Memcached hosts
 ```
 
 #### Azure:
 ```csharp 
-container.Register<ICacheClient>(new AzureCacheClient("MyAppCache"); //Add your Azure CacheName if any
+container.Register<ICacheClient>(
+    new AzureCacheClient("MyAppCache"); //Add your Azure CacheName if any
 ```
 
 ## Cache a response of a service
