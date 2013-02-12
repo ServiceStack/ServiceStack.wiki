@@ -49,10 +49,9 @@ public class OrdersService : Service
     public object Get(CachedOrders request)
     {
         var cacheKey = "unique_key_for_this_request";
-        return base.RequestContext.ToOptimizedResultUsingCache(base.Cache, cacheKey, () =>
+        return base.RequestContext.ToOptimizedResultUsingCache(base.Cache,cacheKey,()=>
         {
-            //Delegate is executed if item doesn't exist in cache
-        		    
+            //Delegate is executed if item doesn't exist in cache        		    
             //Any response DTO returned here will be cached automatically
         });
     }
@@ -67,7 +66,8 @@ public class OrdersService : Service
 var cacheKey = "some_unique_key";
 //Cache should be deleted in 1h
 var expireInTimespan = new TimeSpan(1, 0, 0);
-return base.RequestContext.ToOptimizedResultUsingCache(base.Cache, cacheKey, expireInTimespan, ...)
+return base.RequestContext.ToOptimizedResultUsingCache(
+    base.Cache, cacheKey, expireInTimespan, ...)
 ```
 
 ## Delete cached responses
