@@ -8,7 +8,7 @@ All ServiceStack's C# clients share the same interfaces and are created by passi
 
 Or if hosted on the `/api` custom path:
 
-    var client = new JsonServiceClient("http://host/api");
+    var client = new JsonServiceClient("http://host/api/");
 
 In addition, the service clients also provide HTTP verbs (Get, Post & PostFile, Put, Delete) letting you call your custom user-defined routes REST-fully e.g:
 
