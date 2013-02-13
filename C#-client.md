@@ -2,6 +2,14 @@ Using DTOs to define your web service interface makes it possible to provide str
 
 ## REST API
 
+All ServiceStack's C# clients share the same interfaces and are created by passing in the **Base URI** of your ServiceStack service in the clients constructor, e.g. if your ServiceStack instance was hosted on the root path `/` on the 8080 custom port:
+
+    var client = new JsonServiceClient("http://host:8080/");
+
+Or if hosted on the `/api` custom path:
+
+    var client = new JsonServiceClient("http://host/api");
+
 In addition, the service clients also provide HTTP verbs (Get, Post & PostFile, Put, Delete) letting you call your custom user-defined routes REST-fully e.g:
 
 ### Using the [[New Api]]
@@ -91,7 +99,7 @@ client.AlwaysSendBasicAuthHeader = true;
 The alternative way to Authenticate is to make an explicit call to the `Auth` service (this requires CredentialsAuthProvider enabled) e.g:
 
 ```csharp
-var authResponse = client.Send<AuthResponse>(new Auth {
+AuthResponse authResponse = client.Post(new Auth {
     provider = CredentialsAuthProvider.Name,
     UserName = "user",
     Password = "p@55word",
