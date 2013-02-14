@@ -1,5 +1,6 @@
 ### Blog posts
 
+  - [Sliding session expirations in ServiceStack](http://blog.mblast.com/mbwordpress/mpact-api/making-mpact-api-better/) by [@teadriven](http://teadriven.me.uk/2013/02/14/sliding-sessions-in-service-stack/)
   - [Making mPACT API Better](http://blog.mblast.com/mbwordpress/mpact-api/making-mpact-api-better/) by [@mBLAST](https://twitter.com/mBLAST)
   - [After Glow Web UI progress (ServiceStack it is!)](http://afterglow.frozenpickle.com/2013/01/02/web-ui-progress-servicestack-it-is/) by [@spazzarama](https://github.com/spazzarama)
   - [How to unit test your database code when using ServiceStack OrmLite](http://www.rickardnilsson.net/post/2013/01/19/how-to-unit-test-your-database-code-when-using-servicestack-ormlite.aspx) by [@rickardn](https://twitter.com/rickardn)
