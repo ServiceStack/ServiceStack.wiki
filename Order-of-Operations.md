@@ -2,7 +2,7 @@
 
 This list shows the order in which any user-defined custom hooks are executed:
 
-  1. `EndointHostConfig.RawHttpHandlers` are executed before anything else, i.e. returning any ASP.NET `IHttpHandler` by-passes ServiceStack completely and processes your custom `IHttpHandler` instead.
+  1. `EndpointHostConfig.RawHttpHandlers` are executed before anything else, i.e. returning any ASP.NET `IHttpHandler` by-passes ServiceStack completely and processes your custom `IHttpHandler` instead.
   2. If the Request doesn't match any existing Routes it will search `IAppHost.CatchAllHandlers` for a match
   3. The `IAppHost.PreRequestFilters` gets executed before the Request DTO is deserialized
   4. Default Request DTO Binding or [Custom Request Binding][4] _(if registered)_
