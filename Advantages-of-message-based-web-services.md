@@ -212,11 +212,13 @@ The earlier typed API example of creating a new TODO in C#:
 Is like this in Dart (using the [Dart JSON Client](https://github.com/mythz/DartJsonClient)):
 
     var client = new JsonClient(baseUrl);
-    client.todos({'content':'New Todo', 'order':1}, createdTodo => ...);
+    client.todos({'content':'New Todo', 'order':1})
+          .then((createdTodo) => ...);
 
 Or in jQuery:
 
-    $.post(baseUrl + '/todos', {content:'New Todo', order:1}, function(createdTodo) { ... }, 'json');
+    $.post(baseUrl + '/todos', {content:'New Todo', order:1}, 
+         function(createdTodo) { ... }, 'json');
 
 And you still have the option consume all services in other Content-Types. Some languages may prefer to deal with XML - which can easily be accessed by adding the appropriate `Accept` and `Content-Type` headers.
 
