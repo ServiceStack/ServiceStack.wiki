@@ -93,7 +93,8 @@ Which lets you handle any HTTP Verb, as well as a 'Catch All' **Any** fall-back 
          public Response Get(Request request){...}
          public Response Post(Request request){...}
 
-         public Response Any(Request request){...} //Handles DELETE, POST, PATCH, OPTIONS, etc.
+         //Handles DELETE, POST, PATCH, OPTIONS, etc.
+         public Response Any(Request request){...} 
     }
 
 It simply accepts any user-defined Request DTO and returns any Response DTO - that you're given complete freedom to create. If ever more customization/headers is needed you can return the decorated response inside a `HttpResult` or `HttpError` to maintain full control over the HTTP output.
