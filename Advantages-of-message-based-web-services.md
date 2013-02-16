@@ -82,7 +82,21 @@ Throughout all these generations of frameworks ServiceStack's underlying core [I
         object Execute(T request);
     }
 
-It simply accepts any user-defined Request DTO and returns any Response DTO - that you're given complete freedom to create. If ever more customization/headers is needed you can return the decorated response inside a HttpResult or HttpError to maintain full control over the HTTP output.
+Which we've simplified even further in the [[New API]] to just an empty maker interface:
+
+    public interface IService { }
+
+Which lets you handle any HTTP Verb, as well as a 'Catch All' **Any** fall-back to handle any un-specified HTTP verbs, e.g:
+
+    public interface MyService : IService 
+    {
+         public Response Get(Request request){...}
+         public Response Post(Request request){...}
+
+         public Response Any(Request request){...} //Handles DELETE, POST, PATCH, OPTIONS, etc.
+    }
+
+It simply accepts any user-defined Request DTO and returns any Response DTO - that you're given complete freedom to create. If ever more customization/headers is needed you can return the decorated response inside a `HttpResult` or `HttpError` to maintain full control over the HTTP output.
 
 ### Message APIs minimizes round-trips, creates fewer, more re-usable and extensible services
 
@@ -112,7 +126,7 @@ It encourages developers to treat web services as just another method call even 
 
 But the main disadvantage of method signature service APIs is that they mandate the use of code-gen in order to provide a typed client API. Using messages allows you to re-use generic service clients for all your service communications. This is how, even up to this day ServiceStack remains the only .NET framework to maintain a terse, (both sync and async), typed, end-to-end client libraries without any code-gen, e.g:
 
-    Todo createdTodo = client.Send<Todo>(new Todo { Content = "New Todo", Order = 1 });
+    Todo createdTodo = client.Post(new Todo { Content = "New Todo", Order = 1 });
 
 ### Code-gen'ing service clients is evil
 
