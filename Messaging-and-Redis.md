@@ -143,43 +143,45 @@ But I've included a simple example of what a client / server with HTTP + RedisMQ
 //Shared DTOs
 
 public class Hello { 
-	public string Name { get; set; } 
+    public string Name { get; set; } 
 }
 public class HelloResponse { 
-	public string Result { get; set; } 
+    public string Result { get; set; } 
 }
 
 
 //Server
 
-public class HelloService : IService<Hello> {
-    public object Execute (Hello req) { 
-    	return new HelloResponse { Result = "Hello, " + req.Name }; 
-   	}
+public class HelloService : Service 
+{
+    public object Any(Hello req) 
+    { 
+        return new HelloResponse { Result = "Hello, " + req.Name }; 
+    }
 }
  
-public class ServerAppHost : AppHostHttpListenerBase {
+public class ServerAppHost : AppHostHttpListenerBase 
+{
+    public ServerAppHost() : base ("Hello Server Services", typeof(HelloService).Assembly) {}
 
-	public ServerAppHost() : base ("Hello Server Services", typeof(HelloService).Assembly) {}
+    public override void Configure(Container container) 
+    {
+        base.Routes
+            .Add<Hello>("/hello")
+            .Add<Hello>("/hello/{Name}");
 
-	public override void Configure(Container container) 
-	{
-		base.Routes
-			.Add<Hello>("/hello")
-			.Add<Hello>("/hello/{Name}");
+        var redisFactory = new PooledRedisClientManager("localhost:6379");
+        container.Register<IRedisClientsManager>(redisFactory); // req. to log exceptions in redis
+        var mqHost = new RedisMqServer(redisFactory, retryCount:2);
 
-		var redisFactory = new PooledRedisClientManager("localhost:6379");
-		container.Register<IRedisClientsManager>(redisFactory); // req. to log exceptions in redis
-		var mqHost = new RedisMqServer(redisFactory, retryCount:2);
+        //Server - MQ Service Impl:
 
-		//Server - MQ Service Impl:
-
-		//Listens for 'Hello' messages sent with 'mqClient.Publish(new Hello { Name = "Client" });'
-		mqHost.RegisterHandler<Hello>(m => {
+        //Listens for 'Hello' messages sent with 'mqClient.Publish(new Hello { Name = "Client" });'
+        mqHost.RegisterHandler<Hello>(m => {
                     return this.ServiceController.ExecuteMessage(m);
                 });
-		mqHost.Start(); //Starts listening for messages
-	}
+        mqHost.Start(); //Starts listening for messages
+    }
 }
 
 var serverAppHost = new ServerAppHost();
@@ -190,27 +192,27 @@ Console.ReadLine(); //Block the server from exiting (i.e. if running inside Cons
 
 //Client
 
-public class ClientAppHost : AppHostHttpListenerBase {
+public class ClientAppHost : AppHostHttpListenerBase 
+{
+    public ClientAppHost() : base ("Hello Client Services", typeof(HelloService).Assembly) {}
 
-	public ClientAppHost() : base ("Hello Client Services", typeof(HelloService).Assembly) {}
+    public override void Configure(Container container) 
+    {
+        var redisFactory = new PooledRedisClientManager("redishost:6379");
+        var mqHost = new RedisMqServer(redisFactory, retryCount:2);
 
-	public override void Configure(Container container) {
+        //Client - MQ Service Impl:
+        //Listens for 'HelloResponse' as returned by the 'Hello' service on the server
+        mqHost.RegisterHandler<HelloResponse>(m => {  
+            Console.WriteLine("Received: " + m.GetBody().Result);  //Fired 
+        });
 
-		var redisFactory = new PooledRedisClientManager("redishost:6379");
-		var mqHost = new RedisMqServer(redisFactory, retryCount:2);
+                //or to call an existing service with:
+        //mqHost.RegisterHandler<HelloResponse>(m =>   
+        //    this.ServiceController.ExecuteMessage(m));
 
-		//Client - MQ Service Impl:
-		//Listens for 'HelloResponse' as returned by the 'Hello' service on the server
-		mqHost.RegisterHandler<HelloResponse>(m => {  
-		    Console.WriteLine("Received: " + m.GetBody().Result);  //Fired 
-		});
-
-		        //or to call an existing service with:
-		//mqHost.RegisterHandler<HelloResponse>(m =>   
-		//    this.ServiceController.ExecuteMessage(m));
-
-		mqHost.Start(); //Starts listening for messages
-	}
+        mqHost.Start(); //Starts listening for messages
+    }
 }
 
 var clientAppHost = new ClientAppHost();
