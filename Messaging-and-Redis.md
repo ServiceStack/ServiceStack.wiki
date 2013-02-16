@@ -149,9 +149,7 @@ public class HelloResponse {
     public string Result { get; set; } 
 }
 
-
 //Server
-
 public class HelloService : Service 
 {
     public object Any(Hello req) 
@@ -178,8 +176,8 @@ public class ServerAppHost : AppHostHttpListenerBase
 
         //Listens for 'Hello' messages sent with 'mqClient.Publish(new Hello { Name = "Client" });'
         mqHost.RegisterHandler<Hello>(m => {
-                    return this.ServiceController.ExecuteMessage(m);
-                });
+            return this.ServiceController.ExecuteMessage(m);
+        });
         mqHost.Start(); //Starts listening for messages
     }
 }
@@ -189,9 +187,7 @@ serverAppHost.Init();
 serverAppHost.Start("http://serverhost:81"); //Starts HttpListener listening on 81
 Console.ReadLine(); //Block the server from exiting (i.e. if running inside Console App)
 
-
 //Client
-
 public class ClientAppHost : AppHostHttpListenerBase 
 {
     public ClientAppHost() : base ("Hello Client Services", typeof(HelloService).Assembly) {}
@@ -207,7 +203,7 @@ public class ClientAppHost : AppHostHttpListenerBase
             Console.WriteLine("Received: " + m.GetBody().Result);  //Fired 
         });
 
-                //or to call an existing service with:
+        //or to call an existing service with:
         //mqHost.RegisterHandler<HelloResponse>(m =>   
         //    this.ServiceController.ExecuteMessage(m));
 
