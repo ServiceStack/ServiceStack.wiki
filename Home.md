@@ -28,7 +28,7 @@ _This is the documentation about the core web service framework. The documentati
 
 > [[Prerequisites]] - Before you start reading, you should know the basics about HTTP (HTTP methods/verbs, status codes etc) and REST/SOAP
 
-  - **[Why ServiceStack?](https://github.com/ServiceStack/ServiceStack/wiki/Why-Servicestack)**
+  - [Why ServiceStack?](https://github.com/ServiceStack/ServiceStack/wiki/Why-Servicestack)
   - [[What is a message based web service?]]
   - [[Advantages of message based web services]]
 
