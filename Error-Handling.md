@@ -35,6 +35,12 @@ public class MyServiceRunner<T> : ServiceRunner<T> {
 }
 ```
 
+### Custom Exception Serialization
+
+In the end all Web Service Exceptions are serialized into a [ResponseStatus](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/ServiceInterface.ServiceModel/ResponseStatus.cs) DTO which by default is serialized by convention. 
+
+In addition to the above options, you can override the serialization of ad-hoc exceptions by having it implement the `IResponseStatusConvertible.ToResponseStatus()` method and have it return your own populated ResponseStatus instance instead.
+
 ### Error Configuration and Customizations
 
 Use `Config.MapExceptionToStatusCode` to change what error codes are returned for different exceptions, e.g:
