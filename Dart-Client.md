@@ -3,7 +3,7 @@ The [Dart project](http://www.dartlang.org/) is an exciting new initiative from 
 As we expect Dart to prove to be a popular web platform target in future, we've jumped in early and have developed a flexible [Dart JsonClient](https://github.com/mythz/DartJsonClient) that allows you to effortlessly consume ServiceStack JSON services in idiomatic Dart. The client takes advantage of some of Dart's features like `noSuchMethod` and `Future<T>` to provide a natural and easy to use API, E.g:
 
 ```dart
-var client = new JsonClient("http://www.servicestack.net/Backbone.Todos");   //init client
+var client = new JsonClient("http://www.servicestack.net/Backbone.Todos");
 
 client.todos()    //GET /todos
 
