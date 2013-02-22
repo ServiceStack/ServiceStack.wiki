@@ -23,7 +23,7 @@ public class HelloService : Service
 
         //3. Modify the Request's IHttpResponse
         base.Response.StatusCode = (int)HttpStatusCode.Redirect;
-        base.Response.Headers.AddHeader("Location", "http://path/to/new/uri");
+        base.Response.AddHeader("Location", "http://path/to/new/uri");
     }
 
     //4. Using a Request or Response Filter 
