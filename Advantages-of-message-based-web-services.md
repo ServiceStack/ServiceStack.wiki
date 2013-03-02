@@ -88,12 +88,12 @@ Which we've simplified even further in the [[New API]] to just an empty maker in
 
 Which lets you handle any HTTP Verb, as well as a 'Catch All' **Any** fall-back to handle any un-specified HTTP verbs, e.g:
 
-    public interface MyService : IService 
+    public class MyService : IService 
     {
          public Response Get(Request request){...}
          public Response Post(Request request){...}
 
-         //Handles DELETE, POST, PATCH, OPTIONS, etc.
+         //Fallback for Anything else e.g DELETE, PUT, PATCH, OPTIONS, etc.
          public Response Any(Request request){...} 
     }
 
