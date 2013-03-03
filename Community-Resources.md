@@ -109,6 +109,7 @@ ServiceStack: New API – F# Sample
 
 ### Podcasts and Videos
 
+  - [Demis Bellot on ServiceStack](http://www.dotnetrocks.com/default.aspx?showNum=843) by [@carlfranklin](https://twitter.com/carlfranklin)
   - [What is the ServiceStack?](http://vimeo.com/55817065) by [@demisbellot](https://twitter.com/demisbellot)
   - [Introduction to MonoTouch and ServiceStack at Silicon valley code camp 2012](http://ashvil.net/2012/10/08/introduction-to-monotouch-and-servicestack-at-silicon-valley-code-camp-2012/) by [@softwareweaver](https://twitter.com/softwareweaver)
   - [No more magical webservices feat. ServiceStack](http://vimeo.com/43808788) by [@cyberzeddk](https://twitter.com/cyberzeddk)
