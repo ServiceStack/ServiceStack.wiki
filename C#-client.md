@@ -77,7 +77,7 @@ The service clients use the automatic [pre-defined routes](https://github.com/Se
 <a name="native-responses"></a>
 ## Support for Native built-in Response Types
 
-All of ServiceStack's generic Service Clients also allow you to fetch raw `string`, `byte[]` and `Stream` responses or when you need it, access to the underlying `HttpWebResponse` allowing fine-grained access to the HTTP Response for any existing Service. e.g
+All of ServiceStack's generic Service Clients also allow you to fetch raw `string`, `byte[]` and `Stream` responses, or when you need it access to the underlying `HttpWebResponse` allowing fine-grained access to the HTTP Response for any existing Service. e.g
 
 ```csharp
 [Route("/poco/{Text}")]
