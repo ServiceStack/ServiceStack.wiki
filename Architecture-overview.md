@@ -2,7 +2,7 @@ Ultimately behind-the-scenes ServiceStack is just built on top of Raw ASP.NET [I
 
 ### Server Architecture
 
-![ServiceStack Logical Architecture View](http://www.servicestack.net/files/servicestack-logical-view-01.png) 
+![ServiceStack Logical Architecture View](http://www.servicestack.net/files/servicestack-logical-view-02.png) 
 
 ### Client Architecture
 
