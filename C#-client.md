@@ -238,6 +238,7 @@ client.GetAsync(new Headers { Text = "World" }, r => r.Headers["X-Response"], //
 Which makes a great starting point if you want to stream the responses back asynchronously as seen in this
 [Reactive ServiceStack example](https://gist.github.com/bamboo/5078236) by [@rodrigobamboo](https://twitter.com/rodrigobamboo).
 
+More examples can be found in the ServiceClients [Built-in native type response tests](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.WebHost.Endpoints.Tests/ServiceClientsBuiltInResponseTests.cs)
 
 ## Authentication
 
