@@ -124,8 +124,7 @@ dto.Result //Hello, World
 
 Or as a Stream:
 ```csharp
-Stream response = client.Get<Stream>("/poco/World");
-using (response) {
+using (Stream response = client.Get<Stream>("/poco/World")) {
     var dto = response.ReadFully().FromUtf8Bytes().FromJson<PocoResponse>();
     dto.Result //Hello, World
 }
