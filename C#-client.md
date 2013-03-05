@@ -75,7 +75,7 @@ client.SendAsync<HelloResponse>(new Hello { Name = "World!" },
 The service clients use the automatic [pre-defined routes](https://github.com/ServiceStack/ServiceStack/wiki/Endpoints#) for each service.
 
 <a name="native-responses"></a>
-## Support for Native built-in Types
+## Support for Native built-in Response Types
 
 All of ServiceStack's generic Service Clients also allow you to fetch raw `string`, `byte[]` and `Stream` responses or when you need it, access to the underlying `HttpWebResponse` allowing fine-grained access to the HTTP Response for any existing Service. e.g
 
