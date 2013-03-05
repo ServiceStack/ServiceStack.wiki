@@ -74,6 +74,173 @@ client.SendAsync<HelloResponse>(new Hello { Name = "World!" },
 
 The service clients use the automatic [pre-defined routes](https://github.com/ServiceStack/ServiceStack/wiki/Endpoints#) for each service.
 
+<a name="native-responses"></a>
+## Support for Native built-in Types
+
+Service Clients also allow you to fetch raw `string` and `byte[]` responses as well as accessing the underlying `HttpWebResponse` allowing fine-grained access to the HTTP Response for any Service. e.g
+
+```csharp
+[Route("/poco/{Text}")]
+public class Poco : IReturn<PocoResponse>
+{
+    public string Text { get; set; }
+}
+
+public class PocoResponse
+{
+    public string Result { get; set; }
+}
+
+public class NativeTypesExamples : Service
+{
+    public PocoResponse Any(Poco request)
+    {
+        base.Response.AddHeader("X-Response", request.Text);
+        return new PocoResponse { Result = "Hello, " + (request.Text ?? "World!") };
+    }
+}
+```
+
+With the above Service, you can access it normally with:
+
+```csharp
+PocoResponse response = client.Get(new Poco { Text = "World" });
+response.Result //Hello, World
+```
+
+Or as get the JSON as a raw string:
+```csharp
+string response = client.Get<string>("/poco/World");
+var dto = response.FromJson<PocoResponse>();
+dto.Result //Hello, World
+```
+
+Or as raw bytes:
+```csharp
+byte[] response = client.Get<byte[]>("/poco/World");
+var dto = response.FromUtf8Bytes().FromJson<PocoResponse>();
+dto.Result //Hello, World
+```
+
+Or as a Stream:
+```csharp
+Stream response = client.Get<Stream>("/poco/World");
+using (response)
+{
+    var dto = response.ReadFully().FromUtf8Bytes().FromJson<PocoResponse>();
+    dto.Result //Hello, World
+}
+```
+
+Or even access the populated `HttpWebResponse` object:
+```csharp
+HttpWebResponse response = client.Get<HttpWebResponse>("/poco/World");
+
+response.Headers["X-Response"] //World
+using (var stream = response.GetResponseStream())
+using (var sr = new StreamReader(stream))
+{
+    var dto = sr.ReadToEnd().FromJson<PocoResponse>();
+    dto.Result //Hello, World
+}
+```
+
+### Accessing raw service responses
+
+ServiceStack isn't limited to just returning POCO's as you can effectively [return anything you want](https://github.com/ServiceStack/ServiceStack/wiki/Service-return-types) even images 
+[/helloimage/ServiceStack?Width=600&height=300&Foreground=Yellow](http://bootstrapapi.apphb.com/api/helloimage/ServiceStack?Width=600&height=300&Foreground=Yellow). You can also mark these native responses on your `IReturn<T>` Request DTO interfaces to give you a terse end-to-end API or raw data, e.g:
+
+```csharp
+[Route("/headers/{Text}")]
+public class Headers : IReturn<HttpWebResponse>
+{
+    public string Text { get; set; }
+}
+
+[Route("/strings/{Text}")]
+public class Strings : IReturn<string>
+{
+    public string Text { get; set; }
+}
+
+[Route("/bytes/{Text}")]
+public class Bytes : IReturn<byte[]>
+{
+    public string Text { get; set; }
+}
+
+[Route("/streams/{Text}")]
+public class Streams : IReturn<Stream>
+{
+    public string Text { get; set; }
+}
+
+public class BuiltInTypesService : ServiceInterface.Service
+{
+    public void Any(Headers request)
+    {
+        base.Response.AddHeader("X-Response", request.Text);
+    }
+
+    public string Any(Strings request)
+    {
+        return "Hello, " + (request.Text ?? "World!");
+    }
+
+    public byte[] Any(Bytes request)
+    {
+        return new Guid(request.Text).ToByteArray();
+    }
+
+    public byte[] Any(Streams request)
+    {
+        return new Guid(request.Text).ToByteArray();
+    }        
+}
+```
+
+Which let you access the results as you would a normal response:
+```csharp
+HttpWebResponse response = client.Get(new Headers { Text = "World" });
+response.Headers["X-Response"] // "World"
+
+string response = client.Get(new Strings { Text = "World" });
+response // Hello, World
+
+byte[] response = client.Get(new Bytes { Text = Guid.NewGuid().ToString() });
+var guid = new Guid(response);
+
+Stream response = client.Get(new Streams { Text = Guid.NewGuid().ToString() });
+using (response)
+    var guid = new Guid(response.ReadFully());
+```
+
+All these APIs are also available asynchronously as well:
+```csharp
+client.GetAsync(new Strings { Text = "Test" }, r => r, //World
+    (r, ex) => { throw ex; });
+
+client.GetAsync(new Bytes { Text = Guid.NewGuid().ToString() }, r => new Guid(r),
+    (r, ex) => { throw ex; });
+
+client.GetAsync(new Streams { Text = Guid.NewGuid() }, stream => {
+    using (stream)
+        new Guid(stream.ReadFully());
+}, (stream, ex) => { throw ex; });
+```
+
+They all behave the same as the sync versions except for `HttpWebResponse` which gets returned just after
+the request is sent (asynchronously) and before any response is read so you can still access the HTTP Headers e.g:
+
+```csharp
+client.GetAsync(new Headers { Text = "World" }, r => r.Headers["X-Response"], //World
+    (r, ex) => { throw ex; });
+```
+
+Which makes a great starting point if you want to stream the responses back asynchronously as seen in this
+[Reactive ServiceStack example](https://gist.github.com/bamboo/5078236) by [@rodrigobamboo](https://twitter.com/rodrigobamboo).
+
+
 ## Authentication
 
 ServiceStack's [Auth Tests](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.WebHost.Endpoints.Tests/AuthTests.cs#L108) shows different ways of authenticating when using the C# Service Clients. By default BasicAuth and DigestAuth is built into the clients, e.g:
