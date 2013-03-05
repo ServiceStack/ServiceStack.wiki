@@ -77,7 +77,7 @@ The service clients use the automatic [pre-defined routes](https://github.com/Se
 <a name="native-responses"></a>
 ## Support for Native built-in Types
 
-Service Clients also allow you to fetch raw `string` and `byte[]` responses as well as accessing the underlying `HttpWebResponse` allowing fine-grained access to the HTTP Response for any Service. e.g
+All of ServiceStack's generic Service Clients also allow you to fetch raw `string`, `byte[]` and `Stream` responses as well as accessing the underlying `HttpWebResponse` if you wish, allowing fine-grained access to the HTTP Response for any existing Service. e.g
 
 ```csharp
 [Route("/poco/{Text}")]
@@ -125,8 +125,7 @@ dto.Result //Hello, World
 Or as a Stream:
 ```csharp
 Stream response = client.Get<Stream>("/poco/World");
-using (response)
-{
+using (response) {
     var dto = response.ReadFully().FromUtf8Bytes().FromJson<PocoResponse>();
     dto.Result //Hello, World
 }
@@ -138,8 +137,7 @@ HttpWebResponse response = client.Get<HttpWebResponse>("/poco/World");
 
 response.Headers["X-Response"] //World
 using (var stream = response.GetResponseStream())
-using (var sr = new StreamReader(stream))
-{
+using (var sr = new StreamReader(stream)) {
     var dto = sr.ReadToEnd().FromJson<PocoResponse>();
     dto.Result //Hello, World
 }
