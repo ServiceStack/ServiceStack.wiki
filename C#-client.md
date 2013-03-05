@@ -146,7 +146,7 @@ using (var sr = new StreamReader(stream)) {
 ### Accessing raw service responses
 
 ServiceStack isn't limited to just returning POCO's as you can effectively [return anything you want](https://github.com/ServiceStack/ServiceStack/wiki/Service-return-types) even images 
-[/helloimage/ServiceStack?Width=600&height=300&Foreground=Yellow](http://bootstrapapi.apphb.com/api/helloimage/ServiceStack?Width=600&height=300&Foreground=Yellow). You can also mark these native responses on your `IReturn<T>` Request DTO interfaces to give you a terse end-to-end API or raw data, e.g:
+[/helloimage/ServiceStack?Width=600&height=300&Foreground=Yellow](http://bootstrapapi.apphb.com/api/helloimage/ServiceStack?Width=600&height=300&Foreground=Yellow). These native responses can also be mark on your Request DTO `IReturn<T>` interface marker to give you a terse end-to-end API for fetching raw responess, e.g:
 
 ```csharp
 [Route("/headers/{Text}")]
