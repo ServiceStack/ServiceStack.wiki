@@ -77,7 +77,7 @@ The service clients use the automatic [pre-defined routes](https://github.com/Se
 <a name="native-responses"></a>
 ## Support for Native built-in Response Types
 
-All of ServiceStack's generic Service Clients also allow you to fetch raw `string`, `byte[]` and `Stream` responses of any existing service, or when you need it, the underlying `HttpWebResponse` allowing fine-grained access to the HTTP Response. e.g
+All of ServiceStack's generic Service Clients also allow you to fetch raw `string`, `byte[]` and `Stream` responses of any existing service, or when you need it, the underlying `HttpWebResponse` allowing fine-grained access to the HTTP Response. e.g With just the Service below:
 
 ```csharp
 [Route("/poco/{Text}")]
@@ -101,7 +101,7 @@ public class NativeTypesExamples : Service
 }
 ```
 
-With the above Service, you can access it normally with:
+You can access it normally with the typed API:
 
 ```csharp
 PocoResponse response = client.Get(new Poco { Text = "World" });
@@ -110,32 +110,32 @@ response.Result //Hello, World
 
 Or as get the JSON as a raw string:
 ```csharp
-string response = client.Get<string>("/poco/World");
-var dto = response.FromJson<PocoResponse>();
+string responseJson = client.Get<string>("/poco/World");
+var dto = responseJson.FromJson<PocoResponse>();
 dto.Result //Hello, World
 ```
 
 Or as raw bytes:
 ```csharp
-byte[] response = client.Get<byte[]>("/poco/World");
-var dto = response.FromUtf8Bytes().FromJson<PocoResponse>();
+byte[] responseBytes = client.Get<byte[]>("/poco/World");
+var dto = responseBytes.FromUtf8Bytes().FromJson<PocoResponse>();
 dto.Result //Hello, World
 ```
 
 Or as a Stream:
 ```csharp
-using (Stream response = client.Get<Stream>("/poco/World")) {
-    var dto = response.ReadFully().FromUtf8Bytes().FromJson<PocoResponse>();
+using (Stream responseStream = client.Get<Stream>("/poco/World")) {
+    var dto = responseStream.ReadFully().FromUtf8Bytes().FromJson<PocoResponse>();
     dto.Result //Hello, World
 }
 ```
 
 Or even access the populated `HttpWebResponse` object:
 ```csharp
-HttpWebResponse response = client.Get<HttpWebResponse>("/poco/World");
+HttpWebResponse webResponse = client.Get<HttpWebResponse>("/poco/World");
 
-response.Headers["X-Response"] //World
-using (var stream = response.GetResponseStream())
+webResponse.Headers["X-Response"] //World
+using (var stream = webResponse.GetResponseStream())
 using (var sr = new StreamReader(stream)) {
     var dto = sr.ReadToEnd().FromJson<PocoResponse>();
     dto.Result //Hello, World
