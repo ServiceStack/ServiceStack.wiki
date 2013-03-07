@@ -351,3 +351,7 @@ Otherwise you can use a [global Request Filter](https://github.com/ServiceStack/
 ## Extending User Auth tables
 
 The different customization and extension points and strategies to extend the UserAuth tables with your own data are further explained in this [StackOverflow answer](http://stackoverflow.com/a/11118747/85785).
+
+## Other resources
+
+  - [A Step by Step guide to create a Custom IAuthProvider](http://enehana.nohea.com/general/customizing-iauthprovider-for-servicestack-net-step-by-step/) by [@rngoodness](https://twitter.com/rngoodness)
