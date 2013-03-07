@@ -352,6 +352,14 @@ Otherwise you can use a [global Request Filter](https://github.com/ServiceStack/
 
 The different customization and extension points and strategies to extend the UserAuth tables with your own data are further explained in this [StackOverflow answer](http://stackoverflow.com/a/11118747/85785).
 
-## Other resources
+<a name="community"></a>
+## Community Resources
 
   - [A Step by Step guide to create a Custom IAuthProvider](http://enehana.nohea.com/general/customizing-iauthprovider-for-servicestack-net-step-by-step/) by [@rngoodness](https://twitter.com/rngoodness)
+  - [Simple API Key Authentication With ServiceStack](http://rossipedia.com/blog/2013/03/06/simple-api-key-authentication-with-servicestack/) by [@rossipedia](https://twitter.com/rossipedia)
+  - [CORS BasicAuth on ServiceStack with custom authentication](http://joeriks.com/2013/01/12/cors-basicauth-on-servicestack-with-custom-authentication/) by [@joeriks](https://twitter.com/joeriks)
+  - [Authenticating ServiceStack REST API using HMAC](http://jokecamp.wordpress.com/2012/12/16/authenticating-servicestack-rest-api-using-hmac/) by [@jokecamp](https://twitter.com/jokecamp)
+  - [Servicestack Credentials Authentication and EasyHttp of course: Part 1](http://blogs.lessthandot.com/index.php/DesktopDev/MSTech/servicestack-credentialsauthentication-and-easyhtpp-of) by [@chrissie1](https://twitter.com/chrissie1)
+  - [Servicestack Credentials Authentication and EasyHttp of course: Part 2](http://blogs.lessthandot.com/index.php/DesktopDev/MSTech/servicestack-credentialsauthentication-and-easyhtpp-of-1) by [@chrissie1](https://twitter.com/chrissie1)
+  - [Servicestack Credentials Authentication and EasyHttp of course: Part 3](http://blogs.lessthandot.com/index.php/DesktopDev/MSTech/servicestack-credentialsauthentication-and-easyhtpp-of-2) by [@chrissie1](https://twitter.com/chrissie1)
+
