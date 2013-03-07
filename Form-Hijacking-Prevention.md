@@ -20,23 +20,23 @@ To use this, first register the httpmodule:
 </system.webServer>
 ```
 
-next, configure the module with where your API lives - defaults to '/api', so in your AppHost Configure :
+next, configure the module with where your API lives - defaults to `/api`, so in your AppHost Configure:
 
 ```csharp
-        public override void Configure(Funq.Container container)
-        {
-            var appSettings = new AppSettings();
-            AppConfig = new AppConfig(appSettings);
-            container.Register(AppConfig);  
+public override void Configure(Funq.Container container)
+{
+    var appSettings = new AppSettings();
+    var appConfig = new AppConfig(appSettings);
+    container.Register(appConfig);  
 
-            var endpointHostConfig = new EndpointHostConfig
-            {
-                ServiceStackHandlerFactoryPath = "/yourapipath",
-            };
+    var config = new EndpointHostConfig
+    {
+        ServiceStackHandlerFactoryPath = "/yourapipath",
+    };
 
-            SetConfig(endpointHostConfig);
+    SetConfig(config);
 
-            //this is the configuration for Hijacking prevention
-            SuppressFormsAuthenticationRedirectModule.PathToSupress = endpointHostConfig.ServiceStackHandlerFactoryPath;
-        }
+    //this is the configuration for Hijacking prevention
+    SuppressFormsAuthenticationRedirectModule.PathToSupress = config.ServiceStackHandlerFactoryPath;
+}
 ```
