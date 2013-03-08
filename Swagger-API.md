@@ -67,9 +67,9 @@ You can set specific description for each HTTP method like shown below:
 
 ```csharp
     [Route("/hello/{Name}", "GET", Summary = @"Says ""Hello"" to provided Name with GET.", 
-        Notes = "Longer description of the GET method which says \"Hello\"")]
+        Notes = "Longer description of the GET method which says 'Hello'")]
     [Route("/hello/{Name}", "POST", Summary = @"Says ""Hello"" to provided Name with POST.", 
-        Notes = "Longer description of the POST method which says \"Hello\"")]
+        Notes = "Longer description of the POST method which says 'Hello'")]
 ```
 
 You can further document your services in the Swagger UI with the new `[Api]` and `[ApiMember]` annotation attributes, e,g: Here's an example of a fully documented service:
