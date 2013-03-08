@@ -36,7 +36,6 @@ If it's MVC4 project, then don't forget to disable WebAPI:
 Enable Swagger plugin in AppHost.cs with:
 
 ```csharp
-
     public override void Configure(Container container)
     {
         ...
@@ -60,7 +59,7 @@ or
 
 Each route could have a separate summary and description. You can set it with `Route` attribute:
 
-```csharp 
+```csharp
 [Route("/hello", Summary = @"Default hello service.", Notes = "Longer description for hello service.")]
 ```
 
