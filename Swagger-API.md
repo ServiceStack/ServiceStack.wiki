@@ -3,9 +3,7 @@
 ## Installation
 
 Default configuration expects that ServiceStack services are available under '/api' path. For services hosted at custom paths, e.g. '/service-stack', set the 'discoveryUrl' configuration property of swagger initialization script (located in your /swagger-ui/index.html file) as given below:
-```javascript
-File: '/swagger-ui/index.html'
-...
+```html
 <script type="text/javascript">
         $(function () {
             window.swaggerUi = new SwaggerUi({
@@ -26,8 +24,7 @@ File: '/swagger-ui/index.html'
 If it's a brand new MVC project install NuGet Package: (http://nuget.org/packages/ServiceStack.Host.Mvc/) which prepares ServiceStack default services. Make sure that you added ignore for MVC routes:
 
 ```csharp
-
-	routes.IgnoreRoute("api/{*pathInfo}"); 
+routes.IgnoreRoute("api/{*pathInfo}"); 
 ```
 
 If it's MVC4 project, then don't forget to disable WebAPI:
@@ -94,4 +91,4 @@ The complete list of available types could be find in [Swagger documentation](ht
 
 ## Demo Project
 
-ServiceStack.UseCases project contains example [SwaggerHelloWorld](https://github.com/ServiceStack/ServiceStack.UseCases/tree/master/SwaggerHelloWorld). It demonstrates how to use and integrate [ServiceStack.Api.Swagger](http://nuget.org/packages/ServiceStack.Api.Swagger/). Take a look at [README.txt][https://github.com/ServiceStack/ServiceStack.UseCases/blob/master/SwaggerHelloWorld/README.txt) for more details. 
+ServiceStack.UseCases project contains example [SwaggerHelloWorld](https://github.com/ServiceStack/ServiceStack.UseCases/tree/master/SwaggerHelloWorld). It demonstrates how to use and integrate [ServiceStack.Api.Swagger](http://nuget.org/packages/ServiceStack.Api.Swagger/). Take a look at [README.txt](https://github.com/ServiceStack/ServiceStack.UseCases/blob/master/SwaggerHelloWorld/README.txt) for more details. 
