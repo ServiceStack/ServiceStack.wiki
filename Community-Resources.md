@@ -1,6 +1,6 @@
 ### Blog posts
 
-  - [Generating a RESTful Api and UI from a database with LLBLGen and ServiceStack](http://www.mattjcowan.com/funcoding/2013/03/10/rest-api-with-llblgen-and-servicestack/) by [@mattjcowan](https://twitter.com/mattjcowan)
+  - [Generating a RESTful Api and UI from a database with LLBLGen](http://www.mattjcowan.com/funcoding/2013/03/10/rest-api-with-llblgen-and-servicestack/) by [@mattjcowan](https://twitter.com/mattjcowan)
   - [Elmah, Emails, and ServiceStack](http://rossipedia.com/blog/2013/03/10/elmah-emails-and-servicestack/) by [@rossipedia](https://twitter.com/rossipedia)
   - [Customizing IAuthProvider for ServiceStack.net – Step by Step](http://enehana.nohea.com/general/customizing-iauthprovider-for-servicestack-net-step-by-step/) by [@rngoodness](https://twitter.com/rngoodness)
   - [Simple API Key Authentication With ServiceStack](http://rossipedia.com/blog/2013/03/06/simple-api-key-authentication-with-servicestack/) by [@rossipedia](https://twitter.com/rossipedia)
@@ -17,7 +17,7 @@
   - [Using ServiceStack.Redis Part 2: Sets and Hashes](http://michaelsarchet.com/using-the-servicestack-redis-client/) by [@msarchet](http://twitter.com/msarchet)
   - [Web Service Performance](http://www.binaryforge-software.com/wpblog/?p=217) by [@spunkmaster](https://twitter.com/spunkmaster)
   - [Simple ServiceStack OrmLite Example](http://www.curlette.com/?p=1068) by [@robrtc](https://twitter.com/robrtc)
-  - [ServiceStack.Text has a nice extension method called Dump and has a few friends](http://blogs.lessthandot.com/index.php/DesktopDev/MSTech/servicestack-text-has-a-nice) by [@chrissie1](https://twitter.com/chrissie1)
+  - [ServiceStack.Text has nice extension method called Dump and has a few friends](http://blogs.lessthandot.com/index.php/DesktopDev/MSTech/servicestack-text-has-a-nice) by [@chrissie1](https://twitter.com/chrissie1)
   - [Interview with ServiceStack on InfoQ](http://www.infoq.com/articles/interview-servicestack)
     / [Part II](http://www.infoq.com/articles/interview-servicestack-2) by [@infoq](http://twitter.com/infoq)
   - [Self-hosting ServiceStack serving razor'd HTML](http://www.ienablemuch.com/2012/12/self-hosting-servicestack-serving.html) by [@ienablemuch](http://twitter.com/ienablemuch)
