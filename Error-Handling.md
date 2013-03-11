@@ -1,3 +1,100 @@
+## Throwing C# Exceptions
+
+In most cases you wont need to be concerned with ServiceStack's error handling since it provides native support for the normal use-case of throwing C# Exceptions, e.g:
+
+```csharp 
+public object Post(User request) 
+{
+    if (string.IsNullOrEmpty(request.Name))
+        throw new ArgumentNullException("Name");
+}
+```
+
+By Default C# Exceptions:
+
+  - Inheriting from `ArgumentException` are returned as a HTTP StatusCode of **400 BadRequest**
+  - `NotImplementedException` is returned as a **405 MethodNotAllowed** 
+  - `UnauthorizedAccessException` is returned as **403 Forbidden**
+  - Other normal C# Exceptions are returned as **500 InternalServerError**
+
+All Exceptions gets injected into the ResponseStatus property of your Response DTO that is serialized into your ServiceClient's preferred Content-Type making error handling transparent regardless of your preferred format - i.e. the same C# Error handling code can be used for all ServiceClients.
+
+```csharp 
+try 
+{
+    var client = new JsonServiceClient(BaseUri);
+    var response = client.Send<UserResponse>(new User());
+} 
+catch (WebServiceException webEx) 
+{
+    /*
+      webEx.StatusCode  = 400
+      webEx.ErrorCode   = ArgumentNullException
+      webEx.Message     = Value cannot be null. Parameter name: Name
+      webEx.StackTrace  = (your Server Exception StackTrace - if DebugMode is enabled)
+      webEx.ResponseDto = (your populated Response DTO)
+      webEx.ResponseStatus   = (your populated Response Status DTO)
+      webEx.GetFieldErrors() = (individual errors for each field if any)
+    */
+}
+```
+
+### Enabling StackTraces
+
+By default displaying StackTraces in Response DTOs are only enabled in Debug builds, although this behavior is overridable with:
+
+    SetConfig(new EndpointHostConfig { DebugMode = true });
+
+## Customized Error Messages
+
+If you want even finer grained control of your HTTP errors you can either **throw** or **return** a **HttpError** letting you customize the **Http Headers** and **Status Code** and HTTP Response **body** to get exactly what you want on the wire:
+
+```csharp 
+public object Get(User request) {
+       throw HttpError.NotFound("User {0} does not exist".Fmt(requst.Name));
+}
+```
+
+the above is a short-hand for `new HttpError(HttpStatusCode.NotFound, string.Format("User {0} does not exist", request.Name))` which returns a **404** NotFound StatusCode on the wire.
+
+### Custom Exception Serialization
+
+In the end all Web Service Exceptions are serialized into a [ResponseStatus](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/ServiceInterface.ServiceModel/ResponseStatus.cs) DTO which by default is serialized by convention. 
+
+In addition to the above options, you can override the serialization of ad-hoc exceptions by having it implement the `IResponseStatusConvertible.ToResponseStatus()` method and have it return your own populated ResponseStatus instance instead.
+
+### Customize handling of C# Exceptions
+
+Use `Config.MapExceptionToStatusCode` to change what error codes are returned for different exceptions, e.g:
+
+    SetConfig(new EndpointHostConfig { 
+        MapExceptionToStatusCode = {
+            { typeof(CustomInvalidRoleException), 403 },
+            { typeof(CustomerNotFoundException), 404 },
+        }
+    });
+
+Use `Config.CustomHttpHandlers` for specifying custom HttpHandlers to use with specific error status codes, e.g:
+
+    SetConfig(new EndpointHostConfig {
+        CustomHttpHandlers = {
+            { HttpStatusCode.NotFound, new RazorHandler("/notfound") },
+            { HttpStatusCode.Unauthorized, new RazorHandler("/login") },
+        }
+    });
+
+Use `Config.GlobalHtmlErrorHttpHandler` for specifying a **fallback HttpHandler** for all error status codes, e.g:
+
+    SetConfig(new EndpointHostConfig {
+        GlobalHtmlErrorHttpHandler = new RazorHandler("/oops"),
+    });
+
+### Fine-grained control over serialization of custom C# Exceptions
+
+Implement the `IResponseStatusConvertible.ToResponseStatus()` method to control how custom C# exceptions are serialized into the Response DTO, which will override the default serialization for that exception.
+
+## Customized Error handling
+
 ServiceStack and it's [[new API]] provides flexible way to intercept exceptions. If you need a single entry point for all service exceptions, you can subscribe to `AppHostBase.ServiceExceptionHandler` events in `Configure` method like shown below:
 
 ```csharp
@@ -34,38 +131,6 @@ public class MyServiceRunner<T> : ServiceRunner<T> {
     }
 }
 ```
-
-### Custom Exception Serialization
-
-In the end all Web Service Exceptions are serialized into a [ResponseStatus](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/ServiceInterface.ServiceModel/ResponseStatus.cs) DTO which by default is serialized by convention. 
-
-In addition to the above options, you can override the serialization of ad-hoc exceptions by having it implement the `IResponseStatusConvertible.ToResponseStatus()` method and have it return your own populated ResponseStatus instance instead.
-
-### Error Configuration and Customizations
-
-Use `Config.MapExceptionToStatusCode` to change what error codes are returned for different exceptions, e.g:
-
-    SetConfig(new EndpointHostConfig { 
-        MapExceptionToStatusCode = {
-            { typeof(CustomInvalidRoleException), 403 },
-            { typeof(CustomerNotFoundException), 404 },
-        }
-    });
-
-Use `Config.CustomHttpHandlers` for specifying custom HttpHandlers to use with specific error status codes, e.g:
-
-    SetConfig(new EndpointHostConfig {
-        CustomHttpHandlers = {
-            { HttpStatusCode.NotFound, new RazorHandler("/notfound") },
-            { HttpStatusCode.Unauthorized, new RazorHandler("/login") },
-        }
-    });
-
-Use `Config.GlobalHtmlErrorHttpHandler` for specifying a **fallback HttpHandler** for all error status codes, e.g:
-
-    SetConfig(new EndpointHostConfig {
-        GlobalHtmlErrorHttpHandler = new RazorHandler("/oops"),
-    });
 
 ## Using Old API - inherit a custom base class
 
