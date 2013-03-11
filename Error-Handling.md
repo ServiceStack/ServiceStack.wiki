@@ -57,11 +57,11 @@ public object Get(User request) {
 
 the above is a short-hand for `new HttpError(HttpStatusCode.NotFound, string.Format("User {0} does not exist", request.Name))` which returns a **404** NotFound StatusCode on the wire.
 
-### Custom Exception Serialization
+### Fine-grained control over serialization of custom C# Exceptions
 
-In the end all Web Service Exceptions are serialized into a [ResponseStatus](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/ServiceInterface.ServiceModel/ResponseStatus.cs) DTO which by default is serialized by convention. 
+In the end all Web Service Exceptions are simply serialized into a [ResponseStatus](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/ServiceInterface.ServiceModel/ResponseStatus.cs) DTO which by default, is serialized by convention. 
 
-In addition to the above options, you can override the serialization of ad-hoc exceptions by having it implement the `IResponseStatusConvertible.ToResponseStatus()` method and have it return your own populated ResponseStatus instance instead.
+In addition to the above options, you can override the serialization of ad-hoc exceptions by implementing the `IResponseStatusConvertible.ToResponseStatus()` method and have it return your own populated ResponseStatus instance instead.
 
 ### Customize handling of C# Exceptions
 
@@ -88,10 +88,6 @@ Use `Config.GlobalHtmlErrorHttpHandler` for specifying a **fallback HttpHandler*
     SetConfig(new EndpointHostConfig {
         GlobalHtmlErrorHttpHandler = new RazorHandler("/oops"),
     });
-
-### Fine-grained control over serialization of custom C# Exceptions
-
-Implement the `IResponseStatusConvertible.ToResponseStatus()` method to control how custom C# exceptions are serialized into the Response DTO, which will override the default serialization for that exception.
 
 ## Customized Error handling
 
