@@ -1,6 +1,7 @@
 ### Blog posts
 
-
+  - [Generating a fully RESTful Api and UI from a database with LLBLGen and ServiceStack](http://www.mattjcowan.com/funcoding/2013/03/10/rest-api-with-llblgen-and-servicestack/) by [@mattjcowan](https://twitter.com/mattjcowan)
+  - [Elmah, Emails, and ServiceStack](http://rossipedia.com/blog/2013/03/10/elmah-emails-and-servicestack/) by [@rossipedia](https://twitter.com/rossipedia)
   - [Customizing IAuthProvider for ServiceStack.net – Step by Step](http://enehana.nohea.com/general/customizing-iauthprovider-for-servicestack-net-step-by-step/) by [@rngoodness](https://twitter.com/rngoodness)
   - [Simple API Key Authentication With ServiceStack](http://rossipedia.com/blog/2013/03/06/simple-api-key-authentication-with-servicestack/) by [@rossipedia](https://twitter.com/rossipedia)
   - [Using ServiceStack with CodeFluent Entities](http://blog.codefluententities.com/2013/03/06/using-servicestack-with-codefluent-entities/) by [@SoftFluent](https://twitter.com/SoftFluent)
