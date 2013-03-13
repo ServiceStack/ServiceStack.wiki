@@ -7,13 +7,14 @@
   - **[Why ServiceStack?](https://github.com/ServiceStack/ServiceStack/wiki/Why-Servicestack)**
   - [[What is a message based web service?]]
   - [[Advantages of message based web services]]
-
+  - [Why use Data Transfer Objects?](http://stackoverflow.com/a/15369736/85785)
 ***
 
 1. Getting Started
     1. [[Create your first webservice]]
     2. [[Your first webservice explained]]
     3. [ServiceStack's new API Design](https://github.com/ServiceStack/ServiceStack/wiki/New-API)
+    4. [Designing a REST-ful service](http://stackoverflow.com/a/15235822/85785)
 2. Reference
     1. [[Order of Operations]]
     2. [[The IoC container]]
@@ -64,6 +65,8 @@
     8. [Built-in caching options](https://github.com/ServiceStack/ServiceStack/wiki/Caching)
     9. [Built-in profiling](https://github.com/ServiceStack/ServiceStack/wiki/Built-in-profiling)
     10. [[Messaging and Redis]]
+    11. [[Form Hijacking Prevention]]
+    12. [[Auto-Mapping]]
 8. Plugins
     1. [[Sessions]]
     2. [Authentication/authorization](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization)
