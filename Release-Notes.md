@@ -364,7 +364,8 @@ url.Print(); //= http://host.com/path?key=override&foo=bar
 
   * **[Using Nuget to add ServiceStack with Razor Support (.NET 4.0+)](http://nuget.org/packages/ServiceStack.Razor)**
   * [Using Nuget to add ServiceStack to an existing ASP.NET or MVC application (.NET 3.5+)](http://nuget.org/packages/ServiceStack)
-  * [Download ServiceStack.Examples projects and Starter Templates](https://github.com/ServiceStack/ServiceStack.Examples/downloads)
+  * [Clone ServiceStack.Examples projects and Starter Templates](https://github.com/ServiceStack/ServiceStack.Examples/)
+  * [Clone ServiceStack.UseCases](https://github.com/ServiceStack/ServiceStack.UseCases/)
   * [Other ServiceStack projects available on NuGet](http://www.servicestack.net/docs/framework/nuget)
 
 .
