@@ -6,7 +6,7 @@
   
   - **[Why ServiceStack?](https://github.com/ServiceStack/ServiceStack/wiki/Why-Servicestack)**
   - [What is a message based service?](https://github.com/ServiceStack/ServiceStack/wiki/What-is-a-message-based-web-service%3F)
-  - [[Advantages of message based services]]
+  - [Advantages of message based services](https://github.com/ServiceStack/ServiceStack/wiki/Advantages-of-message-based-web-services)
   - [Why use Data Transfer Objects?](http://stackoverflow.com/a/15369736/85785)
 
 ***
