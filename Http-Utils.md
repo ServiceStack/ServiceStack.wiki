@@ -42,7 +42,7 @@ List<User> users = "http://example.org/xml-rpc/users"
 For any other Content-Type you can specify it with the optional `acceptContentType` param:
 
 ```csharp
-    var csv = "http://example.org/users.csv".GetStringFromUrl(acceptContentType:"text/csv");
+var csv = "http://example.org/users.csv".GetStringFromUrl(acceptContentType:"text/csv");
 ```
 
 ### Customizing the WebRequest
@@ -50,7 +50,7 @@ For any other Content-Type you can specify it with the optional `acceptContentTy
 Although most extension methods start on string urls, you can customize the HttpWebRequest used to make the request by specifying a `requestFilter`. e.g:
 
 ```csharp
-var json = "https://example.org/users".GetJsonFromUrl(requestFilter: httpReq => {
+var json = "http://example.org/users".GetJsonFromUrl(requestFilter:httpReq => {
     webReq.Headers["X-Api-Key"] = apiKey;
 });
 ```
@@ -60,7 +60,7 @@ var json = "https://example.org/users".GetJsonFromUrl(requestFilter: httpReq => 
 This also works for Response Filters as well where if you need access to the Response HTTP Headers as well as the body you can add a callback for the response filter:
 
 ```csharp
-List<GithubRepo> userRepos = "https://api.github.com/users/{0}/repos".Fmt(githubUsername)
+List<GithubRepo> userRepos = "https://api.github.com/users/{0}/repos".Fmt(user)
     .GetJsonFromUrl(responseFilter: httpRes => {
         var remaining = httpRes.Headers["X-Api-Remaining"];
     })
@@ -126,7 +126,7 @@ var response = "http://example.org/login"
   .PostToUrl("<User>mythz</User><Pass>p@ssword</Pass>", contentType:"application/xml");
 ```
 
-The above API's also apply to PUT data as well by using the `PutToUrl` extension methods.
+The above API's also apply to **PUT** data as well by using the `PutToUrl` extension methods.
 
 ## Uploading Files
 
