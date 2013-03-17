@@ -67,29 +67,34 @@ and the `GetBytesFromUrl` extension to download raw bytes:
 
 Another common HTTP Request is to POST data to REST APIs. The most common way to post data to HTTP APIs is to post `x-www-form-urlencoded` key value pairs which you can do with:
 
-    var response = "http://example.org/login".PostToUrl("Username=mythz&Password=password");
+    var response = "http://example.org/login"
+        .PostToUrl("Username=mythz&Password=password");
 
 Or using a POCO Type:
 
-    var response = "http://example.org/login".PostToUrl(new Login { Username="mythz", Password="password" });
+    var response = "http://example.org/login"
+        .PostToUrl(new Login { Username="mythz", Password="password" });
 
 An Anonymous Type:
 
-    var response = "http://example.org/login".PostToUrl(new { Username="mythz", Password="password" });
+    var response = "http://example.org/login"
+        .PostToUrl(new { Username="mythz", Password="password" });
 
 Or even a Dictionary:
 
-    var login = new Dictionary<string,string> { {"Username","mythz"}, {"Password","password"} };
+    var login = new Dictionary<string,string> { 
+        {"Username","mythz"}, {"Password","password"} };
     var response = "http://example.org/login".PostToUrl(login);
 
 Although POST'ing other Content-Types are also easily supported. An example using JSON:
 
-    var response = "http://example.org/login".PostJsonToUrl("{\"Username\":\"mythz",\"Password\":\"p@ssword\"}");
+    var response = "http://example.org/login"
+        .PostJsonToUrl("{\"Username\":\"mythz",\"Password\":\"p@ssword\"}");
 
 And an example of sending any other arbitrary content types:
 
-    var response = "http://example.org/login".PostToUrl("<User>mythz</User><Pass>p@ssword</Pass>", 
-        contentType:"application/xml");
+    var response = "http://example.org/login"
+      .PostToUrl("<User>mythz</User><Pass>p@ssword</Pass>", contentType:"application/xml");
 
 The above API's also apply to PUT data as well by using the `PutToUrl` extension methods.
 
