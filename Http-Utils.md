@@ -151,9 +151,9 @@ catch (Exception ex)
     var knownError = ex.IsBadRequest() || ex.IsNotFound() || ex.IsUnauthorized() 
         || ex.IsForbidden() || ex.IsInternalServerError();
 
-    var isAnyRedirectionError = ex.Is300();
-    var isAnyClientError = ex.Is400();
-    var isAnyServerError = ex.Is500();
+    var isAnyRedirectionError = ex.IsAny300();
+    var isAnyClientError = ex.IsAny400();
+    var isAnyServerError = ex.IsAny500();
 
     HttpStatusCode? errorStatus = ex.GetStatus();
 }
@@ -215,10 +215,10 @@ byte[] SendBytesToUrl(this string url, string method = null,
     byte[] requestBody = null, string contentType = null, string acceptContentType = "*/*",
     Action<HttpWebRequest> requestFilter=null, Action<HttpWebResponse> responseFilter=null)
 
-bool Is200(this Exception ex)
-bool Is300(this Exception ex)
-bool Is400(this Exception ex)
-bool Is500(this Exception ex)
+bool IsAny200(this Exception ex)
+bool IsAny300(this Exception ex)
+bool IsAny400(this Exception ex)
+bool IsAny500(this Exception ex)
 bool IsBadRequest(this Exception ex)
 bool IsNotFound(this Exception ex)
 bool IsUnauthorized(this Exception ex)
