@@ -13,22 +13,22 @@ Contained in the [ServiceStack.Authentication.OpenId](http://nuget.org/packages/
 As you might expect adding OpenId support works seamlessly with ServiceStack's existing [Auth Providers](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization) where you can enable support for any Specific OpenId 2.0 provider with just **1-line of registration** each. Below is the example taken from [SocialBootstrapApi's AppHost](https://github.com/ServiceStack/SocialBootstrapApi/blob/master/src/SocialBootstrapApi/App_Start/AppHost.cs#L171) showing how to extend their existing Auth Providers with new OpenId 2.0 options:
 
 ```csharp
-    var appSettings = new AppSettings(); //Access Web.Config AppSettings
-    Plugins.Add(new AuthFeature(() => new CustomUserSession(), 
-        //Add all the Auth Providers you want to allow registration with
-        new IAuthProvider[] {
-            //Existing Auth Providers
-            new CredentialsAuthProvider(),              //HTML Form post of UserName/Password credentials
-            new TwitterAuthProvider(appSettings),       //Sign-in with Twitter
-            new FacebookAuthProvider(appSettings),      //Sign-in with Facebook
-            new DigestAuthProvider(appSettings),        //Sign-in with Digest Auth
-            new BasicAuthProvider(),                    //Sign-in with Basic Auth
+var appSettings = new AppSettings(); //Access Web.Config AppSettings
+Plugins.Add(new AuthFeature(() => new CustomUserSession(), 
+    //Add all the Auth Providers you want to allow registration with
+    new IAuthProvider[] {
+        //Existing Auth Providers
+        new CredentialsAuthProvider(),              //HTML Form post of UserName/Password credentials
+        new TwitterAuthProvider(appSettings),       //Sign-in with Twitter
+        new FacebookAuthProvider(appSettings),      //Sign-in with Facebook
+        new DigestAuthProvider(appSettings),        //Sign-in with Digest Auth
+        new BasicAuthProvider(),                    //Sign-in with Basic Auth
 
-            //Register new OpenId providers you want to allow authentication with
-            new GoogleOpenIdOAuthProvider(appSettings), //Sign-in with Goolge OpenId
-            new YahooOpenIdOAuthProvider(appSettings),  //Sign-in with Yahoo OpenId
-            new OpenIdOAuthProvider(appSettings),       //Sign-in with any Custom OpenId Provider
-        }));
+        //Register new OpenId providers you want to allow authentication with
+        new GoogleOpenIdOAuthProvider(appSettings), //Sign-in with Goolge OpenId
+        new YahooOpenIdOAuthProvider(appSettings),  //Sign-in with Yahoo OpenId
+        new OpenIdOAuthProvider(appSettings),       //Sign-in with any Custom OpenId Provider
+    }));
 ```
 
 Creating a custom OpenId provider is trivially done by just inheriting from `OpenIdOAuthProvider` and providing a unique Id and Auth Realm Url for the provider. This is the source code for [GoogleOpenIdOAuthProvider](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Authentication.OpenId/GoogleOpenIdOAuthProvider.cs):
