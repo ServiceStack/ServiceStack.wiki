@@ -144,7 +144,7 @@ Exception handling is another area we can DRY using extension methods. Rather th
 ```csharp
 try 
 {
-    var response = "http://example.org/fault"
+    var response = "http://example.org/fault".GetStringFromUrl();
 } 
 catch (Exception ex) 
 {
