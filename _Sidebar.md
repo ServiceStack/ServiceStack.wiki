@@ -69,6 +69,8 @@
     11. [[Form Hijacking Prevention]]
     12. [[Auto-Mapping]]
     13. [[Http Utils]]
+    14. [[Virtual File System]]
+    15. [[Config API]]
 8. Plugins
     1. [[Sessions]]
     2. [Authentication/authorization](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization)
