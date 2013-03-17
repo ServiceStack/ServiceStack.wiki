@@ -92,6 +92,7 @@ _This is the documentation about the core web service framework. The documentati
     10. [[Messaging and Redis]]
     11. [[Form Hijacking Prevention]]
     12. [[Auto-Mapping]]
+    13. [[HTTP Utils]]
 8. Plugins
     1. [[Sessions]]
     2. [Authentication/authorization](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization)
