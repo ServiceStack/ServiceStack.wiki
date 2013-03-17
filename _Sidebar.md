@@ -68,7 +68,7 @@
     10. [[Messaging and Redis]]
     11. [[Form Hijacking Prevention]]
     12. [[Auto-Mapping]]
-    13. [[Http-Utils]]
+    13. [[Http Utils]]
 8. Plugins
     1. [[Sessions]]
     2. [Authentication/authorization](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization)
