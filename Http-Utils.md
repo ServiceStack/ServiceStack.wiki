@@ -7,7 +7,7 @@ Rather than taking the normal .NET approach of wrapping it inside a suite of pro
 The [PocoPower project](https://github.com/ServiceStack/ServiceStack.UseCases/tree/master/PocoPower) shows some good examples of what this looks like in Practice. Here's how you can retrieve a typed list of GitHub User Repos from GitHub's JSON REST API:
 
 ```csharp
-List<GithubRepo> userRepos "https://api.github.com/users/{0}/repos".Fmt(githubUsername)
+List<GithubRepo> userRepos = "https://api.github.com/users/{0}/repos".Fmt(user)
     .GetJsonFromUrl()
     .FromJson<List<GithubRepo>>();
 ```
@@ -17,7 +17,7 @@ List<GithubRepo> userRepos "https://api.github.com/users/{0}/repos".Fmt(githubUs
 You can make use of the accompanying String Extensions to programatically construct a url as seen in this Twitter API example:
 
 ```csharp
-var url = "http://api.twitter.com/1/statuses/user_timeline.json?screen_name={0}".Fmt(screenName);
+var url = "http://api.twitter.com/1/statuses/user_timeline.json?screen_name={0}".Fmt(name);
 if (sinceId != null)
     url = url.AddQueryParam("since_id", sinceId);
 if (maxId != null)
