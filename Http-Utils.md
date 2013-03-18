@@ -61,7 +61,7 @@ var json = "http://example.org/users".GetJsonFromUrl(requestFilter:webReq =>{
 This also works for Response Filters as well where if you need access to the Response HTTP Headers as well as the body you can add a callback for the response filter:
 
 ```csharp
-List<GithubRepo> userRepos = "https://api.github.com/users/{0}/repos".Fmt(user)
+List<GithubRepo> repos = "https://api.github.com/users/{0}/repos".Fmt(user)
     .GetJsonFromUrl(responseFilter: httpRes => {
         var remaining = httpRes.Headers["X-Api-Remaining"];
     })
