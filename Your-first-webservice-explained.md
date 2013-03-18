@@ -21,7 +21,7 @@ public class HelloResponse
 }
 ```
 
-At the lowest level all services inherit from the empty `IService` interface. Although you generally will want to inherit from the convenient `Service` base class which provides easy access to the most common functionality. 
+A service class is marked as such by its inheritance of the empty `IService` interface. You will generally want to do so by having such a class inherit from the more convenient `Service` base class which provides easy access to the most common functionality. 
 
 ```csharp
 public class HelloService : Service
@@ -33,7 +33,7 @@ public class HelloService : Service
 }
 ```
 
-The above service will get called with **Any** HTTP Verb (e.g. GET, POST,..) from any endpoint or format (e.g. JSON, XML, etc). You can also choose to handle a specific Verb by changing the method name to suit, e.g. here's how to change it so you only handle HTTP **GET** requests:
+The above service can be called with **Any** HTTP Verb (e.g. GET, POST,..) and from any endpoint or format (e.g. JSON, XML, etc). You can also choose to handle a specific Verb by changing the method name to suit, e.g. here's how to change it so you only handle HTTP **GET** requests:
 
 ```csharp
 public class HelloService : Service
