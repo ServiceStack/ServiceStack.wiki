@@ -1,6 +1,6 @@
 Let's look a bit deeper into the Hello World service you created:
 
-As you have seen, the convention for response DTO is `{Request DTO Name} + Response`. **Note, request and response DTO should be in the same namespace if you want ServiceStack to recognize the DTO pair**.
+As you have seen, the convention for response DTO is `RequestDTO` and  `RequestDTOResponse`. **Note, request and response DTO should be in the same namespace if you want ServiceStack to recognize the DTO pair**.
 
 To support automatic exception handling, you also need to add a `ResponseStatus` property to the response DTO:
 
