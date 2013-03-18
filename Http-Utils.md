@@ -35,14 +35,15 @@ In addition to `GetJsonFromUrl` there's also `GetXmlFromUrl` covering the 2 wide
 
 ```csharp
 List<User> users = "http://example.org/xml-rpc/users"
-    .GetStringFromUrl(acceptContentType:"application/xml")
+    .GetXmlFromUrl()
     .FromXml<List<User>>();
 ```
 
 For any other Content-Type you can specify it with the optional `acceptContentType` param:
 
 ```csharp
-var csv = "http://example.org/users.csv".GetStringFromUrl(acceptContentType:"text/csv");
+var csv = "http://example.org/users.csv"
+    .GetStringFromUrl(acceptContentType:"text/csv");
 ```
 
 ### Customizing the WebRequest
@@ -50,7 +51,7 @@ var csv = "http://example.org/users.csv".GetStringFromUrl(acceptContentType:"tex
 Although most extension methods start on string urls, you can customize the HttpWebRequest used to make the request by specifying a `requestFilter`. e.g:
 
 ```csharp
-var json = "http://example.org/users".GetJsonFromUrl(requestFilter:webReq => {
+var json = "http://example.org/users".GetJsonFromUrl(requestFilter:webReq =>{
     webReq.Headers["X-Api-Key"] = apiKey;
 });
 ```
