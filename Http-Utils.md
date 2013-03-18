@@ -7,7 +7,7 @@ Rather than taking the normal .NET approach of wrapping WebRequest inside a suit
 The [PocoPower project](https://github.com/ServiceStack/ServiceStack.UseCases/tree/master/PocoPower) shows some good examples of what this looks like in Practice. Here's how you can retrieve a typed list of GitHub User Repos from GitHub's JSON REST API:
 
 ```csharp
-List<GithubRepo> userRepos = "https://api.github.com/users/{0}/repos".Fmt(user)
+List<GithubRepo> repos = "https://api.github.com/users/{0}/repos".Fmt(user)
     .GetJsonFromUrl()
     .FromJson<List<GithubRepo>>();
 ```
