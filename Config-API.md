@@ -49,7 +49,8 @@ It also allows distributing Stand-alone Console applications like the [PocoPower
 
 ```csharp
 var appSettings = new AppSettings();
-var config = appSettings.Get("my.config", new Config { GitHubName = "mythz", TwitterName = "ServiceStack" });
+var config = appSettings.Get("my.config", 
+    new Config { GitHubName = "mythz", TwitterName = "ServiceStack" });
 
 var github = new GithubGateway();
 var repos = github.GetAllUserAndOrgsReposFor(config.GitHubName);
