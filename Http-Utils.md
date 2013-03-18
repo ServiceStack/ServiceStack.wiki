@@ -184,6 +184,10 @@ string GetXmlFromUrl(this string url, Action<HttpWebRequest> requestFilter=null,
 string GetStringFromUrl(this string url, string acceptContentType = "*/*", 
   Action<HttpWebRequest> requestFilter=null, Action<HttpWebResponse> responseFilter=null)
 
+string PostStringToUrl(this string url, string requestBody = null,
+    string contentType = null, string acceptContentType = "*/*",
+    Action<HttpWebRequest> requestFilter = null, Action<HttpWebResponse> responseFilter = null)
+
 string PostToUrl(this string url, string formData=null, string acceptContentType="*/*",
   Action<HttpWebRequest> requestFilter=null, Action<HttpWebResponse> responseFilter=null)
 
@@ -200,6 +204,10 @@ string PostXmlToUrl(this string url, string xml,
     Action<HttpWebRequest> requestFilter = null, Action<HttpWebResponse> responseFilter = null)
 
 string PostXmlToUrl(this string url, object data,
+    Action<HttpWebRequest> requestFilter = null, Action<HttpWebResponse> responseFilter = null)
+
+string PutStringToUrl(this string url, string requestBody = null,
+    string contentType = null, string acceptContentType = "*/*",
     Action<HttpWebRequest> requestFilter = null, Action<HttpWebResponse> responseFilter = null)
 
 string PutToUrl(this string url, string formData=null, string acceptContentType="*/*",
