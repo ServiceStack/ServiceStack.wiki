@@ -53,35 +53,35 @@ It's very easy to host ServiceStack in a console app or in a windows service. Yo
 ### Complete F# Console Host Example
 
 ```fsharp
-	open System
-	open ServiceStack.ServiceHost
-	open ServiceStack.WebHost.Endpoints
-	 
-	type Hello = { mutable Name: string; }
-	type HelloResponse = { mutable Result: string; }
-	type HelloService() =
-	    interface IService with
-	        member this.Any (req:Hello) = { Result = "Hello, " + req.Name }
-	 
-	//Define the Web Services AppHost
-	type AppHost =
-	    inherit AppHostHttpListenerBase
-	    new() = { inherit AppHostHttpListenerBase("Hello F# Services", typeof<HelloService>.Assembly) }
-	    override this.Configure container =
-	        base.Routes
-	            .Add<Hello>("/hello")
-	            .Add<Hello>("/hello/{Name}") |> ignore
-	 
-	//Run it!
-	[<EntryPoint>]
-	let main args =
-	    let host = if args.Length = 0 then "http://*:1337/" else args.[0]
-	    printfn "listening on %s ..." host
-	    let appHost = new AppHost()
-	    appHost.Init()
-	    appHost.Start host
-	    Console.ReadLine() |> ignore
-	    0
+open System
+open ServiceStack.ServiceHost
+open ServiceStack.WebHost.Endpoints
+ 
+type Hello = { mutable Name: string; }
+type HelloResponse = { mutable Result: string; }
+type HelloService() =
+    interface IService with
+        member this.Any (req:Hello) = { Result = "Hello, " + req.Name }
+ 
+//Define the Web Services AppHost
+type AppHost =
+    inherit AppHostHttpListenerBase
+    new() = { inherit AppHostHttpListenerBase("Hello F# Services", typeof<HelloService>.Assembly) }
+    override this.Configure container =
+        base.Routes
+            .Add<Hello>("/hello")
+            .Add<Hello>("/hello/{Name}") |> ignore
+ 
+//Run it!
+[<EntryPoint>]
+let main args =
+    let host = if args.Length = 0 then "http://*:1337/" else args.[0]
+    printfn "listening on %s ..." host
+    let appHost = new AppHost()
+    appHost.Init()
+    appHost.Start host
+    Console.ReadLine() |> ignore
+    0
 ```
 
 When either of those are running you can call your hello service at `http://localhost:1337/hello/World!`
