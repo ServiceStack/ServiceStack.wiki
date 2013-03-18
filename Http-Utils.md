@@ -248,7 +248,6 @@ byte[] SendBytesToUrl(this string url, string method = null,
     byte[] requestBody = null, string contentType = null, string acceptContentType = "*/*",
     Action<HttpWebRequest> requestFilter=null, Action<HttpWebResponse> responseFilter=null)
 
-bool IsAny200(this Exception ex)
 bool IsAny300(this Exception ex)
 bool IsAny400(this Exception ex)
 bool IsAny500(this Exception ex)
