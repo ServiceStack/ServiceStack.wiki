@@ -157,8 +157,11 @@ try
 } 
 catch (Exception ex) 
 {
-    var knownError = ex.IsBadRequest() || ex.IsNotFound() || ex.IsUnauthorized() 
-        || ex.IsForbidden() || ex.IsInternalServerError();
+    var knownError = ex.IsBadRequest() 
+        || ex.IsNotFound() 
+        || ex.IsUnauthorized() 
+        || ex.IsForbidden() 
+        || ex.IsInternalServerError();
 
     var isAnyRedirectionError = ex.IsAny300();
     var isAnyClientError = ex.IsAny400();
