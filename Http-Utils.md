@@ -17,7 +17,7 @@ List<GithubRepo> repos = "https://api.github.com/users/{0}/repos".Fmt(user)
 You can make use of the accompanying String Extensions to programatically construct a url as seen in this Twitter API example:
 
 ```csharp
-var url = "http://api.twitter.com/1/statuses/user_timeline.json?screen_name={0}".Fmt(name);
+var url = "http://api.twitter.com/statuses/user_timeline.json?screen_name={0}".Fmt(name);
 if (sinceId != null)
     url = url.AddQueryParam("since_id", sinceId);
 if (maxId != null)
