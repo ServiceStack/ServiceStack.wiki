@@ -44,7 +44,8 @@ public interface IVirtualPathProvider
 
     IVirtualDirectory GetDirectory(string virtualPath);
 
-    IEnumerable<IVirtualFile> GetAllMatchingFiles(string globPattern, int maxDepth = Int32.MaxValue);
+    IEnumerable<IVirtualFile> GetAllMatchingFiles(
+        string globPattern, int maxDepth = Int32.MaxValue);
 
     bool IsSharedFile(IVirtualFile virtualFile);
     bool IsViewFile(IVirtualFile virtualFile);
@@ -84,6 +85,7 @@ public interface IVirtualDirectory : IVirtualNode, IEnumerable<IVirtualNode>
     IVirtualDirectory GetDirectory(string virtualPath);
     IVirtualDirectory GetDirectory(Stack<string> virtualPath);
 
-    IEnumerable<IVirtualFile> GetAllMatchingFiles(string globPattern, int maxDepth = Int32.MaxValue);
+    IEnumerable<IVirtualFile> GetAllMatchingFiles(
+        string globPattern, int maxDepth = Int32.MaxValue);
 }
 ```
