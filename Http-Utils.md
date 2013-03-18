@@ -50,7 +50,7 @@ var csv = "http://example.org/users.csv".GetStringFromUrl(acceptContentType:"tex
 Although most extension methods start on string urls, you can customize the HttpWebRequest used to make the request by specifying a `requestFilter`. e.g:
 
 ```csharp
-var json = "http://example.org/users".GetJsonFromUrl(requestFilter:httpReq => {
+var json = "http://example.org/users".GetJsonFromUrl(requestFilter:webReq => {
     webReq.Headers["X-Api-Key"] = apiKey;
 });
 ```
