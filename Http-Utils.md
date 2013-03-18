@@ -114,6 +114,15 @@ var response = "http://example.org/login".PostToUrl(login);
 
 Although POST'ing other Content-Types are also easily supported. An example using JSON:
 
+Either as any serializable JSON object:
+
+```csharp
+var response = "http://example.org/login"
+    .PostJsonToUrl(new Login { Username="mythz", Password="password" });
+```
+
+Or as a raw JSON string:
+
 ```csharp
 var response = "http://example.org/login"
     .PostJsonToUrl("{\"Username\":\"mythz",\"Password\":\"p@ssword\"}");
@@ -181,11 +190,35 @@ string PostToUrl(this string url, string formData=null, string acceptContentType
 string PostToUrl(this string url, object formData = null, string acceptContentType="*/*",
   Action<HttpWebRequest> requestFilter=null, Action<HttpWebResponse> responseFilter=null)
 
+string PostJsonToUrl(this string url, string json,
+    Action<HttpWebRequest> requestFilter = null, Action<HttpWebResponse> responseFilter = null)
+
+string PostJsonToUrl(this string url, object data,
+    Action<HttpWebRequest> requestFilter = null, Action<HttpWebResponse> responseFilter = null)
+
+string PostXmlToUrl(this string url, string xml,
+    Action<HttpWebRequest> requestFilter = null, Action<HttpWebResponse> responseFilter = null)
+
+string PostXmlToUrl(this string url, object data,
+    Action<HttpWebRequest> requestFilter = null, Action<HttpWebResponse> responseFilter = null)
+
 string PutToUrl(this string url, string formData=null, string acceptContentType="*/*",
   Action<HttpWebRequest> requestFilter=null, Action<HttpWebResponse> responseFilter=null)
 
 string PutToUrl(this string url, object formData = null, string acceptContentType = "*/*",
   Action<HttpWebRequest> requestFilter=null, Action<HttpWebResponse> responseFilter=null)
+
+string PutJsonToUrl(this string url, string json,
+    Action<HttpWebRequest> requestFilter = null, Action<HttpWebResponse> responseFilter = null)
+
+string PutJsonToUrl(this string url, object data,
+    Action<HttpWebRequest> requestFilter = null, Action<HttpWebResponse> responseFilter = null)
+
+string PutXmlToUrl(this string url, string xml,
+    Action<HttpWebRequest> requestFilter = null, Action<HttpWebResponse> responseFilter = null)
+
+string PutXmlToUrl(this string url, object data,
+    Action<HttpWebRequest> requestFilter = null, Action<HttpWebResponse> responseFilter = null)
 
 string DeleteFromUrl(this string url, string acceptContentType = "*/*",
     Action<HttpWebRequest> requestFilter=null, Action<HttpWebResponse> responseFilter=null)
