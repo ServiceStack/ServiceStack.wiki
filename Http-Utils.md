@@ -1,8 +1,8 @@
-When calling ServiceStack services the recommended way is to use any of the [C# Service Clients](https://github.com/ServiceStack/ServiceStack/wiki/C%23-client) that have an optimal DRY and typed API. However often when doing server programming you need to consume 3rd Party HTTP APIs, unfortunately the built-in way to do this in .NET doesn't make for a good development experience.
+The recommended way to call ServiceStack services is to use any of the [C# Service Clients](https://github.com/ServiceStack/ServiceStack/wiki/C%23-client) which have a nice DRY and typed API optimized for this use. However when doing server programming you will often need to consume 3rd Party HTTP APIs, unfortunately the built-in way to do this in .NET doesn't make for a good development experience since it makes use of **WebRequest** - one of the legacy classes inherited from the early .NET days. WebRequest is an example of a class that's both versatile but also suffers from exposing an out-dated and unpleasant API for your application code to bind to.
 
-One of the legacy classes inherited from the early .NET days, that's still in active use today is **WebRequest**. It's an example of a class that's both versatile but also suffers from exposing an out-dated and unpleasant API for your application code to bind to.
+### Creating a pleasant DRY API with just extension methods
 
-Rather than taking the normal .NET approach of wrapping it inside a suite of proxy and abstraction classes, we prefer to instead wrap any unnecessarily verbose APIs behind extension methods encapsulating common access patterns behind a DRY, terse and readable chained API without any loss of flexibility since the underlying WebRequest remains accessible whenever it's needed. 
+Rather than taking the normal .NET approach of wrapping WebRequest inside a suite of proxy and abstraction classes, we prefer to instead wrap any unnecessarily verbose APIs behind extension methods encapsulating common access patterns behind a DRY, terse and readable chained API without any loss of flexibility since the underlying WebRequest remains accessible whenever it's needed. 
 
 The [PocoPower project](https://github.com/ServiceStack/ServiceStack.UseCases/tree/master/PocoPower) shows some good examples of what this looks like in Practice. Here's how you can retrieve a typed list of GitHub User Repos from GitHub's JSON REST API:
 
@@ -148,7 +148,7 @@ var httpRes = "http://example.org/upload"
 
 ## Exception handling
 
-Exception handling is another area we can DRY using extension methods. Rather than including the boilerplate required to find the underlying issue for every request, we provide typed APIs on **Exception** for common HTTP Faults:
+Exception handling is another area we can DRY up using extension methods. Rather than wrapping them in our own Custom exception classes or repeating the boilerplate required to find the underlying issue on every request, we provide typed APIs over the native WebRequest **Exceptions**, providing typed DRY APIs to handle common HTTP Faults:
 
 ```csharp
 try 
