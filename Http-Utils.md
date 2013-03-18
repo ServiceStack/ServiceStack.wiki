@@ -2,7 +2,7 @@ The recommended way to call ServiceStack services is to use any of the [C# Servi
 
 ### Creating a pleasant DRY API with just extension methods
 
-Rather than taking the normal .NET approach of wrapping WebRequest inside a suite of proxy and abstraction classes, we prefer to instead wrap any unnecessarily verbose APIs behind extension methods encapsulating common access patterns behind a DRY, terse and readable chained API without any loss of flexibility since the underlying WebRequest remains accessible whenever it's needed. 
+Rather than taking the normal .NET approach of wrapping WebRequest inside a suite of proxy and abstraction classes, we prefer to instead encapsulate any unnecessary boilerplate behind extension methods DRYing common access patterns behind terse, readable and chained APIs without any loss of flexibility since the underlying WebRequest remains accessible whenever it's needed. 
 
 The [PocoPower project](https://github.com/ServiceStack/ServiceStack.UseCases/tree/master/PocoPower) shows some good examples of what this looks like in Practice. Here's how you can retrieve a typed list of GitHub User Repos from GitHub's JSON REST API:
 
