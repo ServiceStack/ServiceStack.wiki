@@ -125,7 +125,7 @@ Or as a raw JSON string:
 
 ```csharp
 var response = "http://example.org/login"
-    .PostJsonToUrl("{\"Username\":\"mythz",\"Password\":\"p@ssword\"}");
+    .PostJsonToUrl(@"{""Username"":""mythz"",""Password"":""p@ssword""}");
 ```
 
 And an example of sending any other arbitrary content types:
