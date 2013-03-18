@@ -13,7 +13,9 @@ base.VirtualPathProvider = new InMemoryVirtualPathProvider(this);
 Fine-grained control on which VFS to use can also be specified on any [Plugins](https://github.com/ServiceStack/ServiceStack/wiki/Plugins) requiring access to the FileSystem like ServiceStack's built-in HTML ViewEngines, here's how you could override the VFS used in ServiceStack's Razors support:
 
 ```csharp
-Plugins.Add(new RazorFormat { VirtualPathProvider = new InMemoryVirtualPathProvider(this) });
+Plugins.Add(new RazorFormat { 
+  VirtualPathProvider = new InMemoryVirtualPathProvider(this) 
+});
 ```
 
 ## Implementing a new Virtual File System
