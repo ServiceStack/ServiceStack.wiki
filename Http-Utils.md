@@ -133,7 +133,7 @@ And an example of sending any other arbitrary content types:
 
 ```csharp
 var response = "http://example.org/login"
-  .PostToUrl("<User>mythz</User><Pass>p@ssword</Pass>", contentType:"application/xml");
+  .PostStringToUrl("<User>mythz</User><Pass>p@ss</Pass>", contentType:"application/xml");
 ```
 
 The above API's also apply to **PUT** data as well by using the `PutToUrl` extension methods.
