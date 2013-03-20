@@ -9,21 +9,21 @@ The Metadata page contains:
 - Links to all the XSD types used by your web services
 - Links to the web services SOAP 1.1 / 1.2 WSDLs
 
-So the main purpose for the metadata page is to provide a small documentation about your service, so other persons can use your service more easily. 
+The metadata pages provide automatic generated documentation around your services, allowing consumers of your APIs to more easily introspect and provide greater visibility of your services. 
 
 ***
 
-There's also the possibility to create a custom description for a service. To do that, you have to mark your request DTO with the attribute `System.ComponentModel.DescriptionAttribute`, e. g:
+You can also optionally add custom annotations and documentation on services which will automatically appear on the metadata pages. Here is an example of a fully annotated Service:
 
 ```csharp
-[Description("A service which provides basic get and delete operations for users")]
-[RestService("/users")]
-public class User
+[Api("Service Description")]
+[Route("/swagger/{Name}", "GET", Summary = @"GET Summary", Notes = "GET Notes")]
+[Route("/swagger/{Name}", "POST", Summary = @"POST Summary", Notes = "POST Notes")]
+public class MyRequestDto
 {
+    [ApiMember(Name="Name", Description = "Name Description", 
+               ParameterType = "path", DataType = "string", IsRequired = true)]
     public string Name { get; set; }
-    public string Company { get; set; }
-    public int Age { get; set; }
-    public int Count { get; set; }
 }
 ```
 
@@ -63,13 +63,8 @@ private static Feature GetDisabledFeatures()
 ```
 
 And an example app setting disabling the metadata page and all soap endpoints.
-``
+```
 <AppSettings>
     <add key="DisabledFeatures" value="MetaData, Soap, Soap11, Soap12" />
 </appSettings>
-``
-
-
-
-
-Next wikipage: [Rest, SOAP & default endpoints](https://github.com/ServiceStack/ServiceStack/wiki/Endpoints)
+```
