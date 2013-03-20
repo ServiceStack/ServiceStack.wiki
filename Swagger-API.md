@@ -75,15 +75,15 @@ You can set specific description for each HTTP method like shown below:
 You can further document your services in the Swagger UI with the new `[Api]` and `[ApiMember]` annotation attributes, e,g: Here's an example of a fully documented service:
 
 ```csharp
-    [Api("Service Description")]
-    [Route("/swagger/{Name}", "GET", Summary = @"GET Summary", Notes = "GET Notes")]
-    [Route("/swagger/{Name}", "POST", Summary = @"POST Summary", Notes = "POST Notes")]
-    public class MyRequestDto
-    {
-        [ApiMember(Name="Name", Description = "Name Description", 
-                   ParameterType = "path", DataType = "string", IsRequired = true)]
-        public string Name { get; set; }
-    }
+[Api("Service Description")]
+[Route("/swagger/{Name}", "GET", Summary = @"GET Summary", Notes = "GET Notes")]
+[Route("/swagger/{Name}", "POST", Summary = @"POST Summary", Notes = "POST Notes")]
+public class MyRequestDto
+{
+    [ApiMember(Name="Name", Description = "Name Description", 
+               ParameterType = "path", DataType = "string", IsRequired = true)]
+    public string Name { get; set; }
+}
 ```
 
 The complete list of available types could be find in [Swagger documentation](https://github.com/wordnik/swagger-core/wiki/Datatypes).
