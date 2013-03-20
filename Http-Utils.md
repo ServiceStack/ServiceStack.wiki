@@ -144,7 +144,7 @@ In the `ServiceStack.ServiceClient.Web` namespace there are more HTTP extensions
 
 ```csharp
 var httpRes = "http://example.org/upload"
-    .UploadFile(new FileInfo("/path/to/file.xml"), "application/xml");
+    . PostFileToUrl(new FileInfo("/path/to/file.xml"), "application/xml");
 ```
 
 ## Exception handling
