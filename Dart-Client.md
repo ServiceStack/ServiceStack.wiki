@@ -18,7 +18,8 @@ client.put('todos/1', {"content":"Learn Dart","done":true})
 //DELETE /todos/1
 client.delete('todos/1')
 
-client.files("services/FilesService.cs.txt") //GET /files/services/FilesService.cs.txt
+//GET /files/services/FilesService.cs.txt
+client.files("services/FilesService.cs.txt") 
   .then( (fileInfo) => ... )
 
 //Handling responses with Futures
