@@ -94,15 +94,22 @@ Use `Config.GlobalHtmlErrorHttpHandler` for specifying a **fallback HttpHandler*
 ServiceStack and it's [[new API]] provides flexible way to intercept exceptions. If you need a single entry point for all service exceptions, you can subscribe to `AppHostBase.ServiceExceptionHandler` events in `Configure` method like shown below:
 
 ```csharp
-    public override void Configure(Container container)
-    {
-        ServiceExceptionHandler += (request, exception) => {
-            //log your exceptions here
-            ...
-            //call default exception handler or prepare your own custom response
-            return DtoUtils.HandleException(this, request, exception);
-        };
-    }
+public override void Configure(Container container)
+{
+    //Handle Exceptions occurring in Services:
+    this.ServiceExceptionHandler = (request, exception) => {
+        //log your exceptions here
+        ...
+        //call default exception handler or prepare your own custom response
+        return DtoUtils.HandleException(this, request, exception);
+    };
+
+    //Handle Unhandled Exceptions occurring outside of Services, e.g. in Request binding or filters:
+    this.ExceptionHandler = (req, res, operationName, ex) => {
+         res.Write("Error: {0}: {1}".Fmt(ex.GetType().Name, ex.Message));
+         res.EndServiceStackRequest(skipHeaders: true);
+    };
+}
 ```
 
 ### Fine grain error handling using the New API's ServiceRunner
