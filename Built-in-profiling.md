@@ -104,3 +104,8 @@ In both cases you see the actual SQL statements performed by clicking the **SQL*
 ![N+1 DB Example SQL Statementes](http://www.servicestack.net/files/miniprofiler-simpledb-n1-sql.png)
 
 Notice the special attention the MVC MiniProfiler team put into identifying **Duplicate** queries - Thanks Guys!
+
+
+# Community Resources
+
+  - [MiniProfiler for AJAX calls with ServiceStack.Net](http://tunurgitr.blogspot.com/2012/04/miniprofiler-for-ajax-calls-with.html) by [+Jeff Harris](https://plus.google.com/116988314718225555687/posts)
