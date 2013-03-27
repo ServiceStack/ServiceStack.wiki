@@ -9,6 +9,11 @@ ServiceStack supports running on [Mono](http://www.mono-project.com).
   - [What is the best way to run ServiceStack on Linux / Mono?](http://stackoverflow.com/questions/12188356/what-is-the-best-way-to-run-servicestack-on-linux-mono)
 
 
-***
+# Community Resources
 
-We also maintain [Monotouch binaries](https://github.com/ServiceStack/ServiceStack/tree/master/release/latest). 
+  - [Atomic Mono deployment with capistrano and nginx under debian](http://blogs.7digital.com/dev/2012/09/25/atomic-mono-deployment-with-capistrano-and-nginx-under-debian/) by [@7digital](https://twitter.com/7digital)
+  - [Lessons learnt whilst using ServiceStack](http://blogs.7digital.com/dev/2012/09/20/lessons-learnt-whilst-using-servicestack-on-mono-and-debian/) by [@7digital](https://twitter.com/7digital)
+  - [Service Stack walk through with Screenshots on MonoDevelop](http://www.ienablemuch.com/2012/04/servicestack-setup-screenshots-guide.html) by [@ienablemuch](https://twitter.com/ienablemuch)
+  - [Time for a REST: How ServiceStack solved our mono woes](http://blog.teadriven.me.uk/2012/03/time-for-rest.html) by [@teadriven](https://twitter.com/teadriven)
+  - [Chocolate & Peanut Butter - Running ServiceStack.net on Manos de Mono](http://johnacarruthers.posterous.com/chocolate-peanut-butter-running-servicestackn) by [@johnacarruthers](https://twitter.com/johnacarruthers)
+  - [ServiceStack and MonoTouch](http://www.distribucon.com/blog/ServiceStackAndMonoTouch.aspx) by [@danmiser](https://twitter.com/danmiser)
