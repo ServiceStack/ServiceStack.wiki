@@ -101,8 +101,9 @@ _This is the documentation about the core web service framework. The documentati
        - [Open Id 2.0 Support](https://github.com/ServiceStack/ServiceStack/wiki/OpenId)
     3. [[Request logger]]
     4. [[Swagger API]]
-9. [[Testing]] 
-    1. [HowTo write unit/integration tests](https://github.com/ServiceStack/ServiceStack/wiki/HowTo-write-unit-integration-tests)
+9. Tests
+    1. [[Testing]] 
+    2. [HowTo write unit/integration tests](https://github.com/ServiceStack/ServiceStack/wiki/HowTo-write-unit-integration-tests)
 10. How To
     1. [Sending stream to ServiceStack](http://www.codeproject.com/Articles/501608/SendingplusstreamplustoplusServiceStack) by [@thecodeproject](http://twitter.com/thecodeproject)
     2. [Setting UserAgent in ServiceStack JsonServiceClient](http://www.serverside-developer.com/2012/09/setting-useragent-in-servicestack.html)
