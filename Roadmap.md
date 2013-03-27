@@ -1,4 +1,4 @@
-  - Merging @arxisos new async branch - already showing some promising performance improvements
+  - Merging @arxisos new async branch - already showing promising perf improvements
   - Fast async TCP pipeline and tight integration with remote node.js and Dart web servers
   - Integration and examples with Edge.js
   - More MQ Adapters for Rabbit MQ, Amazon SQS, Azure Service Bus, ZeroMQ
