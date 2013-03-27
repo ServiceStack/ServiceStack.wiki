@@ -118,7 +118,7 @@ Done! You now have a working application :)
 
 As you can see, you have created an `AppHost`. Mainly all configuration related to ServiceStack is made in the `AppHost`. It's the starting point in your application.
 
-**Note:** If you are using MVC4 then you need to comment line in global.asax.cs `//WebApiConfig.Register(GlobalConfiguration.Configuration);` . Here the issue is service stack and web api both are registered for same '/api' routes. And also if you are going to use service stack I don't think there will be need of web api, so you can also remove that module using nuget package manager.
+**Note:** If you are using MVC4 then you need to comment line in global.asax.cs `//WebApiConfig.Register(GlobalConfiguration.Configuration);` . Here the issue is service stack and web api both are registered for same '/api' route. And also if you are going to use service stack I don't think there will be need of web api, so you can also remove that module using nuget package manager.
 ***
 
 Now that you have a working Web Service lets see what ServiceStack does for you out of the box:
