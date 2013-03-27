@@ -105,3 +105,10 @@ You can access the dynamic UserSession Bag in ServiceStack services via the `bas
 
     base.Session["cart"] = new Cart { ... };
     var cart = base.Session.Get<Cart>("cart");
+
+
+# Community Resources
+
+  - [Sliding session expirations in ServiceStack](http://teadriven.me.uk/2013/02/14/sliding-sessions-in-service-stack/) by [@teadriven](https://twitter.com/teadriven)
+  - [Accessing ASP.NET Session from ServiceStack](http://www.richardfawcett.net/2012/02/29/accessing-asp-net-session-from-servicestack/) by [@yeurch](https://twitter.com/yeurch)
+  - [REST Web Services with ServiceStack](http://openlandscape.net/2011/03/21/rest-web-services-with-servicestack/) by [Jacques du Preez](http://openlandscape.net/about/)
