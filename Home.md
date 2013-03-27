@@ -109,8 +109,9 @@ _This is the documentation about the core web service framework. The documentati
     2. [[VB.NET]]
 11. Use Cases
     1. [[Single Page Apps]] 
-    2. [[Azure]] 
-    3. [[NHibernate]] 
+    2. [[Azure]]
+    3. [[Logging]] 
+    4. [[NHibernate]] 
 12. Performance
     1. [[Real world performance]] 
 13. How To
