@@ -353,7 +353,7 @@ Otherwise you can use a [global Request Filter](https://github.com/ServiceStack/
 The different customization and extension points and strategies to extend the UserAuth tables with your own data are further explained in this [StackOverflow answer](http://stackoverflow.com/a/11118747/85785).
 
 <a name="community"></a>
-## Community Resources
+# Community Resources
 
   - [A Step by Step guide to create a Custom IAuthProvider](http://enehana.nohea.com/general/customizing-iauthprovider-for-servicestack-net-step-by-step/) by [@rngoodness](https://twitter.com/rngoodness)
   - [Simple API Key Authentication With ServiceStack](http://rossipedia.com/blog/2013/03/06/simple-api-key-authentication-with-servicestack/) by [@rossipedia](https://twitter.com/rossipedia)
