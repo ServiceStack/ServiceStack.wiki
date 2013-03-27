@@ -407,3 +407,9 @@ angle brackets :) We think it makes an ideal solution for content heavy websites
 Unlike ASP.NET's MVC Razor, Markdown Razor like all of ServiceStack is **completely Open Source** and 
 as such we welcome the contribution from the community via new features, Unit and 
 regression tests, etc.
+
+
+# Community Resources
+
+  - [ServiceStack’s Markdown Razor Engine. Wow.](http://www.ipreferjim.com/2012/07/servicestacks-markdown-razor-engine-wow/) by [@ipreferjim](https://twitter.com/ipreferjim) 
+  - [ServiceStack Markdown NoRender Master Layout Page, Render partial content](http://jaspreetchahal.org/servicestack-markdown-norender-master-layout-page-render-partial-content/)
