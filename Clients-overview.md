@@ -39,3 +39,8 @@ In terms of packaging your client libraries, sticking a link to a zip file on yo
 ### Using NuGet
 
 For .NET this means adding it to NuGet, and if you use ServiceStack your package would just need to contain your types with a reference to [ServiceStack.Common](http://nuget.org/packages/ServiceStack.Common). One of the benefits of using ServiceStack is that all your types are already created since it's what you used to define your web services with!
+
+
+# Community Resources
+
+  - [Servicestack and PHP](http://www.majorsilence.com/servicestack_and_php) by [@majorsilence](https://github.com/majorsilence)
