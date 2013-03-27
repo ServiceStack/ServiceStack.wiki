@@ -93,3 +93,8 @@ This will run in as a Console Host in any Operating System with .NET 3.5 or Mono
 ### Easily Convert to an ASP.NET Web Service
 
 As both AppHostBase and AppHostHttpListenerBase follow the same API they are easily convertible between the two. Here's some step-by-step instructions showing you how to convert an [F# Console Host to an ASP.NET Web Service on OSX!](http://www.servicestack.net/mythz_blog/?p=785)
+
+
+# Community Resources
+
+  - [Self-hosting ServiceStack serving razor'd HTML](http://www.ienablemuch.com/2012/12/self-hosting-servicestack-serving.html) by [@ienablemuch](http://twitter.com/ienablemuch)
