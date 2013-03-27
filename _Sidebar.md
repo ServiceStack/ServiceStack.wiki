@@ -1,20 +1,15 @@
-
   - [Wiki home](https://github.com/ServiceStack/ServiceStack/wiki)
   
-***
-  
-  - **[Why ServiceStack?](https://github.com/ServiceStack/ServiceStack/wiki/Why-Servicestack)**
-  - [What is a message based service?](https://github.com/ServiceStack/ServiceStack/wiki/What-is-a-message-based-web-service%3F)
-  - [Advantages of message based services](https://github.com/ServiceStack/ServiceStack/wiki/Advantages-of-message-based-web-services)
-  - [Why use Data Transfer Objects?](http://stackoverflow.com/a/15369736/85785)
-
-***
+ - [Why ServiceStack?](https://github.com/ServiceStack/ServiceStack/wiki/Why-Servicestack)
+  - [[What is a message based web service?]]
+  - [[Advantages of message based web services]]
+  - [Why remote services should use separate DTOs](http://stackoverflow.com/a/15369736/85785)
 
 1. Getting Started
     1. [[Create your first webservice]]
     2. [[Your first webservice explained]]
     3. [ServiceStack's new API Design](https://github.com/ServiceStack/ServiceStack/wiki/New-API)
-    4. [Designing a REST-ful service](http://stackoverflow.com/a/15235822/85785)
+    4. [Designing a REST-ful service with ServiceStack](http://stackoverflow.com/a/15235822/85785)
 2. Reference
     1. [[Order of Operations]]
     2. [[The IoC container]]
@@ -69,7 +64,7 @@
     10. [[Messaging and Redis]]
     11. [[Form Hijacking Prevention]]
     12. [[Auto-Mapping]]
-    13. [[Http Utils]]
+    13. [[HTTP Utils]]
     14. [[Virtual File System]]
     15. [[Config API]]
 8. Plugins
@@ -78,4 +73,24 @@
        - [Open Id 2.0 Support](https://github.com/ServiceStack/ServiceStack/wiki/OpenId)
     3. [[Request logger]]
     4. [[Swagger API]]
-9. [HowTo write unit/integration tests](https://github.com/ServiceStack/ServiceStack/wiki/HowTo-write-unit-integration-tests)
+9. Tests
+    1. [[Testing]] 
+    2. [HowTo write unit/integration tests](https://github.com/ServiceStack/ServiceStack/wiki/HowTo-write-unit-integration-tests)
+11. Other Languages
+    1. [[FSharp]]
+    2. [[VB.NET]]
+11. Use Cases
+    1. [[Single Page Apps]] 
+    2. [[Azure]]
+    3. [[Logging]] 
+    4. [[Bundling and Minification]]
+    5. [[NHibernate]] 
+12. Performance
+    1. [[Real world performance]] 
+13. How To
+    1. [Sending stream to ServiceStack](http://www.codeproject.com/Articles/501608/SendingplusstreamplustoplusServiceStack)
+    2. [Setting UserAgent in ServiceStack JsonServiceClient](http://www.serverside-developer.com/2012/09/setting-useragent-in-servicestack.html)
+    3. [ServiceStack adding to allowed file extensions](http://jaspreetchahal.org/servicestack-adding-to-allowed-file-extensions/)
+    4. [Default web service page how to](http://jaspreetchahal.org/servicestack-default-web-index-page/)
+14. Future
+    1. [[Roadmap]]
