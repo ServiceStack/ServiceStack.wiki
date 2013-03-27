@@ -21,6 +21,10 @@ Even if you don't intend to host on Linux / Mono, it's still a good idea to buil
 
 We're also planning to introduce our commercial offerings and commercially supported versions of ServiceStack. 
 "Strong-named" .NET 3.5/4 binary releases for Enterprises wanting "Officially signed" releases of ServiceStack
-VS.NET extensions, templates and productivity tooling
-
+VS.NET extensions, templates and productivity tooling.
 Future Roadmap suggestions Welcomed!
+
+
+# Community Resources
+
+  - [ServiceStack OWIN support sneak peek](http://dhickey.ie/post/2012/10/11/ServiceStack-OWIN-support-sneak-peek.aspx) by [@randompunter](https://twitter.com/randompunter)
