@@ -118,11 +118,13 @@ Done! You now have a working application :)
 
 As you can see, you have created an `AppHost`. Mainly all configuration related to ServiceStack is made in the `AppHost`. It's the starting point in your application.
 
-### Disable WebApi from the default MVC4 VS.NET template
+#### Disable WebApi from the default MVC4 VS.NET template
 
 If you are using MVC4 then you need to comment line in global.asax.cs to disable WebApi 
 
     //WebApiConfig.Register(GlobalConfiguration.Configuration);
+
+## ServiceStack is now Ready!
 
 Now that you have a working Web Service lets see what ServiceStack does for you out of the box:
 
