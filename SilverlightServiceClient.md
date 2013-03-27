@@ -385,3 +385,8 @@ namespace MySilverlightApp
     }
 }
 ```
+
+
+# Community Resources
+
+  - [Silverlight, GZip and ServiceStack](http://skov-boisen.dk/?p=214) by [@ssboisen](https://twitter.com/ssboisen)
