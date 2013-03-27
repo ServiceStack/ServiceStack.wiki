@@ -1,5 +1,6 @@
   - Merging @arxisos new async branch - already showing promising perf improvements
   - Fast async TCP pipeline and tight integration with remote node.js and Dart web servers
+  - Rich generic clients for alternative popular platforms, e.g Java/JVM, Ruby, Python, Dart
   - Integration and examples with Edge.js
   - More MQ Adapters for Rabbit MQ, Amazon SQS, Azure Service Bus, ZeroMQ
   - Integration and documentation with Amazon, Google Compute Engine and Azure Cloud services
