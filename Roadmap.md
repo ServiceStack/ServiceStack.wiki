@@ -8,6 +8,7 @@
   - More example projects and optimized support for typed MonoTouch/MonoDroid clients
   - More Starter packs for popular Single Page JS Apps: e.g. Backbone.js and AngularJS
   - Optimal strategies for hosting ServiceStack on Linux (e.g. self-hosting inside linux daemon) 
+  - Add missing features from WCF, MVC so we can make ServiceStack the best upgrade target
   - New website redesign focusing on primary use-cases and showcasing feedback (if you've got ServiceStack running in production we'd love to know :)
 
 ### Scaling Horizontally at $0 licensing cost
@@ -18,8 +19,8 @@ Even if you don't intend to host on Linux / Mono, it's still a good idea to buil
 
 ## Commercial Version and Support
 
-We also have some ideas on some commercial offerings we can offer to fund our future marketing efforts :)
+We're also planning to introduce our commercial offerings and commercially supported versions of ServiceStack. 
 "Strong-named" .NET 3.5/4 binary releases for Enterprises wanting "Officially signed" releases of ServiceStack
 VS.NET extensions, templates and productivity tooling
 
-Suggestions Welcomed!
+Future Roadmap suggestions Welcomed!
