@@ -54,7 +54,7 @@ public override void Configure(Container container)
 
 **For MVC4 applications you also need to unregister WebApi**, by commenting out this line in `Global.asax.cs`:
 ```csharp
-    WebApiConfig.Register(GlobalConfiguration.Configuration);
+    //WebApiConfig.Register(GlobalConfiguration.Configuration);
 ```
 
 **Due to Mono bug you need to set up explicitly ASP.NET auth to 'windows' mode** when using ServiceStack auth on Mono, otherwise auth will be always redirected to /login.aspx insted of getting nice 401 (invalid username or password) response.
