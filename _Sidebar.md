@@ -1,4 +1,3 @@
-# Navigation
 
   - [Wiki home](https://github.com/ServiceStack/ServiceStack/wiki)
   
