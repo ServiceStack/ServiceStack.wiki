@@ -112,7 +112,7 @@ _This is the documentation about the core web service framework. The documentati
     2. [[Azure]] 
     3. [[NHibernate]] 
 12. Performance
-    1. [[Real world benchmarks]] 
+    1. [[Real world performance]] 
 13. How To
     1. [Sending stream to ServiceStack](http://www.codeproject.com/Articles/501608/SendingplusstreamplustoplusServiceStack) by [@thecodeproject](http://twitter.com/thecodeproject)
     2. [Setting UserAgent in ServiceStack JsonServiceClient](http://www.serverside-developer.com/2012/09/setting-useragent-in-servicestack.html)
