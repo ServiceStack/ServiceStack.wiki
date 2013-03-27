@@ -60,3 +60,7 @@ Then your application logic can bind to and use a lightweight implementation-fre
     log.Warn("Warning Event Log Entry.");
 
 
+# Community Resources
+
+  - [Elmah, Emails, and ServiceStack](http://rossipedia.com/blog/2013/03/10/elmah-emails-and-servicestack/) by [@rossipedia](https://twitter.com/rossipedia)
+
