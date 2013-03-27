@@ -111,7 +111,8 @@ _This is the documentation about the core web service framework. The documentati
     1. [[Single Page Apps]] 
     2. [[Azure]]
     3. [[Logging]] 
-    4. [[NHibernate]] 
+    4. [[Bundling and Minification]]
+    5. [[NHibernate]] 
 12. Performance
     1. [[Real world performance]] 
 13. How To
