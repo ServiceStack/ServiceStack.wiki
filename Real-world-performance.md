@@ -7,7 +7,7 @@ We'll also maintain a list of external benchmark results here that others have b
     ServiceStack                 9615ms
     WebApi                      30607ms
 GitHub project for the benchmarks are at:
-https://github.com/anilmujagic/ServiceBenchmark﻿
+[https://github.com/anilmujagic/ServiceBenchmark](https://github.com/anilmujagic/ServiceBenchmark)
 
 #### [ServiceStack: a good alternative to WCF (French)](http://sgbd.arbinada.com/node/77)
 
