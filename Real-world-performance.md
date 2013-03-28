@@ -11,9 +11,9 @@ https://github.com/anilmujagic/ServiceBenchmark﻿
 
 #### [ServiceStack: a good alternative to WCF (French)](http://sgbd.arbinada.com/node/77)
 
-    WCF Data Services               48s
-    WCF Data Services (Optimized)   28s
     ServiceStack                    19s
+    WCF Data Services (Optimized)   28s
+    WCF Data Services               48s
 
 #### [ServiceStack.net](http://fir3pho3nixx.blogspot.com/2011/04/servicestacknet.html)
 
