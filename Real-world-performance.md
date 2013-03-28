@@ -1,6 +1,6 @@
 We've previously graphed comprehensive 3rd Party benchmarks and a couple of our own at: [servicestack.net/benchmarks/](http://www.servicestack.net/benchmarks/).
 
-We'll also maintain a list of external benchmark results here to give you an idea of the type of performance you can expect from real-world usage:
+We'll also maintain a list of external benchmark results here that others have been experiencing here to give you an idea of the type of performance you can expect from real-world usage:
 
 #### [ServiceStack vs WebApi client / server end-to-end results](https://twitter.com/anilmujagic/status/272544925478973440)
 
