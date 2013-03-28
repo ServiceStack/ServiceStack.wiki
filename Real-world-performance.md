@@ -21,8 +21,8 @@ https://github.com/anilmujagic/ServiceBenchmark﻿
 
 #### [Redis vs RavenDB – Benchmarks for .NET Client NoSQL Solutions](http://www.servicestack.net/mythz_blog/?p=474)
 
-    Raven DB                     2983ms
     Redis (Cygwin)                254ms
     Redis (Cygwin + fsync)        543ms
+    Raven DB                     2983ms
 
 #### [MyMediaLite + ServiceStack](http://www.marrk.nl/post/mymedialite-servicestack/) 
