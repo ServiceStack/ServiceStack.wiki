@@ -16,7 +16,7 @@ type HelloService() =
 //Define the Web Services AppHost
 type AppHost =
     inherit AppHostHttpListenerBase
-    new() = { inherit AppHostHttpListenerBase("Hello F# Services", typeof<HelloService>.Assembly) }
+    new() = { inherit AppHostHttpListenerBase("Hello F#!", typeof<HelloService>.Assembly) }
     override this.Configure container =
         base.Routes
             .Add<Hello>("/hello")
