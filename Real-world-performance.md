@@ -1,7 +1,28 @@
-# Community Resources
+We've previously graphed comprehensive 3rd Party benchmarks and a couple of our own at: [servicestack.net/benchmarks/](http://www.servicestack.net/benchmarks/).
 
-  - [Web Service Performance](http://www.binaryforge-software.com/wpblog/?p=217) by [@spunkmaster](https://twitter.com/spunkmaster)
-  - [ServiceStack: a good alternative to WCF (French)](http://sgbd.arbinada.com/node/77)
-  - [ServiceStack.net](http://fir3pho3nixx.blogspot.com/2011/04/servicestacknet.html)
-  - [Redis vs RavenDB – Benchmarks for .NET Client NoSQL Solutions](http://www.servicestack.net/mythz_blog/?p=474) by [@demisbellot](https://twitter.com/demisbellot)
-  - [MyMediaLite + ServiceStack](http://www.marrk.nl/post/mymedialite-servicestack/) by [@TMSVmusic](https://twitter.com/TMSVmusic)
+We'll also maintain a list of external benchmark results here to give you an idea of the type of performance you can expect from real-world usage:
+
+#### [ServiceStack vs WebApi client / server end-to-end results](https://twitter.com/anilmujagic/status/272544925478973440)
+
+    ServiceStack           9615ms
+    WebApi                30607ms
+GitHub project for the benchmarks are at:
+https://github.com/anilmujagic/ServiceBenchmark﻿
+
+#### [ServiceStack: a good alternative to WCF (French)](http://sgbd.arbinada.com/node/77)
+
+    WCF Data Services               48s
+    WCF Data Services (Optimized)   28s
+    ServiceStack                    19s
+
+#### [ServiceStack.net](http://fir3pho3nixx.blogspot.com/2011/04/servicestacknet.html)
+
+> One thing that I was completely surprised by today was the performance of the open source ServiceStack.NET frameworks. Even with the performance tuned release of JSON.NET I found that ServiceStack.Text beat it by a rediculous margin. It serialises 2x faster and deserialises 4x faster.
+
+#### [Redis vs RavenDB – Benchmarks for .NET Client NoSQL Solutions](http://www.servicestack.net/mythz_blog/?p=474)
+
+    Raven DB                     2983ms
+    Redis (Cygwin)                254ms
+    Redis (Cygwin + fsync)        543ms
+
+#### [MyMediaLite + ServiceStack](http://www.marrk.nl/post/mymedialite-servicestack/) 
