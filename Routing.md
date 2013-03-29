@@ -1,3 +1,15 @@
+## Pre-defined Routes
+
+Without any configuration required, ServiceStack already includes [pre-defined routes](http://www.servicestack.net/ServiceStack.Hello/#predefinedroutes) for all services in the format:
+
+    /api/[xml|json|html|jsv|csv]/[syncreply|asynconeway]/[servicename]
+
+### SOAP Web Service urls
+
+    /api/[soap11|soap12]
+
+## Custom Routes
+
 In its most basic form, a Route is just any string literal attributed on your Request DTO:
 
     [Route("/hello")]
@@ -65,7 +77,7 @@ and to match only **GET** request for `/Customers?Key=Value` and `/Customers/{Id
         .Add<GetContact>("/Contacts", "GET")
         .Add<GetContact>("/Contacts/{ContactId}", "GET");
 
-### Auto Register Convention-based Routes
+## Auto Register Convention-based Routes
 
 Also related to this is registering Auto routes via the [Routes.AddFromAssembly](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/ServiceRoutesExtensions.cs#L26) extension method, where this single call:
 
