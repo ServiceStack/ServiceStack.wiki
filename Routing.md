@@ -6,7 +6,7 @@ Without any configuration required, ServiceStack already includes [pre-defined r
 
 e.g. the pre-defined url to call a JSON 'Hello' Service is:
 
-   /json/reply/hello
+    /json/reply/hello
 
 ### SOAP Web Service urls
 
