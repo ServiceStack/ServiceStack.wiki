@@ -10,7 +10,7 @@ e.g. the pre-defined url to call a JSON 'Hello' Service is:
 
 ### SOAP Web Service urls
 
-    /api/[soap11|soap12]
+    /api?/[soap11|soap12]
 
 ## Custom Routes
 
