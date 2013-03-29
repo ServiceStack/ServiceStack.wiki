@@ -2,7 +2,11 @@
 
 Without any configuration required, ServiceStack already includes [pre-defined routes](http://www.servicestack.net/ServiceStack.Hello/#predefinedroutes) for all services in the format:
 
-    /api/[xml|json|html|jsv|csv]/[syncreply|asynconeway]/[servicename]
+    /api?/[xml|json|html|jsv|csv]/[reply|oneway]/[servicename]
+
+e.g. the pre-defined url to call a JSON 'Hello' Service is:
+
+   /json/reply/hello
 
 ### SOAP Web Service urls
 
