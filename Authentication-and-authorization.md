@@ -2,7 +2,25 @@
 
 Built into ServiceStack is an optional Authentication feature you can use to add Authentication to your services by providing web services to Authenticate existing users, Register new users as well Assign/UnAssign Roles to existing users (if you need them). It's highly pluggable and customizable where you can plug-in your own Auth logic, change the caching and session providers as well as what RDBMS is used to persist UserAuth data.
 
-The high-level overview below shows how all the different parts fit together, which parts are customizable and at what level.
+The minimum configuration needed to get Basic Authentication up and running is the following in `AppHost.Config()` (taken from the [AuthTests unit test](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.WebHost.Endpoints.Tests/AuthTests.cs)):
+
+```csharp
+public override void Configure(Container container)
+{
+    Plugins.Add(new AuthFeature(() => new AuthUserSession(), new IAuthProvider[] {
+            new BasicAuthProvider()
+        }));
+
+    container.Register<ICacheClient>(new MemoryCacheClient());
+    var userRep = new InMemoryAuthRepository();
+    container.Register<IUserAuthRepository>(userRep);
+    
+    //The IUserAuthRepository is used to store the user credentials etc.
+    //Implement this interface to adjust it to your application's data storage.
+}
+```
+
+The high-level overview below shows how all the different parts fit together and which parts are customizable:
 
 ![Authentication Overview](http://servicestack.net/files/auth-overview.png)
 
@@ -54,56 +72,22 @@ Once authenticated the **AuthUserSession** model is populated and stored in the 
 
 The Auth Feature also allows you to specify your own custom `IUserAuthSession` type so you can attach additional metadata to your users session which will also get persisted and hydrated from the cache. 
 
-ServiceStack's Authentication, Caching and Session providers are completely new, clean, dependency-free testable APIs that doesn't rely on and is devoid of ASP.NET's existing membership, caching or session provider models. 
-
-## General
-
-ServiceStack supports basic authentication and OAuth authentication out of the box. You can read more about Basic and OAuth authentication at Wikipedia:
-
-> - http://en.wikipedia.org/wiki/Basic_access_authentication
-> - http://en.wikipedia.org/wiki/OAuth
-
-***
-
-The [Social Bootstrap API example](https://github.com/ServiceStack/SocialBootstrapApi), specifically the [AppHost class](https://github.com/ServiceStack/SocialBootstrapApi/blob/master/src/SocialBootstrapApi/App_Start/AppHost.cs), shows ways to configure various authentication options. Another good source for ways to configure Authentication is the [AuthTests unit test](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.WebHost.Endpoints.Tests/AuthTests.cs)
-
-The minimum configuration needed to get Basic Authentication up and running is the following in the AppHost.Config() (taken from the [AuthTests unit test ](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.WebHost.Endpoints.Tests/AuthTests.cs)) :
+After authentication the client will receive a cookie with a session id, which is used to fetch the correct session from the `ICacheClient` internally by ServiceStack. Thus, you can access the current session in a service:
 
 ```csharp
-public override void Configure(Container container)
+public class SecuredService : Service
 {
-    Plugins.Add(new AuthFeature(() => new AuthUserSession(), new IAuthProvider[] {
-            new BasicAuthProvider()
-        }));
-
-    container.Register<ICacheClient>(new MemoryCacheClient());
-    var userRep = new InMemoryAuthRepository();
-    container.Register<IUserAuthRepository>(userRep);
-
-    //Add a user for testing purposes
-    string hash;
-    string salt;
-    new SaltedHash().GetHashAndSaltString(Password, out hash, out salt);
-    userRep.CreateUserAuth(new UserAuth {
-	        Id = 1,
-	        DisplayName = "DisplayName",
-	        Email = "as@if.com",
-	        UserName = UserName,
-	        FirstName = "FirstName",
-	        LastName = "LastName",
-	        PasswordHash = hash,
-	        Salt = salt,
-    }, Password);
+    public object Get(Secured request)
+    {
+        IAuthSession session = this.GetSession();
+        return new SecuredResponse() { Test = "You're" + session.FirstName };
+    }
 }
 ```
 
-This gives you Basic Authentication for all DTOs and Services which require authentication (see below for making DTOs and services require authentication). 
+ServiceStack's Authentication, Caching and Session providers are completely new, clean, dependency-free testable APIs that doesn't rely on and is devoid of ASP.NET's existing membership, caching or session provider models. 
 
-However this code specifies that both the CacheClient and UserAuthRepository used are in-memory. Once you've got this working you'll probably want to use a different implementation of `IUserAuthRepository`. ServiceStack provides both [Redis](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/Auth/RedisAuthRepository.cs) and [OrmLite](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/Auth/OrmLiteAuthRepository.cs) implementations out the box. You are also free to create your own implementation (just remember to register it in the container). 
-
-You may also want to provide a different implementation of `ICacheClient`. Cache clients are discussed more below.
-
-***
+## Custom authentication and authorization
 
 The classes in ServiceStack have been designed to provide default behaviour out the box (convention over configuration). They are also highly customisable. Both the default [BasicAuthProvider](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/Auth/BasicAuthProvider.cs) and [CredentialsAuthProvider](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/Auth/CredentialsAuthProvider.cs) (which it extends) can be extended, and their behaviour overwritten. An example is below:
 
@@ -175,23 +159,6 @@ e.g. to Authenticate with your CustomCredentialsAuthProvider (which inherits fro
     }
 
 When the client now tries to authenticate with the request above and the auth succeeded, the client will retrieve some cookies with a session id which identify the client on each webservice call.
-
-But how does ServiceStack remember which session id belongs to which client?  
-For this purpose, ServiceStack uses an [ICacheClient](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/CacheAccess/ICacheClient.cs).
-A cache client is actually a simple key/value-store. When the cache client is used to save client session, the key is the session id and the value is an instance of the interface [IAuthSession](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/Auth/IAuthSession.cs). 
-
-The [IAuthSession](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/Auth/IAuthSession.cs) can be accessed inside a ServiceStack service:
-
-```csharp
-public class SecuredService : Service
-{
-    public object Get(Secured request)
-    {
-        IAuthSession session = this.GetSession();
-        return new SecuredResponse() { Test = "You're" + session.FirstName };
-    }
-}
-```
 
 ServiceStack uses the CacheClient which was registered in the IoC container:
 
