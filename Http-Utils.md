@@ -105,12 +105,20 @@ var response = "http://example.org/login"
     .PostToUrl(new { Username="mythz", Password="password" });
 ```
 
-Or even a Dictionary:
+Or a string Dictionary:
 
 ```csharp
 var login = new Dictionary<string,string> { 
     {"Username","mythz"}, {"Password","password"} };
 var response = "http://example.org/login".PostToUrl(login);
+```
+
+Or a NameValueCollection:
+
+```csharp
+var login = new NameValueCollection { 
+    {"Username","mythz"}, {"Password","password"} };
+var response = "http://example.org/login".PostToUrl(login.ToFormUrlEncoded());
 ```
 
 Although POST'ing other Content-Types are also easily supported. An example using JSON:
