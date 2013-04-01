@@ -1,8 +1,13 @@
 ServiceStack with its strong foundations as a remote services framework and it's [easy and versatile HTML support](http://razor.servicestack.net/) makes it the ideal services framework to create Single Page Apps.
 
-## Example Projects
+## Example Single Page App Projects
 
   - [Backbone.js + Twitter Bootstrap Single Page App](https://github.com/ServiceStack/SocialBootstrapApi/)
+  - [StackOverflow clone with Redis back-end](http://www.servicestack.net/RedisStackOverflow/)
+  - [Redis Admin UI built with Google Closure Library](http://www.servicestack.net/RedisAdminUI/AjaxClient/)
+  - [Backbone Todos with Redis back-end](http://www.servicestack.net/Backbone.Todos/)
+  - [GitHub-like browser with complete remote file management over REST](http://www.servicestack.net/RestFiles/#!files)
+  - [ServiceStack Docs with PushState support](http://www.servicestack.net/docs/)
   - [Angular JS View](http://razor.servicestack.net/rockstars?View=AngularJS)
 
 # Community Resources
