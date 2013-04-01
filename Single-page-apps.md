@@ -8,7 +8,7 @@ ServiceStack with its strong foundations as a remote services framework and it's
   - [Backbone Todos with Redis back-end](http://www.servicestack.net/Backbone.Todos/)
   - [GitHub-like browser with complete remote file management over REST](http://www.servicestack.net/RestFiles/#!files)
   - [ServiceStack Docs with PushState support](http://www.servicestack.net/docs/)
-  - [Angular JS View](http://razor.servicestack.net/rockstars?View=AngularJS)
+  - [Angular JS View in RazorRockstars](http://razor.servicestack.net/rockstars?View=AngularJS)
 
 # Community Resources
   - [Zippy Tips Working With ServiceStack, Backbone.js, jQuery & Mono-Develop on Mac](http://openlandscape.net/2011/07/30/zippy-tips-working-with-servicestack-backbone-js-jquery-mono-develop-on-mac/) by [Jacques du Preez](http://openlandscape.net/about/)
