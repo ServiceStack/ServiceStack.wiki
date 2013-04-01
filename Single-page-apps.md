@@ -2,7 +2,7 @@ ServiceStack with its strong foundations as a remote services framework and it's
 
 ## Example Single Page App Projects
 
-  - [Backbone.js + Twitter Bootstrap Single Page App](https://github.com/ServiceStack/SocialBootstrapApi/)
+  - [Backbone.js + Twitter Social Bootstrap API](https://github.com/ServiceStack/SocialBootstrapApi/)
   - [StackOverflow clone with Redis back-end](http://www.servicestack.net/RedisStackOverflow/)
   - [Redis Admin UI built with Google Closure Library](http://www.servicestack.net/RedisAdminUI/AjaxClient/)
   - [Backbone Todos with Redis back-end](http://www.servicestack.net/Backbone.Todos/)
