@@ -14,8 +14,7 @@ To install ServiceStack into your application, you have two options to get the b
 
 ### Manual Download
 
-Download the repository and get the libraries from the lib folder: [https://github.com/ServiceStack/ServiceStack/archive/master.zip](https://github.com/ServiceStack/ServiceStack/archive/master.zip)
-
+Only current option for manual download is to download source and build yourself.
 ***
 
 After you've added the binaries, you need to register ServiceStack in `web.config`:
