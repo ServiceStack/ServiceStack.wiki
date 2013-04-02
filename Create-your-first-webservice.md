@@ -14,7 +14,7 @@ To install ServiceStack into your application, you have two options to get the b
 
 ### Manual Download
 
-Download them [here](https://github.com/ServiceStack/ServiceStack/downloads) and add them manually to the project.
+Download the repository and get the libraries from the lib folder: [https://github.com/ServiceStack/ServiceStack/archive/master.zip](https://github.com/ServiceStack/ServiceStack/archive/master.zip)
 
 ***
 
