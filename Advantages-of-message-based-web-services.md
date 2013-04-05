@@ -82,7 +82,7 @@ Throughout all these generations of frameworks ServiceStack's underlying core [I
         object Execute(T request);
     }
 
-Which we've simplified even further in the [[New API]] to just an empty maker interface:
+Which we've simplified even further in the [[New API]] to just an empty marker interface:
 
     public interface IService { }
 
