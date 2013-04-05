@@ -220,7 +220,7 @@ Or in jQuery:
     $.post(baseUrl + '/todos', {content:'New Todo', order:1}, 
          function(createdTodo) { ... }, 'json');
 
-And you still have the option consume all services in other Content-Types. Some languages may prefer to deal with XML - which can easily be accessed by adding the appropriate `Accept` and `Content-Type` headers.
+And you still have the option to consume all services in other Content-Types. Some languages may prefer to deal with XML - which can easily be accessed by adding the appropriate `Accept` and `Content-Type` headers.
 
 ## What's the best way to expose our services to clients today?
 
