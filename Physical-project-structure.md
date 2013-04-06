@@ -12,7 +12,7 @@ The order of the projects also show its dependencies, e.g. the top-level `EventM
         EventsReviewsService.cs
 
     - EventMan.Logic                //For larger projs: pure C# logic deps, data models, etc
-        IGoogleCalendarGateway      //Example of a external dependency this project could use
+        IGoogleCalendarGateway      //E.g of a external dependency this project could use
 
     - EventMan.ServiceModel         //Service Request/Response DTOs and DTO types in /Types
         Events.cs                   //Events, CreateEvent, GetEvent, UpdateEvent DTOs 
