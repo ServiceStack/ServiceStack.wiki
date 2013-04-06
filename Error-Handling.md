@@ -104,7 +104,8 @@ public override void Configure(Container container)
         return DtoUtils.HandleException(this, request, exception);
     };
 
-    //Handle Unhandled Exceptions occurring outside of Services, e.g. in Request binding or filters:
+    //Handle Unhandled Exceptions occurring outside of Services
+    //E.g. in Request binding or filters:
     this.ExceptionHandler = (req, res, operationName, ex) => {
          res.Write("Error: {0}: {1}".Fmt(ex.GetType().Name, ex.Message));
          res.EndServiceStackRequest(skipHeaders: true);
