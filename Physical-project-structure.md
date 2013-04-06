@@ -5,20 +5,20 @@ For medium-to-large projects we recommend the physical structure below which we'
 The order of the projects also show its dependencies, e.g. the top-level `EventMan` project references **all** sub projects whilst the last `EventMan.ServiceModel` project references **none**:
 
     - EventMan
-        AppHost.cs                  //The Service AppHost in an ASP.NET Web or Console App Host project
+        AppHost.cs                  //The ServiceStack ASP.NET Web or Console Host Project
 
-    - EventMan.ServiceInterface     //All ServiceStack Service implementations (like MVC Controllers)
+    - EventMan.ServiceInterface     //All Service implementations (akin to MVC Controllers)
         EventsService.cs
         EventsReviewsService.cs
 
-    - EventMan.Logic                //Only for larger projects, keeping pure C# logic deps, data models, etc
+    - EventMan.Logic                //For larger projs, keep pure C# logic deps, data models...
         IGoogleCalendarGateway      //Example of a external dependency this project could use
 
-    - EventMan.ServiceModel         //Your Service DTOs
-        Events.cs                   //Events, CreateEvent, GetEvent, UpdateEvent Request/Response DTOs 
-        EventReviews.cs             //EventReviews, GetEventReview, CreateEventReview Request/Response DTOs
-        types/
+    - EventMan.ServiceModel         //Service Request/Response DTOs and DTO types in /Types
+        Events.cs                   //Events, CreateEvent, GetEvent, UpdateEvent DTOs 
+        EventReviews.cs             //EventReviews, GetEventReview, CreateEventReview DTOs
+        Types/
           Event.cs                  //Event type
           EventReview.cs            //EventReview type
 
-With the `EventMan.ServiceModel` DTO's kept in its own separate implementation and dependency-free dll, we're freely able to share this dll on the .NET client project as-is - providing an end-to-end typed API without any code-gen.
+With the `EventMan.ServiceModel` DTO's kept in their own separate implementation and dependency-free dll, you're freely able to share this dll in any .NET client project as-is - which you can use with any of the generic [C# Service Clients](https://github.com/ServiceStack/ServiceStack/wiki/C%23-client) to provide an end-to-end typed API without any code-gen.
