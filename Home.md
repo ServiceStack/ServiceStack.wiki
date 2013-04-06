@@ -95,6 +95,7 @@ _This is the documentation about the core web service framework. The documentati
     13. [[HTTP Utils]]
     14. [[Virtual File System]]
     15. [[Config API]]
+    16. [[Modularizing Services]]
 8. Plugins
     1. [[Sessions]]
     2. [Authentication/authorization](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization)
