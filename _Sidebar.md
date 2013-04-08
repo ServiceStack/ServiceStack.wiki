@@ -72,7 +72,7 @@
     13. [[HTTP Utils]]
     14. [[Virtual File System]]
     15. [[Config API]]
-    16. [[Project Structure]]
+    16. [[Physical Project Structure]]
     17. [[Modularizing Services]]
 8. Plugins
     1. [[Sessions]]
