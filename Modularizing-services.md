@@ -6,7 +6,7 @@ Whilst you can only have 1 AppHost, they can be spread across multiple assemblie
 
     public class AppHost : AppHostBase
     {
-        //Tell Service Stack the name of your application and which assemblies to find your web services
+        //Tell ServiceStack the name of your app and which assemblies to scan for services
         public AppHost() : base("Hello ServiceStack!", 
            typeof(ServicesFromDll1).Assembly, ServicesFromDll2).Assembly /*, etc */) { }
 
@@ -21,10 +21,12 @@ You can also provide your own strategy for discovering and resolving the service
         public override void Configure(Container container) {}
 
         //Provide Alternative way to inject IOC Container + Service Resolver strategy
-        protected virtual ServiceManager CreateServiceManager(params Assembly[] assembliesWithServices)
+        protected virtual ServiceManager CreateServiceManager(
+            params Assembly[] assembliesWithServices)
         {       
             return new ServiceManager(new Container(),
-                new ServiceController(() => assembliesWithServices.ToList().SelectMany(x => x.GetTypes())));
+                new ServiceController(() => assembliesWithServices.ToList()
+                    .SelectMany(x => x.GetTypes())));
         }
     }
 
