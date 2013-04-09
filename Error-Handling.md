@@ -128,7 +128,11 @@ public override IServiceRunner<TRequest> CreateServiceRunner<TRequest>(
 Where **MyServiceRunner** is just a custom class implementing the custom hooks you're interested in, e.g:
 
 ```csharp
-public class MyServiceRunner<T> : ServiceRunner<T> {
+public class MyServiceRunner<T> : ServiceRunner<T> 
+{
+    public MyServiceRunner(IAppHost appHost, ActionContext actionContext) 
+        : base(appHost, actionContext) {}
+
     public override object HandleException(IRequestContext requestContext, 
         TRequest request, Exception ex) {
       // Called whenever an exception is thrown in your Services Action
