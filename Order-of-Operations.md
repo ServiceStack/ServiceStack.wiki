@@ -16,7 +16,7 @@ This list shows the order in which any user-defined custom hooks are executed:
   12. Then [Global Response Filters][1] 
   13. Followed by [Response Filter Attributes][3] with **Priority >= 0** 
 
-Any time you close the Response in any of your filters, i.e. `httpRes.Close()` the processing of the response is short-circuited and no further processing is done on that request.
+Any time you close the Response in any of your filters, i.e. `httpRes.EndServiceStackRequest()` the processing of the response is short-circuited and no further processing is done on that request.
 
 ## Implementation architecture diagram
 
