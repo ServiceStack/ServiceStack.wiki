@@ -22,7 +22,9 @@ container.Register<ICacheClient>(new MemoryCacheClient());
 container.Register<IRedisClientsManager>(c => 
     new PooledRedisClientManager("localhost:6379"));
 container.Register<ICacheClient>(c => 
-    (ICacheClient)c.Resolve<IRedisClientsManager>().GetCacheClient());
+    (ICacheClient)c.Resolve<IRedisClientsManager>()
+    .GetCacheClient())
+    .ReusedWithin(Funq.ReuseScope.None);
 ```
 
 #### Memcached:
