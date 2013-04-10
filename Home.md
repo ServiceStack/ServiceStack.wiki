@@ -3,7 +3,7 @@
 
 - **[StackOverflow](http://stackoverflow.com/search?q=servicestack)** - hashtag ServiceStack (Ask here if you need help!)
 - **[JabbR ServiceStack chat room](http://jabbr.net/#/rooms/servicestack)** 
-- **The [Definitive list of ServiceStack's example projects, use-cases, demos, starter templates](http://stackoverflow.com/a/15869816)**
+- **The [Definitive list of Example Projects, Use-Cases, Demos, Starter Templates](http://stackoverflow.com/a/15869816)**
 
 ## Resources
 - [G+ Community](https://plus.google.com/communities/112445368900682590445) (Talk to the ServiceStack Community)
