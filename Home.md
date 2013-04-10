@@ -2,12 +2,11 @@
 ## Where can I ask questions?
 
 - **[StackOverflow](http://stackoverflow.com/search?q=servicestack)** - hashtag ServiceStack (Ask here if you need help!)
+- **[ServiceStack G+ Community](https://plus.google.com/communities/112445368900682590445)** (Reach out to the ServiceStack Community)
 - **[JabbR ServiceStack chat room](http://jabbr.net/#/rooms/servicestack)** 
 - **The [Definitive list of Example Projects, Use-Cases, Demos, Starter Templates](http://stackoverflow.com/a/15869816)**
 
 ## Resources
-- [G+ Community](https://plus.google.com/communities/112445368900682590445) (Talk to the ServiceStack Community)
-- [User group](https://groups.google.com/forum/#!forum/servicestack) (General discussion only)
 - [Release Notes](https://github.com/ServiceStack/ServiceStack/wiki/Release-Notes)
 - [[Architecture Overview]]
 - [Official ServiceStack website](http://www.servicestack.net/)
