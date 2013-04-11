@@ -56,29 +56,26 @@ Batch-full, message-based web services are ideally suited in development of SOA 
 ## Difference between an RPC-chatty and message-based API
 
 ```csharp
-	public interface IService
-	{
-	  Customer GetCustomerById(int id);
-	  Customer[] GetCustomerByIds(int[] id);
-	  Customer GetCustomerByUserName(string userName);
-	  Customer[] GetCustomerByUserNames(string[] userNames);
-	  Customer GetCustomerByEmail(string email);
-	  Customer[] GetCustomerByEmails(string[] emails);
-	}
+public interface IWcfCustomerService
+{
+    Customer GetCustomerById(int id);
+    List<Customer> GetCustomerByIds(int[] id);
+    Customer GetCustomerByUserName(string userName);
+    List<Customer> GetCustomerByUserNames(string[] userNames);
+    Customer GetCustomerByEmail(string email);
+    List<Customer> GetCustomerByEmails(string[] emails);
+}
 ```
 
 ### contrast with an equivalent message based service:
 
 ```csharp
-	public class Customer {
-	   int[] Ids;
-	   string[] UserNames;
-	   string[] Emails;
-	}
-
-	public class CustomersResponse {
-	   Customer[] Results;
-	}
+public class Customers : IReturn<List<Customer>> 
+{
+   public int[] Ids { get; set; }
+   public string[] UserNames { get; set; }
+   public string[] Emails { get; set; }
+}
 ```
 
 **Any combination of the above can be fulfilled by 1 remote call, by the same single web service - i.e what ServiceStack encourages!**
