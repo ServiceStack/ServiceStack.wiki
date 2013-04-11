@@ -322,6 +322,7 @@ The different customization and extension points and strategies to extend the Us
 <a name="community"></a>
 # Community Resources
 
+  - [Using OAuth with ArcGIS Online and ServiceStack](http://davetimmins.wordpress.com/2013/04/12/using-oauth-with-arcgis-online-and-servicestack/) by [@davetimmins](https://twitter.com/davetimmins)
   - [LinkedIn Provider for ServiceStack Authentication](http://www.binoot.com/2013/03/30/linkedin-provider-for-servicestack-authentication/) by [@binu_thayamkery](https://twitter.com/binu_thayamkery)
   - [A Step by Step guide to create a Custom IAuthProvider](http://enehana.nohea.com/general/customizing-iauthprovider-for-servicestack-net-step-by-step/) by [@rngoodness](https://twitter.com/rngoodness)
   - [Simple API Key Authentication With ServiceStack](http://rossipedia.com/blog/2013/03/06/simple-api-key-authentication-with-servicestack/) by [@rossipedia](https://twitter.com/rossipedia)
