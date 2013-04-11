@@ -28,7 +28,7 @@ This automates the following manual steps:
 
 The above NuGet packages include a simple Hello World service and a REST service back-end for a simple TODO application. 
 
-Although we believe this to be a popular starting point, it is not the only one as we have examples of Windows Services, Stand-alone Console Hosts, Hosting together with an existing web framework at a Custom Path - Templates available in the **/StarterTemplates** folder in the [ServiceStack.Examples project](https://github.com/ServiceStack/ServiceStack.Examples/downloads).
+Although we believe this to be a popular starting point, it is not the only one as we have examples of Windows Services, Stand-alone Console Hosts, Hosting together with an existing web framework at a Custom Path - Templates available in the **/StarterTemplates** folder in the [ServiceStack.Examples project](https://github.com/ServiceStack/ServiceStack.Examples/tree/master/src/StarterTemplates).
 
 ## NuGet ServiceStack.Text
 
@@ -79,5 +79,20 @@ Currently OrmLite comes in 6 RDBMS's flavours and each are downloadable separate
 
 ![Install-Pacakage ServiceStack.OrmLite.Sqlite64](http://servicestack.net/img/nuget-servicestack.ormlite.sqlite64.png)
 
-OrmLite is also included in [ServiceStack](https://github.com/ServiceStack/ServiceStack/downloads) or available to download separately in 
-[/downloads](https://github.com/ServiceStack/ServiceStack.OrmLite/downloads).
+## Download published NuGet binaries without NuGet
+
+GitHub has disabled its download feature so currently NuGet is the best way to get ServiceStack published releases.
+For environments that don't have NuGet installed (e.g. OSX/Linux) you can still download the published binaries by 
+extracting them from the published NuGet packages. The url to download a nuget package is: 
+
+    http://packages.nuget.org/api/v1/package/{PackageName}/{Version}
+    
+ So to get the core ServiceStack and ServiceStack.Text libs in OSX/Linux (or using gnu tools for Windows) you can just do:
+
+    wget -O ServiceStack http://packages.nuget.org/api/v1/package/ServiceStack/3.9.42
+    unzip ServiceStack 'lib/*'
+    
+    wget -O ServiceStack.Text http://packages.nuget.org/api/v1/package/ServiceStack.Text/3.9.42
+    unzip ServiceStack.Text 'lib/*'
+
+which will download and extract the dlls into your local local `lib/` folder.
