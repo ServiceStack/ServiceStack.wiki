@@ -49,7 +49,7 @@ It's recommended that you create separate attributes for each interface, but of 
     }
 ```
 
-As you can see, you can access the `IHttpRequest`, `IHttpResponse` and the request/response DTO. So you can change the DTO, the http response (eg status code) or look for a specific header in the http request.  
+As you can see, you can access the `IHttpRequest`, `IHttpResponse` and the request/response DTO. So you can change the DTO, the http response (eg status code) or look for a specific header in the http request.  You can also attach any data to this request via the IHttpRequest.Items dictionary that all subsequent filters and services can access.
 
 ***
 
