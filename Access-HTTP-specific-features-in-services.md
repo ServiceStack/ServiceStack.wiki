@@ -41,9 +41,7 @@ public class MyService : Service
 
 #### Response Filters
 
-The Response Filters are applied after your service is called and accepts: (IHttpRequest, IHttpResponse, ResponseDto) e.g:
-
-E.g. Add a response filter to add a 'Content-Disposition' header so browsers treat it as a native .csv file:
+The Response Filters are applied after your service is called and accepts: (IHttpRequest, IHttpResponse, ResponseDto) e.g Add a response filter to add a 'Content-Disposition' header so browsers treat it as a native .csv file:
 
 ```csharp
 this.ResponseFilters.Add((req, res, responseDto) => {
