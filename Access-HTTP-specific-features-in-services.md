@@ -18,8 +18,10 @@ this.RequestFilters.Add((httpReq, httpReq, requestDto) =>
     httpReq.AbsoluteUri;
     httpReq.Items["requestData"] = "Share data between Filters and Services";
 
-    var aspNetRequest = httpResponse.OriginalRequest as HttpRequest; //For ASP.NET hosts
-    var listenerRequest = httpResponse.OriginalRequest as HttpListenerRequest; //For HttpListener hosts
+     //Access underlying Request in ASP.NET hosts
+    var aspNetRequest = httpResponse.OriginalRequest as HttpRequest;
+     //Access underlying Request in HttpListener hosts
+    var listenerRequest = httpResponse.OriginalRequest as HttpListenerRequest;
 });
 ```
 
@@ -49,8 +51,11 @@ this.ResponseFilters.Add((req, res, responseDto) => {
         res.AddHeader(HttpHeaders.ContentDisposition,
             "attachment;filename={0}.csv".Fmt(req.OperationName));
     }
-    var aspNetResponse = httpResponse.OriginalResponse as HttpResponse; //For ASP.NET hosts
-    var listenerResponse = httpResponse.OriginalResponse as HttpListenerResponse; //For HttpListener hosts
+
+    //Access underlying Response in ASP.NET hosts
+    var aspNetResponse = httpResponse.OriginalResponse as HttpResponse;
+    //Access underlying Response in HttpListener hosts
+    var listenerResponse = httpResponse.OriginalResponse as HttpListenerResponse;
 });
 ```
 
