@@ -16,7 +16,7 @@ this.RequestFilters.Add((httpReq, httpReq, requestDto) =>
 
     httpReq.Cookies["requestCookie"];
     httpReq.AbsoluteUri;
-    httpReq.Items["requestData"] = "Share any Request Data between Filters and Services";
+    httpReq.Items["requestData"] = "Share data between Filters and Services";
 
     var aspNetRequest = httpResponse.OriginalRequest as HttpRequest; //For ASP.NET hosts
     var listenerRequest = httpResponse.OriginalRequest as HttpListenerRequest; //For HttpListener hosts
@@ -32,7 +32,7 @@ public class MyService : Service
     public object Any(Request request)
     {
         var value = base.Request.GetParam("aParamInAnyHeadersFormOrQueryString");
-        base.Response.AddHeader("X-CustomHeader", "Modifying the HTTP Response from a Service");
+        base.Response.AddHeader("X-CustomHeader", "Modifying HTTP Response from a Service");
     }
 }
 ```
