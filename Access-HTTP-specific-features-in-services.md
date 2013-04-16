@@ -32,7 +32,7 @@ public class MyService : Service
     public object Any(Request request)
     {
         var value = base.Request.GetParam("aParamInAnyHeadersFormOrQueryString");
-        base.Response.AddHeader("X-CustomHeader", "Modifying HTTP Response from a Service");
+        base.Response.AddHeader("X-CustomHeader", "Modify HTTP Response in Service");
     }
 }
 ```
