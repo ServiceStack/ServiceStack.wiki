@@ -177,6 +177,7 @@ catch (Exception ex)
     var isAnyServerError = ex.IsAny500();
 
     HttpStatusCode? errorStatus = ex.GetStatus();
+    string errorBody = ex.GetResponseBody();
 }
 ```
 
@@ -280,6 +281,7 @@ bool IsInternalServerError(this Exception ex)
 HttpStatusCode? GetResponseStatus(this string url)
 HttpStatusCode? GetStatus(this Exception ex)
 HttpStatusCode? GetStatus(this WebException webEx)
+string GetResponseBody(this Exception ex)
 
 bool HasStatus(this WebException webEx, HttpStatusCode statusCode)
 ```
