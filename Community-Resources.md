@@ -1,5 +1,6 @@
 ### Blog posts
 
+  - [First hand experience with F#](http://d4dilip.wordpress.com/2013/04/09/first-hand-experience-with-f/) by [@d4dilip](https://twitter.com/d4dilip)
   - [Using OAuth with ArcGIS Online and ServiceStack](http://davetimmins.wordpress.com/2013/04/12/using-oauth-with-arcgis-online-and-servicestack/) by [@davetimmins](https://twitter.com/davetimmins)
   - [LinkedIn Provider for ServiceStack Authentication](http://www.binoot.com/2013/03/30/linkedin-provider-for-servicestack-authentication/) by [@binu_thayamkery](https://twitter.com/binu_thayamkery)
   - [Your first REST service with ServiceStack](http://tech.pro/tutorial/1148/your-first-rest-service-with-servicestack) by [@cyberzeddk](https://twitter.com/cyberzeddk)
