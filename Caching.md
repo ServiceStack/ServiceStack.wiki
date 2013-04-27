@@ -36,7 +36,7 @@ container.Register<ICacheClient>(
 #### Azure:
 ```csharp 
 container.Register<ICacheClient>(
-    new AzureCacheClient("MyAppCache"); //Add your Azure CacheName if any
+    new AzureCacheClient("MyAppCache")); //Add your Azure CacheName if any
 ```
 
 ## Cache a response of a service
