@@ -7,7 +7,7 @@ The Request Filters are applied before the service gets called and accepts: (IHt
 
 ```csharp
 //Add a request filter to check if the user has a session initialized
-this.RequestFilters.Add((httpReq, httpReq, requestDto) =>
+this.RequestFilters.Add((httpReq, httpResponse, requestDto) =>
 {
     httpReq.Headers["HttpHeader"];
     httpReq.QueryString["queryParam"];
