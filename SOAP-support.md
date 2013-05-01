@@ -1,4 +1,4 @@
-If you want to support SOAP, you have to note some important things, because of the lack of other HTTP verbs except of `POST` in SOAP.
+If you want to support SOAP, you have to note some important things, because of the lack of other HTTP verbs except for `POST` in SOAP.
 
 ## Rest only
 If you only want to support REST, you can take the easy route:
@@ -58,9 +58,9 @@ public class CustomersService : Service
 }
 ```
 
-The method `Run` gets executed on each HTTP verb and on each endpoint. Make sure that DTO objects have `[DataContract]` attribute (and `[DataMember]` attribute for object properties) otherwise scheme won't be generated correctly.  
+The method `Run` gets executed on each HTTP verb and on each endpoint. Make sure that DTO objects have `[DataContract]` attribute (and `[DataMember]` attribute for object properties) otherwise the scheme won't be generated correctly.  
 
-> **Note**: SOAP uses HTTP POST verb. Therefore, each service must have `Any()` or `Post()` methods to support SOAP.
+> **Note**: SOAP uses the HTTP POST verb. Therefore, each service must have `Any()` or `Post()` methods to support SOAP.
 
 ### REST-ful registration of multiple services
 
