@@ -11,4 +11,5 @@ ServiceStack with its strong foundations as a remote services framework and it's
   - [Angular JS View in RazorRockstars](http://razor.servicestack.net/rockstars?View=AngularJS)
 
 # Community Resources
+  - [Some thoughts in between SPA projects](http://joeriks.com/2013/05/02/some-thoughts-in-between-spa-projects/) by [@joeriks](https://twitter.com/joeriks)
   - [Zippy Tips Working With ServiceStack, Backbone.js, jQuery & Mono-Develop on Mac](http://openlandscape.net/2011/07/30/zippy-tips-working-with-servicestack-backbone-js-jquery-mono-develop-on-mac/) by [Jacques du Preez](http://openlandscape.net/about/)
