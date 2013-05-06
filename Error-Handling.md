@@ -47,7 +47,7 @@ By default displaying StackTraces in Response DTOs are only enabled in Debug bui
 
 ### Error Response Types
 
-The Error Response that gets returned varies on whether a conventionally-named `{RequestDto}Response` DTO exists or not. 
+The Error Response that gets returned when an Exception is thrown varies on whether a conventionally-named `{RequestDto}Response` DTO exists or not. 
 
 #### If it exists:
 The `{RequestDto}Response` is returned, regardless of the service method's response type. If the `{RequestDto}Response` DTO has a **ResponseStatus** property, it is populated otherwise no **ResponseStatus** will be returned.
