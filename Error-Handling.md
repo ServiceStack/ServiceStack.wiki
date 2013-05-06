@@ -55,7 +55,7 @@ The `{RequestDto}Response` is returned, regardless of the service method's respo
 #### Otherwise, if it doesn't:
 A generic `ErrorResponse` get's returned with a populated **ResponseStatus** property.
 
-The Service Clients transparently handles the different Error Response types, and for schema-less formats like JSON/JSV/etc there's no actual visible difference between returning a **ResponseStatus** in a custom or generic `ErrorResponse` - as they both output the same response on the wire.
+The [Service Clients](https://github.com/ServiceStack/ServiceStack/wiki/Clients-overview) transparently handles the different Error Response types, and for schema-less formats like JSON/JSV/etc there's no actual visible difference between returning a **ResponseStatus** in a custom or generic `ErrorResponse` - as they both output the same response on the wire.
 
 ## Customized Error Messages
 
