@@ -45,6 +45,18 @@ By default displaying StackTraces in Response DTOs are only enabled in Debug bui
 
     SetConfig(new EndpointHostConfig { DebugMode = true });
 
+### Error Response Types
+
+The Error Response that gets returned varies on whether a conventionally-named `{RequestDto}Response` DTO exists or not. 
+
+#### If it exists:
+The `{RequestDto}Response` is returned, regardless of the service method's response type. If the `{RequestDto}Response` DTO has a **ResponseStatus** property, it is populated. If the `{RequestDto}Response` DTO does not have a **ResponseStatus** property, no **ResponseStatus** will be returned.
+
+#### Otherwise, if it doesn't:
+A generic `ErrorResponse` get's returned with a populated **ResponseStatus** property.
+
+The Service Clients transparently handles the different Error Response types, and for schema-less formats like JSON/JSV/etc there's no actual visible difference between returning a **ResponseStatus** in a custom or generic `ErrorResponse` - as they both output the same response on the wire.
+
 ## Customized Error Messages
 
 If you want even finer grained control of your HTTP errors you can either **throw** or **return** a **HttpError** letting you customize the **Http Headers** and **Status Code** and HTTP Response **body** to get exactly what you want on the wire:
