@@ -1,5 +1,6 @@
 ### Blog posts
 
+  - [ServiceStack SelfHosted Performance Boost](http://en.rdebug.com/2013/05/servicestack-selfhosted-performance-boost/) by [@rudygt](https://twitter.com/rudygt)
   - [Using ServiceStack to create a CSV file with ASP.NET Webforms](http://johnnycode.com/2013/05/01/using-service-stack-to-create-a-csv-file-with-asp-net-webforms/) by [@JohnBubriski](https://twitter.com/JohnBubriski)
   - [Some thoughts in between SPA projects](http://joeriks.com/2013/05/02/some-thoughts-in-between-spa-projects/) by [@joeriks](https://twitter.com/joeriks)
   - [How to set up a VB.Net REST service on ServiceStack](http://fafx.wordpress.com/2013/02/09/how-to-set-up-a-vb-net-rest-service-on-servicestack/) by [The FAfx Project](http://fafx.wordpress.com/)
