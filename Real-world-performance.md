@@ -6,7 +6,7 @@ We'll also maintain a list of external benchmark results here that others have b
 
     EF & JSON.NET                         2300ms
     EF [AsNoTracking] & JSON.NET           973ms
-    EF [AsNoTracking] & ServiceStack       973ms
+    EF [AsNoTracking] & ServiceStack       809ms
     Simple.Data & JSON.NET                1598ms
     Simple.Data & ServiceStack             933ms
     ServiceStack.OrmLite & JSON.NET        405ms
