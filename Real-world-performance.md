@@ -2,6 +2,16 @@ We've previously graphed comprehensive 3rd Party benchmarks and a couple of our 
 
 We'll also maintain a list of external benchmark results here that others have been experiencing to give you an idea of the type of performance you can expect from real-world usage:
 
+#### [Get 25k rows from MS SQL Express and convert to JSON](https://twitter.com/lukaszgasior/status/331704240085028864)
+
+    EF & JSON.NET                         2300ms
+    EF [AsNoTracking] & JSON.NET           973ms
+    EF [AsNoTracking] & ServiceStack       973ms
+    Simple.Data & JSON.NET                1598ms
+    Simple.Data & ServiceStack             933ms
+    ServiceStack.OrmLite & JSON.NET        405ms
+    ServiceStack.OrmLite & ServiceStack    245ms
+
 #### [ServiceStack vs WebApi client / server end-to-end results](https://twitter.com/anilmujagic/status/272544925478973440)
 
     ServiceStack                 9615ms
