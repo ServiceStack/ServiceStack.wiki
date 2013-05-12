@@ -1,4 +1,199 @@
 .
+# v3.9.45 Release Notes
+
+## Razor2 Support
+
+The biggest update in this release was the Razor support was completely re-written to support Razor2. The new implementation was contributed by [@bchavez](https://github.com/bchavez) and has resulted in a cleaner and simpler code-base which should give us a good base for future Razor customizations, e.g this upgrade allowed us to properly support **@model** and **@layout** directives.
+
+The one existing advanced feature no longer supported is multiple razor file extensions with different base types, as this was a fairly niche feature it hopefully wont affect many people. 
+
+Parallel compilation has been replaced in favor of a **FileSystemWatcher** which may improve the development experience as updated razor files are compiled in the background as soon as you save the file, e.g. with `Ctrl+S`.
+
+All existing tests are now passing and we've also added a few more, but as this was a rewrite you may run into implementation differences between the old and new behavior. Please report any issues you've had with the upgrade.
+
+The HTML Helpers that were originally ported from MVC have been updated by [@dsimunic](https://github.com/dsimunic).
+
+## Partial Content Support
+
+Partial Content Support allows a resource to be split up an accessed in multiple chunks for clients that support range requests. This is a popular feature in download managers for resuming downloads of large files and streaming services for real-time streaming of content (e.g. whilst it's being watched or listened to).
+
+[HTTP Partial Content Support](http://benramsey.com/blog/2008/05/206-partial-content-and-range-requests/) was contributed by [@danbarua](https://github.com/danbarua) and added in true ServiceStack-style where it's transparently enabled for any existing services returning:
+
+#### A Physical File
+
+```csharp
+return new HttpResult(new FileInfo(filePath), request.MimeType); 
+```
+
+#### A Memory Stream
+
+```csharp
+return new HttpResult(ms, "audio/mpeg");
+```
+
+#### Raw Text
+
+```csharp
+return new HttpResult(customText, "text/plain");
+```
+
+Partial Content was also added to static file downloads served directly through ServiceStack which lets you stream mp3 downloads or should you ever want to your static .html, .css, .js, etc.
+
+See the [PartialContentResultTests](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.WebHost.Endpoints.Tests/PartialContentResultTests.cs) for more examples.
+
+
+## Customizable Auto Route Generation Strategies
+
+For a long time ServiceStack has provided a way to automatically generate routes based on convention with a 1-liner:
+
+```csharp
+Routes.AddFromAssembly(typeof(TypeWhereMyServicesAre).Assembly);
+```
+
+Which is just an [Extension method](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/ServiceRoutesExtensions.cs#L26) over [IServiceRoutes](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/ServiceHost/IServiceRoutes.cs). Previously the default conventions were a black-box which registered routes based on the Request DTO Name, whether it had an **Id** property and what actions were implemented. If you wanted different conventions the solution was to take a copy of the implementation and tweak it to suit your needs. 
+
+As we want to keep the single line of intent above, we've made the conventions configurable where you can now adjust/remove the existing rules or add your own to the **pre-defined** rules in `Config.RouteNamingConventions`:
+
+```csharp
+RouteNamingConventions = new List<RouteNamingConventionDelegate> {
+    RouteNamingConvention.WithRequestDtoName,
+    RouteNamingConvention.WithMatchingAttributes,     // defaults: PrimaryKeyAttrubute
+    RouteNamingConvention.WithMatchingPropertyNames,  // defaults: Id, IDs
+}
+```
+
+The existing rules can be further customized by modifying the related static properties, e.g:
+
+```csharp
+RouteNamingConvention.PropertyNamesToMatch.Add("UniqueId");
+RouteNamingConvention.AttributeNamesToMatch.Add("DefaultIdAttribute");
+```
+
+Which will make these request DTOs:
+
+```csharp
+class MyRequest1
+{
+    public UniqueId { get; set;}
+}
+
+class MyRequest2
+{
+    [DefaultId]
+    public CustomId { get; set;}
+}
+```
+
+Generate the following routes:
+
+    /myrequest1
+    /myrequest1/{UniqueId}
+    /myrequest2
+    /myrequest2/{CustomId}
+
+See the implementation of [RouteNamingConvention](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/ServiceHost/RouteNamingConvention.cs) for examples of how to add your own auto-generated route conventions.
+
+The customizable Route inference strategies was originally contributed by [@julrichkieffer](https://github.com/julrichkieffer).
+
+## Validation
+
+### Route Validation
+
+Enforcing the convention of having all routes prefixed with `/`. It supported both earlier but as multiple client/server tools can read the metadata we want to enforce consistent definitions that can be relied on. 
+You can skip validation with `EndpointHostConfig.SkipRouteValidation = true;`.
+
+### Validation Feature
+
+Added ErrorResponseFilter on the ValidationFeature that can be used to [override the default handling of validation errors](http://stackoverflow.com/a/16065721/85785) with your own implementation.
+
+## Swagger API
+
+ServiceStack's [Swagger API documentation](https://github.com/ServiceStack/ServiceStack/wiki/Swagger-API) support has undergone a lot more development with new features and polish thanks largely to the efforts of [@improvedk](https://github.com/improvedk), [@mmertsock](https://github.com/mmertsock) and [@joshearl](https://github.com/joshearl):
+
+The SwaggerFeature plugin has a couple more config options which changes what the generated metadata look like:
+
+```csharp
+Plugins.Add(new SwaggerFeature { 
+    UseCamelCaseModelPropertyNames = true,
+    UseLowercaseUnderscoreModelPropertyNames = true,
+})
+
+Config.UseHttpsLinks = true;     //will ensure all urls exposed in Swagger start with `https://`
+```
+
+A couple new metadata attributes have been added to further document your services:
+
+The [ApiResponse](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/ServiceHost/ApiResponse.cs) attribute allows you specify the different error response statuses your services return.
+
+The [ApiAllowableValuesAttribute](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Api.Swagger/ApiAllowableValuesAttribute.cs) attribute allows you to specify an allowable min/max range, list of named values, an Enum of named values or a custom factory returning a calculated list of names.
+
+Example of using the new attributes together on the same Request DTO:
+
+```csharp
+[Route("/fruits")]
+[Api("Find fruity goodness we stock")]
+[ApiResponse(HttpResponse.BadRequest, "We only have fruits, not what you asked for")]
+[ApiResponse(HttpResponse.InternalServerError, "Our fruit supplier is closed for business")]
+public class FindFruits : IReturn<List<Fruit>>
+{
+    [ApiAllowableValues("family", typeof(FruitFamily))] //Enum
+    public string Family { get; set; }
+}
+```
+
+## Text Serialization
+
+The JSON, JSV and CSV Text Serilalizers support serializing public fields with:
+
+    JsConfig.IncludePublicFields = true;
+
+### Scoped static configuration
+
+You can use block-scoped configuration to modify the configuration for a single thread within a using block, e.g:
+
+```csharp
+using (JsConfig.BeginScope())
+{
+    JsConfig.IncludePublicFields = true;       //Any config changes only apply to this using scope
+    new FieldId(1).ToUrl("GET"); -> /route/1
+}
+```
+
+You can also use the convenient `JsConfig.With` shorthand which does the above in a more concise form:
+
+```csharp
+using (JsConfig.With(includePublicFields: true))
+{
+    new FieldId(1).ToUrl("GET"); -> /route/1
+}
+```
+
+## Miscellaneous 
+
+  - Added IAuthSession.OnCreated(httpReq) custom event (similar to Session_Started)    
+  - Added Config.AllowNonHttpOnlyCookies to disable http-only cookies
+  - Added `EndhointHost.GetPlugin<IPlugin>()` to find and return registered plugin
+  - Added ToMd5Hash extension method on Stream or byte[]
+  - Added AssertDir extension method creating a directory if it doesn't exist
+  - Added .svg to static files whitelist
+  - Silverlight client builds were updated by [@ddotlic](https://github.com/ddotlic)
+
+## Download ServiceStack
+
+  * **[Using Nuget to add ServiceStack with Razor Support (.NET 4.0+)](http://nuget.org/packages/ServiceStack.Razor)**
+  * [Using Nuget to add ServiceStack to an existing ASP.NET or MVC application (.NET 3.5+)](http://nuget.org/packages/ServiceStack)
+  * [Clone ServiceStack.Examples projects and Starter Templates](https://github.com/ServiceStack/ServiceStack.Examples/)
+  * [Clone ServiceStack.UseCases](https://github.com/ServiceStack/ServiceStack.UseCases/)
+  * [Other ServiceStack projects available on NuGet](http://www.servicestack.net/docs/framework/nuget)
+
+.
+
+Follow [@ServiceStack](http://twitter.com/ServiceStack) or the Core Team: [@demisbellot](http://twitter.com/demisbellot), [@arxisos](http://twitter.com/arxisos), [@desunit](http://twitter.com/desunit) for project updates.
+
+*****
+
+.
+
 # v3.9.35 Release Notes
 
 This was our biggest ever release which saw refinements across the board to most of ServiceStack's major components with a number of new features, enhancements, modularizations, custom hooks and extensibility points making this the most feature-packed, modular and extensible ServiceStack ever!
@@ -360,22 +555,6 @@ url.Print(); //= http://host.com/path?key=override&foo=bar
   - Deprecated Old API classes in favour of New API
   - Rename embedded files (e.g. for MiniProfiler) to use a `ssr-` prefix
 
-## Download ServiceStack
-
-  * **[Using Nuget to add ServiceStack with Razor Support (.NET 4.0+)](http://nuget.org/packages/ServiceStack.Razor)**
-  * [Using Nuget to add ServiceStack to an existing ASP.NET or MVC application (.NET 3.5+)](http://nuget.org/packages/ServiceStack)
-  * [Clone ServiceStack.Examples projects and Starter Templates](https://github.com/ServiceStack/ServiceStack.Examples/)
-  * [Clone ServiceStack.UseCases](https://github.com/ServiceStack/ServiceStack.UseCases/)
-  * [Other ServiceStack projects available on NuGet](http://www.servicestack.net/docs/framework/nuget)
-
-.
-
-Follow [@ServiceStack](http://twitter.com/ServiceStack) or the Core Team: [@demisbellot](http://twitter.com/demisbellot), [@arxisos](http://twitter.com/arxisos), [@desunit](http://twitter.com/desunit) for project updates.
-
-*****
-
-.
-
 # v3.9.17 Release Notes
 
 ## ServiceStack's new API design
@@ -419,7 +598,7 @@ By far the biggest feature in this release is ServiceStack's much improved HTML 
 
 ServiceStack's Razor support comes conveniently packaged inside a [NuGet package](https://nuget.org/packages/ServiceStack.Razor) that you can immediately get going with after creating any empty ASP.NET or Console Application (.NET 4.0+) and running:
 
-	PM> Install-Package ServiceStack.Razor
+    PM> Install-Package ServiceStack.Razor
 
 ## Improved Mono Support
 
@@ -470,12 +649,12 @@ You can override the global exception handling strategy with `IAppHost.Exception
 
 ```csharp
 this.ExceptionHandler = (httpReq, httpRes, operationName, ex) => {
-	var errorMessage = string.Format("Error occured while Processing Request: {0}", ex.Message);
-	var statusCode = ex.ToStatusCode();
+    var errorMessage = string.Format("Error occured while Processing Request: {0}", ex.Message);
+    var statusCode = ex.ToStatusCode();
 
-  	if (!httpRes.IsClosed) {
-  		httpRes.WriteErrorToResponse(httpReq.ResponseContentType, operationName, errorMessage, ex, statusCode);
-  	}
+    if (!httpRes.IsClosed) {
+        httpRes.WriteErrorToResponse(httpReq.ResponseContentType, operationName, errorMessage, ex, statusCode);
+    }
 };
 ```
 
@@ -825,16 +1004,16 @@ As a side-effect of integrating the Mvc Mini Profiler all ServiceStack .NET 3.0 
 
 Just like the [Normal Mvc Mini Profiler](http://code.google.com/p/mvc-mini-profiler/) you can enable it by starting it in your Global.asax, here's how to enable it for local requests:
  
-	protected void Application_BeginRequest(object src, EventArgs e)
-	{
-		if (Request.IsLocal)
-			Profiler.Start();
-	}
+    protected void Application_BeginRequest(object src, EventArgs e)
+    {
+        if (Request.IsLocal)
+            Profiler.Start();
+    }
 
-	protected void Application_EndRequest(object src, EventArgs e)
-	{
-		Profiler.Stop();
-	}
+    protected void Application_EndRequest(object src, EventArgs e)
+    {
+        Profiler.Stop();
+    }
 
 That's it! Now everytime you view a web service in your browser (locally) you'll see a profiler view of your service broken down in different stages:
 
@@ -844,12 +1023,12 @@ By default you get to see how long it took ServiceStack to de-serialize your req
 
 The profiler includes special support for SQL Profiling that can easily be enabled for OrmLite and Dapper by getting it to use a Profiled Connection using a ConnectionFilter:
 
-	this.Container.Register<IDbConnectionFactory>(c =>
-		new OrmLiteConnectionFactory(
-			"~/App_Data/db.sqlite".MapHostAbsolutePath(),
-			SqliteOrmLiteDialectProvider.Instance) {
-				ConnectionFilter = x => new ProfiledDbConnection(x, Profiler.Current)
-			});
+    this.Container.Register<IDbConnectionFactory>(c =>
+        new OrmLiteConnectionFactory(
+            "~/App_Data/db.sqlite".MapHostAbsolutePath(),
+            SqliteOrmLiteDialectProvider.Instance) {
+                ConnectionFilter = x => new ProfiledDbConnection(x, Profiler.Current)
+            });
 
 Refer to the [Main MVC MiniProfiler home page](http://code.google.com/p/mvc-mini-profiler/) for instructions on how to configure profiling for Linq2Sql and EntityFramework.
 
@@ -857,43 +1036,43 @@ It's also trivial to add custom steps enabling even finer-grained profiling for 
 Here's a [simple web service DB example](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.WebHost.IntegrationTests/Services/ProfilerService.cs) 
 returning a list of Movies using both a simple DB query and a dreaded N+1 query.
 
-	public class MiniProfiler
-	{
-		public string Type { get; set; }
-	}
+    public class MiniProfiler
+    {
+        public string Type { get; set; }
+    }
 
-	public class MiniProfilerService : ServiceBase<MiniProfiler>
-	{
-		public IDbConnectionFactory DbFactory { get; set; }
+    public class MiniProfilerService : ServiceBase<MiniProfiler>
+    {
+        public IDbConnectionFactory DbFactory { get; set; }
 
-		protected override object Run(MiniProfiler request)
-		{
-			var profiler = Profiler.Current;
+        protected override object Run(MiniProfiler request)
+        {
+            var profiler = Profiler.Current;
 
-			using (var dbConn = DbFactory.OpenDbConnection())
-			using (var dbCmd = dbConn.CreateCommand())
-			using (profiler.Step("MiniProfiler Service"))
-			{
-				if (request.Type == "n1")
-				{
-					using (profiler.Step("N + 1 query"))
-					{
-						var results = new List<Movie>();
-						foreach (var movie in dbCmd.Select<Movie>())
-						{
-							results.Add(dbCmd.QueryById<Movie>(movie.Id));
-						}
-						return results;
-					}
-				}
+            using (var dbConn = DbFactory.OpenDbConnection())
+            using (var dbCmd = dbConn.CreateCommand())
+            using (profiler.Step("MiniProfiler Service"))
+            {
+                if (request.Type == "n1")
+                {
+                    using (profiler.Step("N + 1 query"))
+                    {
+                        var results = new List<Movie>();
+                        foreach (var movie in dbCmd.Select<Movie>())
+                        {
+                            results.Add(dbCmd.QueryById<Movie>(movie.Id));
+                        }
+                        return results;
+                    }
+                }
 
-				using (profiler.Step("Simple Select all"))
-				{
-					return dbCmd.Select<Movie>();
-				}
-			}
-		}
-	}
+                using (profiler.Step("Simple Select all"))
+                {
+                    return dbCmd.Select<Movie>();
+                }
+            }
+        }
+    }
 
 Calling the above service normally provides the following Profiler output:
 
@@ -1104,12 +1283,12 @@ We believe the overview slides provide the best starting point for new developer
 
 In your AppHost Configure() script you can register paths against your Request DTOs with the **Routes** property like so:
 
-	Routes
-	  .Add<Hello>("/hello")
-	  .Add<Hello>("/hello/{Name*}") 
-	  .Add<Todo>("/todos")
-	  .Add<Todo>("/todos/{Id}");    
-	  
+    Routes
+      .Add<Hello>("/hello")
+      .Add<Hello>("/hello/{Name*}") 
+      .Add<Todo>("/todos")
+      .Add<Todo>("/todos/{Id}");    
+      
 This is an alternative to the `[RestService("/hello")]` attribute which was previously required on your Request DTOs.
 They should work as expected, where any match will route that request to the designated service. All variables enclosed with `{Id}` will be populated on the selected Request DTO with that value of the path component. 
 
@@ -1121,11 +1300,11 @@ Sometimes the ServiceStack default of having all endpoints and formats all wired
 
 E.g. this is how you would disable 'JSV' and 'SOAP 1.1 & 1.2' endpoints:
 
-	var disableFeatures = Feature.Jsv | Feature.Soap;
-	SetConfig(new EndpointHostConfig
-	{
-	    EnableFeatures = Feature.All.Remove(disableFeatures),
-	});
+    var disableFeatures = Feature.Jsv | Feature.Soap;
+    SetConfig(new EndpointHostConfig
+    {
+        EnableFeatures = Feature.All.Remove(disableFeatures),
+    });
 
 *****
 
@@ -1380,19 +1559,19 @@ Using the same tech that makes [ServiceStack's JSV and JSON serializers so fast]
 
 The 'CSV' format is the first format added using the new extensions API, which only took the following lines of code:
 
-	//Register the 'text/csv' content-type and serializers (format is inferred from the last part of the content-type)
-	this.ContentTypeFilters.Register(ContentType.Csv,
-		CsvSerializer.SerializeToStream, CsvSerializer.DeserializeFromStream);
+    //Register the 'text/csv' content-type and serializers (format is inferred from the last part of the content-type)
+    this.ContentTypeFilters.Register(ContentType.Csv,
+        CsvSerializer.SerializeToStream, CsvSerializer.DeserializeFromStream);
 
-	//Add a response filter to add a 'Content-Disposition' header so browsers treat it as a native .csv file
-	this.ResponseFilters.Add((req, res, dto) =>
-		{
-			if (req.ResponseContentType == ContentType.Csv)
-			{
-				res.AddHeader(HttpHeaders.ContentDisposition,
-					string.Format("attachment;filename={0}.csv", req.OperationName));
-			}
-		});
+    //Add a response filter to add a 'Content-Disposition' header so browsers treat it as a native .csv file
+    this.ResponseFilters.Add((req, res, dto) =>
+        {
+            if (req.ResponseContentType == ContentType.Csv)
+            {
+                res.AddHeader(HttpHeaders.ContentDisposition,
+                    string.Format("attachment;filename={0}.csv", req.OperationName));
+            }
+        });
 
 With only the code above, the 'CSV' format is now a first-class supported format which means all your existing web services can take advantage of the new format without any config or code changes. Just drop the latest ServiceStack.dlls (v1.77+) and you're good to go! 
 
