@@ -42,7 +42,7 @@ Partial Content was also added to static file downloads served directly through 
 See the [PartialContentResultTests](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.WebHost.Endpoints.Tests/PartialContentResultTests.cs) for more examples.
 
 
-## Customizable Auto Route Generation Strategies
+## Auto Route Generation Strategies
 
 For a long time ServiceStack has provided a way to automatically generate routes based on convention with a 1-liner:
 
