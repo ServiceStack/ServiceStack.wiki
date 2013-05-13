@@ -1,6 +1,7 @@
+.
 # v3.9.45 Release Notes
 
-## Razor2 Support
+## Razor2 Support
 
 The biggest update in this release was the Razor support was completely re-written to support Razor2. The new implementation was originally contributed by [@bchavez](https://github.com/bchavez) and has resulted in a cleaner and simpler code-base which should give us a good base for future Razor customizations, e.g this upgrade allowed us to properly support **@model** and **@layout** directives.
 
