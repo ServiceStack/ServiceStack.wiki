@@ -3,21 +3,21 @@
 
 ## Razor2 Support
 
-The biggest update in this release was the Razor support was completely re-written to support Razor2. The new implementation was contributed by [@bchavez](https://github.com/bchavez) and has resulted in a cleaner and simpler code-base which should give us a good base for future Razor customizations, e.g this upgrade allowed us to properly support **@model** and **@layout** directives.
+The biggest update in this release was the Razor support was completely re-written to support Razor2. The new implementation was originally contributed by [@bchavez](https://github.com/bchavez) and has resulted in a cleaner and simpler code-base which should give us a good base for future Razor customizations, e.g this upgrade allowed us to properly support **@model** and **@layout** directives.
+
+Parallel compilation has been replaced in favor of a **FileSystemWatcher** which should improve the iterative development experience as updated razor files are now automatically compiled in the background (in DebugMode) as soon as you save the file, e.g. with `Ctrl+S`.
 
 The one existing advanced feature no longer supported is multiple razor file extensions with different base types, as this was a fairly niche feature it hopefully wont affect many people. 
 
-Parallel compilation has been replaced in favor of a **FileSystemWatcher** which may improve the development experience as updated razor files are compiled in the background as soon as you save the file, e.g. with `Ctrl+S`.
-
-All existing tests are now passing and we've also added a few more, but as this was a rewrite you may run into implementation differences between the old and new behavior. Please report any issues you've had with the upgrade.
+All existing tests are now passing and we've also added a few more, but as this was a rewrite you may run into implementation differences between the old and new behavior. Please [report any issues](https://github.com/ServiceStack/ServiceStack/issues) you've had with the upgrade.
 
 The HTML Helpers that were originally ported from MVC have been updated by [@dsimunic](https://github.com/dsimunic).
 
 ## Partial Content Support
 
-Partial Content Support allows a resource to be split up an accessed in multiple chunks for clients that support range requests. This is a popular feature in download managers for resuming downloads of large files and streaming services for real-time streaming of content (e.g. whilst it's being watched or listened to).
+Partial Content Support allows a resource to be split up an accessed in multiple chunks for clients that support HTTP Range Requests. This is a popular feature in download managers for resuming downloads of large files and streaming services for real-time streaming of content (e.g. consumed whilst it's being watched or listened to).
 
-[HTTP Partial Content Support](http://benramsey.com/blog/2008/05/206-partial-content-and-range-requests/) was contributed by [@danbarua](https://github.com/danbarua) and added in true ServiceStack-style where it's transparently enabled for any existing services returning:
+[HTTP Partial Content Support](http://benramsey.com/blog/2008/05/206-partial-content-and-range-requests/) was contributed by [@danbarua](https://github.com/danbarua) and added in true ServiceStack-style where it's now automatically and transparently enabled for any existing services returning:
 
 #### A Physical File
 
@@ -38,6 +38,8 @@ return new HttpResult(customText, "text/plain");
 ```
 
 Partial Content was also added to static file downloads served directly through ServiceStack which lets you stream mp3 downloads or should you ever want to your static .html, .css, .js, etc.
+
+You can disable Partial Content support with `Config.AllowPartialResponses = false;'.
 
 See the [PartialContentResultTests](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.WebHost.Endpoints.Tests/PartialContentResultTests.cs) for more examples.
 
