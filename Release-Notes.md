@@ -39,7 +39,7 @@ return new HttpResult(customText, "text/plain");
 
 Partial Content was also added to static file downloads served directly through ServiceStack which lets you stream mp3 downloads or should you ever want to your static .html, .css, .js, etc.
 
-You can disable Partial Content support with `Config.AllowPartialResponses = false;'.
+You can disable Partial Content support with `Config.AllowPartialResponses = false;`.
 
 See the [PartialContentResultTests](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.WebHost.Endpoints.Tests/PartialContentResultTests.cs) for more examples.
 
