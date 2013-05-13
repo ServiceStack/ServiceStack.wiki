@@ -1,4 +1,3 @@
-.
 # v3.9.45 Release Notes
 
 ## Razor2 Support
