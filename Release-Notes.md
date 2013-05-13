@@ -1,15 +1,15 @@
 .
 # v3.9.45 Release Notes
 
-## Razor2 Support
+## Support for Razor2
 
-The biggest update in this release was the Razor support was completely re-written to support Razor2. The new implementation was originally contributed by [@bchavez](https://github.com/bchavez) and has resulted in a cleaner and simpler code-base which should give us a good base for future Razor customizations, e.g this upgrade allowed us to properly support **@model** and **@layout** directives.
+The biggest update in this release is the new completely re-written Razor support to support Razor2. The new implementation was originally contributed by [@bchavez](https://github.com/bchavez) and has resulted in a cleaner and simpler code-base which should give us a good base for future Razor customizations, e.g this upgrade allowed us to properly support **@model** and **@layout** directives.
 
 Parallel compilation has been replaced in favor of a **FileSystemWatcher** which should improve the iterative development experience as updated razor files are now automatically compiled in the background (in DebugMode) as soon as you save the file, e.g. with `Ctrl+S`.
 
 The one existing advanced feature no longer supported is multiple razor file extensions with different base types, as this was a fairly niche feature it hopefully wont affect many people. 
 
-All existing tests are now passing and we've also added a few more, but as this was a rewrite you may run into implementation differences between the old and new behavior. Please [report any issues](https://github.com/ServiceStack/ServiceStack/issues) you've had with the upgrade.
+All existing tests have been ported and are now passing, we've also added a few more as well as updating [Razor Rockstars](http://razor.servicestack.net/) which continues to work flawlessly with the new Razor2 support, but as this was a complete rewrite you may run into implementation differences between the old and new behavior so you should put some time aside for testing the upgraded Razor support. Please [report any issues](https://github.com/ServiceStack/ServiceStack/issues) you've had with the upgrade.
 
 The HTML Helpers that were originally ported from MVC have been updated by [@dsimunic](https://github.com/dsimunic).
 
