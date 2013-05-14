@@ -1,6 +1,6 @@
 ### Blog posts
 
-  - [Cooking up Quiche - Using ServiceStack for a facial recognition Rest API back-end](http://www.emergent-design.co.uk/blog/2013/05/13/cooking-up-quiche/) by [@throctukes](https://twitter.com/Throctukes)
+  - [Cooking up Quiche - Using ServiceStack for a facial recognition Rest API](http://www.emergent-design.co.uk/blog/2013/05/13/cooking-up-quiche/) by [@throctukes](https://twitter.com/Throctukes)
   - [ServiceStack SelfHosted Performance Boost](http://en.rdebug.com/2013/05/servicestack-selfhosted-performance-boost/) by [@rudygt](https://twitter.com/rudygt)
   - [Using ServiceStack to create a CSV file with ASP.NET Webforms](http://johnnycode.com/2013/05/01/using-service-stack-to-create-a-csv-file-with-asp-net-webforms/) by [@JohnBubriski](https://twitter.com/JohnBubriski)
   - [Some thoughts in between SPA projects](http://joeriks.com/2013/05/02/some-thoughts-in-between-spa-projects/) by [@joeriks](https://twitter.com/joeriks)
