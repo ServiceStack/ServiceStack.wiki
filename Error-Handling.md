@@ -1,6 +1,6 @@
 ## Throwing C# Exceptions
 
-In most cases you wont need to be concerned with ServiceStack's error handling since it provides native support for the normal use-case of throwing C# Exceptions, e.g:
+In most cases you won't need to be concerned with ServiceStack's error handling since it provides native support for the normal use-case of throwing C# Exceptions, e.g.:
 
 ```csharp 
 public object Post(User request) 
@@ -17,7 +17,7 @@ By Default C# Exceptions:
   - `UnauthorizedAccessException` is returned as **403 Forbidden**
   - Other normal C# Exceptions are returned as **500 InternalServerError**
 
-All Exceptions gets injected into the ResponseStatus property of your Response DTO that is serialized into your ServiceClient's preferred Content-Type making error handling transparent regardless of your preferred format - i.e. the same C# Error handling code can be used for all ServiceClients.
+All Exceptions get injected into the ResponseStatus property of your Response DTO that is serialized into your ServiceClient's preferred Content-Type making error handling transparent regardless of your preferred format - i.e., the same C# Error handling code can be used for all ServiceClients.
 
 ```csharp 
 try 
@@ -53,13 +53,13 @@ The Error Response that gets returned when an Exception is thrown varies on whet
 The `{RequestDto}Response` is returned, regardless of the service method's response type. If the `{RequestDto}Response` DTO has a **ResponseStatus** property, it is populated otherwise no **ResponseStatus** will be returned.
 
 #### Otherwise, if it doesn't:
-A generic `ErrorResponse` get's returned with a populated **ResponseStatus** property.
+A generic `ErrorResponse` gets returned with a populated **ResponseStatus** property.
 
 The [Service Clients](https://github.com/ServiceStack/ServiceStack/wiki/Clients-overview) transparently handles the different Error Response types, and for schema-less formats like JSON/JSV/etc there's no actual visible difference between returning a **ResponseStatus** in a custom or generic `ErrorResponse` - as they both output the same response on the wire.
 
 ## Customized Error Messages
 
-If you want even finer grained control of your HTTP errors you can either **throw** or **return** a **HttpError** letting you customize the **Http Headers** and **Status Code** and HTTP Response **body** to get exactly what you want on the wire:
+If you want even finer grained control of your HTTP errors you can either **throw** or **return** an **HttpError** letting you customize the **Http Headers** and **Status Code** and HTTP Response **body** to get exactly what you want on the wire:
 
 ```csharp 
 public object Get(User request) {
@@ -77,7 +77,7 @@ In addition to the above options, you can override the serialization of ad-hoc e
 
 ### Customize handling of C# Exceptions
 
-Use `Config.MapExceptionToStatusCode` to change what error codes are returned for different exceptions, e.g:
+Use `Config.MapExceptionToStatusCode` to change what error codes are returned for different exceptions, e.g.:
 
     SetConfig(new EndpointHostConfig { 
         MapExceptionToStatusCode = {
@@ -86,7 +86,7 @@ Use `Config.MapExceptionToStatusCode` to change what error codes are returned fo
         }
     });
 
-Use `Config.CustomHttpHandlers` for specifying custom HttpHandlers to use with specific error status codes, e.g:
+Use `Config.CustomHttpHandlers` for specifying custom HttpHandlers to use with specific error status codes, e.g.:
 
     SetConfig(new EndpointHostConfig {
         CustomHttpHandlers = {
@@ -95,7 +95,7 @@ Use `Config.CustomHttpHandlers` for specifying custom HttpHandlers to use with s
         }
     });
 
-Use `Config.GlobalHtmlErrorHttpHandler` for specifying a **fallback HttpHandler** for all error status codes, e.g:
+Use `Config.GlobalHtmlErrorHttpHandler` for specifying a **fallback HttpHandler** for all error status codes, e.g.:
 
     SetConfig(new EndpointHostConfig {
         GlobalHtmlErrorHttpHandler = new RazorHandler("/oops"),
@@ -103,7 +103,7 @@ Use `Config.GlobalHtmlErrorHttpHandler` for specifying a **fallback HttpHandler*
 
 ## Customized Error handling
 
-ServiceStack and it's [[new API]] provides flexible way to intercept exceptions. If you need a single entry point for all service exceptions, you can add a handler to `AppHostBase.ServiceExceptionHandler` in `Configure`. To handle exceptions occurring outside of services you can set the global `AppHostBase.ExceptionHandler` handler, e.g:
+ServiceStack and its [[new API]] provides a flexible way to intercept exceptions. If you need a single entry point for all service exceptions, you can add a handler to `AppHostBase.ServiceExceptionHandler` in `Configure`. To handle exceptions occurring outside of services you can set the global `AppHostBase.ExceptionHandler` handler, e.g.:
 
 ```csharp
 public override void Configure(Container container)
@@ -137,7 +137,7 @@ public override IServiceRunner<TRequest> CreateServiceRunner<TRequest>(
 }
 ```
 
-Where **MyServiceRunner** is just a custom class implementing the custom hooks you're interested in, e.g:
+Where **MyServiceRunner** is just a custom class implementing the custom hooks you're interested in, e.g.:
 
 ```csharp
 public class MyServiceRunner<T> : ServiceRunner<T> 
@@ -154,7 +154,7 @@ public class MyServiceRunner<T> : ServiceRunner<T>
 
 ## Using Old API - inherit a custom base class
 
-If you have old services you still can handle all exceptions in one single place. Create base class for  your services and override ```HandleException``` method like shown below. 
+If you have old services you still can handle all exceptions in one single place. Create a base class for  your services and override ```HandleException``` method like shown below. 
 
 ```csharp
 public class MyServiceBase<TRequest> : RestService<TRequest>
