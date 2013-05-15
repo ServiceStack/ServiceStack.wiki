@@ -32,7 +32,7 @@ _This is the documentation about the core web service framework. The documentati
   - [[Advantages of message based web services]]
   - [Why remote services should use separate Data Transfer Objects](http://stackoverflow.com/a/15369736/85785)
 
-[](wiki#start)
+[](#gettingstarted)
 
 1. Getting Started
     1. [[Create your first webservice]]
