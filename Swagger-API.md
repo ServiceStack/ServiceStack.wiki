@@ -78,12 +78,16 @@ You can further document your services in the Swagger UI with the new `[Api]` an
 [Api("Service Description")]
 [Route("/swagger/{Name}", "GET", Summary = @"GET Summary", Notes = "GET Notes")]
 [Route("/swagger/{Name}", "POST", Summary = @"POST Summary", Notes = "POST Notes")]
+[ApiResponse(HttpResponse.BadRequest, "Your request was not understood")]
+[ApiResponse(HttpResponse.InternalServerError, "Oops, something broke")]
 public class MyRequestDto
 {
     [ApiMember(Name="Name", Description = "Name Description", 
                ParameterType = "path", DataType = "string", IsRequired = true)]
+    [ApiAllowableValues("Name", typeof(Color))] //Enum
     public string Name { get; set; }
 }
+
 ```
 
 The complete list of available types could be find in [Swagger documentation](https://github.com/wordnik/swagger-core/wiki/Datatypes).
