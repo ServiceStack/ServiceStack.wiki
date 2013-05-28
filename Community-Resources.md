@@ -124,6 +124,7 @@
 
 ### Podcasts and Videos
 
+  - [No More Magical Webservices with ServiceStack](http://www.dotnet-tv.com/2013/05/27/no-more-magical-webservices-with-servicestack/) by [@cyberzeddk](https://twitter.com/cyberzeddk)
   - [Extending ElmahR using ServiceStack to Receive Errors from Anywhere](http://www.youtube.com/watch?v=avjY8PWfIEw) by [@rudygt](https://twitter.com/rudygt)
   - [Demis Bellot on ServiceStack](http://www.dotnetrocks.com/default.aspx?showNum=843) by [@carlfranklin](https://twitter.com/carlfranklin)
   - [What is the ServiceStack?](http://vimeo.com/55817065) by [@demisbellot](https://twitter.com/demisbellot)
