@@ -14,7 +14,7 @@ Although in addition to this the [ServiceStack.Common](http://nuget.org/packages
 
 ### .NET Clients
 
-Their are multiple C# service clients included, each optimized for their respective formats:
+There are multiple C# service clients included, each optimized for their respective formats:
 
 ![ServiceStack HTTP Client Architecture](http://www.servicestack.net/files/servicestack-httpclients.png) 
 
