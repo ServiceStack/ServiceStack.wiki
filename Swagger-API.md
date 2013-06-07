@@ -76,9 +76,8 @@ You can further document your services in the Swagger UI with the new `[Api]` an
 
 ```csharp
 [Api("Service Description")]
-[ApiResponse(HttpResponse.BadRequest, "Your request was not understood")]
-[ApiResponse(HttpResponse.InternalServerError, "Oops, something broke")]
-[Route("/swagger/{Name}", "GET", Summary = @"GET Summary", Notes = "GET Notes")]
+[ApiResponse(HttpStatusCode.BadRequest, "Your request was not understood")]
+[ApiResponse(HttpStatusCode.InternalServerError, "Oops, something broke")][Route("/swagger/{Name}", "GET", Summary = @"GET Summary", Notes = "GET Notes")]
 [Route("/swagger/{Name}", "POST", Summary = @"POST Summary", Notes = "POST Notes")]
 public class MyRequestDto
 {
