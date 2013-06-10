@@ -2,13 +2,15 @@ ServiceStack only allows a **single App Host** for each App Domain. As you might
 
 ### Modularizing services in multiple assemblies
 
-Whilst you can only have 1 AppHost, they can be spread across multiple assemblies by providing the Assemblies in the AppHostBase constructor, e.g:
+Whilst you can only have 1 AppHost, you can have multiple services spread across multiple assemblies. In that case you have to provide a list of assemblies containing the services to the AppHostBase constructor, e.g:
 
     public class AppHost : AppHostBase
     {
         //Tell ServiceStack the name of your app and which assemblies to scan for services
-        public AppHost(): base("Hello ServiceStack!", 
-           typeof(ServicesFromDll1).Assembly, ServicesFromDll2).Assembly /*, etc */) {}
+        public AppHost() : base("Hello ServiceStack!", 
+           typeof(ServicesFromDll1).Assembly,
+           typeof(ServicesFromDll2).Assembly
+           /*, etc */) {}
 
         public override void Configure(Container container) {}
     }
@@ -21,7 +23,7 @@ You can also provide your own strategy for discovering and resolving the service
         public override void Configure(Container container) {}
 
         //Provide Alternative way to inject IOC Container + Service Resolver strategy
-        protected virtual ServiceManager CreateServiceManager(
+        protected override ServiceManager CreateServiceManager(
             params Assembly[] assembliesWithServices)
         {       
             return new ServiceManager(new Container(),
