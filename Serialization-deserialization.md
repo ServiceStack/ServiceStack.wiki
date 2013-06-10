@@ -60,7 +60,11 @@ public class Hello : IRequiresRequestStream
 }
 ```
 
-To access raw WCF Message when accessed with the SOAP endpoints use `IRequiresSoapMessage` instead, e.g:
+You can access raw WCF Message when accessed with the SOAP endpoints in your Service with `IHttpRequest.GetSoapMessage()` extension method, e.g:
+
+    Message requestMsg = base.Request.GetSoapMessage();
+
+To tell ServiceStack to skip Deserializing the SOAP request entirely, add the `IRequiresSoapMessage` interface to your Request DTO, e.g:
 
     public class RawWcfMessage : IRequiresSoapMessage {
     	public Message Message { get; set; }
