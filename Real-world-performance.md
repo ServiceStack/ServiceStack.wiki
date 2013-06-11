@@ -1,6 +1,4 @@
-We've previously graphed comprehensive 3rd Party benchmarks and a couple of our own at: [servicestack.net/benchmarks/](http://www.servicestack.net/benchmarks/).
-
-We'll also maintain a list of external benchmark results here that others have been experiencing to give you an idea of the type of performance you can expect from real-world usage:
+We maintain a list of external benchmark results here people have been experiencing to provide an idea of the relative performance you can expect from real-world usage:
 
 #### [Get 25k rows from MS SQL Express and convert to JSON](https://twitter.com/lukaszgasior/status/331704240085028864)
 
@@ -36,3 +34,8 @@ GitHub project for the benchmarks are at:
     Raven DB                     2983ms
 
 #### [MyMediaLite + ServiceStack](http://www.marrk.nl/post/mymedialite-servicestack/) 
+
+------
+
+We've also previously graphed comprehensive 3rd Party benchmarks and a couple of our own at: [servicestack.net/benchmarks/](http://www.servicestack.net/benchmarks/).
+
