@@ -5,22 +5,22 @@ To make it easier for developers to get started we're now maintaining NuGet pack
 If you have [NuGet](http://nuget.org) installed, the easiest way to get started is to install ServiceStack via NuGet:
 
 ServiceStack with Razor Support: Create an empty ASP.NET Web or Console Application and (.NET 4.0+)
-![Install-Pacakage ServiceStack.Razor](http://www.servicestack.net/img/nuget-servicestack.razor.png)
-`Install-Pacakage ServiceStack.Razor`
+![Install-Package ServiceStack.Razor](http://www.servicestack.net/img/nuget-servicestack.razor.png)
+`Install-Package ServiceStack.Razor`
 
 If you want just the binaries added to your web application, you just need to install
-![Install-Pacakage ServiceStack](http://servicestack.net/img/nuget-servicestack.png)
-`Install-Pacakage ServiceStack`
+![Install-Package ServiceStack](http://servicestack.net/img/nuget-servicestack.png)
+`Install-Package ServiceStack`
 
 #### Pre-configured Starter template with AppHost + Basic REST service examples
 
 If you want to host ServiceStack Side-by-Side with MVC: Hosted at `/api` - Create an empty MVC Web Application and
-![Install-Pacakage ServiceStack.Host.Mvc](http://www.servicestack.net/img/nuget-servicestack.host.mvc.png)
-`Install-Pacakage ServiceStack.Host.Mvc`
+![Install-Package ServiceStack.Host.Mvc](http://www.servicestack.net/img/nuget-servicestack.host.mvc.png)
+`Install-Package ServiceStack.Host.Mvc`
 
 Otherwise if you just want ServiceStack hosted at `/` - Create an empty ASP.NET Web Application and
-![Install-Pacakage ServiceStack.Host.Aspnet](http://www.servicestack.net/img/nuget-servicestack.host.aspnet.png)
-`Install-Pacakage ServiceStack.Host.Aspnet`
+![Install-Package ServiceStack.Host.Aspnet](http://www.servicestack.net/img/nuget-servicestack.host.aspnet.png)
+`Install-Package ServiceStack.Host.Aspnet`
 
 This automates the following manual steps: 
 
@@ -45,8 +45,8 @@ Downloadable separately from ServiceStack itself is its string powers. Inside [S
 * StringExtensions - Xml/Json/Csv/Url encoding, BaseConvert, Rot13, Hex escape, etc.
 * Stream, Reflection, List, DateTime, etc extensions and utils
 
-![Install-Pacakage ServiceStack.Text](http://servicestack.net/img/nuget-servicestack.text.png)
-`Install-Pacakage ServiceStack.Text`
+![Install-Package ServiceStack.Text](http://servicestack.net/img/nuget-servicestack.text.png)
+`Install-Package ServiceStack.Text`
 
 ## NuGet ServiceStack.Redis
 
@@ -65,8 +65,8 @@ For .NET developers new to Redis, we invite you to check out the following tutor
 * [Designing a NoSQL Database using Redis](https://github.com/ServiceStack/ServiceStack.Redis/wiki/DesigningNoSqlDatabase)
 * [Painless data migrations with schema-less NoSQL datastores](https://github.com/ServiceStack/ServiceStack.Redis/wiki/MigrationsUsingSchemalessNoSql)
 
-![Install-Pacakage ServiceStack.Redis](http://servicestack.net/img/nuget-servicestack.redis.png)
-`Install-Pacakage ServiceStack.Redis`
+![Install-Package ServiceStack.Redis](http://servicestack.net/img/nuget-servicestack.redis.png)
+`Install-Package ServiceStack.Redis`
 
 ## NuGet ServiceStack.OrmLite
 
@@ -77,17 +77,17 @@ It's primary feature over other ORMs is its auto-support for blobs where any com
 Currently OrmLite comes in 6 RDBMS's flavours and each are downloadable separately via NuGet:
 [Sql Server](http://nuget.org/List/Packages/ServiceStack.OrmLite.SqlServer), [MySql](http://nuget.org/List/Packages/ServiceStack.OrmLite.MySql), [PostgreSQL](http://nuget.org/List/Packages/ServiceStack.OrmLite.PostgreSQL), [Firebird](http://nuget.org/List/Packages/ServiceStack.OrmLite.Firebird), [Sqlite32](http://nuget.org/List/Packages/ServiceStack.OrmLite.Sqlite32) and [Sqlite64](http://nuget.org/List/Packages/ServiceStack.OrmLite.Sqlite64).
 
-![Install-Pacakage ServiceStack.OrmLite.SqlServer](http://servicestack.net/img/nuget-servicestack.ormlite.sqlserver.png)
-`Install-Pacakage ServiceStack.OrmLite.SqlServer`
+![Install-Package ServiceStack.OrmLite.SqlServer](http://servicestack.net/img/nuget-servicestack.ormlite.sqlserver.png)
+`Install-Package ServiceStack.OrmLite.SqlServer`
 
-![Install-Pacakage ServiceStack.OrmLite.PostgreSQL](http://dl.dropbox.com/u/7024475/nuget-servicestack.ormlite.postgresql.png)
-`Install-Pacakage ServiceStack.OrmLite.PostgreSQL`
+![Install-Package ServiceStack.OrmLite.PostgreSQL](http://dl.dropbox.com/u/7024475/nuget-servicestack.ormlite.postgresql.png)
+`Install-Package ServiceStack.OrmLite.PostgreSQL`
 
-![Install-Pacakage ServiceStack.OrmLite.Sqlite32](http://servicestack.net/img/nuget-servicestack.ormlite.sqlite32.png)
-`Install-Pacakage ServiceStack.OrmLite.Sqlite32`
+![Install-Package ServiceStack.OrmLite.Sqlite32](http://servicestack.net/img/nuget-servicestack.ormlite.sqlite32.png)
+`Install-Package ServiceStack.OrmLite.Sqlite32`
 
-![Install-Pacakage ServiceStack.OrmLite.Sqlite64](http://servicestack.net/img/nuget-servicestack.ormlite.sqlite64.png)
-`Install-Pacakage ServiceStack.OrmLite.Sqlite64`
+![Install-Package ServiceStack.OrmLite.Sqlite64](http://servicestack.net/img/nuget-servicestack.ormlite.sqlite64.png)
+`Install-Package ServiceStack.OrmLite.Sqlite64`
 
 ## Download published NuGet binaries without NuGet
 
