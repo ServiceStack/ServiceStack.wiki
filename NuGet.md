@@ -19,8 +19,8 @@ If you want to host ServiceStack Side-by-Side with MVC: Hosted at `/api` - Creat
 `Install-Pacakage ServiceStack.Host.Mvc`
 
 Otherwise if you just want ServiceStack hosted at `/` - Create an empty ASP.NET Web Application and
-![Install-Pacakage ServiceStack.Host.Mvc](http://www.servicestack.net/img/nuget-servicestack.host.aspnet.png)
-`Install-Pacakage ServiceStack.Host.Mvc`
+![Install-Pacakage ServiceStack.Host.Aspnet](http://www.servicestack.net/img/nuget-servicestack.host.aspnet.png)
+`Install-Pacakage ServiceStack.Host.Aspnet`
 
 This automates the following manual steps: 
 
