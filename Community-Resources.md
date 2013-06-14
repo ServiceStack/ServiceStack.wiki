@@ -1,5 +1,6 @@
 ### Blog posts
 
+  - [Creating a Link Description for Xamarin.Android and ServiceStack.Text](http://spiritmachineblog.tumblr.com/post/52943080201/creating-a-link-description-for-xamarin-android-and) by [@spiritmachine](https://twitter.com/spiritmachine)
   - [Using PostSharp to Add ServiceStack Route Attributes](http://jokecamp.wordpress.com/2013/06/11/using-postsharp-to-add-servicestack-route-attributes/) by [@jokecamp](https://twitter.com/jokecamp)
   - [ServiceStack and RavenDB End to End Testing](http://tech.pro/tutorial/1276/servicestack-and-ravendb-end-to-end-testing) by [@aquabirdconsult](https://twitter.com/AquaBirdConsult)
   - [Cooking up Quiche - Using ServiceStack for a facial recognition Rest API](http://www.emergent-design.co.uk/blog/2013/05/13/cooking-up-quiche/) by [@throctukes](https://twitter.com/Throctukes)
