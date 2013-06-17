@@ -3,7 +3,7 @@ Some examples are:
 
 * Faster start-up times
 * Avoiding lengthy XML configuration files
-* Problems with mono ASP.NET [memory](https://bugzilla.xamarin.com/show_bug.cgi?id=381) [leaks](http://minimalreadership.blogspot.co.uk/2011/07/why-is-aspnet-on-mono-like-new-pet-that.html) and [random exceptions](http://blog.teadriven.me.uk/2012/03/time-for-rest.html).
+* Problems with mono ASP.NET [memory](https://bugzilla.xamarin.com/show_bug.cgi?id=381) [leaks](http://minimalreadership.blogspot.co.uk/2011/07/why-is-aspnet-on-mono-like-new-pet-that.html) and [random exceptions](http://teadriven.me.uk/2012/03/11/time-for-a-rest/).
 
 Fortunately this is quite simple.
 
@@ -83,8 +83,7 @@ Create the following at /etc/init/example.conf
 
 	respawn
 
-	exec su username -l -c "mono /path/to/application.exe >/dev/null 2>&1"
-
+	exec start-stop-daemon --start -c username --exec mono /path/to/application.exe
 
 Ideally we would start the service when apache is ready but apache does not yet emit upstart events. Additional conditions could include a database dependency if required, for example "start on started mysql". Replace "username" with that of an unprivileged user on the system; this avoids the dangers of running the application as root.
 
