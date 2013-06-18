@@ -85,14 +85,14 @@ and to match only **GET** request for `/Customers?Key=Value` and `/Customers/{Id
 
 In addition to using the standard `Accept` HTTP Header to retrieve the response a different format, you can also request an alternative Content-Type by appending **?format=ext** to the query string, e.g:
 
-  - [/rockstars?format=xml](razor.servicestack.net/rockstars?format=xml)
-  - [/rockstars/1?format=json](razor.servicestack.net/rockstars/1?format=json)
+  - [/rockstars?format=xml](http://razor.servicestack.net/rockstars?format=xml)
+  - [/rockstars/1?format=json](http://razor.servicestack.net/rockstars/1?format=json)
 
 Or by appending the format **.ext** to the end of the route, e.g:
 
-  - [/rockstars.xml](razor.servicestack.net/rockstars.xml)
-  - [/rockstars/1.json](razor.servicestack.net/rockstars/1.json)
-  - [/rockstars.html?id=1](razor.servicestack.net/rockstars.html?id=1)
+  - [/rockstars.xml](http://razor.servicestack.net/rockstars.xml)
+  - [/rockstars/1.json](http://razor.servicestack.net/rockstars/1.json)
+  - [/rockstars.html?id=1](http://razor.servicestack.net/rockstars.html?id=1)
 
 This is enabled on all custom routes. Set `Config.AllowRouteContentTypeExtensions = false'` to disable.
 
