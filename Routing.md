@@ -94,7 +94,7 @@ Or by appending the format **.ext** to the end of the route, e.g:
   - /contacts/1.json
   - /contacts.html?id=1
 
-This is automatically enabled for all routes. To disable set `Config.AllowRouteContentTypeExtensions = false'`.
+This is enabled for all custom routes. To disable set `Config.AllowRouteContentTypeExtensions = false'`.
 
 ## Auto Register Convention-based Routes
 
