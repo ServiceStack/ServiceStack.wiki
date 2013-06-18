@@ -94,7 +94,8 @@ Or by appending the format **.ext** to the end of the route, e.g:
   - [/rockstars/1.json](http://razor.servicestack.net/rockstars/1.json)
   - [/rockstars.html?id=1](http://razor.servicestack.net/rockstars.html?id=1)
 
-This is enabled on all custom routes. Set `Config.AllowRouteContentTypeExtensions = false'` to disable.
+This is enabled on all custom routes and works for all built-in and user-registered formats. 
+It can be disabled by setting `Config.AllowRouteContentTypeExtensions = false'`.
 
 ## Auto Register Convention-based Routes
 
