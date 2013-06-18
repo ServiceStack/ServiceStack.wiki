@@ -81,6 +81,21 @@ and to match only **GET** request for `/Customers?Key=Value` and `/Customers/{Id
         .Add<GetContact>("/Contacts", "GET")
         .Add<GetContact>("/Contacts/{ContactId}", "GET");
 
+## Content Negotiation
+
+In addition to using the standard `Accept` HTTP Header to retrieve the response a different format, you can also request an alternative Content-Type by appending **?format=ext** to the query string, e.g:
+
+  - /contacts?format=xml
+  - /contacts/1?format=json
+
+Or by appending the format **.ext** to the end of the route, e.g:
+
+  - /contacts.xml
+  - /contacts/1.json
+  - /contacts.html?id=1
+
+This is automatically enabled for all routes. To disable set `Config.AllowRouteContentTypeExtensions = false'`.
+
 ## Auto Register Convention-based Routes
 
 Also related to this is registering Auto routes via the [Routes.AddFromAssembly](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/ServiceRoutesExtensions.cs#L26) extension method, where this single call:
