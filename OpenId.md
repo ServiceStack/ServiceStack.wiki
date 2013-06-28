@@ -10,7 +10,7 @@ Contained in the [ServiceStack.Authentication.OpenId](http://nuget.org/packages/
 
 ## Easy configuration, plugs into ServiceStack's Auth Provider model
 
-As you might expect adding OpenId support works seamlessly with ServiceStack's existing [Auth Providers](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization) where you can enable support for any Specific OpenId 2.0 provider with just **1-line of registration** each. Below is the example taken from [SocialBootstrapApi's AppHost](https://github.com/ServiceStack/SocialBootstrapApi/blob/master/src/SocialBootstrapApi/App_Start/AppHost.cs#L171) showing how to extend their existing Auth Providers with new OpenId 2.0 options:
+As you might expect adding OpenId support works seamlessly with ServiceStack's existing [Auth Providers](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization) where you can enable support for any Specific OpenId 2.0 provider with just **1-line of registration** each. Below is the example taken from [SocialBootstrapApi's AppHost](https://github.com/ServiceStack/SocialBootstrapApi/blob/master/src/SocialBootstrapApi/AppHost.cs#L171) showing how to extend their existing Auth Providers with new OpenId 2.0 options:
 
 ```csharp
 var appSettings = new AppSettings(); //Access Web.Config AppSettings
