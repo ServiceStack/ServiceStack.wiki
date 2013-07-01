@@ -1,5 +1,6 @@
 ### Blog posts
 
+  - [Tutorial: FastCGI Mono Server and Nginx hosted on DigitalOcean](http://jokecamp.wordpress.com/2013/06/30/servicestack-api-with-fastcgi-mono-server-and-nginx-hosted-on-digitalocean/) by [@jokecamp](https://twitter.com/jokecamp)
   - [Declarative authorization in REST services in SharePoint with F#](http://sergeytihon.wordpress.com/2013/06/28/declarative-authorization-in-rest-services-in-sharepoint-with-f-and-servicestack/) by [@sergey_tihon](https://twitter.com/sergey_tihon)
   - [Theming ServiceStack Razor Views](http://www.mattjcowan.com/funcoding/2013/06/24/theming-servicestack-razor-views/) by [@mattjcowan](https://twitter.com/mattjcowan)
   - [Creating a Link Description for Xamarin.Android and ServiceStack.Text](http://spiritmachineblog.tumblr.com/post/52943080201/creating-a-link-description-for-xamarin-android-and) by [@spiritmachine](https://twitter.com/spiritmachine)
