@@ -2,7 +2,7 @@
 
 Built into ServiceStack is an optional Authentication feature you can use to add Authentication to your services by providing web services to Authenticate existing users, Register new users as well Assign/UnAssign Roles to existing users (if you need them). It's highly pluggable and customizable where you can plug-in your own Auth logic, change the caching and session providers as well as what RDBMS is used to persist UserAuth data.
 
-The minimum configuration needed to get Basic Authentication up and running is the following in `AppHost.Config()` (taken from the [AuthTests unit test](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.WebHost.Endpoints.Tests/AuthTests.cs)):
+A minimal configuration needed to get Basic Authentication up and running is the following in `AppHost.Config()` (derived from the [AuthTests unit test](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.WebHost.Endpoints.Tests/AuthTests.cs)):
 
 ```csharp
 public override void Configure(Container container)
@@ -10,6 +10,7 @@ public override void Configure(Container container)
     Plugins.Add(new AuthFeature(() => new AuthUserSession(), new IAuthProvider[] {
             new BasicAuthProvider()
         }));
+    Plugins.Add(new RegistrationFeature());
 
     container.Register<ICacheClient>(new MemoryCacheClient());
     var userRep = new InMemoryAuthRepository();
