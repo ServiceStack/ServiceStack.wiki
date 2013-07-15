@@ -118,6 +118,7 @@
 
 ### Related Community Projects
   - [Example of ServiceStack integrated with ASP.Net MVC 4](https://github.com/crscastillo/HR) by [@crscastillo](https://twitter.com/crscastillo)
+  - [Pretty enum serialization for ServiceStack](https://github.com/Chatham/ServiceStack.Text.EnumMemberSerializer) by [@tonydcarl](https://twitter.com/TonyDCarl) 
   - [Service Stack Client for AngularJS](https://github.com/kkolstad/angular-servicestack) by [@kennethkolstad](https://twitter.com/kennethkolstad) 
   - [Google Style Partial Responses for ServiceStack](https://github.com/AnthonyCarl/ServiceStack.PartialResponse) by [@tonydcarl](https://twitter.com/TonyDCarl) 
   - [StarBucks-like real-time ordering fulfillment Single Page App built with ServiceStack, AngularJS, SignalR and Redis](https://github.com/paaschpa/ordersDemo) by [@paaschpa](https://twitter.com/paaschpa) 
