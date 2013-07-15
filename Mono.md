@@ -12,6 +12,7 @@ ServiceStack supports running on [Mono](http://www.mono-project.com).
 
 # Community Resources
 
+  - [Setting up a ServiceStack Service on nginx and deploy to Azure](http://www.philliphaydon.com/2013/07/setting-up-a-servicestack-service/) by [@philliphaydon](https://twitter.com/philliphaydon)
   - [ServiceStack, With F# on Linux (inc Vagrant / Puppet)](http://saxonmatt.co.uk/2013/07/service-stack-fsharp-mono-fastcgi-nginx.html) by [@mattdrivendev](https://twitter.com/MattDrivenDev)
   - [Creating a Link Description for Xamarin.Android and ServiceStack.Text](http://spiritmachineblog.tumblr.com/post/52943080201/creating-a-link-description-for-xamarin-android-and) by [@spiritmachine](https://twitter.com/spiritmachine)
   - [Atomic Mono deployment with capistrano and nginx under debian](http://blogs.7digital.com/dev/2012/09/25/atomic-mono-deployment-with-capistrano-and-nginx-under-debian/) by [@7digital](https://twitter.com/7digital)
