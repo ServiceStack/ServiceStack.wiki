@@ -146,7 +146,7 @@ public class MyServiceRunner<T> : ServiceRunner<T>
         : base(appHost, actionContext) {}
 
     public override object HandleException(IRequestContext requestContext, 
-        TRequest request, Exception ex) {
+        T request, Exception ex) {
       // Called whenever an exception is thrown in your Services Action
     }
 }
