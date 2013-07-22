@@ -52,6 +52,20 @@ matches any number of variable paths:
 
 [Another good use-case for when to use wildcard routes](http://stackoverflow.com/questions/7780157/multiple-optional-parameters-with-servicestack-net).
 
+### Fallback Route
+
+Use the `FallbackRoute` attribute to specify a fallback route starting from the root path, e.g:
+
+```
+[FallbackRoute("/{Path}")]
+public class Fallback
+{
+    public string Path { get; set; }
+}
+```
+
+This will match any unmatched route from the root path (e.g. `/foo`) that's not handled by CatchAll Handler or matches a static file. You can also specify a wildcard path e.g. `[FallbackRoute("/{Path*}")]` which will handle every unmatched route. Fallback routes are useful for HTML5 Single Page App websites handling server requests of HTML5 pushState pretty urls.
+
 ### Limiting to HTTP Verbs
 
 If not specified Routes will match **All** HTTP Verbs. You can also limit Routes to individual Verbs, this lets you route the same path to different services, e.g:
