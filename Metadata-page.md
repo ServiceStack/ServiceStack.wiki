@@ -31,6 +31,14 @@ public class MyRequestDto
 
 If now the detail page of the specific service is inspected, the description configured above will be displayed.
 
+## How to customize the metadata pages?
+
+The HTML templates for the metadata pages are maintained as [embedded html template resources](https://github.com/ServiceStack/ServiceStack/tree/master/src/ServiceStack/WebHost.Endpoints/Support/Templates/Html). You can get servicestack to use your own custom metadata pages instead by setting `Config.UseCustomMetadataTemplates = true` and copying the [html templates](https://github.com/ServiceStack/ServiceStack/tree/master/src/ServiceStack/WebHost.Endpoints/Support/Templates/Html) and adding them to your Website Directory which you can customize locally that ServiceStack will pick up and use instead:
+
+  - IndexOperations.html
+  - OperationControl.html
+  - OperationsControl.html
+
 ## How to disable the metadata page?
 
 The metadata page is a feature and can be removed by setting:
