@@ -56,7 +56,7 @@ matches any number of variable paths:
 
 Use the `FallbackRoute` attribute to specify a fallback route starting from the root path, e.g:
 
-```
+```csharp
 [FallbackRoute("/{Path}")]
 public class Fallback
 {
