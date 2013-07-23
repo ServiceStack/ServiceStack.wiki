@@ -118,6 +118,8 @@
   - [Redis vs RavenDB – Benchmarks for .NET Client NoSQL Solutions](http://www.servicestack.net/mythz_blog/?p=474) by [@demisbellot](https://twitter.com/demisbellot)
 
 ### Related Community Projects
+
+  - [AngularJS metadata explorer for ServiceStack](https://github.com/bradgearon/ServiceStack.Api.AngularJS/) by [@bradgearon](https://twitter.com/bradgearon)
   - [Example of ServiceStack integrated with ASP.Net MVC 4](https://github.com/crscastillo/HR) by [@crscastillo](https://twitter.com/crscastillo)
   - [Pretty enum serialization for ServiceStack](https://github.com/Chatham/ServiceStack.Text.EnumMemberSerializer) by [@tonydcarl](https://twitter.com/TonyDCarl) 
   - [Service Stack Client for AngularJS](https://github.com/kkolstad/angular-servicestack) by [@kennethkolstad](https://twitter.com/kennethkolstad) 
