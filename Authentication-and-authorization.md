@@ -35,6 +35,7 @@ From the overview we can see the built-in AuthProviders that are included:
   * **Custom Credentials** - By inheriting CredentialAuthProvider and providing your own Username/Password `TryAuthenticate` implementation
   * **Twitter OAuth** ([open standard for authorization](http://en.wikipedia.org/wiki/OAuth)) - Allow users to Register and Authenticate with Twitter
   * **Facebook OAuth** - Allow users to Register and Authenticate with Facebook 
+  * **Yammer OAuth** - Allow users to Register and Authenticate with Yammer
 
 ### [OpenId Auth Providers](https://github.com/ServiceStack/ServiceStack/wiki/OpenId)
 
@@ -143,6 +144,7 @@ e.g. The `AuthService` is registered at paths `/auth` and `/auth/{provider}` whe
   * /auth/basic - BasicAuthProvider
   * /auth/twitter - TwitterAuthProvider
   * /auth/facebook - FacebookAuthProvider
+  * /auth/yammer - YammerAuthProvider
   * /auth/googleopenid - GoogleOpenIdOAuthProvider
   * /auth/yahooopenid - YahooOpenIdOAuthProvider
   * /auth/myopenid - MyOpenIdOAuthProvider
