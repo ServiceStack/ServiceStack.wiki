@@ -11,6 +11,14 @@ The order of execution is as below, and the first one to be match is executed.
         * If it doesn't exist, return IndexPageHttpHandler
         * If exists, DefaultHttpHandler is invoked to serve the file if its an allowed extension. If not, ForbiddenHttpHandler is invoked.
 1. Searches the Service Route Collection for the path. If found, RestHandler is invoked.
+1. If its a file system path, and no matches so far:
+    * If its a directory, and it exists, but the path does not have the "/" suffix, RedirectHttpHandler invoked with the trailing "/".
+    * CatchAllHanders are checked for matches.
+    * If file doesn't exist, NotFoundHttpHandler is invoked.
+    * If exists, DefaultHttpHandler is invoked to serve the file if its an allowed extension. If not, ForbiddenHttpHandler is invoked.
+1. CatchAllHanders are checked for matches.
+1. If FallbackRestPath is configured RestHander is invoked.
+1. Resolution fails.
 
 TODO: This document is not complete, and is just a rough draft. There are still a few more attempts left in the resolution process.
  
