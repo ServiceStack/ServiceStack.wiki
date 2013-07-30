@@ -119,6 +119,7 @@
 
 ### Related Community Projects
 
+  - [ServiceStack API for GeoLocation using MongoDB](https://github.com/bp4151/SSGeoAPI) by [+BruceParr](https://plus.google.com/u/0/112378079014682485883/posts)
   - [AngularJS metadata explorer for ServiceStack](https://github.com/bradgearon/ServiceStack.Api.AngularJS/) by [@bradgearon](https://twitter.com/bradgearon)
   - [Example of ServiceStack integrated with ASP.Net MVC 4](https://github.com/crscastillo/HR) by [@crscastillo](https://twitter.com/crscastillo)
   - [Pretty enum serialization for ServiceStack](https://github.com/Chatham/ServiceStack.Text.EnumMemberSerializer) by [@tonydcarl](https://twitter.com/TonyDCarl) 
