@@ -3,7 +3,7 @@
 
 - **[StackOverflow](http://stackoverflow.com/search?q=servicestack)** - Use #servicestack tag for questions on StackOverflow (never via twitter)
   - No direct or commercial support is available for ServiceStack
-- **[ServiceStack G+ Community](https://plus.google.com/communities/112445368900682590445)** Get in touch with the ServiceStack Community!
+- **[ServiceStack G+ Community](https://plus.google.com/communities/112445368900682590445)** Get in touch with the ServiceStack Community
 - **[JabbR ServiceStack chat room](http://jabbr.net/#/rooms/servicestack)** 
 - **The [Definitive list of Example Projects, Use-Cases, Demos, Starter Templates](http://stackoverflow.com/a/15869816)**
 
