@@ -283,4 +283,6 @@ public class WindsorContainerAdapter : IContainerAdapter, IRelease
  
 Otherwise you can override default implementation in your `AppHost.Release(instance)` if you want to do something other than the default implementation.
 
-Next wikipage: [Metadata page](https://github.com/ServiceStack/ServiceStack/wiki/Metadata-page)
+# Community Resources
+
+  - [ServiceStack: IoC with Microsoft Unity](http://www.agile-code.com/blog/servicestack-ioc-with-microsoft-unity/) by [@zoranmax](https://twitter.com/zoranmax)
