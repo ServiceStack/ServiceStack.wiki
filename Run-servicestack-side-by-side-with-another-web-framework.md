@@ -60,7 +60,7 @@ public override void Configure(Container container)
 > **Note:** If you used Nuget to install the bits, remove the original handler from the web.config system.webserver node e.g: 
 ```xml
 
-<add name="ServiceStack.Factory" type="ServiceStack.WebHost.Endpoints.ServiceStackHttpHandlerFactory, ServiceStack" verb="*" path="*" preCondition="integratedMode" resourceType="Unspecified" allowPathInfo="true" />
+<add path="*" name="ServiceStack.Factory"type="ServiceStack.WebHost.Endpoints.ServiceStackHttpHandlerFactory, ServiceStack" verb="*"  preCondition="integratedMode" resourceType="Unspecified" allowPathInfo="true" />
 ```
 
 **Due to Mono bug you need to set up explicitly ASP.NET auth to 'windows' mode** when using ServiceStack auth on Mono, otherwise auth will be always redirected to /login.aspx insted of getting nice 401 (invalid username or password) response.
