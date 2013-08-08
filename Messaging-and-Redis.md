@@ -50,10 +50,9 @@ mqService.RegisterHandler<EmailMessage>(ServiceController.ExecuteMessage);
 
 A redis-based message queue client/server that can be hosted in any .NET or ASP.NET application. All Redis MQ Hosts lives in the [ServiceStack.Redis](https://github.com/ServiceStack/ServiceStack.Redis/) project and brings the many benefits of using a Message Queue. 
 
-There are 2 different Redis MQ Hosts you can use:
+### [RedisMqServer](https://github.com/ServiceStack/ServiceStack.Redis/blob/master/src/ServiceStack.Redis/Messaging/RedisMqServer.cs)
 
-  - [RedisMqServer](https://github.com/ServiceStack/ServiceStack.Redis/blob/master/src/ServiceStack.Redis/Messaging/RedisMqServer.cs) - Uses a background thread for **each service**. This allows you to process messages from different services concurrently. Recommended if you have any long-running services so other services can still run in parallel (Recommended).
-  - [RedisMqHost](https://github.com/ServiceStack/ServiceStack.Redis/blob/master/src/ServiceStack.Redis/Messaging/RedisMqHost.cs) - Uses only a **single background thread**. Initial benchmarks shows it can send/receive a promising 5k messages /sec when accessing a local redis instance (on my dev workstation).
+Works by using a background thread for **each service**. This allows you to process messages from different services concurrently. Recommended if you have any long-running services so other services can still run in parallel.
 
 Major kudos goes to Redis which thanks to its versatility, has Pub/Sub and Lists primitives that makes implementing a Queue trivial.
 
