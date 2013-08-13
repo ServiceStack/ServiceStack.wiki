@@ -76,5 +76,5 @@ And an example app setting disabling the metadata page and all soap endpoints.
 ```
 <AppSettings>
     <add key="DisabledFeatures" value="MetaData, Soap, Soap11, Soap12" />
-</appSettings>
+</AppSettings>
 ```
