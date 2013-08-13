@@ -74,7 +74,7 @@ private static Feature GetDisabledFeatures()
 
 And an example app setting disabling the metadata page and all soap endpoints.
 ```
-<AppSettings>
+<appSettings>
     <add key="DisabledFeatures" value="MetaData, Soap, Soap11, Soap12" />
-</AppSettings>
+</appSettings>
 ```
