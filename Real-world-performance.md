@@ -15,8 +15,6 @@ We maintain a list of external benchmark results here people have been experienc
     ServiceStack                 9667ms
     WebApi                      30407ms
 
-(PS: The previous results showed huge difference, and that is due to the difference in the clients. When both uses the same JsonClient, they end up quite close to each other. And swapping in the ServiceStack Json Serializer into WebApi makes the difference negligible.)
-
 GitHub project for the benchmarks are at:
 [https://github.com/anilmujagic/ServiceBenchmark](https://github.com/anilmujagic/ServiceBenchmark)
 
