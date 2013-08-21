@@ -32,7 +32,7 @@ From the overview we can see the built-in AuthProviders that are included:
   * **Credentials** - For authenticating with username/password credentials by posting to the `/auth/credentials` service
   * **Basic Auth** - Allowing users to authenticate with Basic Authentication
   * **Digest Auth** - Allowing users to authenticate with HTTP Digest Authentication 
-  * **Custom Credentials** - By inheriting CredentialAuthProvider and providing your own Username/Password `TryAuthenticate` implementation
+  * **Custom Credentials** - By inheriting CredentialsAuthProvider and providing your own Username/Password `TryAuthenticate` implementation
   * **Twitter OAuth** ([open standard for authorization](http://en.wikipedia.org/wiki/OAuth)) - Allow users to Register and Authenticate with Twitter
   * **Facebook OAuth** - Allow users to Register and Authenticate with Facebook 
   * **Yammer OAuth** - Allow users to Register and Authenticate with Yammer
