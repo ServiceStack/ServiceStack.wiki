@@ -1,5 +1,7 @@
 ### Blog posts
 
+  - [Productivity gains with the ServiceStack web framework](http://alexvpop.blogspot.co.uk/2013/08/whyservicestack.html) by [+AlexandruVasilePop](https://plus.google.com/104553804192329546520/posts)
+  - [How I Stopped Worrying and Learned to Love the WWW and UNIX Way](http://abdullin.com/journal/2013/8/27/how-i-stopped-worrying-and-learned-to-love-the-www-and-unix.html) by [@abdullin](https://twitter.com/abdullin)
   - [ServiceStack: IoC with Microsoft Unity](http://www.agile-code.com/blog/servicestack-ioc-with-microsoft-unity/) by [@zoranmax](https://twitter.com/zoranmax)
   - [Building Cross-Platform Web Services with ServiceStack](http://msdn.microsoft.com/en-us/magazine/dn342871.aspx)
   - [WCF vs WebAPI vs ServiceStack](http://mentalflatlining.wordpress.com/2013/02/19/evaluating-data-services-options-wcf-vs-webapi-vs-servicestack/) 
