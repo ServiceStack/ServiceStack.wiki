@@ -325,7 +325,7 @@ The different customization and extension points and strategies to extend the Us
 <a name="community"></a>
 # Community Resources
 
-  - [Building a ServiceStack-based OAuth2 resource server using DotNetOpenAuth) by [@dylanbeattie](https://twitter.com/dylanbeattie)
+  - [Building a ServiceStack OAuth2 resource server using DotNetOpenAuth](http://dylanbeattie.blogspot.com/2013/08/building-servicestack-based-oauth2.html) by [@dylanbeattie](https://twitter.com/dylanbeattie)
   - [Declarative authorization in REST services in SharePoint with F#](http://sergeytihon.wordpress.com/2013/06/28/declarative-authorization-in-rest-services-in-sharepoint-with-f-and-servicestack/) by [@sergey_tihon](https://twitter.com/sergey_tihon)
   - [Authenticate ServiceStack services against an Umbraco membership provider](http://stackoverflow.com/a/16845317/85785) by [Gavin Faux](http://stackoverflow.com/users/1664508/gavin-faux)
   - [Using OAuth with ArcGIS Online and ServiceStack](http://davetimmins.wordpress.com/2013/04/12/using-oauth-with-arcgis-online-and-servicestack/) by [@davetimmins](https://twitter.com/davetimmins)
