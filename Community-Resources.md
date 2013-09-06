@@ -1,6 +1,6 @@
 ### Blog posts
 
-  - [Building a ServiceStack-based OAuth2 resource server using DotNetOpenAuth) by [@dylanbeattie](https://twitter.com/dylanbeattie)
+  - [Building a ServiceStack-based OAuth2 resource server using DotNetOpenAuth](http://dylanbeattie.blogspot.com/2013/08/building-servicestack-based-oauth2.html) by [@dylanbeattie](https://twitter.com/dylanbeattie)
   - [ServiceStack extensibility using MEF](http://bhameyie.com/2013/09/03/servicestack-extensibility-using-mef/) by [@bhameyie](https://twitter.com/bhameyie)
   - [Productivity gains with the ServiceStack web framework](http://alexvpop.blogspot.co.uk/2013/08/whyservicestack.html) by [+AlexandruVasilePop](https://plus.google.com/104553804192329546520/posts)
   - [How I Stopped Worrying and Learned to Love the WWW and UNIX Way](http://abdullin.com/journal/2013/8/27/how-i-stopped-worrying-and-learned-to-love-the-www-and-unix.html) by [@abdullin](https://twitter.com/abdullin)
