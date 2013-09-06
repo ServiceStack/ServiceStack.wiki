@@ -125,6 +125,7 @@
 
 ### Related Community Projects
 
+  - [Web services using ServiceStack framework in F#](https://github.com/chirdeeptomar/ServiceStackFSharpSample) by [@chirdeeptomar](https://twitter.com/chirdeeptomar)
   - [Use DotNetOpenAuth and ServiceStack to create an OAuth2 resource server.](https://github.com/dylanbeattie/OAuthStack) by [@dylanbeattie](https://twitter.com/dylanbeattie)
   - [ServiceStack API for GeoLocation using MongoDB](https://github.com/bp4151/SSGeoAPI) by [+BruceParr](https://plus.google.com/u/0/112378079014682485883/posts)
   - [AngularJS metadata explorer for ServiceStack](https://github.com/bradgearon/ServiceStack.Api.AngularJS/) by [@bradgearon](https://twitter.com/bradgearon)
