@@ -48,6 +48,29 @@ The [ServiceStack.Authentication.OpenId](https://nuget.org/packages/ServiceStack
 
 Find more info about [OpenId 2.0 providers on the wiki](https://github.com/ServiceStack/ServiceStack/wiki/OpenId).
 
+### OAuth2 Providers
+
+The [ServiceStack.Authentication.OAuth](https://nuget.org/packages/ServiceStack.Authentication.OAuth) NuGet package provides OAuth2 Providers support to ServiceStack that includes:
+
+  * **Google OAuth2** - Allow users to Register and Authenticate with Google OAuth2
+  * **LinkedIn OAuth2** - Allow users to Register and Authenticate with LinkedIn OAuth2
+
+[AuthWebTests](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.AuthWeb.Tests/) is a simple project that shows all Auth Providers configured and working in the same app. See the [AppHost](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.AuthWeb.Tests/AppHost.cs) for an example of the code and the [Web.config](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.AuthWeb.Tests/Web.config) for an example of the configuration required to enable each Auth Provider.
+
+### OAuth Provider applications
+
+The OAuth providers below require you to register your application with them in order to get the `ConsumerKey` and `ConsumerSecret` required, at the urls below:
+
+  - **Twitter** [dev.twitter.com/apps](https://dev.twitter.com/apps)
+  - **Facebook** [developers.facebook.com/apps](https://developers.facebook.com/apps)
+  - **Google OAuth2** [code.google.com/apis/console/](https://code.google.com/apis/console/)
+  - **LinkedIn OAuth2** [www.linkedin.com/secure/developer](https://www.linkedin.com/secure/developer)
+  - **Yammer** [www.yammer.com/client_applications](http://www.yammer.com/client_applications)
+
+> Note: The Callback URL in each Application should match the CallbackUrl for your application which is typically: http://yourhostname.com/auth/{Provider}, e.g. http://yourhostname.com/auth/twitter for Twitter.
+
+### Built-In Auth Providers
+
 By default the `CredentialsAuthProvider` and `BasicAuthProvider` validate against users stored in the UserAuth repository. The registration service at `/register` allow users to register new users with your service and stores them in your preferred `IUserAuthRepository` provider (below). The [SocialBootstrapApi](https://github.com/ServiceStack/SocialBootstrapApi) uses this to allow new users (without Twitter/Facebook accounts) to register with the website.
 
 A good starting place to create your own Auth provider that relies on username/password validation is to subclass `CredentialsAuthProvider` and override the `bool TryAuthenticate(service, username, password)` hook so you can add in your own implementation. If you want to make this available via BasicAuth as well you will also need to subclass `BasicAuthProvider` with your own custom implementation.
