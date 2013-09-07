@@ -1,6 +1,6 @@
 ## Ask a question
 
-The easiest way to ask support questions is to use [Stack Overflow](http://stackoverflow.com/search?q=servicestack) using the #ServiceStack hash tag.
+The easiest way to ask support questions is on [Stack Overflow](http://stackoverflow.com/search?q=servicestack) using the #ServiceStack hash tag.
 
 ## Contributing code
 
