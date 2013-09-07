@@ -172,6 +172,8 @@ e.g. The `AuthService` is registered at paths `/auth` and `/auth/{provider}` whe
   * /auth/yahooopenid - YahooOpenIdOAuthProvider
   * /auth/myopenid - MyOpenIdOAuthProvider
   * /auth/openid - OpenIdOAuthProvider (Any Custom OpenId provider)
+  * /auth/linkedin - LinkedInOAuth2Provider
+  * /auth/googleoauth - GoogleOAuth2Provider
 
 ***
 e.g. to Authenticate with your CustomCredentialsAuthProvider (which inherits from CredentialsAuthProvider) you would POST:
