@@ -8,8 +8,8 @@ A minimal configuration needed to get Basic Authentication up and running is the
 public override void Configure(Container container)
 {
     Plugins.Add(new AuthFeature(() => new AuthUserSession(), new IAuthProvider[] {
-            new BasicAuthProvider()
-        }));
+        new BasicAuthProvider()
+    }));
     Plugins.Add(new RegistrationFeature());
 
     container.Register<ICacheClient>(new MemoryCacheClient());
@@ -55,9 +55,7 @@ The [ServiceStack.Authentication.OAuth](https://nuget.org/packages/ServiceStack.
   * **Google OAuth2** - Allow users to Register and Authenticate with Google OAuth2
   * **LinkedIn OAuth2** - Allow users to Register and Authenticate with LinkedIn OAuth2
 
-[AuthWebTests](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.AuthWeb.Tests/) is a simple project that shows all Auth Providers configured and working in the same app. See the [AppHost](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.AuthWeb.Tests/AppHost.cs) for an example of the code and the [Web.config](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.AuthWeb.Tests/Web.config) for an example of the configuration required to enable each Auth Provider.
-
-### OAuth Provider applications
+### OAuth Configuration
 
 The OAuth providers below require you to register your application with them in order to get the `ConsumerKey` and `ConsumerSecret` required, at the urls below:
 
@@ -66,6 +64,33 @@ The OAuth providers below require you to register your application with them in 
   - **Google OAuth2** [code.google.com/apis/console/](https://code.google.com/apis/console/)
   - **LinkedIn OAuth2** [www.linkedin.com/secure/developer](https://www.linkedin.com/secure/developer)
   - **Yammer** [www.yammer.com/client_applications](http://www.yammer.com/client_applications)
+
+[AuthWebTests](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.AuthWeb.Tests/) is a simple project that shows all Auth Providers configured and working in the same app. See the [AppHost](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.AuthWeb.Tests/AppHost.cs) for an example of the code and the [Web.config](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.AuthWeb.Tests/Web.config) for an example of the configuration required to enable each Auth Provider.
+
+Once you have the `ConsumerKey` and `ConsumerSecret` you need to configure it with your ServiceStack host, via [Web.config](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.AuthWeb.Tests/Web.config), e.g:
+
+    <add key="oauth.twitter.RedirectUrl"    value="http://yourhostname.com/"/>
+    <add key="oauth.twitter.CallbackUrl"    value="http://yourhostname.com/auth/twitter"/>    
+    <add key="oauth.twitter.ConsumerKey"    value="3H1FHjGbA1N0n0aT5yApA"/>
+    <add key="oauth.twitter.ConsumerSecret" value="MLrZ0ujK6DwyjlRk2YLp6HwSdoBjtuqwXeHDQLv0Q"/>
+
+> Note: Each OAuth Config option fallbacks to the configuration without the provider name. This is useful for reducing repetitive configuration that's shared by all OAuth providers like the `RedirectUrl` or `CallbackUrl`, e.g:
+
+    <add key="oauth.RedirectUrl"    value="http://yourhostname.com/"/>
+    <add key="oauth.CallbackUrl"    value="http://yourhostname.com/auth/{0}"/>    
+
+Or via configuration in code when you register the `AuthFeature` in your AppHost, e.g:
+
+```csharp
+Plugins.Add(new AuthFeature(() => new AuthUserSession(), new IAuthProvider[] {
+    new TwitterAuthProvider { 
+        RedirectUrl = "http://yourhostname.com/",
+        CallbackUrl = "http://yourhostname.com/auth/twitter",
+        ConsumerKey = "3H1FHjGbA1N0n0aT5yApA",
+        ConsumerSecret = "MLrZ0ujK6DwyjlRk2YLp6HwSdoBjtuqwXeHDQLv0Q",
+    },
+}));
+```
 
 > Note: The Callback URL in each Application should match the CallbackUrl for your application which is typically: http://yourhostname.com/auth/{Provider}, e.g. http://yourhostname.com/auth/twitter for Twitter.
 
