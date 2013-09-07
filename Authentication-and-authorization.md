@@ -83,7 +83,7 @@ Or via configuration in code when you register the `AuthFeature` in your AppHost
 
 ```csharp
 Plugins.Add(new AuthFeature(() => new AuthUserSession(), new IAuthProvider[] {
-    new TwitterAuthProvider { 
+    new TwitterAuthProvider(appSettings) { 
         RedirectUrl = "http://yourhostname.com/",
         CallbackUrl = "http://yourhostname.com/auth/twitter",
         ConsumerKey = "3H1FHjGbA1N0n0aT5yApA",
