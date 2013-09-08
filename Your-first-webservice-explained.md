@@ -105,7 +105,7 @@ In general we think you should look to decorate your Request DTO's with the abov
 
 > - /hello/name
 
->where as:
+>whereas:
 
 >     [Route("/hello/{Name*}")]
 > matches:
