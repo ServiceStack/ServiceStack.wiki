@@ -75,6 +75,36 @@ public class HelloService : Service
   - [/hellohtml/ServiceStack](http://bootstrapapi.apphb.com/api/hellohtml/ServiceStack)
   - [/helloimage/ServiceStack?Width=600&height=300&Foreground=Yellow](http://bootstrapapi.apphb.com/api/helloimage/ServiceStack?Width=600&height=300&Foreground=Yellow)
 
+## Partial Content Support
+
+Partial Content Support allows a resource to be split up an accessed in multiple chunks for clients that support HTTP Range Requests. This is a popular feature in download managers for resuming downloads of large files and streaming services for real-time streaming of content (e.g. consumed whilst it's being watched or listened to).
+
+[HTTP Partial Content Support](http://benramsey.com/blog/2008/05/206-partial-content-and-range-requests/) was contributed by [@danbarua](https://github.com/danbarua) and added in true ServiceStack-style where it's now automatically and transparently enabled for any existing services returning:
+
+#### A Physical File
+
+```csharp
+return new HttpResult(new FileInfo(filePath), request.MimeType); 
+```
+
+#### A Memory Stream
+
+```csharp
+return new HttpResult(ms, "audio/mpeg");
+```
+
+#### Raw Text
+
+```csharp
+return new HttpResult(customText, "text/plain");
+```
+
+Partial Content was also added to static file downloads served directly through ServiceStack which lets you stream mp3 downloads or should you ever want to your static .html, .css, .js, etc.
+
+You can disable Partial Content support with `Config.AllowPartialResponses = false;`.
+
+See the [PartialContentResultTests](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.WebHost.Endpoints.Tests/PartialContentResultTests.cs) for more examples.
+
 ## Writing directly to the Response Stream
 
 In addition to returning plain C# objects, ServiceStack allows you to return any **Stream** or IStreamWriter (which is a bit more flexible on how you write to the response stream):
