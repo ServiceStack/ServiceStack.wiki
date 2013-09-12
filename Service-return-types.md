@@ -79,7 +79,7 @@ public class HelloService : Service
 
 Partial Content Support allows a resource to be split up an accessed in multiple chunks for clients that support HTTP Range Requests. This is a popular feature in download managers for resuming downloads of large files and streaming services for real-time streaming of content (e.g. consumed whilst it's being watched or listened to).
 
-[HTTP Partial Content Support](http://benramsey.com/blog/2008/05/206-partial-content-and-range-requests/) was contributed by [@danbarua](https://github.com/danbarua) and added in true ServiceStack-style where it's now automatically and transparently enabled for any existing services returning:
+[HTTP Partial Content Support](http://benramsey.com/blog/2008/05/206-partial-content-and-range-requests/) is added in true ServiceStack-style where it's now automatically and transparently enabled for any existing services returning:
 
 #### A Physical File
 
