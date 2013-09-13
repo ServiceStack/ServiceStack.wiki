@@ -38,7 +38,7 @@
   - [Redis and VB.Net](http://blogs.lessthandot.com/index.php/DataMgmt/DBProgramming/redis-and-vb-net) by [@chrissie1](https://twitter.com/chrissie1)
   - [Reactive ServiceStack](https://gist.github.com/bamboo/5078236) by [@rodrigobamboo](https://twitter.com/rodrigobamboo)
   - [ServiceStack: New API – F# Sample](http://sergeytihon.wordpress.com/2013/02/28/servicestack-new-api-f-sample-web-service-out-of-a-web-server/) by [@sergey_tihon](https://twitter.com/sergey_tihon)
-  - [Integration Testing With ServiceStack](http://rossipedia.com/blog/2013/02/27/integration-testing-with-servicestack/) by [@rossipedia](https://twitter.com/rossipedia)
+  - [Integration Testing With ServiceStack](http://rossipedia.com/blog/2013/02/integration-testing-with-servicestack/) by [@rossipedia](https://twitter.com/rossipedia)
   - [Sliding session expirations in ServiceStack](http://teadriven.me.uk/2013/02/14/sliding-sessions-in-service-stack/) by [@teadriven](https://twitter.com/teadriven)
   - [Making mPACT API Better](http://blog.mblast.com/mbwordpress/mpact-api/making-mpact-api-better/) by [@mBLAST](https://twitter.com/mBLAST)
   - [After Glow Web UI progress (ServiceStack it is!)](http://afterglow.frozenpickle.com/2013/01/02/web-ui-progress-servicestack-it-is/) by [@spazzarama](https://github.com/spazzarama)
