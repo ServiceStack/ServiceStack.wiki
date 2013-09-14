@@ -50,7 +50,7 @@ Find more info about [OpenId 2.0 providers on the wiki](https://github.com/Servi
 
 ### OAuth2 Providers
 
-The [ServiceStack.Authentication.OAuth](https://nuget.org/packages/ServiceStack.Authentication.OAuth) NuGet package provides OAuth2 Providers support to ServiceStack that includes:
+The [ServiceStack.Authentication.OAuth2](https://nuget.org/packages/ServiceStack.Authentication.OAuth2) NuGet package provides OAuth2 Providers support to ServiceStack that includes:
 
   * **Google OAuth2** - Allow users to Register and Authenticate with Google OAuth2
   * **LinkedIn OAuth2** - Allow users to Register and Authenticate with LinkedIn OAuth2
