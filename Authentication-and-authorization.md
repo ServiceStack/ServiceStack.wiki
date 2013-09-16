@@ -120,7 +120,7 @@ Once authenticated the **AuthUserSession** model is populated and stored in the 
   - **Memcached**: `MemcachedClientCache` in [ServiceStack.Caching.Memcached](https://nuget.org/packages/ServiceStack.Caching.Memcached)
   - **Azure**: `AzureCacheClient` in [ServiceStack.Caching.Azure](https://nuget.org/packages/ServiceStack.Caching.Azure)
 
-The Auth Feature also allows you to specify your own custom `IUserAuthSession` type so you can attach additional metadata to your users session which will also get persisted and hydrated from the cache. 
+The Auth Feature also allows you to specify your own custom `IUserAuthSession` type so you can attach additional metadata to your users session which will also get persisted and hydrated from the cache. (NOTE: If you use a `CustomUserAuthSession` and have `JsConfig.ExcludeTypeInfo=true` /& `JsConfig.IncludeTypeInfo = false` you should set `JsConfig<CustomAuthUserSession>.ExcludeTypeInfo = false` &/ `JsConfig<CustomAuthUserSession>.IncludeTypeInfo = true`, if not the `ICacheClient` will not deserialize the session correctly)
 
 After authentication the client will receive a cookie with a session id, which is used to fetch the correct session from the `ICacheClient` internally by ServiceStack. Thus, you can access the current session in a service:
 
