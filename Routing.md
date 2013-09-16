@@ -72,16 +72,29 @@ Fallback routes are useful for HTML5 Single Page App websites handling server re
 
 If not specified Routes will match **All** HTTP Verbs. You can also limit Routes to individual Verbs, this lets you route the same path to different services, e.g:
 
-    [Route("/contacts", "GET")]
-    [Route("/contacts/{Id}", "GET")]
-    public class GetContacts { ... }
+```csharp
+[Route("/contacts", "GET")]
+[Route("/contacts/{Id}", "GET")]
+public class GetContacts { ... }
 
-    [Route("/contacts", "POST PUT")]
-    [Route("/contacts/{Id}", "POST PUT")]
-    public class UpdateContact { ... }
+[Route("/contacts", "POST PUT")]
+[Route("/contacts/{Id}", "POST PUT")]
+public class UpdateContact { ... }
 
-    [Route("/contacts/{Id}", "DELETE")]
-    public class DeleteContact { ... }
+[Route("/contacts/{Id}", "DELETE")]
+public class DeleteContact { ... }
+```
+
+### Matching ignored paths
+
+You can use the `{ignore}` variable placeholder to match a Route definition that doesn't map to a Request DTO property, e.g:
+
+```csharp
+[Route("/contacts/{Id}/{ignore}", "GET")]
+public class GetContacts { ... }
+```
+
+Will match on `/contacts/1/john-doe` request and not require your Request DTO to have an **ignore** property
 
 ### Fluent API
 
@@ -152,7 +165,27 @@ This is described in more detail on the [New API Design wiki][4] but the weighti
   1. Any exact Literal Matches are used first
   2. Exact Verb match is preferred over All Verbs
   3. The more variables in your route the less weighting it has
-  4. When Routes have the same weight, the order is determined by the position of the Action in the service or Order of Registration (FIFO)
+  4. Routes with wildcard variables have the lowest precedence
+  5. When Routes have the same weight, the order is determined by the position of the Action in the service or Order of Registration (FIFO)
+
+### Route weighting example
+
+The following HTTP Request:
+
+    GET /content/v1/literal/slug
+
+Will match the following Route definitions in order from highest precedence to lowest:
+
+```csharp
+[Route("/content/v1/literal/slug", "GET")]
+[Route("/content/v1/literal/slug")]
+[Route("/content/v1/literal/{ignore}", "GET")]
+[Route("/content/{ignore}/literal/{ignore}", "GET")]
+[Route("/content/{Version*}/literal/{Slug*}", "GET")]
+[Route("/content/{Version*}/literal/{Slug*}")]
+[Route("/content/{Slug*}", "GET")]
+[Route("/content/{Slug*}")]
+```
 
 See the [Smart Routing](https://github.com/ServiceStack/ServiceStack/wiki/New-API) section on the wiki for examples.
 
