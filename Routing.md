@@ -187,7 +187,7 @@ Will match the following Route definitions in order from highest precedence to l
 [Route("/content/{Slug*}")]
 ```
 
-See the [Smart Routing](https://github.com/ServiceStack/ServiceStack/wiki/New-API) section on the wiki for examples.
+See the [RestPathTests.cs](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.ServiceHost.Tests/RestPathTests.cs) and [Smart Routing](https://github.com/ServiceStack/ServiceStack/wiki/New-API) section on the wiki for more examples.
 
 ### Great Performance
 
