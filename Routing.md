@@ -64,9 +64,9 @@ public class Fallback
 }
 ```
 
-This will match any unmatched route from the root path (e.g. `/foo` but not `/foo/bar`) that's not handled by CatchAll Handler or matches a static file. You can also specify a wildcard path e.g. `[FallbackRoute("/{Path*}")]` which will handle every unmatched route (inc. `/foo/bar`). 
+This will match any unmatched route from the root path (e.g. `/foo` but not `/foo/bar`) that's not handled by CatchAll Handler or matches a static file. You can also specify a wildcard path e.g. `[FallbackRoute("/{Path*}")]` which will handle every unmatched route (inc. `/foo/bar`). Only 1 fallback route is allowed.
 
-Fallback routes are useful for HTML5 Single Page App websites handling server requests of HTML5 pushState pretty urls.
+The Fallback route is useful for HTML5 Single Page App websites handling server requests of HTML5 pushState pretty urls.
 
 ### Limiting to HTTP Verbs
 
