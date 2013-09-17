@@ -2,7 +2,7 @@
 
 ## v3.9.62 Release Notes
 
-v3.9.62 marks the point where v3 goes into feature-freeze to make room for the future [v4 commercial version of ServiceStack](https://plus.google.com/106787359118990653189/posts/g8TcZaE7bv9). In order to reduce efforts of maintaining 2 separate code-bases, we've automated as much of the development and deploying workflow as possible. Building on the efforts of ServiceStack's build master [@desunit](https://twitter.com/desunit), v3.9.62 is the first release of ServiceStack to be fully automated and deployed with [Team City](http://www.jetbrains.com/teamcity/). 
+v3.9.62 marks the point where v3 goes into feature-freeze to make room for the future [v4 commercial version of ServiceStack](https://plus.google.com/106787359118990653189/posts/g8TcZaE7bv9). In order to reduce efforts of maintaining 2 separate code-bases, we've automated as much of the development and deploying workflow as possible. Building on the efforts of ServiceStack's CI build master [@desunit](https://twitter.com/desunit), v3.9.62 is the first release of ServiceStack to be fully automated and deployed with [Team City](http://www.jetbrains.com/teamcity/). 
 
 #### Source Symbols are now included in all NuGet packages
 
@@ -10,7 +10,7 @@ This makes it now possible to debug into the ServiceStack source code when using
 
   1. Go to `Tools -> Options -> Debugger -> General`
   2. Uncheck **Enable Just My Code**, **Enable .NET Framework source stepping** and **Require source files to exactly match the original version**
-  3. Check **Enable source server suppor**
+  3. Check **Enable source server support**
   4. In the `Tools -> Options -> Debugger -> Symbols` dialog, under the **Symbol file (.pdb) locations** section by clicking the New Folder icon and add the following urls (in order):
     - http://referencesource.microsoft.com/symbols
     - http://srv.symbolsource.org/pdb/Public
