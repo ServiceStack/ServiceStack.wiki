@@ -1,5 +1,200 @@
 .
-# v3.9.45 Release Notes
+
+## v3.9.62 Release Notes
+
+v3.9.62 marks the point where v3 goes into feature-freeze to make room for the future [v4 commercial version of ServiceStack](https://plus.google.com/106787359118990653189/posts/g8TcZaE7bv9). In order to reduce efforts of maintaining 2 separate code-bases, we've automated as much of the development and deploying workflow as possible. Building on the efforts of ServiceStack's build master [@desunit](https://twitter.com/desunit), v3.9.62 is the first release of ServiceStack to be fully automated and deployed with [Team City](http://www.jetbrains.com/teamcity/). 
+
+#### Source Symbols are now included in all NuGet packages
+
+This makes it now possible to debug into the ServiceStack source code when using the ServiceStack NuGet packages. You can enable this after [enabling SymbolSource integration in VisualStudio](http://www.symbolsource.org/Public/Home/VisualStudio):
+
+  1. Go to `Tools -> Options -> Debugger -> General`
+  2. Uncheck **Enable Just My Code**, **Enable .NET Framework source stepping** and **Require source files to exactly match the original version**
+  3. Check **Enable source server suppor**
+  4. In the `Tools -> Options -> Debugger -> Symbols` dialog, under the **Symbol file (.pdb) locations** section by clicking the New Folder icon and add the following urls (in order):
+    - http://referencesource.microsoft.com/symbols
+    - http://srv.symbolsource.org/pdb/Public
+    - http://srv.symbolsource.org/pdb/MyGet
+    - http://msdl.microsoft.com/download/symbols
+
+And with that you should now be able to debug into the source code of any NuGet package (who publishes their Symbols) directly from within your application!
+
+### Silverlight 5 builds now included
+
+Historically the wider ServiceStack community have been maintaining custom builds for ServiceStack client libraries, with most recently [@ddotlic](https://github.com/ddotlic) taking charge to ensure Silverlight developers had up-to-date Silverlight client library builds. Now as part of the new automated builds, Silverlight 5 becomes a first class citizen and is included as part of the build system.
+
+### New OAuth2 and OrmLite T4 NuGet packages
+
+This release saw the introduction of new **ServiceStack.Authentication.OAuth2** support contributed by [@RobertTheGrey](https://twitter.com/RobertTheGrey) as well as [@gkathire](https://github.com/gkathire)'s' **ServiceStack.OrmLite.T4** templates (more details below).
+
+### Copy of the latest NuGet releases are now also published to MyGet
+
+[MyGet](https://www.myget.org) is an alternative NuGet server that provides better management and control of NuGet packages than the default nuget.org, which is useful for testing as well as if you just want to have a list of just ServiceStack NuGet packages without having to search through the entire NuGet global catalog. You can register ServiceStack's [MyGet feed in Visual Studio](http://docs.myget.org/docs/how-to/register-myget-feeds-in-visual-studio) with:
+
+  1. Go to `Tools -> Options -> Package Manager -> Package Sources`
+  2. Add the Source **https://www.myget.org/F/servicestack** with the name of your choice, e.g. `ServiceStack MyGet feed`
+
+### New v3 and v3-fixes branches
+
+Now that v3 is in feature-freeze, if you need to add a fix to the existing v3 release of ServiceStack it will need to added it to the `v3-fixes` branch (i.e. instead of master) which is a placeholder for merging future fixes into both master (v4) and v3 release branches. Future commits to any ServiceStack project will also need to agree to the [Contributor License Agreement](https://docs.google.com/forms/d/16Op0fmKaqYtxGL4sg7w_g-cXXyCoWjzppgkuqzOeKyk/viewform).
+
+Join the [ServiceStack G+ Community](https://plus.google.com/u/0/communities/112445368900682590445) if you want to keep track of the progress of ServiceStack v4 or be notified of any announcements from the ServiceStack community.
+
+### Unified build system across all projects
+
+We've simplified the build system which now has consistent naming, behavior and structure across all ServiceStack library projects, located under the top-level `/build` directory. All projects now share the same version number (e.g. v3.9.62) and are now all built and deployed together (harder to ensure under the old manual system).
+
+## Authentication
+
+ServiceStack now supports Google and LinkedIn OAuth2 providers thanks to [@RobertTheGrey](https://twitter.com/RobertTheGrey) which you can add to your project with:
+
+    PM> Install-Package ServiceStack.Authentication.OAuth2
+
+The OAuth2 providers is pre-configured with sensible defaults to cater for the most common use-cases which as is the case with all Auth providers are overridable in AppHost or Web.Config. The [AuthWeb Tests](https://github.com/ServiceStack/ServiceStack/tree/master/tests/ServiceStack.AuthWeb.Tests) project shows the simplest [AppHost code](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.AuthWeb.Tests/AppHost.cs#L75) and [Web.config](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.AuthWeb.Tests/Web.config#L20) configuration required to register all Auth Providers within the same service, e.g. the minimum configuration to get started with new LinkedIn and Google OAuth2 providers is:
+
+    <!-- Create Google App at: https://code.google.com/apis/console/ -->
+    <add key="oauth.GoogleOAuth.ConsumerKey" value="731622862518.apps.googleusercontent.com"/>
+    <add key="oauth.GoogleOAuth.ConsumerSecret" value="BvumMTV9VEyHj_2uMfDXHaaP"/>
+
+    <!-- Create LinkedIn App at: https://www.linkedin.com/secure/developer?newapp= -->
+    <add key="oauth.LinkedIn.ConsumerKey" value="ck8n5g2fxd6o"/>
+    <add key="oauth.LinkedIn.ConsumerSecret" value="Mpy9Pl4uTnRrSee8"/>
+
+### Cascading configuration
+
+ServiceStack Auth providers also support *cascading configuration* for all built-in properties, where if a property for a specific auth provider doesn't exist, it will look for the *global fallback* property without the Auth Provider name. This is useful for DRY'ing repetitive configuration that's the same for all Auth providers like the **RedirectionUrl** and **CallbackUrl** properties, E.g. instead of repeating the same information for every Auth Provider like:
+
+    <add key="oauth.twitter.RedirectUrl"    value="http://yourhostname.com/"/>
+    <add key="oauth.twitter.CallbackUrl"    value="http://yourhostname.com/auth/twitter"/>    
+
+    <add key="oauth.facebook.RedirectUrl"    value="http://yourhostname.com/"/>
+    <add key="oauth.facebook.CallbackUrl"    value="http://yourhostname.com/auth/facebook"/>    
+
+You can instead just provide *global properties* that are used as a fallback in all Auth providers, e.g:
+
+    <add key="oauth.RedirectUrl"    value="http://yourhostname.com/"/>
+    <add key="oauth.CallbackUrl"    value="http://yourhostname.com/auth/{0}"/>  
+
+The `{0}` is always substituted with the Provider name (e.g. 'twitter').
+
+More details about the OAuth2 providers can be found in [OAuth2 Section](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization#oauth2-providers) of the Authentication wiki page. 
+
+[@hhandoko](https://github.com/hhandoko) has also added the YammerAuthProvider baked into ServiceStack.
+
+### Global Admin AuthSecret
+
+ServiceStack now includes an opt-in `Config.AdminAuthSecret` global pass-key that lets you access protected services by instead supplying a '?authsecret=xxx' Request parameter. Which can be useful when you want to create Admin users, access internal debug services, or when testing the functionality of authenticated services without wanting to have to authenticate first.
+
+## Routing
+
+Routes now support multiple wildcard paths thanks to [@kal](https://github.com/kal). Wildcard paths work similar, but have a lower weighting than normal `{variable}` path matches, e.g:
+
+The following HTTP Request:
+
+    GET /content/v1/literal/slug
+
+Will match all of the following Route definitions, in order from highest to lowest precedence:
+
+```csharp
+[Route("/content/v1/literal/slug", "GET")]
+[Route("/content/v1/literal/slug")]
+[Route("/content/v1/literal/{ignore}", "GET")]
+[Route("/content/{ignore}/literal/{ignore}", "GET")]
+[Route("/content/{Version*}/literal/{Slug*}", "GET")]
+[Route("/content/{Version*}/literal/{Slug*}")]
+[Route("/content/{Slug*}", "GET")]
+[Route("/content/{Slug*}")]
+```
+
+See the [RestPathTests.cs](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.ServiceHost.Tests/RestPathTests.cs) for more examples.
+
+#### Matching on ignored paths
+
+You can use the `{ignore}` variable placeholder to match a Route definition that doesn't map to a Request DTO property, e.g:
+
+```csharp
+[Route("/contacts/{Id}/{ignore}", "GET")]
+public class GetContacts { ... }
+```
+
+Will match on `/contacts/1/john-doe` request without requiring your Request DTO to have an **ignore** property.
+
+#### Fallback Route
+
+Use the `FallbackRoute` attribute to specify a fallback route starting from the root path, e.g:
+
+```csharp
+[FallbackRoute("/{Path}")]
+public class Fallback
+{
+    public string Path { get; set; }
+}
+```
+
+This will match any unmatched route from the root path (e.g. `/foo` but not `/foo/bar`) that's not handled by any registered **CatchAll Handlers** or matches a static file. You can also specify a wildcard path e.g. `[FallbackRoute("/{Path*}")]` which will handle every unmatched route (inc. `/foo/bar`).
+
+The Fallback route is useful for HTML5 Single Page App websites handling of unknown server requests with client-side routing as seen with HTML5 apps making use of pushState pretty urls.
+
+## Metadata
+
+The built-in metadata HTML templates that are used to render the `/metadata` pages are now external file resources that are overridable with `Config.UseCustomMetadataTemplates` and `Config.MetadataCustomPath` to specify the directory where the custom **IndexOperations.html**, **IndexOperations.html** and **IndexOperations.html** templates can be found.
+
+Most of the metadata ServiceStack knows about your services are accessible from `Config.Metadata` from within ServiceStack and externally via the `/operations/metadata` route. A link to the **Operations Metadata** page is displayed at the bottom of the `/metadata` when in ServiceStack is in **DebugMode**.
+
+## OrmLite T4 Templates
+
+Whilst OrmLite is foremost a code-first POCO ORM, when you have to work with an existing database, the OrmLite T4 templates by [@gkathire](https://github.com/gkathire) makes it easy to get started quickly by creating code-generated POCO's for all your DB tables as well as strong-typed wrappers for existing stored procedures. These OrmLite T4 Content templates are now available to any project via NuGet:
+
+    PM> Install-Package ServiceStack.OrmLite.T4
+
+[@jokecamp](https://twitter.com/jokecamp) has a nice writeup showing how to use [OrmLite's T4 templates in action](http://jokecamp.wordpress.com/2013/09/07/code-generation-using-servicestack-ormlite-and-t4-text-templates/).
+
+## Redis and MQ Server
+
+[RedisMqServer](https://github.com/ServiceStack/ServiceStack/wiki/Messaging-and-Redis) has a `PublishResponseWhitelist` to control if all (default) or only a whitelist of service responses should be published into Response INQ's as well as a `PriorityQueuesWhitelist` to control which messages require a Priority Queue enabled for them. 
+
+### RedisClient Failover
+
+**FailoverTo()** has been added to all RedisClientManagers which lets you trigger a runtime failover to specified redis-server instances.  This also triggers the registered callbacks on `OnFailover`, which is what RedisMqServer listens to in order to switch the background MQ services over to the new fallback redis-server instances.
+
+Added a `NamespacePrefix` property to RedisAuthRepository which works similar to the NamespacePrefix property in the RedisClient where it allows you to organize internal data collections under a custom user-specified prefix, e.g. `mycompany:`.
+
+## Community Resources
+
+There's also been a number of quality community posts that have been added in the last couple of months:
+
+  - [TiledStack - Tiled map rendering, messaging and support project for MonoGame](http://layoric.blogspot.com/2013/09/tiledstack-tiled-map-rendering.html) by [@layoric](https://twitter.com/layoric)
+  - [Using OpenAccess ORM and ServiceStack](http://blogs.telerik.com/openaccessteam/posts/13-09-13/using-telerik-openaccess-orm-with-servicestack) by [@damyanbogoev](https://twitter.com/damyanbogoev)
+  - [Code Generation using ServiceStack.OrmLite and T4 Text templates](http://jokecamp.wordpress.com/2013/09/07/code-generation-using-servicestack-ormlite-and-t4-text-templates/) by [@jokecamp](https://twitter.com/jokecamp)
+  - [Building a ServiceStack OAuth2 resource server using DotNetOpenAuth](http://dylanbeattie.blogspot.com/2013/08/building-servicestack-based-oauth2.html) by [@dylanbeattie](https://twitter.com/dylanbeattie)
+  - [ServiceStack extensibility using MEF](http://bhameyie.com/2013/09/03/servicestack-extensibility-using-mef/) by [@bhameyie](https://twitter.com/bhameyie)
+  - [Productivity gains with the ServiceStack web framework](http://alexvpop.blogspot.co.uk/2013/08/whyservicestack.html) by [+AlexandruVasilePop](https://plus.google.com/104553804192329546520/posts)
+  - [How I Stopped Worrying and Learned to Love the WWW and UNIX Way](http://abdullin.com/journal/2013/8/27/how-i-stopped-worrying-and-learned-to-love-the-www-and-unix.html) by [@abdullin](https://twitter.com/abdullin)
+  - [ServiceStack: IoC with Microsoft Unity](http://www.agile-code.com/blog/servicestack-ioc-with-microsoft-unity/) by [@zoranmax](https://twitter.com/zoranmax)
+  - [Building Cross-Platform Web Services with ServiceStack](http://msdn.microsoft.com/en-us/magazine/dn342871.aspx)
+  - [WCF vs WebAPI vs ServiceStack](http://mentalflatlining.wordpress.com/2013/02/19/evaluating-data-services-options-wcf-vs-webapi-vs-servicestack/) 
+  - [Setting up a ServiceStack Service on nginx and deploy to Azure](http://www.philliphaydon.com/2013/07/setting-up-a-servicestack-service/) by [@philliphaydon](https://twitter.com/philliphaydon)
+  - [Last-Fi (F#, Raspberry Pi, Last.Fm, FunScript and ServiceStack)](http://pinksquirrellabs.com/post/2013/07/04/Last-Fi.aspx) by [@pezi_pink](https://twitter.com/pezi_pink)
+
+More quality community content to be found in the [Community Resources](https://github.com/ServiceStack/ServiceStack/wiki/Community-Resources) wiki.
+
+## Download ServiceStack
+
+  * **[Using Nuget to add ServiceStack with Razor Support (.NET 4.0+)](http://nuget.org/packages/ServiceStack.Razor)**
+  * [Using Nuget to add ServiceStack to an existing ASP.NET or MVC application (.NET 3.5+)](http://nuget.org/packages/ServiceStack)
+  * [Clone ServiceStack.Examples projects and Starter Templates](https://github.com/ServiceStack/ServiceStack.Examples/)
+  * [Clone ServiceStack.UseCases](https://github.com/ServiceStack/ServiceStack.UseCases/)
+  * [Other ServiceStack projects available on NuGet](http://www.servicestack.net/docs/framework/nuget)
+
+.
+
+Follow [@ServiceStack](http://twitter.com/ServiceStack) or join the [ServiceStack G+ Community](https://plus.google.com/u/0/communities/112445368900682590445) for project updates.
+
+*****
+
+.
+
+## v3.9.45 Release Notes
 
 ## Support for Razor2
 
@@ -179,21 +374,6 @@ using (JsConfig.With(includePublicFields: true))
   - Added AssertDir extension method creating a directory if it doesn't exist
   - Added .svg to static files whitelist
   - Silverlight client builds were updated by [@ddotlic](https://github.com/ddotlic)
-
-## Download ServiceStack
-
-  * **[Using Nuget to add ServiceStack with Razor Support (.NET 4.0+)](http://nuget.org/packages/ServiceStack.Razor)**
-  * [Using Nuget to add ServiceStack to an existing ASP.NET or MVC application (.NET 3.5+)](http://nuget.org/packages/ServiceStack)
-  * [Clone ServiceStack.Examples projects and Starter Templates](https://github.com/ServiceStack/ServiceStack.Examples/)
-  * [Clone ServiceStack.UseCases](https://github.com/ServiceStack/ServiceStack.UseCases/)
-  * [Other ServiceStack projects available on NuGet](http://www.servicestack.net/docs/framework/nuget)
-
-.
-
-Follow [@ServiceStack](http://twitter.com/ServiceStack) or the Core Team: [@demisbellot](http://twitter.com/demisbellot), [@arxisos](http://twitter.com/arxisos), [@desunit](http://twitter.com/desunit) for project updates.
-
-*****
-
 .
 
 # v3.9.35 Release Notes
