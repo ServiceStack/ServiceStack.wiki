@@ -72,7 +72,7 @@ Example 4). uses the in-built [AddHeaderAttribute](https://github.com/ServiceSta
 }
 ```
 
-### Custom Hooks
+### Using a Custom ServiceRunner
 
 The ability to extend ServiceStack's service execution pipeline with Custom Hooks is an advanced customization feature that for most times is not needed as the preferred way to add composable functionality to your services is to use [Request / Response Filter attributes](https://github.com/ServiceStack/ServiceStack/wiki/Filter-attributes) or apply them globally with [Global Request/Response Filters](https://github.com/ServiceStack/ServiceStack/wiki/Request-and-response-filters).
 
