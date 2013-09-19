@@ -189,6 +189,10 @@ Will match the following Route definitions in order from highest precedence to l
 
 See the [RestPathTests.cs](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.ServiceHost.Tests/RestPathTests.cs) and [Smart Routing](https://github.com/ServiceStack/ServiceStack/wiki/New-API) section on the wiki for more examples.
 
+## Routing Metadata
+
+Most of the metadata ServiceStack knows about your services are accessible internally via `Config.Metadata` from within ServiceStack and externally via the `/operations/metadata` route. A link to the **Operations Metadata** page is displayed at the bottom of the /metadata when in ServiceStack is in `DebugMode`.
+
 ### Great Performance
 
 Since [Routing in ASP.NET MVC can be slow](http://samsaffron.com/archive/2011/10/13/optimising-asp-net-mvc3-routing) when you have a large number of Routes, it's worthwhile pointing out ServiceStack's Routing implementation is implemented with hash lookups so doesn't suffer the linear performance regression issues you might have had with MVC. So you don't have to worry about degraded performance when registering a large number of Routes.
