@@ -71,3 +71,53 @@ Example 4). uses the in-built [AddHeaderAttribute](https://github.com/ServiceSta
     ...
 }
 ```
+
+### Custom Hooks
+
+The ability to extend ServiceStack's service execution pipeline with Custom Hooks is an advanced customization feature that for most times is not needed as the preferred way to add composable functionality to your services is to use [Request / Response Filter attributes](https://github.com/ServiceStack/ServiceStack/wiki/Filter-attributes) or apply them globally with [Global Request/Response Filters](https://github.com/ServiceStack/ServiceStack/wiki/Request-and-response-filters).
+
+To be able to add custom hooks without needing to subclass any service, we've introduced a [IServiceRunner](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/ServiceHost/IServiceRunner.cs) that decouples the execution of your service from the implementation of it.
+
+To add your own Service Hooks you just need to override the default Service Runner in your AppHost from its default implementation:
+
+```csharp
+public virtual IServiceRunner<TRequest> CreateServiceRunner<TRequest>(ActionContext actionContext)
+{           
+    return new ServiceRunner<TRequest>(this, actionContext); //Cached per Service Action
+}
+```
+
+With your own:
+
+```csharp
+public override IServiceRunner<TRequest> CreateServiceRunner<TRequest>(ActionContext actionContext)
+{           
+    return new MyServiceRunner<TRequest>(this, actionContext); //Cached per Service Action
+}
+```
+
+Where `MyServiceRunner<T>` is just a custom class implementing the custom hooks you're interested in, e.g:
+
+```csharp
+public class MyServiceRunner<T> : ServiceRunner<T> 
+{
+    public override void OnBeforeExecute(
+        IRequestContext requestContext, TRequest request) 
+    {
+      // Called just before any Action is executed
+    }
+
+    public override object OnAfterExecute(
+        IRequestContext requestContext, object response) 
+    {
+      // Called just after any Action is executed.
+      // You can modify the response returned here as well
+    }
+
+    public override object HandleException(
+        IRequestContext requestContext, TRequest request, Exception ex) 
+    {
+      // Called whenever an exception is thrown in your Services Action
+    }
+}
+```
