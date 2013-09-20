@@ -189,6 +189,28 @@ Will match the following Route definitions in order from highest precedence to l
 
 See the [RestPathTests.cs](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.ServiceHost.Tests/RestPathTests.cs) and [Smart Routing](https://github.com/ServiceStack/ServiceStack/wiki/New-API) section on the wiki for more examples.
 
+### Reverse Routing
+
+If you use `[Route]` metadata attributes (as opposed to the Fluent API) you will be able to generate strong-typed URI's using just the DTOs, letting you create urls outside of ServiceStack web framework as done with [.NET Service Clients](https://github.com/ServiceStack/ServiceStack/wiki/C#-client) using the `ToUrl(HttpMethod)` and `ToAbsoluteUri(HttpMethod)`, e.g:
+
+```csharp
+[Route("/reqstars/search", "GET")]
+[Route("/reqstars/aged/{Age}")]
+public class SearchReqstars : IReturn<ReqstarsResponse>
+{
+    public int? Age { get; set; }
+}
+
+var relativeUrl = new SearchReqstars { Age = 20 }.ToUrl("GET");
+var absoluteUrl = new SearchReqstars { Age = 20 }.ToAbsoluteUri();
+
+//Alternatively you can just concatenate with the WebHostUrl
+//var absoluteUrl = EndpointHost.Config.WebHostUrl.CombineWith(relativeUrl);
+
+relativeUrl.Print(); //=  /reqstars/aged/20
+absoluteUrl.Print(); //=  http://www.myhost.com/reqstars/aged/20
+```
+
 ## Routing Metadata
 
 Most of the metadata ServiceStack knows about your services are accessible internally via `Config.Metadata` from within ServiceStack and externally via the `/operations/metadata` route. A link to the **Operations Metadata** page is displayed at the bottom of the /metadata when in ServiceStack is in `DebugMode`.
