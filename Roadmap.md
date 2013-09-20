@@ -1,15 +1,4 @@
-  - Merging @arxisos new async branch - already showing promising perf improvements
-  - Fast async TCP pipeline and tight integration with remote node.js and Dart web servers
-  - Rich generic clients for alternative popular platforms, e.g Java/JVM, Ruby, Python, Dart
-  - Integration and examples with Edge.js
-  - More MQ Adapters for Rabbit MQ, Amazon SQS, Azure Service Bus, ZeroMQ
-  - Integration and documentation with Amazon, Google Compute Engine and Azure Cloud services
-  - Documentation and live examples showcasing our new MVC Razor support
-  - More example projects and optimized support for typed MonoTouch/MonoDroid clients
-  - More Starter packs for popular Single Page JS Apps: e.g. Backbone.js and AngularJS
-  - Optimal strategies for hosting ServiceStack on Linux (e.g. self-hosting inside linux daemon) 
-  - Add missing features from WCF, MVC so we can make ServiceStack the best upgrade target
-  - New website redesign focusing on primary use-cases and showcasing feedback (if you've got ServiceStack running in production we'd love to know :)
+Feature requests and future roadmap are maintained on [servicestack.uservoice.com](http://servicestack.uservoice.com/forums/176786-feature-requests).
 
 ### Scaling Horizontally at $0 licensing cost
 
