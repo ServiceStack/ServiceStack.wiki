@@ -1,5 +1,6 @@
 ### Blog posts
 
+  - [Speaking REST](http://muraray.wordpress.com/2013/04/25/speaking-rest/) by [muraray](http://muraray.wordpress.com)
   - [TiledStack - Tiled map rendering, messaging and support project for MonoGame](http://layoric.blogspot.com/2013/09/tiledstack-tiled-map-rendering.html) by [@layoric](https://twitter.com/layoric)
   - [Using OpenAccess ORM and ServiceStack](http://blogs.telerik.com/openaccessteam/posts/13-09-13/using-telerik-openaccess-orm-with-servicestack) by [@damyanbogoev](https://twitter.com/damyanbogoev)
   - [Code Generation using ServiceStack.OrmLite and T4 Text templates](http://jokecamp.wordpress.com/2013/09/07/code-generation-using-servicestack-ormlite-and-t4-text-templates/) by [@jokecamp](https://twitter.com/jokecamp)
