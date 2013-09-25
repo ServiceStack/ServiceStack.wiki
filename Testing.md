@@ -167,7 +167,7 @@ public void Using_manual_dependency_injection()
     Assert.Throws<HttpError>(() =>
         service.Get(new GetStatus { LastName = "Hendrix" }));
 }
-```csharp
+```
 
 This example doesn't need a container as we're injecting all the dependencies manually.
 
