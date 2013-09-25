@@ -108,8 +108,9 @@ With everything setup we can now test the service just like a normal C# class in
 [Test]
 public void Using_in_memory_database()
 {
-    var service = container.Resolve<SimpleService>();  // Resolve auto-wired service from the IOC
-    service.SetResolver(new BasicResolver(container)); // Tell Service where to resolve its base class dependencies
+    // Resolve the auto-wired service from the IOC and set the Resolver for the base class
+    var service = container.Resolve<SimpleService>();  
+    service.SetResolver(new BasicResolver(container)); 
 
     var rockstars = service.Get(new FindRockstars { Aged = 27 });
 
@@ -130,7 +131,7 @@ public void Using_in_memory_database()
 }
 ```
 
-If you make use of base class dependencies and you're not using an AppHost you'll need to tell the Service where it should look to resolve its base class dependencies by specifying a custom [IResolver](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/Html/IResolver.cs).
+If you make use of base class dependencies and you're not using an AppHost you'll need to tell the Service where it should look to resolve its base class dependencies by specifying a custom [IResolver](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/Html/IResolver.cs) as done on **Line 2**.
 
 ### Manually injecting dependencies
 
