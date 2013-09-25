@@ -114,7 +114,7 @@ public void Using_in_memory_database()
 
     var rockstars = service.Get(new FindRockstars { Aged = 27 });
 
-    rockstars.PrintDump(); //Print a dumpe of the results to Console
+    rockstars.PrintDump(); //Print a dump of the results to Console
 
     Assert.That(rockstars.Count, Is.EqualTo(SeedData.Count(x => x.Age == 27)));
 
