@@ -74,6 +74,7 @@
     15. [[Config API]]
     16. [[Physical Project Structure]]
     17. [[Modularizing Services]]
+    18. [[MVC Integration]]
 8. Plugins
     1. [[Sessions]]
     2. [Authentication/authorization](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization)
