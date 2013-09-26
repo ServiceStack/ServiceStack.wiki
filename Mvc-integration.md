@@ -23,6 +23,18 @@ For MVC4 applications you also need to unregister WebApi, by commenting out this
 //WebApiConfig.Register(GlobalConfiguration.Configuration);
 ```
 
+### Inferring ServiceStack's HandlerFactoryPath (/api)
+
+ServiceStack automatically infers the handler path based on the `<location>` tag, if there's more than one in your Web.config or there is some other issue inferring it, it can be explicitly set in `Config.ServiceStackHandlerFactoryPath`, e.g:
+
+```csharp
+SetConfig(new EndpointHostConfig { 
+    ServiceStackHandlerFactoryPath = "api",
+});
+```
+
+## Optional Configuration
+
 To enable the Mini Profiler add the following lines in to MvcApplication in **Global.asax.cs**:
 
 ```csharp
