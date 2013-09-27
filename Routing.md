@@ -213,7 +213,7 @@ absoluteUrl.Print(); //=  http://www.myhost.com/reqstars/aged/20
 
 ## Routing Metadata
 
-Most of the metadata ServiceStack knows about your services are accessible internally via `Config.Metadata` from within ServiceStack and externally via the `/operations/metadata` route. A link to the **Operations Metadata** page is displayed at the bottom of the /metadata when in ServiceStack is in `DebugMode`.
+Most of the metadata ServiceStack knows about your services are accessible internally via `EndpointHost.Config.Metadata` from within ServiceStack and externally via the `/operations/metadata` route. A link to the **Operations Metadata** page is displayed at the bottom of the /metadata when in ServiceStack is in `DebugMode`.
 
 ### Great Performance
 
