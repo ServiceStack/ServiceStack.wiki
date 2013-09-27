@@ -7,7 +7,7 @@ The tests in [ServiceStack.WebHost.Endpoints.Tests](https://github.com/ServiceSt
 
 ## Unit testing
 
-If you want to unit test a ServiceStack Service in isolation there are a couple of different approaches you can take. The base [Service](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/Service.cs) class itself is just a simple C# class which lets you define and inject dependencies manually or by using the built-in IOC container. 
+If you want to unit test a ServiceStack Service in isolation there are a couple of different approaches you can take. The base [Service](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/Service.cs) class itself is just a simple C# class which lets you define and inject dependencies manually or by using the built-in IOC container. 
 
 We'll illustrate both approaches using this [simple unit test example](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.WebHost.Endpoints.Tests/UnitTestExample.cs) that tests this simple Service:
 
@@ -131,7 +131,7 @@ public void Using_in_memory_database()
 }
 ```
 
-If you make use of base class dependencies and you're not using an AppHost you'll need to tell the Service where it should look to resolve its base class dependencies by specifying a custom [IResolver](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/Html/IResolver.cs) as done on **Line 2**.
+If you make use of base class dependencies and you're not using an AppHost you'll need to tell the Service where it should look to resolve its base class dependencies by specifying a custom [IResolver](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/Configuration/IResolver.cs) as done on **Line 2**.
 
 ### Manually injecting dependencies
 
