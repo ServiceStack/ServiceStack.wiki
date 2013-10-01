@@ -73,6 +73,7 @@
   - [Servicestack Credentials Authentication and EasyHttp of course: Part 2](http://blogs.lessthandot.com/index.php/DesktopDev/MSTech/servicestack-credentialsauthentication-and-easyhtpp-of-1) by [@chrissie1](https://twitter.com/chrissie1)
   - [Servicestack Credentials Authentication and EasyHttp of course: Part 3](http://blogs.lessthandot.com/index.php/DesktopDev/MSTech/servicestack-credentialsauthentication-and-easyhtpp-of-2) by [@chrissie1](https://twitter.com/chrissie1)
   - [Libraries and components used by DiceFeud](http://dicefeud.blogspot.se/2012/08/libraries-and-components.html) by [John Hård](http://www.blogger.com/profile/17364481663076074340)
+  - [How to Deploy Mono Web Applications With Capistrano-mono-deploy](http://www.antonydenyer.co.uk/blog/2012/12/13/howto-deploy-mono-web-applications-with-capistrano-mono-deploy/) by [@tonydenyer](https://twitter.com/tonydenyer)
   - [Atomic Mono deployment with capistrano and nginx under debian](http://blogs.7digital.com/dev/2012/09/25/atomic-mono-deployment-with-capistrano-and-nginx-under-debian/) by [@7digital](https://twitter.com/7digital)
   - [Lessons learnt whilst using ServiceStack](http://blogs.7digital.com/dev/2012/09/20/lessons-learnt-whilst-using-servicestack-on-mono-and-debian/) by [@7digital](https://twitter.com/7digital)
   - [Setting UserAgent in ServiceStack JsonServiceClient](http://www.serverside-developer.com/2012/09/setting-useragent-in-servicestack.html) by [@hjmeulekamp](https://twitter.com/hjmeulekamp)
