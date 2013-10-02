@@ -8,6 +8,18 @@ For MVC4 applications you also need to unregister WebApi, by commenting out this
 
 ## Full README.txt instructions
 
+Hosting in ASP.NET MVC is very similar to hosting in any ASP.NET framework, i.e. The ServiceStack AppHost still needs to be initialized on start up in your `Global.asax.cs` (or WebActivator), e.g:
+
+```csharp
+public class Global : System.Web.HttpApplication
+{
+    protected void Application_Start(object sender, EventArgs e)
+    {
+        new AppHost().Init();
+    }
+}
+```
+
 You *MUST* register ServiceStacks `/api` path by adding the lines below to MvcApplication.RegisterRoutes(RouteCollection) in the **Global.asax**:
 
 ```csharp
