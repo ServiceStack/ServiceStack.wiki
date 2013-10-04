@@ -132,6 +132,7 @@
 
 ### Related Community Projects
 
+  - [Hello Docker!](https://github.com/MarFarMa/ServiceStack.Hello) by [+Pauli Price](https://plus.google.com/u/0/108232133950129763782)
   - [License manager for Portable.Licensing using AngularJS and ServiceStack](https://github.com/dnauck/License.Manager) by [@dnauck](https://github.com/dnauck)
   - [Web services using ServiceStack framework in F#](https://github.com/chirdeeptomar/ServiceStackFSharpSample) by [@chirdeeptomar](https://twitter.com/chirdeeptomar)
   - [Use DotNetOpenAuth and ServiceStack to create an OAuth2 resource server.](https://github.com/dylanbeattie/OAuthStack) by [@dylanbeattie](https://twitter.com/dylanbeattie)
