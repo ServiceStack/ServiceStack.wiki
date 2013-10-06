@@ -29,7 +29,7 @@ If you implement this interface, the method `ResponseFilter` will be executed af
 It's recommended that you create separate attributes for each interface, but of course you can implement both interfaces in one attribute, too.
 
 ```csharp
-    public class RequestFilterAttribute : Attribute, IHasRequestFilter {
+    public class CustomRequestFilterAttribute : RequestFilterAttribute {
         public void RequestFilter(IHttpRequest req, IHttpResponse res, object requestDto)
         {
             //This code is executed before the service
@@ -40,7 +40,7 @@ It's recommended that you create separate attributes for each interface, but of 
 ```
 
 ```csharp
-    public class ResponseFilterAttribute : Attribute, IHasResponseFilter {
+    public class CustomResponseFilterAttribute : ResponseFilterAttribute {
         public void ResponseFilter(IHttpRequest req, IHttpResponse res, object responseDto)
         {
             //This code is executed after the service
@@ -58,7 +58,7 @@ These two attributes have to be added to a request/response DTO or to the servic
 ```csharp
     //Request DTO
     [Route("/aspect")]
-    [RequestFilter]
+    [CustomRequestFilter]
     public class User
     {
         public string Name { get; set; }
@@ -68,7 +68,7 @@ These two attributes have to be added to a request/response DTO or to the servic
     }
     
     //Response DTO
-    [ResponseFilter]
+    [CustomResponseFilter]
     public class UserResponse : IHasResponseStatus
     {
         public string Car { get; set; }
@@ -79,8 +79,8 @@ These two attributes have to be added to a request/response DTO or to the servic
 ...or if you don't want the code-first DTOs messed with attributes:
 
 ```csharp
-    [RequestFilter]
-    [ResponseFilter]
+    [CustomRequestFilter]
+    [CustomResponseFilter]
     public class AspectService : Service
     {
         public object Get(Aspect request)
@@ -97,7 +97,7 @@ That's all, now ServiceStack recognizes the attributes and executes them on ever
 For filter attributes auto-wiring is also supported (like in services and validators):
 
 ```csharp
-    public class RequestFilterAttribute : Attribute, IHasRequestFilter
+    public class CustomRequestFilterAttribute : RequestFilterAttribute
     {
         //This property will be resolved by the IoC container
         public ICacheClient Cache { get; set; }
@@ -114,7 +114,6 @@ For filter attributes auto-wiring is also supported (like in services and valida
 ```
 
 In this case the property `Cache` will be tried to be resolved by the IoC container.
-
 
 ***
 
