@@ -29,4 +29,4 @@ this.ResponseFilters.Add((req, res, dto) => {
 });
 ```
 
-Tip: If you're writing your own response to the response stream inside the response filter, add `res.EndServiceStackRequest();` to signal to ServiceStack not to do anymore processing for this request.
+Tip: If you're writing your own response to the response stream inside the response filter, add `res.EndRequest();` to signal to ServiceStack not to do anymore processing for this request.
