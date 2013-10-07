@@ -6,6 +6,8 @@ For MVC4 applications you also need to unregister WebApi, by commenting out this
 //WebApiConfig.Register(GlobalConfiguration.Configuration);
 ```
 
+### Initializing ServiceStack
+
 Hosting in ASP.NET MVC is very similar to hosting in any ASP.NET framework, i.e. The ServiceStack AppHost still needs to be initialized on start up in your `Global.asax.cs` (or WebActivator), e.g:
 
 ```csharp
