@@ -1,3 +1,6 @@
+> In addition to this, there are a number of great walk-thru's into ServiceStack in the 
+[Community Resources](https://github.com/ServiceStack/ServiceStack/wiki/Create-your-first-webservice#community-resources) section below. Like this [detailed walk-thru with Screenshots](http://nilsnaegele.com/codeedge/servicestack.html) by [@nilsnagele](https://twitter.com/nilsnagele).
+
 ## Step 1: Create an application
 
 ServiceStack can be hosted in a few ways: console application, windows service, ASP.NET Web Form or MVC in IIS, etc.
