@@ -1,5 +1,6 @@
 ### Blog posts
 
+  - [Add NuGet Package Manager And ServiceStack to Xamarin Studio](http://barambani.wordpress.com/2013/10/07/add-nuget-package-manager-and-servicestack-to-xamarin-studio-projects-2/) by [@barambani](https://twitter.com/barambani)
   - [I Chose ServiceStack And I Have No Regrets](http://thedon.me/2013/09/10/i-chose-servicestack-and-i-have-no-regrets/) by [@donniefitz2](https://twitter.com/donniefitz2)
   - [Winner of Uppsala hackathon: How to build a mobile app in a day](http://swedishstartupspace.com/2013/09/25/experience-uppsala-hackathon-build-backend-app-one-day/) by [swedishstartupspace](http://swedishstartupspace.com)
   - [Speaking REST](http://muraray.wordpress.com/2013/04/25/speaking-rest/) by [muraray](http://muraray.wordpress.com)
