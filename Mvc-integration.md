@@ -47,6 +47,40 @@ SetConfig(new EndpointHostConfig {
 
 ## Optional Configuration
 
+### Sharing dependencies with MVC Controllers
+
+To register all your dependencies in your ServiceStack AppHost, register an MVC Controller factory so both your MVC Controllers and ServiceStack services get auto-wired with these dependencies in your `AppHost.Configure()`, e.g:
+
+```csharp
+void Configure(Funq.Container container) 
+{
+    //Set MVC to use the same Funq IOC as ServiceStack
+    ControllerBuilder.Current.SetControllerFactory(new FunqControllerFactory(container));
+}
+```
+
+### Calling ServiceStack Services from MVC Controllers
+
+Just like in ServiceStack, you can retrieve an auto-wired Service and execute it using `AppHostBase.ResolveService<TService>()`, e.g:
+
+```csharp
+public HelloController : ServiceStackController 
+{
+    public void Index(string name) 
+    {
+        using (var helloService = AppHostBase.ResolveService<HelloService>())
+        {
+           ViewBag.GreetResult = helloService.Get(name).Result;
+           return View();
+        }
+    }        
+}
+```
+
+Another cleaner way to share functionality between MVC and ServiceStack is to get them both injected with a shared dependency. See the [IGreeter example on StackOverflow](http://stackoverflow.com/a/10572977).
+
+### Adding Mini Profiler
+
 To enable the Mini Profiler add the following lines in to MvcApplication in **Global.asax.cs**:
 
 ```csharp
