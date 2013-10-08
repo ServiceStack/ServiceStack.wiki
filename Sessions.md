@@ -38,16 +38,34 @@ An example of using Typed Sessions is in the [Social Bootstrap Api](https://gith
 
 By inheriting [AuthUserSession](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/Auth/AuthUserSession.cs) you're able to keep all the users session together in 1 POCO, which allows you to access everything in 1 cache read or write.
 
+### Accessing Typed Session
+
+You can access your custom UserAuth session inside your service using the `SesssionAs<T>()` extension method, e.g:
+
+```csharp
+public abstract class MyService : Service 
+{
+    public object Get(MyRequest request)
+    {
+        var typedSession = this.SessionAs<CustomUserSession>();
+    }
+}
+```
+
+### Adding a Convenience wrapper
+
 To provide a typed, Convenient API for your service you can add the following to a base class, here's SocialBootstrapApi's [AppServiceBase](https://github.com/ServiceStack/SocialBootstrapApi/blob/master/src/SocialBootstrapApi/ServiceInterface/AppServiceBase.cs) example:
 
-	public abstract class AppServiceBase : Service {
-		private CustomUserSession userSession;
-		protected CustomUserSession UserSession {
-			get {
-			    return base.SessionAs<CustomUserSession>();
-			}
-		}
-	}
+```csharp
+public abstract class AppServiceBase : Service {
+    private CustomUserSession userSession;
+    protected CustomUserSession UserSession {
+        get {
+            return base.SessionAs<CustomUserSession>();
+        }
+    }
+}
+```
 
 This will then enable you to access your users Session in your ServiceStack services with `base.UserSession`.
 
