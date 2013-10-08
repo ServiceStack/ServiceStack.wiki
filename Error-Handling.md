@@ -109,7 +109,7 @@ ServiceStack and its [[new API]] provides a flexible way to intercept exceptions
 public override void Configure(Container container)
 {
     //Handle Exceptions occurring in Services:
-    this.ServiceExceptionHandler = (request, exception) => {
+    this.ServiceExceptionHandler = (httpReq, request, exception) => {
         //log your exceptions here
         ...
         //call default exception handler or prepare your own custom response
