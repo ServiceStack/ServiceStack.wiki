@@ -6,14 +6,6 @@ We particularly see solid support for hosting on Linux (with Mono) as one of the
 
 Even if you don't intend to host on Linux / Mono, it's still a good idea to build with cross-platform technologies where possible so you always have the option available should you need to scale-out fast - taking advantage of other platforms where it's not financially prohibitive or legally restrictive to scale horizontally.
 
-## Commercial Version and Support
-
-We're also planning to introduce our commercial offerings and commercially supported versions of ServiceStack. 
-"Strong-named" .NET 3.5/4 binary releases for Enterprises wanting "Officially signed" releases of ServiceStack
-VS.NET extensions, templates and productivity tooling.
-Future Roadmap suggestions Welcomed!
-
-
 # Community Resources
 
   - [ServiceStack OWIN support sneak peek](http://dhickey.ie/post/2012/10/11/ServiceStack-OWIN-support-sneak-peek.aspx) by [@randompunter](https://twitter.com/randompunter)
