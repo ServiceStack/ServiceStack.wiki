@@ -39,7 +39,7 @@ public class MyService : Service
 }
 ```
 
-### Accessing the Request and Response from the RequestContext
+#### Accessing the Request and Response from the RequestContext
 
 The HttpRequest and HttpResponse is also accessible from a RequestContext with:
 
@@ -66,6 +66,18 @@ this.ResponseFilters.Add((req, res, responseDto) =>
     //Access underlying Response in HttpListener hosts
     var listenerResponse = httpResponse.OriginalResponse as HttpListenerResponse;
 });
+```
+
+### Communicating throughout the Request Pipeline
+
+The recommended way to pass additional metadata about the request is to use the `IHttpRequest.Items` collection. E.g. you can change what Razor View template the response DTO gets rendered in with: 
+
+```csharp
+httpReq.Items["Template"] = "_CustomLayout";
+
+...
+
+var preferredLayout = httpReq.Items["_CustomLayout"];
 ```
 
 ## Advantages for having dependency-free services
