@@ -77,7 +77,7 @@ httpReq.Items["Template"] = "_CustomLayout";
 
 ...
 
-var preferredLayout = httpReq.Items["_CustomLayout"];
+var preferredLayout = httpReq.Items["Template"];
 ```
 
 ## Advantages for having dependency-free services
