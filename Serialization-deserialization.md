@@ -45,6 +45,40 @@ You can register custom binders in your AppHost by using the example below:
 
 This gives you access to the IHttpRequest object letting you parse it manually so you can construct and return the strong-typed request DTO manually which will be passed to the service instead.
 
+### Uploading Files
+
+You can access uploaded files independently of the Request DTO using `RequestContext.Files`. e.g:
+
+```csharp
+public object Post(MyFileUpload request)
+{
+    if (this.RequestContext.Files.Length > 0)
+    {
+        var uploadedFile = this.RequestContext.Files[0];
+        uploadedFile.SaveTo(MyUploadsDirPath.CombineWith(file.FileName));
+    }
+    return HttpResult.Redirect("/");
+}
+```
+
+ServiceStack's [imgur.servicestack.net](http://imgur.servicestack.net) example shows how to access the [byte stream of multiple uploaded files](https://github.com/ServiceStack/ServiceStack.UseCases/blob/master/ImageResizer/Global.asax.cs#L63), e.g:
+
+```csharp
+public object Post(Upload request)
+{
+    foreach (var uploadedFile in RequestContext.Files
+       .Where(uploadedFile => uploadedFile.ContentLength > 0))
+    {
+        using (var ms = new MemoryStream())
+        {
+            uploadedFile.WriteTo(ms);
+            WriteImage(ms);
+        }
+    }
+    return HttpResult.Redirect("/");
+}
+```
+
 ### Reading directly from the Request Stream
 
 Instead of registering a custom binder you can skip the serialization of the request DTO, you can add the [IRequiresRequestStream](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/ServiceHost/IRequiresRequestStream.cs) interface to directly retrieve the stream without populating the request DTO.
