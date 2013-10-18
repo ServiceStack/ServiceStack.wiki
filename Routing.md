@@ -126,7 +126,8 @@ Or by appending the format **.ext** to the end of the route, e.g:
 This is enabled on all custom routes and works for all built-in and user-registered formats. 
 It can be disabled by setting `Config.AllowRouteContentTypeExtensions = false`.
 
-## Auto Register Convention-based Routes
+
+## Auto Route Generation Strategies
 
 Also related to this is registering Auto routes via the [Routes.AddFromAssembly](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/ServiceRoutesExtensions.cs#L26) extension method, where this single call:
 
@@ -134,29 +135,46 @@ Also related to this is registering Auto routes via the [Routes.AddFromAssembly]
 
 Goes through and scans all your services (in the Assemblies specified) and registers convention-based routes based on all the HTTP methods you have implemented. 
 
-E.g. With the following Services:
- 
-    public class Foo
-    {
-    	public int Id { get; set; }
-    }
-    public class Bar {}
-    
-    public class FooService : Service {    	
-    	public object Get(Foo request) { ... }
-    	public object Post(Foo request) { ... }
-    	public object Get(Bar request) { ... }
-    }
+The default convention registers routes based on the Request DTO Name, whether it has an **Id** property and what actions were implemented. These conventions are configurable where you can now adjust/remove the existing rules or add your own to the **pre-defined** rules in `Config.RouteNamingConventions`:
 
-Adding this in your `AppHost.Configure()`:
+```csharp
+RouteNamingConventions = new List<RouteNamingConventionDelegate> {
+    RouteNamingConvention.WithRequestDtoName,
+    RouteNamingConvention.WithMatchingAttributes,     // defaults: PrimaryKeyAttrubute
+    RouteNamingConvention.WithMatchingPropertyNames,  // defaults: Id, IDs
+}
+```
 
-    Routes.AddFromAssembly(typeof(FooService).Assembly);
+The existing rules can be further customized by modifying the related static properties, e.g:
 
-Is equivalent to manually adding these route registrations:
+```csharp
+RouteNamingConvention.PropertyNamesToMatch.Add("UniqueId");
+RouteNamingConvention.AttributeNamesToMatch.Add("DefaultIdAttribute");
+```
 
-    Routes.Add<Foo>("/foo", "GET POST");
-    Routes.Add<Foo>("/foo/{Id}", "GET POST");
-    Routes.Add<Bar>("/bar", "GET");
+Which will make these request DTOs:
+
+```csharp
+class MyRequest1
+{
+    public UniqueId { get; set;}
+}
+
+class MyRequest2
+{
+    [DefaultId]
+    public CustomId { get; set;}
+}
+```
+
+Generate the following routes:
+
+    /myrequest1
+    /myrequest1/{UniqueId}
+    /myrequest2
+    /myrequest2/{CustomId}
+
+See the implementation of [RouteNamingConvention](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/Host/RouteNamingConvention.cs) for examples of how to add your own auto-generated route conventions.
 
 ## Routing Resolution Order
 
