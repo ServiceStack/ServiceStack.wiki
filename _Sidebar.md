@@ -56,10 +56,10 @@
         - [[Run ServiceStack in Fastcgi hosted on nginx]]
         - [[Linux-Hosting-Options]]
 7. Security
-    1. [[Sessions]]
-    2. [Authentication/authorization](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization)
+    1. [Authentication/authorization](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization)
        - [Open Id 2.0 Support](https://github.com/ServiceStack/ServiceStack/wiki/OpenId)
-    3. [[Restricting-Services]]
+    2. [[Sessions]]
+    3. [[Restricting Services]]
 8. Advanced
     1. [Configuration options](https://github.com/ServiceStack/ServiceStack/wiki/Configuration-options)
         - [[Run ServiceStack side-by-side with another web framework]]
