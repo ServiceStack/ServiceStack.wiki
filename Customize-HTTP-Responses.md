@@ -42,33 +42,33 @@ public class HelloService : Service
 Example 4). uses the in-built [AddHeaderAttribute](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/AddHeaderAttribute.cs) to modify the HTTP Response using a [Request Filter attribute](https://github.com/ServiceStack/ServiceStack/wiki/Filter-attributes). You can also modify all HTTP Service Responses by using a [Global Request or Response Filter](https://github.com/ServiceStack/ServiceStack/wiki/Request-and-response-filters): 
 
 ```csharp
-    public class AddHeaderAttribute : RequestFilterAttribute
+public class AddHeaderAttribute : RequestFilterAttribute
+{
+    public string Name { get; set; }
+    public string Value { get; set; }
+    
+    public AddHeaderAttribute() { }
+
+    public AddHeaderAttribute(string name, string value)
     {
-        public string Name { get; set; }
-        public string Value { get; set; }
-        
-        public AddHeaderAttribute() { }
+        Name = name;
+        Value = value;
+    }
 
-        public AddHeaderAttribute(string name, string value)
+    public override void Execute(IHttpRequest req, IHttpResponse res, object requestDto)
+    {
+        if (string.IsNullOrEmpty(Name) || string.IsNullOrEmpty(Value)) return;
+
+        if (Name.Equals(HttpHeaders.ContentType, StringComparison.InvariantCultureIgnoreCase))
         {
-            Name = name;
-            Value = value;
+            res.ContentType = Value;
         }
-
-        public override void Execute(IHttpRequest req, IHttpResponse res, object requestDto)
+        else
         {
-            if (string.IsNullOrEmpty(Name) || string.IsNullOrEmpty(Value)) return;
-
-            if (Name.Equals(HttpHeaders.ContentType, StringComparison.InvariantCultureIgnoreCase))
-            {
-                res.ContentType = Value;
-            }
-            else
-            {
-                res.AddHeader(Name, Value);
-            }
+            res.AddHeader(Name, Value);
         }
-    ...
+    }
+...
 }
 ```
 
