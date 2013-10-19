@@ -5,9 +5,11 @@ A minimal configuration needed to get Basic Authentication up and running is the
 ```csharp
 public override void Configure(Container container)
 {
-    Plugins.Add(new AuthFeature(() => new AuthUserSession(), new IAuthProvider[] {
+    Plugins.Add(new AuthFeature(() => new AuthUserSession(), 
+      new IAuthProvider[] {
         new BasicAuthProvider()
-    }));
+      }));
+
     Plugins.Add(new RegistrationFeature());
 
     container.Register<ICacheClient>(new MemoryCacheClient());
@@ -15,7 +17,7 @@ public override void Configure(Container container)
     container.Register<IUserAuthRepository>(userRep);
     
     //The IUserAuthRepository is used to store the user credentials etc.
-    //Implement this interface to adjust it to your application's data storage.
+    //Implement this interface to adjust it to your app's data storage
 }
 ```
 
@@ -147,15 +149,18 @@ using ServiceStack.ServiceInterface.Auth;
 
 public class CustomCredentialsAuthProvider : CredentialsAuthProvider
 {
-    public override bool TryAuthenticate(IServiceBase authService, string userName, string password)
+    public override bool TryAuthenticate(IServiceBase authService, 
+        string userName, string password)
     {
         //Add here your custom auth logic (database calls etc)
         //Return true if credentials are valid, otherwise false
     }
 
-    public override void OnAuthenticated(IServiceBase authService, IAuthSession session, IOAuthTokens tokens, Dictionary<string, string> authInfo)
+    public override void OnAuthenticated(IServiceBase authService, 
+        IAuthSession session, IOAuthTokens tokens, 
+        Dictionary<string, string> authInfo)
     {
-        //Fill the IAuthSession with data which you want to retrieve in the app eg:
+        //Fill IAuthSession with data you want to retrieve in the app eg:
         session.FirstName = "some_firstname_from_db";
         //...
             
@@ -171,7 +176,7 @@ Then you need to register your custom credentials auth provider:
     //Register all Authentication methods you want to enable for this web app.
     Plugins.Add(new AuthFeature(() => new AuthUserSession(),
         new IAuthProvider[] {
-	    new CustomCredentialsAuthProvider(), //HTML Form post of UserName/Password credentials
+	    new CustomCredentialsAuthProvider(), //HTML Form post of User/Pass
         }
     ));
 ```
@@ -217,9 +222,12 @@ ServiceStack uses the CacheClient which was registered in the IoC container:
 
 ```csharp
 //Register a external dependency-free 
-container.Register<ICacheClient>(new MemoryCacheClient() { FlushOnDispose = false });
-//Configure an alt. distributed peristed cache that survives AppDomain restarts. e.g Redis
-//container.Register<IRedisClientsManager>(c => new PooledRedisClientManager("localhost:6379"));
+container.Register<ICacheClient>(new MemoryCacheClient() { 
+    FlushOnDispose = false });
+
+//Configure an alt. distributed persisted cache that survives AppDomain restarts. e.g Redis
+//container.Register<IRedisClientsManager>(c => 
+//    new PooledRedisClientManager("localhost:6379"));
 ```
 
 > **Tip:** If you've got multiple servers which run the same ServiceStack service, you can use Redis to share the sessions between these servers.
