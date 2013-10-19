@@ -85,7 +85,7 @@ _This is the documentation about the core web service framework. The documentati
     1. [Authentication/authorization](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization)
        - [Open Id 2.0 Support](https://github.com/ServiceStack/ServiceStack/wiki/OpenId)
     2. [[Sessions]]
-    3. [[Restricting-Services]]
+    3. [[Restricting Services]]
 8. Advanced
     1. [Configuration options](https://github.com/ServiceStack/ServiceStack/wiki/Configuration-options)
         - [[Run ServiceStack side-by-side with another web framework]]
