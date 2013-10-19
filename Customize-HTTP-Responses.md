@@ -19,7 +19,7 @@ public class HelloService : Service
         };
 
         //2. Throw or return a HttpError:
-        throw new HttpError(System.Net.HttpStatusCode.Conflict, "SomeErrorCode");
+        throw new HttpError(HttpStatusCode.Conflict, "SomeErrorCode");
 
         //3. Modify the Request's IHttpResponse
         base.Response.StatusCode = (int)HttpStatusCode.Redirect;
@@ -55,11 +55,12 @@ public class AddHeaderAttribute : RequestFilterAttribute
         Value = value;
     }
 
-    public override void Execute(IHttpRequest req, IHttpResponse res, object requestDto)
+    public override void Execute(IRequest req, IResponse res, object requestDto)
     {
-        if (string.IsNullOrEmpty(Name) || string.IsNullOrEmpty(Value)) return;
+        if (string.IsNullOrEmpty(Name) || string.IsNullOrEmpty(Value)) 
+            return;
 
-        if (Name.Equals(HttpHeaders.ContentType, StringComparison.InvariantCultureIgnoreCase))
+        if (Name.EqualsIgnoreCase(HttpHeaders.ContentType))
         {
             res.ContentType = Value;
         }
