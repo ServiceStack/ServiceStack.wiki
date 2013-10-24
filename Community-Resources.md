@@ -1,5 +1,6 @@
 ### Blog posts
 
+  - [How to migrate ASP.NET Membership users to ServiceStack](http://blog.falafel.com/Blogs/adam-anderson/2013/10/23/how-to-migrate-asp.net-membership-users-to-servicestack) by [AdamAnderson](http://blog.falafel.com/blogs/AdamAnderson)
   - [Fantastic Step-by-step walk-thru into ServiceStack with Screenshots!](http://nilsnaegele.com/codeedge/servicestack.html) by [@nilsnagele](https://twitter.com/nilsnagele)
   - [Add NuGet Package Manager And ServiceStack to Xamarin Studio](http://barambani.wordpress.com/2013/10/07/add-nuget-package-manager-and-servicestack-to-xamarin-studio-projects-2/) by [@barambani](https://twitter.com/barambani)
   - [I Chose ServiceStack And I Have No Regrets](http://thedon.me/2013/09/10/i-chose-servicestack-and-i-have-no-regrets/) by [@donniefitz2](https://twitter.com/donniefitz2)
