@@ -190,7 +190,16 @@ namespace MySilverlightApp
             if (!baseUri.StartsWith("http", StringComparison.InvariantCultureIgnoreCase))
             {
                 var source = Application.Current.Host.Source;
-                var rootUri = source.AbsoluteUri.Substring(0, source.AbsoluteUri.Length - source.AbsolutePath.Length);
+                
+                string rootUri = string.Empty;
+                if (source.AbsoluteUri.Contains("ClientBin"))
+                {
+                    int idx = source.AbsoluteUri.IndexOf("ClientBin");
+
+                    rootUri = source.AbsoluteUri.Substring(0, idx);
+                }
+                else
+                    rootUri = source.AbsoluteUri.Substring(0, source.AbsoluteUri.Length - source.AbsolutePath.Length);
                 if (!baseUri.StartsWith("/"))
                     baseUri = "/" + baseUri;
                 baseUri = rootUri + baseUri;
