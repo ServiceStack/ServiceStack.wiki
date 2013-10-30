@@ -137,6 +137,7 @@
 
 ### Related Community Projects
 
+  - [Meal planning per configured interval powered by AngularJS, Bower and GruntJS](https://github.com/bradgearon/whats-cookin) by [@bradgearon](https://twitter.com/bradgearon)
   - [Hello Docker!](https://github.com/MarFarMa/ServiceStack.Hello) by [+Pauli Price](https://plus.google.com/u/0/108232133950129763782)
   - [License manager for Portable.Licensing using AngularJS and ServiceStack](https://github.com/dnauck/License.Manager) by [@dnauck](https://github.com/dnauck)
   - [Web services using ServiceStack framework in F#](https://github.com/chirdeeptomar/ServiceStackFSharpSample) by [@chirdeeptomar](https://twitter.com/chirdeeptomar)
