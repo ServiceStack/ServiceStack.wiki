@@ -44,11 +44,11 @@ You can then start to make modifications to the code in your local Git repositor
 You can commit your work with following commands:
 
   1. Switch to the master branch (or v3 branch for ServiceStack v3.x)
-     `git checkout master`
-  1. Add and commit your local changes
-     `git commit -a -m 'commit message describing changes'`
-  2. Push your changes from your local repository to your github fork
-     `git push origin v3`
+      `git checkout master`
+  2. Add and commit your local changes
+      `git commit -a -m 'commit message describing changes'`
+  3. Push your changes from your local repository to your github fork
+      `git push origin v3`
 
 Once your code is in your github fork, you can then submit a pull request for the team's review. You can do so with the following commands:
 
