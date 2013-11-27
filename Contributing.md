@@ -39,11 +39,11 @@ In order to obtain the source code you need to become familiar with Git (see [pr
 
 ### Create bug fixes and features
 
-You can then start to make modifications to the code in your local Git repository. For commits to ServiceStack v3, this should be done in the `v3` branch. _Note: all contributions must come with tests verifying the desired behavior._
+You can then start to make modifications to the code in your local Git repository. For commits to ServiceStack v3, this should be done in the `v3` branch. Note: all contributions must come with tests verifying the desired behavior.
 
 You can commit your work with following commands:
 
-  1. Switch to the master branch (or v3 branch for ServiceStack v3.x)
+  1. Switch to the master branch (or v3 branch) for ServiceStack v3.x
       `git checkout master`
   2. Add and commit your local changes
       `git commit -a -m 'commit message describing changes'`
