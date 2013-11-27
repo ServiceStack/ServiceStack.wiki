@@ -39,14 +39,14 @@ In order to obtain the source code you need to become familiar with Git (see [pr
 
 ### Create bug fixes and features
 
-You can then start to make modifications to the code in your local Git repository. For commits to ServiceStack v3, this should be done in the `v3-fixes` branch, which if approved will be merged into both master (v4) and v3 release branches. You can commit your work with following commands:
+You can then start to make modifications to the code in your local Git repository. For commits to ServiceStack v3, this should be done in the `v3` branch. You can commit your work with following commands:
 
-  1. Switch to the v3-fixes branch
-     `git checkout v3-fixes`
+  1. Switch to the master branch (or v3 branch for ServiceStack v3.x)
+     `git checkout master`
   1. Add and commit your local changes
      `git commit -a -m 'commit message describing changes'`
   2. Push your changes from your local repository to your github fork
-     `git push origin v3-fixes`
+     `git push origin v3`
 
 Once your code is in your github fork, you can then submit a pull request for the team's review. You can do so with the following commands:
 
@@ -60,9 +60,9 @@ If there are conflicts between your fork and the main project one, github will w
   1. Add remote to your local repository using the following Git commands
     `git remote add upstream -f git@github.com:ServiceStack/[PROJECT]`
   2. Update your local repository with the changes from the remote repository by using the following Git commands (make sure you're in the branch you're submitting the code from)
-    `git merge upstream/v3-fixes`
+    `git merge upstream/master`
   3. Resolve any conflicts locally and finally do another push with the command
-    `git push origin v3-fixes`
+    `git push origin master`
 
 Please keep in mind that not all requests will be approved. Requests are reviewed by the Core Team on a regular basis and will be updated with the status at each review. If your request is accepted you will receive information about the next steps and when the request will be integrated in the main branch. If your request is rejected you will receive information about the reasons why it was rejected.
 
