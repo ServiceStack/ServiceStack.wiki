@@ -284,7 +284,7 @@ To opt-in to use the new locking behavior provide a value for `MaxLoginAttempts`
 
 The `CredentialsAuthProvider` also supports locking user accounts by populating the `UserAuth.LockedDate` column with a non-null value. Set it back to null to unlock the account.
 
-#### Initializing Auth Repostiry Schemas
+#### Initializing Auth Repository Schemas
     
 Some Auth Repositories like OrmLite require an existing schema before they can be used, this can be done in the AppHost with:
 
