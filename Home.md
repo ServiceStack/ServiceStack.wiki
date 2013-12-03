@@ -11,7 +11,8 @@
 - [Release Notes](https://github.com/ServiceStack/ServiceStack/wiki/Release-Notes)
 - [[Architecture Overview]]
 - [Official ServiceStack website](http://www.servicestack.net/)
-- [Trello board](https://trello.com/board/servicestack-features-bugs/4e9fbbc91065f8e9c805641c) (View current project status | To-do/Doing)
+- [Feature Requests](http://servicestack.uservoice.com/forums/176786-feature-requests)
+- [Documentation for v3](https://github.com/ServiceStackV3/ServiceStackV3)
 
 ***
 
@@ -21,7 +22,7 @@
 ***
 - **[[Contributors]]** Special thanks to all of ServiceStack's Contributors
 - **[[Community-Resources]]** (Blog Posts, Gists, StackOverflow, Pod casts...)
-- **[How to contribute](https://github.com/ServiceStack/ServiceStack/wiki/How-to-contribute)** (say thanks to ServiceStack!)
+- [Contributing Guide](https://github.com/ServiceStack/ServiceStack/wiki/Contributing) 
 
 # Documentation
 _This is the documentation about the core web service framework. The documentation for the Redis client, ORMLite etc can be found [here](http://www.servicestack.net/docs/)._
