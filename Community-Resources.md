@@ -1,5 +1,6 @@
 ### Blog posts
 
+  - [Is WCF Redundant?](http://stephenhaunts.com/2013/11/22/is-wcf-redundant/) by [Stephen Haunts](http://stephenhaunts.com/about/)
   - [Servicestack performance in mono](http://forcedtoadmin.blogspot.ru/2013/11/servicestack-performance-in-mono-p1.html) by [+SergeyZhukov](https://plus.google.com/u/0/116353697232909302306/posts)
   - [How to return JSV formatted collection types from SQL Server in OrmLite](http://blog.falafel.com/Blogs/adam-anderson/2013/10/28/how-to-return-jsv-formatted-collection-types-from-sql-server-to-servicestack.ormlite) by [AdamAnderson](http://blog.falafel.com/blogs/AdamAnderson)
   - [How to migrate ASP.NET Membership users to ServiceStack](http://blog.falafel.com/Blogs/adam-anderson/2013/10/23/how-to-migrate-asp.net-membership-users-to-servicestack) by [AdamAnderson](http://blog.falafel.com/blogs/AdamAnderson)
