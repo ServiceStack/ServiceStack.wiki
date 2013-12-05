@@ -60,7 +60,6 @@ That's the core philosophy in ServiceStack. Each service has a strongly-typed, c
 
 1. Create the name of your Web Service (i.e. the Request DTO)
 ```csharp
-using ServiceStack.ServiceHost;
 [Route("/hello")]
 [Route("/hello/{Name}")]
 public class Hello
@@ -79,7 +78,6 @@ public class HelloResponse
 
 3. Create your Web Service implementation
 ```csharp
-using ServiceStack.ServiceInterface;
 public class HelloService : Service
 {
     public object Any(Hello request)
@@ -96,7 +94,7 @@ The final step is to configure setup to tell ServiceStack where to find your web
 ```csharp
 public class Global : System.Web.HttpApplication
 {
-    public class HelloAppHost : AppHostBase
+    public class AppHost : AppHostBase
     {
         //Tell Service Stack the name of your application and where to find your web services
         public HelloAppHost() : base("Hello Web Services", typeof(HelloService).Assembly) { }
@@ -111,7 +109,7 @@ public class Global : System.Web.HttpApplication
     //Initialize your application singleton
     protected void Application_Start(object sender, EventArgs e)
     {
-        new HelloAppHost().Init();
+        new AppHost().Init();
     }
 }
 ```
