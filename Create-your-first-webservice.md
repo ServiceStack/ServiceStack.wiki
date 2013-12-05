@@ -42,7 +42,7 @@ If you want to host ServiceStack at root path (`/`), you should use this configu
 
 > **Tip:** If you want to host your webservice on a custom path to avoid conflicts with another web framework (eg ASP.Net MVC), see https://github.com/ServiceStack/ServiceStack/wiki/Run-servicestack-side-by-side-with-another-web-framework.
 
-> **Note:** Due to limitations in IIS 6 - host [ServiceStack at a /custompath](http://www.servicestack.net/ServiceStack.Hello/#custompath) which must end with `.ashx`, e.g: `path="servicestack.ashx"`
+> **Note:** Due to limitations in IIS 6 - host [ServiceStack at a /custompath](http://mono.servicestack.net/ServiceStack.Hello/#custompath) which must end with `.ashx`, e.g: `path="api.ashx"`
 
 
 ## Step 3: Create your first webservice
@@ -130,14 +130,14 @@ Now that you have a working Web Service lets see what ServiceStack does for you 
 
 If everything is configured correctly you can go to `http://<root_path>/metadata` to see a list of your web services and the various end points its available on.
 
-![Metadata page](http://www.servicestack.net/ServiceStack.Hello/img/MetadataIndex.png)
+![Metadata page](http://mono.servicestack.net/ServiceStack.Hello/img/MetadataIndex.png)
 
 > **Tip:** In the screenshot the root path is `http://localhost/ServiceStack.Hello/servicestack`. On your development box the root path might be something like `http://localhost:60335` (ie the URL on which your webservice is hosted).
 
 Let's access the HelloWorld service you created in your browser, so write the following URL in your address bar:
 
 `GET http://<root_path>/hello/YourName`
-eg http://www.servicestack.net/ServiceStack.Hello/servicestack/hello/Max. 
+eg http://mono.servicestack.net/ServiceStack.Hello/servicestack/hello/Max. 
     
 As you can see after clicking on this link, ServiceStack also contains a HTML response format, which makes the XML/Json (...) output human-readable. To change the return format to Json, simply add `?format=json` to the end of the URL. You'll learn more about formats, endpoints (URLs, etc) when you continue reading the documentation.
 
@@ -188,6 +188,6 @@ Rebuild and regenerate the request from the updated wsdl. You should get a corre
   - [ServiceStack I heart you. My conversion from WCF to SS](http://www.philliphaydon.com/2012/02/service-stack-i-heart-you-my-conversion-from-wcf-to-ss/) by [@philliphaydon](https://twitter.com/philliphaydon)
   - [Service Stack vs WCF Data Services](http://codealoc.wordpress.com/2012/03/24/service-stack-vs-wcf-data-services/)
   - [Creating a basic catalogue endpoint with ServiceStack](http://blogs.7digital.com/dev/2011/10/17/creating-a-basic-catalogue-endpoint-with-servicestack/) by [7digital](http://blogs.7digital.com)
-  - [Building a Tridion WebService with jQuery and ServiceStack](http://www.curlette.com/?p=161) by [@robrtc](https://twitter.com/#!/robrtc)
+  - [Building a Tridion WebService with jQuery and ServiceStack](http://www.curlette.com/?p=161) by [@robrtc](https://twitter.com/#!/robrtc)
   - [Anonymous type + Dynamic + ServiceStack == Consuming cloud has never been easier](http://www.ienablemuch.com/2012/05/anonymous-type-dynamic-servicestack.html) by [@ienablemuch](https://twitter.com/ienablemuch)
   - [Handful of examples of using ServiceStack based on the ServiceStack.Hello Tutorial](https://github.com/jfoshee/TryServiceStack) by [@82unpluggd](https://twitter.com/82unpluggd)
