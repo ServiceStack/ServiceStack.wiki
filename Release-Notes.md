@@ -229,7 +229,7 @@ CorsFeature now by default automatically handles all HTTP `OPTIONS` requests so 
 Can be disabled with: 
 
 ```csharp
-Plugins.Add(new CorsFeature { AutoHandleOptionRequests = false })
+Plugins.Add(new CorsFeature { AutoHandleOptionsRequests = false })
 ```
 
 ## Authentication
