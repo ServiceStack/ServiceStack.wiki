@@ -6,7 +6,7 @@ Here are some typical common use-cases you're likely to hit in your web service 
 
 Create a new DTO instance, populated with matching properties on viewModel:
 
-    var dto = viewModel.TranslateTo<MyDto>();
+    var dto = viewModel.ConvertTo<MyDto>();
 
 Initialize DTO and populate it with matching properties on a view model:
 
@@ -22,11 +22,11 @@ Initialize DTO and populate it with matching properties that are annotated with 
 
 When mapping logic becomes more complicated we like to use extension methods to keep code DRY and maintain the mapping in one place that's easily consumable from within your application, e.g:
 
-    public static class TranslateExtensions
+    public static class ConvertExtensions
     {
         public static MyDto ToDto(this MyViewModel to)
         {
-            var from = to.TranslateTo<MyDto>();
+            var from = to.ConvertTo<MyDto>();
             from.Items = to.Items.ConvertAll(x => x.ToDto());
             from.CalculatedProperty = Calculate(to.Seed);
             return from;
