@@ -27,7 +27,7 @@ If you want to host ServiceStack at root path (`/`), you should use this configu
 ```xml
 <system.web>
   <httpHandlers>
-    <add path="*" type="ServiceStack.WebHost.Endpoints.ServiceStackHttpHandlerFactory, ServiceStack" verb="*"/>
+    <add path="*" type="ServiceStack.HttpHandlerFactory, ServiceStack" verb="*"/>
   </httpHandlers>
 </system.web>
 
@@ -35,7 +35,7 @@ If you want to host ServiceStack at root path (`/`), you should use this configu
 <system.webServer>
   <validation validateIntegratedModeConfiguration="false" />
   <handlers>
-    <add path="*" name="ServiceStack.Factory" type="ServiceStack.WebHost.Endpoints.ServiceStackHttpHandlerFactory, ServiceStack" verb="*" preCondition="integratedMode" resourceType="Unspecified" allowPathInfo="true" />
+    <add path="*" name="ServiceStack.Factory" type="ServiceStack.HttpHandlerFactory, ServiceStack" verb="*" preCondition="integratedMode" resourceType="Unspecified" allowPathInfo="true" />
   </handlers>
 </system.webServer>
 ```
