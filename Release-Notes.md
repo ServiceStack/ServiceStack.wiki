@@ -53,6 +53,7 @@ The number of deletions is indicative of how much legacy code was able to be rem
   - ServiceManager has been merged into `ServiceController`. 
   - The **ServiceStack.Logging** and **ServiceStack.Contrib** v4 projects have been merged into the major ServiceStack repo.
   - The dynamic session `base.Session` has been renamed to `base.SessionBag` to better reflect its semantics.
+  - The [[Auto Mapping]] Utils extension methods were renamed from `TFrom.TranslateTo<T>()` to `TFrom.ConvertTo<T>()`.
   
 ### RequestContext now merged into new IRequest / IResponse classes:
 
