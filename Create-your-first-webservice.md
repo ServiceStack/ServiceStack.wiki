@@ -97,7 +97,7 @@ public class Global : System.Web.HttpApplication
     public class AppHost : AppHostBase
     {
         //Tell Service Stack the name of your application and where to find your web services
-        public HelloAppHost() : base("Hello Web Services", typeof(HelloService).Assembly) { }
+        public AppHost() : base("Hello Web Services", typeof(HelloService).Assembly) { }
 
         public override void Configure(Funq.Container container)
         {
