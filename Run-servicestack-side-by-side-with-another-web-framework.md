@@ -18,7 +18,9 @@ The location configuration (to your root Web.config file) below hosts your webse
       <modules runAllManagedModulesForAllRequests="true"/>
       <validation validateIntegratedModeConfiguration="false" />
       <handlers>
-        <add path="*" name="ServiceStack.Factory" type="ServiceStack.HttpHandlerFactory, ServiceStack" verb="*" preCondition="integratedMode" resourceType="Unspecified" allowPathInfo="true" />
+        <add path="*" name="ServiceStack.Factory" 
+             type="ServiceStack.HttpHandlerFactory, ServiceStack" verb="*" 
+             preCondition="integratedMode" resourceType="Unspecified" allowPathInfo="true" />
       </handlers>
     </system.webServer>
   </location>
@@ -39,7 +41,7 @@ The location configuration (to your root Web.config file) below hosts your webse
   . . . 
 </configuration>
 ```
-> **Note:** Due to limitations in IIS 6 - the `/custompath` must end with `.ashx`, e.g: `path="servicestack.ashx"`
+> **Note:** Due to limitations in IIS 6 - the `/custompath` must end with `.ashx`, e.g: `path="api.ashx"`
 
 You also need to configure the root path in your AppHost.
 
@@ -60,7 +62,9 @@ public override void Configure(Container container)
 > **Note:** If you used Nuget to install the bits, remove the original handler from the web.config system.webserver node e.g: 
 ```xml
 
-<add path="*" name="ServiceStack.Factory"type="ServiceStack.HttpHandlerFactory, ServiceStack" verb="*"  preCondition="integratedMode" resourceType="Unspecified" allowPathInfo="true" />
+<add path="*" name="ServiceStack.Factory"
+    type="ServiceStack.HttpHandlerFactory, ServiceStack" verb="*" 
+    preCondition="integratedMode" resourceType="Unspecified" allowPathInfo="true" />
 ```
 
 **Due to Mono bug you need to set up explicitly ASP.NET auth to 'windows' mode** when using ServiceStack auth on Mono, otherwise auth will be always redirected to /login.aspx insted of getting nice 401 (invalid username or password) response.
