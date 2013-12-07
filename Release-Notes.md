@@ -239,7 +239,7 @@ The Auth Tables are now called **UserAuth** and **UserAuthDetails** and implemen
   - OrmLiteAuthRepository<TUserAuth, TUserAuthDetails>
   - RedisAuthRepository<TUserAuth, TUserAuthDetails>
 
-Where the common non-generic **OrmLiteAuthRepository** is just a concrete impl inheriting from `OrmLiteAuthRepository<UserAuth, UserAuthDetails>`. The **AutoCreateMissingTables** property was added on `OrmLiteAuthRepository` to ensure missing Auth Tables are created at registration.
+Where the common non-generic **OrmLiteAuthRepository** is just a concrete impl inheriting from `OrmLiteAuthRepository<UserAuth, UserAuthDetails>`. Use `InitSchema()` to ensure missing Auth Tables are created at registration.
   
 #### New optional UserAuthRole table added
 
