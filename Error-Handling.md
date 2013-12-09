@@ -109,12 +109,13 @@ ServiceStack and its [[new API]] provides a flexible way to intercept exceptions
 public override void Configure(Container container)
 {
     //Handle Exceptions occurring in Services:
-    this.ServiceExceptionHandler = (httpReq, request, exception) => {
+
+    this.ServiceExceptionHandler.Add((httpReq, request, exception) => {
         //log your exceptions here
         ...
         //call default exception handler or prepare your own custom response
-        return DtoUtils.HandleException(this, request, exception);
-    };
+        return DtoUtils.HandleException(request, exception);
+    });
 
     //Handle Unhandled Exceptions occurring outside of Services
     //E.g. in Request binding or filters:
