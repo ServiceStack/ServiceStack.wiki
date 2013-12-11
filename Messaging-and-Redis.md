@@ -16,7 +16,7 @@ public object Any(SMessage request)
         //Executes service sequentially: N+1 service calls, will timeout if N is too big
         var results = new List<SMessageReceipt>();
         results.AddRange(Email.Send(request));
-        results.AddRange(Facebook.Send(request));
+        results.AddRange(FacebookR.Send(request));
         results.AddRange(Twitter.Send(request));
         Db.InsertAll(results);
     }
@@ -48,9 +48,9 @@ mqService.RegisterHandler<EmailMessage>(ServiceController.ExecuteMessage);
 
 ## Redis MQ Client / Server
 
-A redis-based message queue client/server that can be hosted in any .NET or ASP.NET application. All Redis MQ Hosts lives in the [ServiceStack.Redis](https://github.com/ServiceStack/ServiceStack.Redis/) project and brings the many benefits of using a Message Queue. 
+A redis-based message queue client/server that can be hosted in any .NET or ASP.NET application. All Redis MQ Hosts lives in the [ServiceStack.Server](https://github.com/ServiceStack/ServiceStack/tree/master/src/ServiceStack.Server/Messaging/Redis) project and brings the many benefits of using a Message Queue. 
 
-### [RedisMqServer](https://github.com/ServiceStack/ServiceStack.Redis/blob/master/src/ServiceStack.Redis/Messaging/RedisMqServer.cs)
+### [RedisMqServer](https://github.com/ServiceStack/ServiceStack/tree/master/src/ServiceStack.Server/Messaging/Redis/RedisMqServer.cs)
 
 Works by using a background thread for **each service**. This allows you to process messages from different services concurrently. Recommended if you have any long-running services so other services can still run in parallel.
 
@@ -131,7 +131,7 @@ The RedisMQ Host is in ServiceStack.Redis project which is a dependency on the S
 At the moment the there is not much documentation available and will look to improve this after I get the next release of ServiceStack out.
 
 You can look through the tests to get a better idea of how it works, especially the Request / Reply example:
-https://github.com/ServiceStack/ServiceStack.Redis/blob/master/tests/ServiceStack.Redis.Tests/RedisMqHostTests.cs#L293
+https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.Server.Tests/Messaging/RedisMqServerTests.cs#L291
 
 Basically the RedisMQ runs as a separate background thread you start from inside your AppHostHttpListenerBase.
 For duplex communication each client and server will require its own AppHostHttpListenerBase + RedisMQ Host.
