@@ -64,7 +64,7 @@ The logical architecture of how a MQ Publisher and MQ Host works together in Ser
 
 ### Easily testable and swappable
 
-All MQ implementations share the same [IMessageService](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/Messaging/IMessageService.cs) so they're easily swappable and testable. There is also an [InMemoryTransientMessageService](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Common/Messaging/InMemoryTransientMessageService.cs) available, useful for development & testing.
+All MQ implementations share the same [IMessageService](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/Messaging/IMessageService.cs) so they're easily swappable and testable. There is also an [InMemoryTransientMessageService](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/Messaging/InMemoryTransientMessageService.cs) available, useful for development & testing.
 
 These versions already sports the major features you've come to expect from a MQ:
 
