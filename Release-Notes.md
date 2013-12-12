@@ -333,11 +333,11 @@ I've added `IAppHost.ResolveLocalizedString` support in [this commit](http://bit
   - Added `IAppHost.OnServiceException` so service exceptions can be intercepted and converted to different responses
   - Add `ConvertHtmlCodes` extension method converting HTML entities to hex-encoded entities
   - Add `Config.ScanSkipPaths` option to skip any plugins using the VFS to scan the filesystem (e.g. Razor/Markdown feature) from scanning specified directories, `/bin/` and `/obj/` are added by default.
-  - Added a pre-defined `/swagger-ui` route that loads the Swagger UI and auto configures it to look at ServiceStack services
+  - Added a pre-defined `/swagger-ui/` route that loads the Swagger UI and auto configures it to look at ServiceStack services. A link to this is on the metadata page under **Plugin Links** heading.
   - Added `ModelFilter` and `ModelPropertyFilter` to allow fine-grained custom control on what's displayed in the Swagger API
   - Wrappers around .NET's JSON and XML DataContract Serializers now share the same `IStringSerializer` interface
   - Added ToMsgPack/FromMsgPack and ToProtoBuf/FromProtoBuf extension methods
-  - Improved support for stripping App Virtual Paths when Resolving Absolute Urls useful when applications are hosted with virtual app paths as done in Amazon Web Services. This behavior can be avoided with `Config.StripApplicationVirtualPath`.
+  - Improved support for stripping App Virtual Paths when Resolving Absolute Urls useful when applications are hosted with virtual app paths as done in Amazon Web Services. This behavior can be enabled with `Config.StripApplicationVirtualPath = true`.
   - Support for explicitly referencing ignored DTO properties in Route PathInfo definitions, but not QueryStrings
   - Add support for getting Id property from runtime object type
   - Added support for registering a singleton instance as a runtime type
