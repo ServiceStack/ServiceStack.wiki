@@ -6,9 +6,9 @@ MsgPack is a great addition to your ServiceStack's web services as it has [simil
 
 ## Installing via NuGet
 
-Message Pack is easily installed with the [ServiceStack.Plugins.MsgPack](https://nuget.org/packages/ServiceStack.Plugins.MsgPack) NuGet package:
+Message Pack is easily installed with the [ServiceStack.MsgPack](https://nuget.org/packages/ServiceStack.MsgPack) NuGet package:
 
-### Install-Package [ServiceStack.Plugins.MsgPack](https://nuget.org/packages/ServiceStack.Plugins.MsgPack)
+### Install-Package [ServiceStack.Plugins.MsgPack](https://nuget.org/packages/ServiceStack.MsgPack)
 
 After the NuGet Package is added to your Project, enable the MsgPack format with:
 
