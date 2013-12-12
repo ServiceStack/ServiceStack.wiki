@@ -43,7 +43,7 @@ catch (WebServiceException webEx)
 
 By default displaying StackTraces in Response DTOs are only enabled in Debug builds, although this behavior is overridable with:
 
-    SetConfig(new EndpointHostConfig { DebugMode = true });
+    SetConfig(new HostConfig { DebugMode = true });
 
 ### Error Response Types
 
@@ -79,7 +79,7 @@ In addition to the above options, you can override the serialization of ad-hoc e
 
 Use `Config.MapExceptionToStatusCode` to change what error codes are returned for different exceptions, e.g.:
 
-    SetConfig(new EndpointHostConfig { 
+    SetConfig(new HostConfig { 
         MapExceptionToStatusCode = {
             { typeof(CustomInvalidRoleException), 403 },
             { typeof(CustomerNotFoundException), 404 },
@@ -88,7 +88,7 @@ Use `Config.MapExceptionToStatusCode` to change what error codes are returned fo
 
 Use `Config.CustomHttpHandlers` for specifying custom HttpHandlers to use with specific error status codes, e.g.:
 
-    SetConfig(new EndpointHostConfig {
+    SetConfig(new HostConfig {
         CustomHttpHandlers = {
             { HttpStatusCode.NotFound, new RazorHandler("/notfound") },
             { HttpStatusCode.Unauthorized, new RazorHandler("/login") },
@@ -97,7 +97,7 @@ Use `Config.CustomHttpHandlers` for specifying custom HttpHandlers to use with s
 
 Use `Config.GlobalHtmlErrorHttpHandler` for specifying a **fallback HttpHandler** for all error status codes, e.g.:
 
-    SetConfig(new EndpointHostConfig {
+    SetConfig(new HostConfig {
         GlobalHtmlErrorHttpHandler = new RazorHandler("/oops"),
     });
 
