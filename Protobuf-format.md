@@ -10,9 +10,9 @@ Otherwise another fast binary serializer that supports attribute-less POCOs is t
 
 ## Installing via NuGet
 
-As it requires an external **protobuf-net.dll** dependency ProtoBuf support is not automatically bundled inside ServiceStack, but it is easily installed with the [ServiceStack.Plugins.ProtoBuf](https://nuget.org/packages/ServiceStack.Plugins.ProtoBuf) NuGet package:
+As it requires an external **protobuf-net.dll** dependency ProtoBuf support is not automatically bundled inside ServiceStack, but it is easily installed with the [ServiceStack.ProtoBuf](https://nuget.org/packages/ServiceStack.ProtoBuf) NuGet package:
 
-### Install-Package [ServiceStack.Plugins.ProtoBuf](https://nuget.org/packages/ServiceStack.Plugins.ProtoBuf)
+### Install-Package [ServiceStack.ProtoBuf](https://nuget.org/packages/ServiceStack.ProtoBuf)
 
 After the NuGet Package is added to your Project, enable the ProtoBuf format with:
 
