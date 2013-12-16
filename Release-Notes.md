@@ -54,6 +54,7 @@ The number of deletions is indicative of how much legacy code was able to be rem
   - The **ServiceStack.Logging** and **ServiceStack.Contrib** v4 projects have been merged into the major ServiceStack repo.
   - The dynamic session `base.Session` has been renamed to `base.SessionBag` to better reflect its semantics.
   - The [[Auto Mapping]] Utils extension methods were renamed from `TFrom.TranslateTo<T>()` to `TFrom.ConvertTo<T>()`.
+  - The `RequestFilters` and `ResponseFilters` were renamed to `GlobalRequestFilters` and `GlobalResponseFilters` which matches naming in the client `ServiceClientBase.GlobalRequestFilter`.
   
 ### RequestContext now merged into new IRequest / IResponse classes:
 
