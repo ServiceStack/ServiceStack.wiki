@@ -274,7 +274,7 @@ public class CustomUserSession : AuthUserSession
 The `OrmLiteAuthRepository` now supports automatically locking out user accounts after reaching the maximum number of Login attempts which can be specified at registration, e.g:
 
 ```csharp
-container.Register<IUserAuthRepository>(c =>
+container.Register<IAuthRepository>(c =>
     new OrmLiteAuthRepository(c.Resolve<IDbConnectionFactory>()) {
         MaxLoginAttempts = appSettings.Get("MaxLoginAttempts", 5)
     });
@@ -292,7 +292,7 @@ Some Auth Repositories like OrmLite require an existing schema before they can b
 
 ```csharp
 //Create missing Auth Tables in any Auth Repositories that need them
-container.Resolve<IUserAuthRepository>().InitSchema(); 
+container.Resolve<IAuthRepository>().InitSchema(); 
 ```
 This was previously named `CreateMissingTables()` and is safe to always run as it's a NO-OP for Auth repositories that don't require a schema and only creates missing tables, so is idempotent/non-destructive on subsequent runs.
 
