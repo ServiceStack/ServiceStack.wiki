@@ -1,5 +1,6 @@
 ### Blog posts
 
+  - [Logging to elmah.io from ServiceStack](http://blog.elmah.io/logging-to-elmah-io-from-servicestack/) by [@elmah_io](https://twitter.com/elmah_io)
   - [Experiment in Restful API Partial Updates via PATCH verb in ServiceStack](http://jokecamp.wordpress.com/2013/12/17/experiment-in-restful-api-partial-updates-via-patch-verb-in-servicestack/) by [@jokecamp](https://twitter.com/jokecamp)
   - [Is WCF Redundant?](http://stephenhaunts.com/2013/11/22/is-wcf-redundant/) by [Stephen Haunts](http://stephenhaunts.com/about/)
   - [Servicestack performance in mono](http://forcedtoadmin.blogspot.ru/2013/11/servicestack-performance-in-mono-p1.html) by [+SergeyZhukov](https://plus.google.com/u/0/116353697232909302306/posts)
