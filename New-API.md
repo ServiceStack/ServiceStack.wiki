@@ -96,11 +96,11 @@ A convenience concrete `Service` class is also included which contains easy acce
 public class Service : IService {
     T TryResolve<T>();                        //Resolve dependency at runtime
     T ResolveService<T>();                    //Resolve an auto-wired service to delegate to
-    IHttpRequest Request { get; }             //HTTP Request Wrapper
-    IHttpResponse Response { get; }           //HTTP Response Wrapper
+    IRequest Request { get; }                 //HTTP Request Wrapper
+    IResponse Response { get; }               //HTTP Response Wrapper
     ICacheClient Cache { get; }               //Registered Caching Provider
     IDbConnection Db { get; }                 //Registered ADO.NET IDbConnection (if any)
-    ISession Session { get; }                 //Dynamic Session Bag
+    ISession SessionBag { get; }              //Dynamic Session Bag
     TUserSession SessionAs<TUserSession>();   //Typed UserSession
     void Dispose();                           //Override to dispose of any un-managed dependencies
 }
