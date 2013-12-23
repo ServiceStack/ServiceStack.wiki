@@ -2,12 +2,13 @@ Built into ServiceStack is an optional Authentication feature you can use to add
 
 A minimal configuration needed to get Basic Authentication up and running is the following in `AppHost.Config()` (derived from the [AuthTests unit test](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.WebHost.Endpoints.Tests/AuthTests.cs)):
 
-```csharp
+```csharp 
 public override void Configure(Container container)
 {
-    Plugins.Add(new AuthFeature(() => new AuthUserSession(), 
-      new IAuthProvider[] {
-        new BasicAuthProvider()
+    Plugins.Add(new AuthFeature(() => new AuthUserSession(),
+      new IAuthProvider[] { 
+        new BasicAuthProvider(), //Sign-in with Basic Auth
+        new CredentialsAuthProvider(), //HTML Form post of UserName/Password credentials
       }));
 
     Plugins.Add(new RegistrationFeature());
@@ -23,7 +24,7 @@ public override void Configure(Container container)
 
 The high-level overview below shows how all the different parts fit together and which parts are customizable:
 
-![Authentication Overview](http://servicestack.net/files/auth-overview.png)
+![Authentication Overview](http://mono.servicestack.net/files/auth-overview.png)
 
 ### Auth Providers
 
