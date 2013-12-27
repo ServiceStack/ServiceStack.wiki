@@ -1,4 +1,4 @@
-A more complete listing of servicestack NuGet packages is now maintained at: https://servicestack.net/download
+A more complete listing of ServiceStack NuGet packages is maintained at: https://servicestack.net/download
 
 -----
 
