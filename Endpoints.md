@@ -2,7 +2,7 @@ When you create a service, there are by default three endpoints:
 
 - User-defined REST endpoint
 - SOAP endpoint: `/[soap11|soap12]`
-- Default endpoint: `/[xml|json|html|jsv|csv]/[syncreply|asynconeway]/[servicename]`
+- Default endpoint: `/[xml|json|html|jsv|csv]/[reply|oneway]/[servicename]`
 
 The preferred way to call the webservice is mostly using the REST endpoint. As you have seen, user-defined REST endpoints can be configured with the `Route` attribute for each request DTO.
 
@@ -47,7 +47,7 @@ public class Hello
 ```
 
 ### Default endpoint:
-`POST` mono.servicestack.net/ServiceStack.Hello/servicestack/json/syncreply/Hello
+`POST` mono.servicestack.net/ServiceStack.Hello/servicestack/json/reply/Hello
 ```js
 {"Name":"World"}
 ```
@@ -62,7 +62,7 @@ But you don't need to pass the `Name` of the request DTO in the request body. Th
 `POST` mono.servicestack.net/ServiceStack.Hello/servicestack/hello?Name=World
 
 ### Default endpoint:
-`POST` mono.servicestack.net/ServiceStack.Hello/servicestack/json/syncreply/Hello?Name=World
+`POST` mono.servicestack.net/ServiceStack.Hello/servicestack/json/reply/Hello?Name=World
 
 You can also combine the two approaches. 
 
