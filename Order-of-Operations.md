@@ -1,4 +1,4 @@
-## HTTP Endpoint Custom hooks
+## HTTP Custom hooks
 
 This list shows the order in which any user-defined custom hooks are executed:
 
@@ -19,7 +19,7 @@ This list shows the order in which any user-defined custom hooks are executed:
 
 Any time you close the Response in any of your filters, i.e. `httpRes.EndRequest()` the processing of the response is short-circuited and no further processing is done on that request.
 
-## MQ (non-HTTP) Endpoint Custom hooks
+## MQ (non-HTTP) Custom hooks
 
   1. Any [Global Request Filters](https://github.com/ServiceStack/ServiceStack/wiki/Request-and-response-filters#message-queue-endpoints) get executed
   2. Followed by [Request Filter Attributes][3] with **Priority >= 0**
