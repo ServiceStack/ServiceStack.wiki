@@ -26,7 +26,7 @@ public class Hello
 ## Option 1
 
 ### SOAP endpoint
-`POST` www.servicestack.net/ServiceStack.Hello/servicestack/soap11
+`POST` mono.servicestack.net/ServiceStack.Hello/servicestack/soap11
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <soap:Envelope xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
@@ -41,13 +41,13 @@ public class Hello
 ```
 
 ### Rest endpoint:
-`POST` www.servicestack.net/ServiceStack.Hello/servicestack/hello
+`POST` mono.servicestack.net/ServiceStack.Hello/servicestack/hello
 ```js
 {"Name":"World"}
 ```
 
 ### Default endpoint:
-`POST` www.servicestack.net/ServiceStack.Hello/servicestack/json/syncreply/Hello
+`POST` mono.servicestack.net/ServiceStack.Hello/servicestack/json/syncreply/Hello
 ```js
 {"Name":"World"}
 ```
@@ -59,10 +59,10 @@ public class Hello
 But you don't need to pass the `Name` of the request DTO in the request body. There's also the possibility to set the value of `Name` with URL parameters (works only with REST and default endpoint of course).
 
 ### REST endpoint:
-`POST` www.servicestack.net/ServiceStack.Hello/servicestack/hello?Name=World
+`POST` mono.servicestack.net/ServiceStack.Hello/servicestack/hello?Name=World
 
 ### Default endpoint:
-`POST` www.servicestack.net/ServiceStack.Hello/servicestack/json/syncreply/Hello?Name=World
+`POST` mono.servicestack.net/ServiceStack.Hello/servicestack/json/syncreply/Hello?Name=World
 
 You can also combine the two approaches. 
 
@@ -80,7 +80,7 @@ If you add the following mapping to the request DTO above:
 ...you will be able to set the name in the URL itself, without any URL parameters:
 
 ### Rest endpoint:
-`GET` www.servicestack.net/ServiceStack.Hello/servicestack/hello/World
+`GET` mono.servicestack.net/ServiceStack.Hello/servicestack/hello/World
 
 As you can see `{Name}` (in the mapping) is the placeholder for the value of the property `Name`.
 
