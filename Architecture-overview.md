@@ -18,7 +18,7 @@ By promoting clean (endpoint-ignorant and dependency-free) Service and DTO class
 
 ## Implementation 
 
-The entry point for all ASP.NET and HttpListener requests is in the [ServiceStackHttpHandlerFactory](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/WebHost.EndPoints/ServiceStackHttpHandlerFactory.cs) whose purpose is to return the appropriate IHttpHandler for the incoming request.
+The entry point for all ASP.NET and HttpListener requests is in the [ServiceStack.HttpHandlerFactory](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/HttpHandlerFactory.cs) whose purpose is to return the appropriate IHttpHandler for the incoming request.
 
 There are 2 distinct modes in any ServiceStack application:
 
@@ -29,8 +29,8 @@ The implementation of this can be visualized below:
 
 ![ServiceStack Overview](http://www.servicestack.net/files/servicestack-overview-01.png)
 
-After the IHttpHandler is returned, it gets executed with the current ASP.NET or HttpListener request wrapped in a common [IHttpRequest](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/ServiceHost/IHttpRequest.cs) instance. 
+After the IHttpHandler is returned, it gets executed with the current ASP.NET or HttpListener request wrapped in a common [IRequest](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/Web/IRequest.cs) instance. 
 
-The implementation of [RestHandler](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/WebHost.Endpoints/RestHandler.cs) shows what happens during a typical ServiceStack request:
+The implementation of [RestHandler](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/Host/RestHandler.cs) shows what happens during a typical ServiceStack request:
 
 ![ServiceStack Request Pipeline](http://www.servicestack.net/files/servicestack-overview-02.png)
