@@ -16,7 +16,7 @@
 
 ***
 
-- **[ServiceStack's packages available on NuGet](https://github.com/ServiceStack/ServiceStack/wiki/NuGet)**
+- **[ServiceStack's packages available on NuGet](https://servicestack.net/download)**
 - or, [the latest published ServiceStack dll's](https://github.com/ServiceStack/ServiceStack#download-published-nuget-binaries-without-nuget)
 
 ***
@@ -25,7 +25,7 @@
 - [Contributing Guide](https://github.com/ServiceStack/ServiceStack/wiki/Contributing) 
 
 # Documentation
-_This is the documentation about the core web service framework. The documentation for the Redis client, ORMLite etc can be found [here](http://www.servicestack.net/docs/)._
+_This is the documentation about the core web service framework. The documentation for the Redis client, ORMLite etc can be found [here](http://mono.servicestack.net/docs/)._
 
 > [[Prerequisites]] - Before you start reading, you should know the basics about HTTP (HTTP methods/verbs, status codes etc) and REST/SOAP
 
