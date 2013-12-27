@@ -251,7 +251,7 @@ container.Adapter = adapter;
 ### Disposing of your services
 
 The `AppHost.Release(instance)` method gets called for every resolved service right after it's used. 
-This is the [default implementation](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/WebHost.Endpoints/AppHostBase.cs#L114-125) (which can be overridden):
+This is the [default implementation](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/ServiceStackHost.cs#L422-L439) (which can be overridden):
 
     var iocAdapterReleases = Container.Adapter as IRelease;
     if (iocAdapterReleases != null)
