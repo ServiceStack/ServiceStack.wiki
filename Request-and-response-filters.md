@@ -32,4 +32,4 @@ Tip: If you're writing your own response to the response stream inside the respo
 
 ### Message Queue Endpoints
 
-Non-HTTP requests like [Redis MQ](https://github.com/ServiceStack/ServiceStack/wiki/Messaging-and-Redis) are treated as _Internal Requests_ which only execute the alternate `GlobalMessageRequestFilters` and `GlobalMessageResponseFilters` and Action [[Filters attributes]]. 
+Non-HTTP requests like [Redis MQ](https://github.com/ServiceStack/ServiceStack/wiki/Messaging-and-Redis) are treated as _Internal Requests_ which only execute the alternate `GlobalMessageRequestFilters` and `GlobalMessageResponseFilters` and Action [[Filters Attributes]]. 
