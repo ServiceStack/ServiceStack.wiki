@@ -9,15 +9,25 @@ This list shows the order in which any user-defined custom hooks are executed:
   5. [Request Filter Attributes][3] with **Priority < 0** gets executed
   6. Then any [Global Request Filters][1] get executed
   7. Followed by [Request Filter Attributes][3] with **Priority >= 0**
-  8. Action Request Filters _(New API only)_
-  9. Then your **Service is executed** with the configured [IServiceRunner<T>](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/ServiceHost/IServiceRunner.cs) and its **OnBeforeExecute**, **OnAfterExecute** and **HandleException** custom hooks are fired
-  10. Action Response Filters _(New API only)_
+  8. Action Request Filters
+  9. Then your **Service is executed** with the configured [IServiceRunner<T>](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/Web/IServiceRunner.cs) and its **OnBeforeExecute**, **OnAfterExecute** and **HandleException** custom hooks are fired
+  10. Action Response Filters
   11. Followed by [Response Filter Attributes][3] with **Priority < 0** 
   12. Then [Global Response Filters][1] 
   13. Followed by [Response Filter Attributes][3] with **Priority >= 0** 
   14. Finally at the end of the Request `IAppHost.OnEndRequest` is fired
 
 Any time you close the Response in any of your filters, i.e. `httpRes.EndRequest()` the processing of the response is short-circuited and no further processing is done on that request.
+
+## MQ and other non-HTTP host Order of operations
+
+  1. Any [Global Request Filters](https://github.com/ServiceStack/ServiceStack/wiki/Request-and-response-filters#message-queue-endpoints) get executed
+  2. Followed by [Request Filter Attributes][3] with **Priority >= 0**
+  3. Action Request Filters
+  4. Then your **Service is executed** with the configured [IServiceRunner<T>](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/Web/IServiceRunner.cs) and its **OnBeforeExecute**, **OnAfterExecute** and **HandleException** custom hooks are fired
+  5. Action Response Filters
+  6. Then [Global Response Filters](https://github.com/ServiceStack/ServiceStack/wiki/Request-and-response-filters#message-queue-endpoints) 
+  7. Finally at the end of the Request `IAppHost.OnEndRequest` is fired
 
 ## Implementation architecture diagram
 
