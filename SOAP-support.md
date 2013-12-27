@@ -83,13 +83,15 @@ Now this webservice supports **REST and SOAP** and has the same REST endpoint as
 
 `IRequiresSoapMessage` works similar to [IRequiresRequestStream](https://github.com/ServiceStack/ServiceStack/wiki/Serialization-deserialization) interface to tell ServiceStack to skip de-serialization of the request and instead pass the raw WCF Message to the Service instead for manual processing, e.g:
 
-    public class RawWcfMessage : IRequiresSoapMessage {
-    	public Message Message { get; set; }
-    }
+```csharp
+public class RawWcfMessage : IRequiresSoapMessage {
+	public Message Message { get; set; }
+}
 
-    public object Post(RawWcfMessage request) { 
-    	request.Message... //Raw WCF SOAP Message
-    }
+public object Post(RawWcfMessage request) { 
+	request.Message... //Raw WCF SOAP Message
+}
+```
 
 ## SOAP Limitations
 
@@ -109,16 +111,26 @@ If you would leave the services as they are, the REST endpoint wouldn't exist. S
 
 The other requirement with SOAP endpoints is for all DTO types to share the same single namespace which should match the `Config.WsdlServiceNamespace` if you want to change it from the default namespace: `http://schemas.servicestack.net/types`. E.g. You can change the default WSDL Namespace in your AppConfig with:
 
-    SetConfig(new EndpointHostConfig {
-        WsdlServiceNamespace = "http://my.new.namespace.com/types",
-    });
+```csharp
+SetConfig(new HostConfig {
+    WsdlServiceNamespace = "http://my.new.namespace.com/types",
+});
+```
 
 This can easily be done by using the `[assembly:ContractNamespace]` attribute usually defined in the DTO project's AssemblyInfo.cs file, here is how this is done in the [ServiceStack.Examples project](https://github.com/ServiceStack/ServiceStack.Examples/blob/master/src/ServiceStack.Examples/ServiceStack.Examples.ServiceModel/Properties/AssemblyInfo.cs#L39):
 
-    [assembly: ContractNamespace("http://schemas.servicestack.net/types",
-               ClrNamespace = "ServiceStack.Examples.ServiceModel.Operations")]
-    [assembly: ContractNamespace("http://schemas.servicestack.net/types",
-               ClrNamespace = "ServiceStack.Examples.ServiceModel.Types")]
+```csharp
+[assembly: ContractNamespace("http://schemas.servicestack.net/types",
+           ClrNamespace = "ServiceStack.Examples.ServiceModel.Operations")]
+[assembly: ContractNamespace("http://schemas.servicestack.net/types",
+           ClrNamespace = "ServiceStack.Examples.ServiceModel.Types")]
+```
+
+### SOAP Exceptions
+
+Exceptions in SOAP responses are returned with an `200 OK` HTTP Status so they are deserialized as normal responses in code-generated SOAP clients. The original HTTP Status code is available in the `X-Status` HTTP Header or SOAP Response Header named `X-Status`. This is transparently converted into a typed WebServiceException when using ServiceStack's built-in Soap 1.1/1.2 generic Service Clients as seen in [WebServicesTests](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.WebHost.IntegrationTests/Tests/WebServicesTests.cs).
+
+To check if the response was an error in non ServiceStack SOAP clients, check the response.ResponseStatus.ErrorCode property for a non-null value.
 
 ### Visual Studios Add Service Reference
 
