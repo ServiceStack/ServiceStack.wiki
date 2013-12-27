@@ -33,48 +33,31 @@ If now the detail page of the specific service is inspected, the description con
 
 ## How to customize the metadata pages?
 
-The HTML templates for the metadata pages are maintained as [embedded html template resources](https://github.com/ServiceStack/ServiceStack/tree/master/src/ServiceStack/WebHost.Endpoints/Support/Templates/Html). You can get servicestack to use your own custom metadata pages instead by setting `Config.UseCustomMetadataTemplates = true` and copying the [html templates](https://github.com/ServiceStack/ServiceStack/tree/master/src/ServiceStack/WebHost.Endpoints/Support/Templates/Html) and adding them to your Website Directory which you can customize locally that ServiceStack will pick up and use instead:
+The HTML templates for the metadata pages are maintained as [embedded html template resources](https://github.com/ServiceStack/ServiceStack/tree/master/src/ServiceStack/Templates). 
 
-  - IndexOperations.html
-  - OperationControl.html
-  - OperationsControl.html
+The VFS now lets you replace built-in ServiceStack templates with your own by simply copying the metadata or [HtmlFormat Template files](http://bit.ly/164YbrQ) you want to customize and placing them in your Website Directory at:
+
+    /Templates/HtmlFormat.html        // The auto HtmlFormat template
+    /Templates/IndexOperations.html   // The /metadata template
+    /Templates/OperationControl.html  // Individual operation template
+
+Which you can customize locally that ServiceStack will pick up and use instead.
 
 ## How to disable the metadata page?
 
 The metadata page is a feature and can be removed by setting:
 ```csharp
-SetConfig(new EndpointHostConfig { 
+SetConfig(new HostConfig { 
     EnableFeatures = Feature.All.Remove(Feature.Metadata)
 });
 ```
 
 ***
-This can be done by configuration (AppSetting) by adding the following method. Note that the Feature enum is decorated with the Flags attribute. By comma separating multiple feature names in the value of the DisableFeature appsetting you will be able to remove multiple features when desired.
+
+This can be extended to disable as many selected features are required, e.g. to also disable SOAP support you can combine with:
 
 ```csharp
-SetConfig(new EndpointHostConfig { 
-     EnableFeatures = Feature.All.Remove(GetDisabledFeatures())
+SetConfig(new HostConfig { 
+     EnableFeatures = Feature.All.Remove(Feature.Metadata | Feature.Soap11 | Feature.Soap12)
 });
-```
-
-```csharp
-private static Feature GetDisabledFeatures()
-{
-    var disabled = ConfigurationManager.AppSettings.Get("DisabledFeatures");
-
-    Feature d;
-    if (!string.IsNullOrWhiteSpace(disabled)
-	&& Enum.TryParse(disabled,true, out d))
-    {
-	 return d;
-    }
-    return Feature.None;
-}
-```
-
-And an example app setting disabling the metadata page and all soap endpoints.
-```
-<appSettings>
-    <add key="DisabledFeatures" value="MetaData, Soap, Soap11, Soap12" />
-</appSettings>
 ```
