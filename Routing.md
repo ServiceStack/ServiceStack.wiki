@@ -1,6 +1,6 @@
 ## Pre-defined Routes
 
-Without any configuration required, ServiceStack already includes [pre-defined routes](http://www.servicestack.net/ServiceStack.Hello/#predefinedroutes) for all services in the format:
+Without any configuration required, ServiceStack already includes [pre-defined routes](http://mono.servicestack.net/ServiceStack.Hello/#predefinedroutes) for all services in the format:
 
     /api?/[xml|json|html|jsv|csv]/[reply|oneway]/[servicename]
 
@@ -129,7 +129,7 @@ It can be disabled by setting `Config.AllowRouteContentTypeExtensions = false`.
 
 ## Auto Route Generation Strategies
 
-Also related to this is registering Auto routes via the [Routes.AddFromAssembly](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/ServiceRoutesExtensions.cs#L26) extension method, where this single call:
+Also related to this is registering Auto routes via the [Routes.AddFromAssembly](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/ServiceRoutesExtensions.cs#L23) extension method, where this single call:
 
     Routes.AddFromAssembly(typeof(FooService).Assembly)
 
@@ -219,7 +219,7 @@ public class SearchReqstars : IReturn<ReqstarsResponse>
     public int? Age { get; set; }
 }
 
-var relativeUrl = new SearchReqstars { Age = 20 }.ToUrl("GET");
+var relativeUrl = new SearchReqstars { Age = 20 }.ToGetUrl();
 var absoluteUrl = new SearchReqstars { Age = 20 }.ToAbsoluteUri();
 
 //Alternatively you can just concatenate with the WebHostUrl
@@ -231,7 +231,7 @@ absoluteUrl.Print(); //=  http://www.myhost.com/reqstars/aged/20
 
 ## Routing Metadata
 
-Most of the metadata ServiceStack knows about your services are accessible internally via `EndpointHost.Config.Metadata` from within ServiceStack and externally via the `/operations/metadata` route. A link to the **Operations Metadata** page is displayed at the bottom of the /metadata when in ServiceStack is in `DebugMode`.
+Most of the metadata ServiceStack knows about your services are accessible internally via `HostContext.Config.Metadata` from within ServiceStack and externally via the `/operations/metadata` route. A link to the **Operations Metadata** page is displayed at the bottom of the /metadata when in ServiceStack is in `DebugMode`.
 
 ### Great Performance
 
