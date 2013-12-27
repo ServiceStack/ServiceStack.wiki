@@ -1,3 +1,7 @@
+A more complete listing of servicestack NuGet packages is now maintained at: https://servicestack.net/download
+
+-----
+
 # Install ServiceStack Web Service Framework via NuGet
 
 To make it easier for developers to get started we're now maintaining NuGet packages for ServiceStack and its components.
