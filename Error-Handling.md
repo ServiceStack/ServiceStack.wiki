@@ -63,7 +63,7 @@ If you want even finer grained control of your HTTP errors you can either **thro
 
 ```csharp 
 public object Get(User request) {
-       throw HttpError.NotFound("User {0} does not exist".Fmt(requst.Name));
+       throw HttpError.NotFound("User {0} does not exist".Fmt(request.Name));
 }
 ```
 
