@@ -114,7 +114,7 @@ We're still going to add extension methods on IRequest/IResponse to make it easi
 
 ### Community v4 migration notes
 
-  - [Upgrading OrmLite and ServiceStack to v4](http://camtucker.blogspot.ca/2014/01/updating-to-servicestack-v40.html?view=classic)
+  - [Upgrading OrmLite and ServiceStack to v4](http://camtucker.blogspot.ca/2014/01/updating-to-servicestack-v40.html?view=classic) by [@camtucker](http://camtucker.blogspot.ca/)
 
 ----  
 
