@@ -112,6 +112,10 @@ if (httpRes != null) {
 
 We're still going to add extension methods on IRequest/IResponse to make it easier to discover new functionality, but for HTTP functionality on non-HTTP requests these would just be a NO-OP rather than throw an exception.
 
+### Community v4 migration notes
+
+  - [Upgrading OrmLite and ServiceStack to v4](http://camtucker.blogspot.ca/2014/01/updating-to-servicestack-v40.html?view=classic)
+
 ----  
 
 # New Features in v4
