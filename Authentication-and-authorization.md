@@ -211,7 +211,7 @@ e.g. to Authenticate with your CustomCredentialsAuthProvider (which inherits fro
 
     {
         "UserName": "admin",
-        "Password": "test"
+        "Password": "test",
         "RememberMe": true
     }
 
