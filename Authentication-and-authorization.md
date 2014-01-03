@@ -145,8 +145,8 @@ ServiceStack's Authentication, Caching and Session providers are completely new,
 The classes in ServiceStack have been designed to provide default behaviour out the box (convention over configuration). They are also highly customisable. Both the default [BasicAuthProvider](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/Auth/BasicAuthProvider.cs) and [CredentialsAuthProvider](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/Auth/CredentialsAuthProvider.cs) (which it extends) can be extended, and their behaviour overwritten. An example is below:
 
 ```csharp
-using ServiceStack.ServiceInterface;
-using ServiceStack.ServiceInterface.Auth;
+using ServiceStack;
+using ServiceStack.Auth;
 
 public class CustomCredentialsAuthProvider : CredentialsAuthProvider
 {
@@ -157,9 +157,7 @@ public class CustomCredentialsAuthProvider : CredentialsAuthProvider
         //Return true if credentials are valid, otherwise false
     }
 
-    public override void OnAuthenticated(IServiceBase authService, 
-        IAuthSession session, IOAuthTokens tokens, 
-        Dictionary<string, string> authInfo)
+    public override void OnAuthenticated(IServiceBase authService, IAuthSession session, IAuthTokens tokens, Dictionary<string, string> authInfo)
     {
         //Fill IAuthSession with data you want to retrieve in the app eg:
         session.FirstName = "some_firstname_from_db";
