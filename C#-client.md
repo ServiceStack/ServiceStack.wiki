@@ -1,6 +1,8 @@
 Using DTOs to define your web service interface makes it possible to provide strong-typed generic service clients without any code-gen or extra build-steps, leading to a productive end-to-end type-safe communication gateway from client to server.
 
-**Note**: you have to install the NuGet package `ServiceStack.Common` in your client project, e.g. by running `Install-Package ServiceStack.Common` in the package manager console.
+**Note**: you have to install the NuGet package **ServiceStack.Client** in your client project, e.g. with the following command in the package manager console:
+
+    PM> Install-Package ServiceStack.Client
 
 ## REST API
 
@@ -223,16 +225,18 @@ using (response)
 
 All these APIs are also available asynchronously as well:
 ```csharp
-client.GetAsync(new Strings { Text = "Test" }, r => r, //World
-    (r, ex) => { throw ex; });
+HttpWebResponse response = await client.GetAsync(new Strings { Text = "Test" });
+response.Headers["X-Response"] // "World"
 
-client.GetAsync(new Bytes { Text = Guid.NewGuid().ToString() }, r => new Guid(r),
-    (r, ex) => { throw ex; });
+string response = await client.GetAsync(new Strings { Text = "World" });
+response // Hello, World
 
-client.GetAsync(new Streams { Text = Guid.NewGuid() }, stream => {
-    using (stream)
-        new Guid(stream.ReadFully());
-}, (stream, ex) => { throw ex; });
+byte[] response = await client.GetAsync(new Bytes { Text = Guid.NewGuid().ToString() });
+var guid = new Guid(response);
+
+Stream response = await client.GetAsync(new Streams { Text = Guid.NewGuid().ToString() });
+using (response)
+    var guid = new Guid(response.ReadFully());
 ```
 
 They all behave the same as the sync versions except for `HttpWebResponse` which gets returned just after
