@@ -25,7 +25,7 @@ response.Result.Print();
 Using C# `await`:
 
 ```csharp
-HelloResponse var response = await client.GetAsync(new Hello { Name = "World!" });
+HelloResponse response = await client.GetAsync(new Hello { Name = "World!" });
 ```
 
 Using Tasks:
