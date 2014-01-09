@@ -22,9 +22,18 @@ response.Result.Print();
 ```
 **Async Example**
 
+Using C# `await`:
+
 ```csharp
-client.GetAsync(new Hello { Name = "World!" },
-    r => r.Result.Print(), (r, ex) => { throw ex; });
+HelloResponse var response = await client.GetAsync(new Hello { Name = "World!" });
+```
+
+Using Tasks:
+
+```csharp
+client.GetAsync(new Hello { Name = "World!" })
+    .Success(r => r => r.Result.Print())
+    .Error(ex => { throw ex; });
 ```
 
 ### Alternative API
@@ -36,8 +45,7 @@ response.Result.Print();
 **Async Example**
 
 ```csharp
-client.GetAsync<HelloResponse>("/hello/World!",
-    r => r.Result.Print(), (r, ex) => { throw ex; });
+var response = await client.GetAsync<HelloResponse>("/hello/World!");
 ```
 
 ***
@@ -56,8 +64,8 @@ response.Result.Print();
 **Async Example**
 
 ```csharp
-client.SendAsync(new Hello { Name = "World!" },
-    r => r.Result.Print(), (r, ex) => { throw ex; });
+var response = await client.SendAsync(new Hello { Name = "World!" });
+response.Result.Print();
 ```
 
 ### Alternative API
@@ -70,8 +78,7 @@ response.Result.Print();
 **Async Example**
 
 ```csharp
-client.SendAsync<HelloResponse>(new Hello { Name = "World!" },
-    r => r.Result.Print(), (r, ex) => { throw ex; });
+var response = await client.SendAsync<HelloResponse>(new Hello { Name = "World!" });
 ```
 
 The service clients use the automatic [pre-defined routes](https://github.com/ServiceStack/ServiceStack/wiki/Endpoints#) for each service.
