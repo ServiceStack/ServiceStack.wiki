@@ -4,8 +4,8 @@ Our interim pre-release NuGet packages first get published to [MyGet](https://ww
 
 Instructions to add ServiceStack's MyGet feed to VS.NET are:
 
-  1. Go to Tools -> Options -> Package Manager -> Package Sources
-  2. Add the Source **https://www.myget.org/F/servicestack** with the name of your choice, e.g. _ServiceStack MyGet feed_
+  1. Go to `Tools -> Options -> Package Manager -> Package Sources`
+  2. Add the Source `https://www.myget.org/F/servicestack` with the name of your choice, e.g. _ServiceStack MyGet feed_
 
 ![NuGet Package Sources](http://i.imgur.com/bEu5yLs.png)
 
