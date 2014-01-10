@@ -49,6 +49,7 @@ The number of deletions is indicative of how much legacy code was able to be rem
   - Removed all 'where T:' constraints where possible
   - Removed `ConfigurationResourceManager`, use `AppSettings` instead
   - The `ServiceStack.WebHost.Endpoints.ServiceStackHttpHandlerFactory` used in Web.config's handler mapping has been renamed to just `ServiceStack.HttpHandlerFactory`
+  - `Config.ServiceStackHandlerFactoryPath` has been renamed to `Config.HandlerFactoryPath`.
   - Predefined routes have been renamed from `/syncreply`, `/asynconeway` to just `/reply`, `/oneway`
   - ServiceManager has been merged into `ServiceController`. 
   - The **ServiceStack.Logging** and **ServiceStack.Contrib** v4 projects have been merged into the major ServiceStack repo.
