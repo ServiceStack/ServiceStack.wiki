@@ -17,6 +17,7 @@
 ***
 
 - **[ServiceStack's packages available on NuGet](https://servicestack.net/download)**
+- Pre-release NuGet Packages on [[MyGet]]
 - or, [the latest published ServiceStack dll's](https://github.com/ServiceStack/ServiceStack#download-published-nuget-binaries-without-nuget)
 
 ***
