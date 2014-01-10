@@ -25,12 +25,12 @@ Plugins.Add(new AuthFeature(() => new CustomUserSession(),
         new BasicAuthProvider(),                    //Sign-in with Basic Auth
 
         //Register new OpenId providers you want to allow authentication with
-        new GoogleOpenIdOAuthProvider(appSettings), //Sign-in with Goolge OpenId
+        new GoogleOpenIdOAuthProvider(appSettings), //Sign-in with Google OpenId
         new YahooOpenIdOAuthProvider(appSettings),  //Sign-in with Yahoo OpenId
         new OpenIdOAuthProvider(appSettings),       //Sign-in with any Custom OpenId Provider
 
         //Register new OAuth2 providers you want to allow authentication with
-        new GoogleOAuth2Provider(appSettings),      //Sign-in with Goolge OAuth2        
+        new GoogleOAuth2Provider(appSettings),      //Sign-in with Google OAuth2        
         new LinkedInOAuth2Provider(appSettings),    //Sign-in with LinkedIn OAuth2        
     }));
 ```
