@@ -18,7 +18,6 @@ New in this release:
 ### OrmLite
 
   - Enums with `[Flag]` attribute (aka Enum flags) now stored as ints
-  - Android projects added to OrmLite so Sqlite can be used in Android projects
   - Changed TimeSpan handling to be stored as longs for all DB providers (Breaking change for Sqlite)
 
 # v4.06 Release Notes
