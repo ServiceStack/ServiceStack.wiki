@@ -19,7 +19,7 @@ New in this release:
 ### OrmLite
 
   - Enums with `[Flag]` attribute (aka Enum flags) now stored as ints
-  - `TimeSpan` now stored as longs for all DB providers (Breaking change for Sqlite)
+  - `TimeSpan` now stores ticks as longs for all DB providers (Breaking change for Sqlite)
 
 # v4.06 Release Notes
 
