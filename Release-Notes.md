@@ -1,5 +1,26 @@
 .
 
+# v4.08 Release Notes
+
+Added new [ServiceStack/Stripe](https://github.com/ServiceStack/Stripe) GitHub repository containing a PCL typed, message-based API client gateway for [Stripe's REST API](https://stripe.com/docs/api/). Install from NuGet with:
+
+    Install-Package ServiceStack.Stripe
+
+New in this release:
+
+  - .NET 4.0 build of **ServiceStack.Razor** now available (in addition to .NET 4.5)
+  - New **Signed** NuGet packages published for
+    - [ServiceStack.Api.Swagger.Signed](https://www.nuget.org/packages/ServiceStack.Api.Swagger.Signed/)
+    - [ServiceStack.OrmLite.Oracle.Signed](https://www.nuget.org/packages/ServiceStack.OrmLite.Oracle.Signed/)
+  - Updated Swagger UI content files
+  - Added MiniProfiler SqlServerStorage adapter to **ServiceStack.Server**
+
+### OrmLite
+
+  - Enums with `[Flag]` attribute (aka Enum flags) now stored as ints
+  - Android projects added to OrmLite so Sqlite can be used in Android projects
+  - Changed TimeSpan handling to be stored as longs for all DB providers (Breaking change for Sqlite)
+
 # v4.06 Release Notes
 
 ## Portable Class Library Clients!
