@@ -14,6 +14,7 @@ New in this release:
     - [ServiceStack.OrmLite.Oracle.Signed](https://www.nuget.org/packages/ServiceStack.OrmLite.Oracle.Signed/)
   - Updated Swagger UI content files
   - Added MiniProfiler SqlServerStorage adapter to **ServiceStack.Server**
+  - The [Razor Rockstars](https://github.com/ServiceStack/RazorRockstars/) and [Social Bootstrap Api](https://github.com/ServiceStack/SocialBootstrapApi/) projects have both been upgraded to v4
 
 ### OrmLite
 
