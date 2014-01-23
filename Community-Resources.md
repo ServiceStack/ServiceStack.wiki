@@ -1,5 +1,6 @@
 ### Blog posts
 
+  - [ServiceStack + AngularDart - Getting Started](http://www.layoric.org/2014/01/servicestack-angulardart-getting-started.html) by [@layoric](https://twitter.com/layoric)
   - [Using AngularJS with ServiceStack while keeping ASP.NET MVC in the background](http://alexvpop.blogspot.co.uk/2013/12/angularjs-servicestack.html) by [@alexandruvpop](https://twitter.com/AlexandruVPop)
   - [Managing .NET MVC Complexity with ServiceStack in a Higher Ed Project](http://camtucker.blogspot.ca/2013/12/managing-net-mvc-complexity-with.html?view=classic) by [@camtucker](http://camtucker.blogspot.ca/)
   - [Logging to elmah.io from ServiceStack](http://blog.elmah.io/logging-to-elmah-io-from-servicestack/) by [@elmah_io](https://twitter.com/elmah_io)
