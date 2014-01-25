@@ -112,7 +112,7 @@ With everything setup we can now test the service just like a normal C# class in
 public void Using_in_memory_database()
 {
     //Resolve the autowired service from IOC and set Resolver for the base class
-    var service = appHost.Container.Resolve<SimpleService>();  //Resolve auto-wired service
+    var service = appHost.Container.Resolve<SimpleService>(); 
 
     var rockstars = service.Get(new FindRockstars { Aged = 27 });
 
