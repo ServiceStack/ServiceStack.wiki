@@ -76,29 +76,32 @@ If you're accessing `Db` from directly within your service implementation you're
 ### Test Setup
 
 ```csharp
-private Container container;
+private ServiceStackHost appHost;
 
 [TestFixtureSetUp]
 public void TestFixtureSetUp()
 {
-    container = new Container();
+    appHost = new BasicAppHost().Init();
+    var container = appHost.Container;
 
-    // Use an Sqlite in-memory DB
     container.Register<IDbConnectionFactory>(
-        new OrmLiteConnectionFactory(":memory:", false, SqliteDialect.Provider));
+        new OrmLiteConnectionFactory(":memory:", SqliteDialect.Provider));
 
-    // Register your own dependencies
     container.RegisterAutoWiredAs<RockstarRepository, IRockstarRepository>();
 
-    // Register the Service so new instances are autowired with your dependencies
     container.RegisterAutoWired<SimpleService>();
 
-    // Initialize the test state
     using (var db = container.Resolve<IDbConnectionFactory>().Open())
     {
         db.DropAndCreateTable<Rockstar>();
         db.InsertAll(SeedData);
     }
+}
+
+[TestFixtureTearDown]
+public void TestFixtureTearDown()
+{
+    appHost.Dispose();
 }
 ```
 
@@ -109,7 +112,7 @@ With everything setup we can now test the service just like a normal C# class in
 public void Using_in_memory_database()
 {
     //Resolve the autowired service from IOC and set Resolver for the base class
-    var service = container.Resolve<SimpleService>();  
+    var service = appHost.Container.Resolve<SimpleService>();  //Resolve auto-wired service
 
     var rockstars = service.Get(new FindRockstars { Aged = 27 });
 
