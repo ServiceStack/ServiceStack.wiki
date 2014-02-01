@@ -12,6 +12,8 @@ ServiceStack builds on top of **RabbitMQ.Client** to provide concrete implementa
 [ServiceStack's high-level Messaging APIs](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/Messaging/)
 enabling a number of messaging features including publishing and receiving messages as well as registering and processing message handlers.
 
+![Messaging API](https://raw.github.com/mythz/rabbitmq-windows/master/img/messaging-api.png)
+
 ServiceStack's Rabbit MQ bindings is available on NuGet at:
 
     PM> Install-Package ServiceStack.RabbitMq
