@@ -303,19 +303,19 @@ Run-able examples of these code-samples are available in the [RabbitMqServerIntr
 
 The [Rabbit MQ Server](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.RabbitMq/RabbitMqServer.cs) have a few features unique to Rabbit MQ:
 
-  - **ConnectionFactory ConnectionFactory** - The [RabbitMQ.Client](https://github.com/mythz/rabbitmq-windows) Connection factory to introspect connection properties and create low-level connections
-  - **bool AutoReconnect** - Whether Rabbit MQ should auto-retry connecting when a connection to Rabbit MQ Server instance is dropped
-  - **bool UsePolling** - Whether to use polling for consuming messages instead of a long-term subscription
-  - **int RetryCount** - How many times a message should be retried before sending to the DLQ. Valid range for Rabbit MQ: 0-1.
+  - `ConnectionFactory` **ConnectionFactory** - The [RabbitMQ.Client](https://github.com/mythz/rabbitmq-windows) Connection factory to introspect connection properties and create low-level connections
+  - `bool` **AutoReconnect** - Whether Rabbit MQ should auto-retry connecting when a connection to Rabbit MQ Server instance is dropped
+  - `bool` **UsePolling** - Whether to use polling for consuming messages instead of a long-term subscription
+  - `int` **RetryCount** - How many times a message should be retried before sending to the DLQ. Valid range for Rabbit MQ: 0-1.
 
 In addition to sharing a similar architecture to [Redis MQ](https://github.com/ServiceStack/ServiceStack/wiki/Messaging-and-Redis), it also shares a number of common features:
 
-  - **int? KeepAliveRetryAfterMs** - Wait before Starting the MQ Server after a restart
-  - **IMessageFactory MessageFactory** - The MQ Message Factory used by this MQ Server
-  - **Func<IMessage, IMessage> RequestFilter** - Execute global transformation or custom logic before a request is processed. Must be thread-safe.
-  - **Func<object, object> ResponseFilter** - Execute global transformation or custom logic on the response. Must be thread-safe.
-  - **Action<Exception> ErrorHandler** - Execute global error handler logic. Must be thread-safe.
-  - **string[] PriortyQueuesWhitelist** - If you only want to enable priority queue handlers (and threads) for specific msg types.
-  - **bool DisablePriorityQueues** - Don't listen on any Priority Queues
-  - **string[] PublishResponsesWhitelist** - Opt-in to only publish responses on this white list. Publishes all responses by default.
-  - **bool DisablePublishingResponses** - Don't publish any response messages
+  - `int?` **KeepAliveRetryAfterMs** - Wait before Starting the MQ Server after a restart
+  - `IMessageFactory` **MessageFactory** - The MQ Message Factory used by this MQ Server
+  - `Func<IMessage, IMessage>` **RequestFilter** - Execute global transformation or custom logic before a request is processed. Must be thread-safe.
+  - `Func<object, object>` **ResponseFilter** - Execute global transformation or custom logic on the response. Must be thread-safe.
+  - `Action<Exception>` **ErrorHandler** - Execute global error handler logic. Must be thread-safe.
+  - `string[]` **PriortyQueuesWhitelist** - If you only want to enable priority queue handlers (and threads) for specific msg types.
+  - `bool` **DisablePriorityQueues** - Don't listen on any Priority Queues
+  - `string[]` **PublishResponsesWhitelist** - Opt-in to only publish responses on this white list. Publishes all responses by default.
+  - `bool` **DisablePublishingResponses** - Don't publish any response messages
