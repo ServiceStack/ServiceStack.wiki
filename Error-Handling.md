@@ -128,7 +128,7 @@ public override void Configure(Container container)
 
 ### Fine grain error handling using the New API's ServiceRunner
 
-If you want to provide different error handlers for different actions and services you can just tell ServiceStack to run your services in your own custom [IServiceRunner](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/ServiceHost/IServiceRunner.cs) and implement the **HandleExcepion** event hook in your AppHost:
+If you want to provide different error handlers for different actions and services you can just tell ServiceStack to run your services in your own custom [IServiceRunner](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/Web/IServiceRunner.cs) and implement the **HandleExcepion** event hook in your AppHost:
 
 ```csharp
 public override IServiceRunner<TRequest> CreateServiceRunner<TRequest>(
