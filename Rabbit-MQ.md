@@ -1,6 +1,4 @@
-[Rabbit MQ](https://www.rabbitmq.com/) is the latest MQ Server to be supported in ServiceStack, which like 
-[Redis MQ](https://github.com/ServiceStack/ServiceStack/wiki/Messaging-and-Redis) before it, adds an additional 
-option for executing your ServiceStack services, in this case, via a durable Rabbit MQ broker.
+A nice advantage of ServiceStack's message-based design is its ability to host its Services on a variety of different endpoints. This design makes it possible to easily enable [SOAP support](https://github.com/ServiceStack/ServiceStack/wiki/SOAP-support), host Services via a [Redis MQ Server](https://github.com/ServiceStack/ServiceStack/wiki/Messaging-and-Redis) in addition to ServiceStack's strong HTTP Web Services story. This release extends these existing options with a new MQ Server for the extremely popular and robust Open Source AMQP messaging broker: [Rabbit MQ](http://www.rabbitmq.com).
 
 ## Getting Started
 
