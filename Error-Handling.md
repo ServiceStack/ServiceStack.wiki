@@ -71,7 +71,7 @@ the above is a short-hand for `new HttpError(HttpStatusCode.NotFound, string.For
 
 ### Fine-grained control over serialization of custom C# Exceptions
 
-In the end all Web Service Exceptions are simply serialized into a [ResponseStatus](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/ServiceInterface.ServiceModel/ResponseStatus.cs) DTO which by default, is serialized by convention. 
+In the end all Web Service Exceptions are simply serialized into a [ResponseStatus](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/ResponseStatus.cs) DTO which by default, is serialized by convention. 
 
 In addition to the above options, you can override the serialization of ad-hoc exceptions by implementing the `IResponseStatusConvertible.ToResponseStatus()` method and have it return your own populated ResponseStatus instance instead.
 
@@ -114,7 +114,7 @@ public override void Configure(Container container)
         //log your exceptions here
         ...
         //call default exception handler or prepare your own custom response
-        return DtoUtils.HandleException(request, exception);
+        return DtoUtils.CreateErrorResponse(request, exception);
     });
 
     //Handle Unhandled Exceptions occurring outside of Services
@@ -146,7 +146,7 @@ public class MyServiceRunner<T> : ServiceRunner<T>
     public MyServiceRunner(IAppHost appHost, ActionContext actionContext) 
         : base(appHost, actionContext) {}
 
-    public override object HandleException(IRequestContext requestContext, 
+    public override object HandleException(IRequest request, 
         T request, Exception ex) {
       // Called whenever an exception is thrown in your Services Action
     }
