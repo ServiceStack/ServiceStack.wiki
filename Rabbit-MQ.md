@@ -41,6 +41,8 @@ var mqServer = new RabbitMqServer("amqp://localhost:5672");
 
 More connection strings examples are available on [Rabbit MQ's URI Specification](http://www.rabbitmq.com/uri-spec.html) page.
 
+> Run-able examples of these code-samples are available in the [RabbitMqServerIntroTests](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.Server.Tests/Messaging/RabbitMqServerIntroTests.cs).
+
 ### POCO Messages
 
 Just like the rest of ServiceStack, you can use any POCO for your messages (aka Request DTOs) which can be serialized with ServiceStack's 
@@ -134,7 +136,7 @@ namely the **mq:HelloResponse.inq** for a `HelloResponse` type, e.g:
 ```csharp
 mqClient.Publish(new Hello { Name = "World" });
 
-IMessage<HelloResponse> responseMsg = mqClient.Get<HelloResponse>(QueueNames<HelloResponse>.In);
+var responseMsg = mqClient.Get<HelloResponse>(QueueNames<HelloResponse>.In);
 mqClient.Ack(responseMsg);
 responseMsg.GetBody().Result //= Hello, World!
 ```
@@ -242,7 +244,7 @@ using (var mqClient = appHost.Resolve<IMessageService>().CreateMessageQueueClien
 {
     mqClient.Publish(new Hello { Name = "World" });
 
-    IMessage<HelloResponse> responseMsg = mqClient.Get<HelloResponse>(QueueNames<HelloResponse>.In);
+    var responseMsg = mqClient.Get<HelloResponse>(QueueNames<HelloResponse>.In);
     mqClient.Ack(responseMsg);
     responseMsg.GetBody().Result //= Hello, World!     
 }
@@ -269,7 +271,7 @@ using (var mqClient = appHost.Resolve<IMessageService>().CreateMessageQueueClien
 {
     mqClient.Publish(new Hello { Name = "World" });
 
-    IMessage<HelloResponse> msg = mqClient.Get<HelloResponse>(QueueNames<HelloResponse>.In);
+    var msg = mqClient.Get<HelloResponse>(QueueNames<HelloResponse>.In);
     mqClient.Ack(msg);
     Assert.That(msg.GetBody().Result, Is.EqualTo("Hello, World!"));
 }
@@ -278,6 +280,8 @@ using (var mqClient = appHost.Resolve<IMessageService>().CreateMessageQueueClien
 In this way, ServiceStack's AppHost is being used as a pure "logic server", hosting auto-wired services within
 [its MQ Request Pipeline](https://github.com/ServiceStack/ServiceStack/wiki/Order-of-Operations#wiki-mq-non-http-custom-hooks),
 whilst taking advantage of ServiceStack's flexibility, extensibility options and plugin ecosystem.
+
+Run-able examples of these code-samples are available in the [RabbitMqServerIntroTests](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.Server.Tests/Messaging/RabbitMqServerIntroTests.cs).
 
 ## Rabbit MQ Features
 
