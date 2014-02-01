@@ -98,16 +98,15 @@ using (var mqClient = mqServer.CreateMessageQueueClient())
 }
 ```
 
-The above shows the most common usage where you can publish POCO's directly, behind the scenes this gets serialized as JSON
-and embedded as the payload of a new persistent message that's sent using a **routing key** of the same name as the destination queue 
-which by convention is mapped 1:1 to a queue of the same name, i.e: **mq:Hello.inq**. In effect, publishing messages are sent to a 
-distinct **Inbox Queue** that's reserved for each message type, essentially behaving as a work queue.
+The above shows the most common usage where you can publish POCO's directly, behind the scenes this gets serialized as JSON and embedded as the payload of a new persistent message that's sent using a **routing key** of the same name as the destination queue which by convention is mapped 1:1 to a queue of the same name, i.e: **mq:Hello.inq**. In effect, publishing messages are sent to a distinct **Inbox Queue** that's reserved for each message type, essentially behaving as a work queue.
 
 ### Messages with no responses are sent to '.outq' Topic
 
-By default, RabbitMqServer will send a response message after it's processed each message. 
-When, like in this example, there is no response it will re-publish the message it receives to the Messages **Out Queue** - behind the 
-scenes it sends a transient message to the non-durable `mq:Hello.outq` via the `mx.servicestack.topic` Rabbit MQ "fanout" exchange.
+By default, RabbitMqServer will send a response message after it's processed each message, what the response is and which Queue (or HTTP url) the response is published to is dependent on the outcome of the message handler, i.e:
+
+![Rabbit MQ Flowchart](https://docs.google.com/drawings/d/1gsyhAyVxJg37tFlHX1CfwH88OX8Mkt8nTlAIOae1_x0/pub?w=1033&h=653) 
+
+When, like in this example, there is no response it will re-publish the message it receives to the Messages **Out Queue** - behind the scenes it sends a transient message to the non-durable `mq:Hello.outq` via the `mx.servicestack.topic` Rabbit MQ "fanout" exchange.
 Notifying any subscribers to `mq:Hello.outq` each time a "Hello" message is processed.
 
 We can use this behavior to block until a message gets processed with:
