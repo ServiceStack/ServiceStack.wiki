@@ -112,8 +112,7 @@ By default, RabbitMqServer will send a response message after it's processed eac
 
 ![Rabbit MQ Flowchart](https://docs.google.com/drawings/d/1gsyhAyVxJg37tFlHX1CfwH88OX8Mkt8nTlAIOae1_x0/pub?w=1033&h=653) 
 
-When, like in this example, there is no response it will re-publish the message it receives to the Messages **Out Queue** - behind the scenes it sends a transient message to the non-durable `mq:Hello.outq` via the `mx.servicestack.topic` Rabbit MQ "fanout" exchange.
-Notifying any subscribers to `mq:Hello.outq` each time a "Hello" message is processed.
+When a handler returns a `null` response, the incoming message is re-published as a "transient" message to the out queue, e.g: `mq:Hello.outq` via the Rabbit MQ "fanout" exchange `mx.servicestack.topic` having the effect of notifying any subscribers to `mq:Hello.outq` each time a message is processed. 
 
 We can use this behavior to block until a message gets processed with:
 
@@ -123,20 +122,18 @@ mqClient.Ack(msgCopy);
 msgCopy.GetBody().Name //= World
 ```
 
-Also shown in this example is an explicit **Ack** which you want to do for each message you receive to tell Rabbit MQ 
-that you've taken responsibility of the message so it can safely remove it off the queue.
+Also shown in this example is an explicit **Ack** (which should do for each message you receive) to tell Rabbit MQ that you've taken responsibility of the message so it can safely remove it off the queue.
 
 ### Messages with Responses are published to the Response .inq
 
-Many times processed messages will return a response which just means a POCO is returned from the handler, e.g:
+Often message handlers will just return a POCO response after it processes a message, e.g:
 
 ```csharp
 mqServer.RegisterHandler<Hello>(m =>
     new HelloResponse { Result = "Hello, {0}!".Fmt(m.GetBody().Name) });
 ```
 
-When there is a response, than instead of the .outq, the response message is sent to the **.inq** of the response message type, 
-namely the **mq:HelloResponse.inq** for a `HelloResponse` type, e.g:
+Whenever there's a response, then instead of the .outq the response message is sent to the **.inq** of the response message type, which for a `HelloResponse` type is just **mq:HelloResponse.inq**, e.g:
 
 ```csharp
 mqClient.Publish(new Hello { Name = "World" });
@@ -146,12 +143,11 @@ mqClient.Ack(responseMsg);
 responseMsg.GetBody().Result //= Hello, World!
 ```
 
-> Note: this behavior can be controlled to only publish responses for types in the `mqServer.PublishResponsesWhitelist`, 
-otherwise response messages can be disabled entirely by setting `mqServer.DisablePublishingResponses = true`.
+> Note: this behavior can be limited to only publish responses for types in the `mqServer.PublishResponsesWhitelist`, otherwise all response messages can be disabled entirely by setting `mqServer.DisablePublishingResponses = true`.
 
 ### Responses from Messages with ReplyTo are published to that address
 
-Whilst for the most part you'll only need to publish POCO messages, you can also alter the default behavior by providing a customized `IMessage<T>` wrapper which ServiceStack will send instead, e.g. to change the queue where the response gets published, specify your own **ReplyTo** address, e.g:
+Whilst for the most part you'll only need to publish POCO messages, you can also alter the default behavior by providing a customized `IMessage<T>` wrapper which ServiceStack will send instead, e.g. you can specify your own **ReplyTo** address to change the queue where the response gets published, e.g:
 
 ```csharp
 const string replyToMq = "mq:Hello.replyto";
@@ -164,19 +160,17 @@ mqClient.Ack(responseMsg);
 responseMsg.GetBody().Result //= Hello, World!
 ```
 
-A nice feature exclusive to ServiceStack is that the ReplyTo address can even be a **HTTP Uri**, in which case ServiceStack will attempt to **POST** the raw response at that address. This works nicely with ServiceStack Services as they excel at accepting serialized DTO's.
+A nice feature unique in ServiceStack is that the ReplyTo address can even be a **HTTP Uri**, in which case ServiceStack will attempt to **POST** the raw response at that address. This works nicely with ServiceStack Services which excel at accepting serialized DTO's.
 
 ### Messages that generate exceptions can be re-tried, then publishd to the dead-letter-queue (.dlq)
 
-By default Rabbit Mq Server lets you specify whether or not you want messages that cause an exception to be retried
-by specifying a RetryCount of 1 (default), or if you don't want messages re-tried with a value of 0, e.g:
+By default Rabbit Mq Server lets you specify whether or not you want messages that cause an exception to be retried by specifying a RetryCount of 1 (default), or if you don't want any messages re-tried, specify a value of 0, e.g:
 
 ```csharp
 var mqServer = new RabbitMqServer { RetryCount = 1 };
 ```
 
-To illustrate how this works we'll keep a counter of how many times a message handler is invoked, then throw an exception
-to force an error, e.g:
+To illustrate how this works we'll keep a counter of how many times a message handler is invoked, then throw an exception to force an error condition, e.g:
 
 ```csharp
 var called = 0;
@@ -186,8 +180,7 @@ mqServer.RegisterHandler<Hello>(m => {
 });
 ```
 
-Now when we publish a message the response instead gets published to the messages **.dlq**, after it's transparently retried
-which we can verify with **called=2**:
+Now when we publish a message the response instead gets published to the messages **.dlq**, after it's first transparently retried. We can verify this behavior by checking `called=2`:
 
 ```csharp
 mqClient.Publish(new Hello { Name = "World" });
@@ -198,8 +191,7 @@ mqClient.Ack(dlqMsg);
 Assert.That(called, Is.EqualTo(2));
 ```
 
-DLQ Messages retains the original message for the body as well as the last exception serialized in the `IMessage.Error`
-ResponseStatus metadata property, e.g:
+DLQ Messages retains the original message in their body as well as the last exception serialized in the `IMessage.Error` ResponseStatus metadata property, e.g:
 
 ```csharp
 dlqMsg.GetBody().Name   //= World
@@ -207,8 +199,7 @@ dlqMsg.Error.ErrorCode  //= typeof(ArgumentException).Name
 dlqMsg.Error.Message    //= Name
 ```
 
-Since the body of the original message is left in-tact, you are able to retry failed messages by removing them from
-the dead-letter-queue and re-publish the original message, e.g:
+Since the body of the original message is left in-tact, you're able to retry failed messages by removing them from the dead-letter-queue then re-publishing the original message, e.g:
 
 ```csharp
 IMessage<Hello> dlqMsg = mqClient.Get<Hello>(QueueNames<Hello>.Dlq);
@@ -218,11 +209,11 @@ mqClient.Publish(dlqMsg.GetBody());
 mqClient.Ack(dlqMsg);
 ```
 
+This is useful for recovering failed messages after identifying and fixing bugs that were previously causing exceptions, where you can replay and re-process DLQ messages and continue processing them as normal.
+
 ## Adding Rabbit MQ support to ServiceStack
 
-Whilst RabbitMqServer is useful on its own, it also has a distinct advantage of being able to directly Execute ServiceStack Services.
-To get it to execute ServiceStack Services instead, just route the handler for each **Request DTO** you to be able to process via 
-Rabbit MQ to ServiceStack's **ServiceController.ExecuteMessage**, e.g:
+Whilst RabbitMqServer is useful on its own, it also has the distinct advantage of being able to directly Execute ServiceStack Services which you can do by just routing the handler for each **Request DTO** you want to process through to ServiceStack's **ServiceController.ExecuteMessage**, e.g:
 
 ```csharp
 public class AppHost : AppHostHttpListenerBase
@@ -241,7 +232,7 @@ public class AppHost : AppHostHttpListenerBase
 }
 ```
 
-Now instead of executing custom handlers it will execute ServiceStack services matching either a **Post** or **Any** verb, e.g:
+Now each message will instead be executed by the best matching ServiceStack Service that handles the message with either a **Post** or **Any** fallback verb, e.g:
 
 ```csharp
 public class HelloService : Service
@@ -253,11 +244,9 @@ public class HelloService : Service
 }
 ```
 
-In addition to executing your service implementation, all Services processed via a MQ Server goes through ServiceStack's standard 
-[MQ Request Pipeline](https://github.com/ServiceStack/ServiceStack/wiki/Order-of-Operations#wiki-mq-non-http-custom-hooks).
+In addition to executing your service implementation, all Services processed via a MQ Server goes through ServiceStack's standard [MQ Request Pipeline](https://github.com/ServiceStack/ServiceStack/wiki/Order-of-Operations#wiki-mq-non-http-custom-hooks).
 
-With everything in place, just initalize ServiceStack's AppHost then the Rabbit MQ Server starts listening and ready to 
-process any messages published to the Request DTO's **.inq**:
+With everything in place, initialize ServiceStack's AppHost to start the Rabbit MQ Server to listen for any messages published to the Request DTO's **.inq**:
 
 ```csharp
 var appHost = new AppHost().Init();
@@ -274,8 +263,7 @@ using (var mqClient = appHost.Resolve<IMessageService>().CreateMessageQueueClien
 
 ### Process ServiceStack MQ Services without a HTTP host
 
-Whilst it's unlikely to be a common use-case, you can even run a ServiceStack MQ Server without a HTTP host by using a configuring
-the mqServer inside a generic BasicAppHost, e.g: 
+Whilst it's unlikely to be a common use-case, you can even run a ServiceStack MQ Server without a HTTP host by configuring the mqServer inside the generic BasicAppHost, e.g: 
 
 ```csharp
 var appHost = new BasicAppHost(typeof(HelloService).Assembly) {
@@ -299,15 +287,13 @@ using (var mqClient = appHost.Resolve<IMessageService>().CreateMessageQueueClien
 }
 ```
 
-In this way, ServiceStack's AppHost is being used as a pure "logic server", hosting auto-wired services within
-[its MQ Request Pipeline](https://github.com/ServiceStack/ServiceStack/wiki/Order-of-Operations#wiki-mq-non-http-custom-hooks),
-whilst taking advantage of ServiceStack's flexibility, extensibility options and plugin ecosystem.
+In this way, ServiceStack's AppHost is being used as a pure "logic server", hosting auto-wired services within [its MQ Request Pipeline](https://github.com/ServiceStack/ServiceStack/wiki/Order-of-Operations#wiki-mq-non-http-custom-hooks), whilst taking advantage of ServiceStack's flexibility and extensibility options and its plugin ecosystem.
 
 Run-able examples of these code-samples are available in the [RabbitMqServerIntroTests](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.Server.Tests/Messaging/RabbitMqServerIntroTests.cs).
 
 ## Rabbit MQ Features
 
-The [Rabbit MQ Server](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.RabbitMq/RabbitMqServer.cs) have a few features unique to Rabbit MQ:
+The [Rabbit MQ Server](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.RabbitMq/RabbitMqServer.cs) have some configuration options that are unique to Rabbit MQ:
 
   - `ConnectionFactory` **ConnectionFactory** - The [RabbitMQ.Client](https://github.com/mythz/rabbitmq-windows) Connection factory to introspect connection properties and create low-level connections
   - `bool` **AutoReconnect** - Whether Rabbit MQ should auto-retry connecting when a connection to Rabbit MQ Server instance is dropped
