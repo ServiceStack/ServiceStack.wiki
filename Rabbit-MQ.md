@@ -143,6 +143,23 @@ responseMsg.GetBody().Result //= Hello, World!
 > Note: this behavior can be controlled to only publish responses for types in the `mqServer.PublishResponsesWhitelist`, 
 otherwise response messages can be disabled entirely by setting `mqServer.DisablePublishingResponses = true`.
 
+### Responses from Messages with ReplyTo are published to that address
+
+Whilst for the most part you'll only need to publish POCO messages, you can also alter the default behavior by providing a customized `IMessage<T>` wrapper which ServiceStack will send instead, e.g. to change the queue where the response gets published, specify your own **ReplyTo** address, e.g:
+
+```csharp
+const string replyToMq = "mq:Hello.replyto";
+mqClient.Publish(new Message<Hello>(new Hello { Name = "World" }) {
+    ReplyTo = replyToMq
+});
+
+IMessage<HelloResponse> responseMsg = mqClient.Get<HelloResponse>(replyToMq);
+mqClient.Ack(responseMsg);
+responseMsg.GetBody().Result //= Hello, World!
+```
+
+A nice feature exclusive to ServiceStack is that the ReplyTo address can even be a **HTTP Uri**, in which case ServiceStack will attempt to **POST** the raw response at that address. This works nicely with ServiceStack Services as they excel at accepting serialized DTO's.
+
 ### Messages that generate exceptions can be re-tried, then publishd to the dead-letter-queue (.dlq)
 
 By default Rabbit Mq Server lets you specify whether or not you want messages that cause an exception to be retried
