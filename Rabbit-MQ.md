@@ -69,8 +69,8 @@ mqServer.RegisterHandler<Hello>(m => {
 ```
 
 Each handler receives an [IMessage<T>](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/Messaging/IMessage.cs)
-which is just the body of the message that was sent (i.e. `T`) wrapped inside an `IMessage` container that contains metadata about the message that was received.
-Inside your handler you can then use `IMessage.GetBody()` to extract the typed body, and in this case we signify the service has no response by returning `null`. 
+which is just the body of the message that was sent (i.e. `T`) wrapped inside an `IMessage` container containing the metadata of the received message.
+Inside your handler you can use `IMessage.GetBody()` to extract the typed body, and in this case we signify the service has no response by returning `null`. 
 
 ### Starting the Rabbit MQ Server
 
@@ -80,11 +80,17 @@ Once all your handlers are registered you can start listening to messages by sta
 mqServer.Start();
 ```
 
-This will spawn 2 new threads for each handler, one to listen to the Message Inbox (`QueueNames<T>.In`) and another to listen on the 
-Priority Queue, whose name is identified by the string `QueueNames<T>.Priority`. 
+Starting the MQ Server spawns 2 threads for each handler, one to listen to the Message Inbox `mq:Hello.inq` and another to listen on the Priority Queue located at `mq:Hello.priorityq`. 
 
-> Note: You can whitelist which messages you want to enable Priority Queue's for with `mqServer.PriortyQueuesWhitelist` or disable them all 
-by setting `mqServer.DisablePriorityQueues = true`.
+> Note: You can white-list which messages to enable Priority Queue's for with `mqServer.PriortyQueuesWhitelist` or disable them all by setting `mqServer.DisablePriorityQueues = true`.
+
+### Allocating multiple threads for specific operations
+
+By default only 1 thread is allocated to handle each message type, but this is easily configurable at registration. E.g. you can spawn 4 threads to handle a CPU-intensive operation with:
+
+```csharp
+mqServer.RegisterHandler<Hello>(m => { .. }, noOfThreads:4);
+```
 
 ### Publishing messages 
 
