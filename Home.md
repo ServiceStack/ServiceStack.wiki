@@ -80,8 +80,8 @@ _This is the documentation about the core web service framework. The documentati
     1. [[IIS]]
     2. [[Self-hosting]]
     3. [[Messaging]]
-        1. [[Messaging and Redis]]
-        2. [[Rabbit MQ]]
+        - [[Messaging and Redis]]
+        - [[Rabbit MQ]]
     4. [[Mono]]
         - [[Run ServiceStack as a daemon on Linux]]
         - [[Run ServiceStack in Fastcgi hosted on nginx]]
@@ -102,14 +102,14 @@ _This is the documentation about the core web service framework. The documentati
     7. [[Concurrency Model]]
     8. [Built-in caching options](https://github.com/ServiceStack/ServiceStack/wiki/Caching)
     9. [Built-in profiling](https://github.com/ServiceStack/ServiceStack/wiki/Built-in-profiling)
-    11. [[Form Hijacking Prevention]]
-    12. [[Auto-Mapping]]
-    13. [[HTTP Utils]]
-    14. [[Virtual File System]]
-    15. [[Config API]]
-    16. [[Physical Project Structure]]
-    17. [[Modularizing Services]]
-    18. [[MVC Integration]]
+    10. [[Form Hijacking Prevention]]
+    11. [[Auto-Mapping]]
+    12. [[HTTP Utils]]
+    13. [[Virtual File System]]
+    14. [[Config API]]
+    15. [[Physical Project Structure]]
+    16. [[Modularizing Services]]
+    17. [[MVC Integration]]
 
 9. Plugins
     3. [[Request logger]]
