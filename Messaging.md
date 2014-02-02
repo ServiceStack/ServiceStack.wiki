@@ -2,13 +2,13 @@ ServiceStack provides a [high-level Messaging API](https://github.com/ServiceSta
 
 ![Messaging API](https://raw.github.com/mythz/rabbitmq-windows/master/img/messaging-api.png)
 
-There are currently 2 supported MQ Server options:
+There are currently 3 supported MQ Server options:
 
   - [Redis MQ Server](https://github.com/ServiceStack/ServiceStack/wiki/Messaging-and-Redis)
   - [Rabbit MQ Server](https://github.com/ServiceStack/ServiceStack/wiki/Rabbit-MQ)
   - [InMemory MQ Service](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/Messaging/InMemoryTransientMessageService.cs)
 
-Like most ServiceStack providers all MQ Servers are interchangeable, as seen in these shared MQ Server tests:
+Like other ServiceStack providers, all MQ Servers are interchangeable, visible in the shared MQ Server tests below:
 
   - [MqServerIntroTests.cs](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.Server.Tests/Messaging/MqServerIntroTests.cs)
   - [MqServerAppHostTests.cs](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.Common.Tests/Messaging/MqServerAppHostTests.cs)
