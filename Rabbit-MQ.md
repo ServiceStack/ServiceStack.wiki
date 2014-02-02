@@ -10,7 +10,7 @@ which also includes sample source code for accessing Rabbit MQ Server using the 
 
 ServiceStack builds on top of **RabbitMQ.Client** to provide concrete implementations for 
 [ServiceStack's high-level Messaging APIs](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/Messaging/)
-enabling a number of messaging features including publishing and receiving messages as well as registering and processing message handlers.
+enabling a number of messaging features including publishing and receiving messages as well as registering and processing message handlers. Like other ServiceStack providers, all MQ Servers are interchangeable, visible in the shared common [MqServerIntroTests.cs](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.Server.Tests/Messaging/MqServerIntroTests.cs) and [MqServerAppHostTests.cs](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.Common.Tests/Messaging/MqServerAppHostTests.cs).
 
 ![Messaging API](https://raw.github.com/mythz/rabbitmq-windows/master/img/messaging-api.png)
 
