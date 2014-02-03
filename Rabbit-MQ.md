@@ -121,7 +121,7 @@ mqClient.Ack(msgCopy);
 msgCopy.GetBody().Name //= World
 ```
 
-Also shown in this example is an explicit **Ack** (which should do for each message you receive) to tell Rabbit MQ that you've taken responsibility of the message so it can safely remove it off the queue.
+Also shown in this example is an explicit **Ack** (which should be done for each message you receive) to tell Rabbit MQ that you've taken responsibility of the message so it can safely remove it off the queue.
 
 ### Messages with Responses are published to the Response .inq
 
