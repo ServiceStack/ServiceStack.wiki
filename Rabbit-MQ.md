@@ -24,7 +24,7 @@ The package includes **RabbitMqServer**, the Rabbit MQ implementation of Service
 [IMessageService](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/Messaging/IMessageService.cs) Server API.
 
 RabbitMqServer is basically a high-level POCO-based MQ server library that's de-coupled and can operate independently from the ServiceStack web framework.
-Given this, we're able to learn its functionality by playing with the library on its own. By default, RabbitMqServer looks for a Rabbit MQ Server instance 
+Given this, we're able to learn its functionality by exploring the library on its own. By default, RabbitMqServer looks for a Rabbit MQ Server instance 
 on **localhost** at Rabbit MQ's default port **5672**:
 
 ```csharp
@@ -45,8 +45,7 @@ More connection strings examples are available on [Rabbit MQ's URI Specification
 
 ### POCO Messages
 
-Just like the rest of ServiceStack, you can use any POCO for your messages (aka Request DTOs) which can be serialized with ServiceStack's 
-JSON Serializer which it uses to serialize the payload body, a simple example is just: 
+Just like the rest of ServiceStack, you can use any POCO for your messages (aka Request DTOs) which are serialized with ServiceStack's JSON Serializer and embedded as the body payload, a simple example is just: 
 
 ```csharp
 public class Hello
