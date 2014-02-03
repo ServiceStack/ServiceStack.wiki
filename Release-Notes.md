@@ -77,10 +77,10 @@ typedRow = db.SingleById<Target>(1); //= null
 In order to support Rabbit MQ Server some changes were made to 
 [ServiceStack's Messaging API](https://github.com/ServiceStack/ServiceStack/wiki/Messaging) to support all MQ options, namely:
 
-  - IMessageQueueClient now exposes high-level IMessage API's instead of raw byte[]
-  - The IMessage.Error property is now a ResponseStatus type (same used in Web Services)
-  - Ack / Nak APIs were also added to IMessageQueueClient
-  - All MQ Brokers now have a default RetryCount=1
+  - `IMessageQueueClient` now exposes high-level `IMessage` API's instead of raw `byte[]`
+  - The `IMessage.Error` property is now a `ResponseStatus` type (same used in Web Services)
+  - **Ack** / **Nak** APIs were also added to `IMessageQueueClient`
+  - All MQ Brokers now have a default `RetryCount=1`
 
 ### ServiceStack.Text
 
