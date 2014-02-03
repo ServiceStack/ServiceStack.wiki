@@ -93,7 +93,7 @@ mqServer.RegisterHandler<Hello>(m => { .. }, noOfThreads:4);
 
 ### Publishing messages 
 
-With the mqServer started, you're now ready to start processing messages, you can do with a message queue client that you can get
+With the mqServer started, you're now ready to start publishing messages, you can do with a message queue client that you can get
 from a new **RabbitMqMessageFactory** or the mqServer directly, e.g:
 
 ```csharp
