@@ -118,6 +118,7 @@ The number of deletions is indicative of how much legacy code was able to be rem
   - The `RequestFilters` and `ResponseFilters` were renamed to `GlobalRequestFilters` and `GlobalResponseFilters` which matches naming in the client `ServiceClientBase.GlobalRequestFilter`.
   - New `GlobalMessageRequestFilters` and `GlobalMessageResponseFilters` have been added which are instead used by non-HTTP endpoints use, e.g. MQ. 
   - `CustomHttpHandlers` has been renamed to `CustomErrorHttpHandlers`
+  - The `LocalHttpWebRequestFilter` and `LocalHttpWebResponseFilter` in the Service Clients were renamed to just `RequestFilter` and `ResponseFilter`, whilst the Global `HttpWebRequestFilter` and `HttpWebResponseFilter` filters were renamed to `GlobalRequestFilter` and `GlobalResponseFilter` respectively.
   
 ### RequestContext now merged into new IRequest / IResponse classes:
 
