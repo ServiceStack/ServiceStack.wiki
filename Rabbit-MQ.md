@@ -1,4 +1,4 @@
-A nice advantage of ServiceStack's message-based design is its ability to host its Services on a variety of different endpoints. This design makes it possible to host Services via a [MQ Servers](https://github.com/ServiceStack/ServiceStack/wiki/Messaging), enable [SOAP support](https://github.com/ServiceStack/ServiceStack/wiki/SOAP-support) in addition to ServiceStack's strong HTTP Web Services story. This release extends these existing options with a new MQ Server for the extremely popular and robust Open Source AMQP messaging broker: [Rabbit MQ](http://www.rabbitmq.com).
+A nice advantage of ServiceStack's message-based design is its ability to host its Services on a variety of different endpoints. This design makes it possible to host Services via [MQ Servers](https://github.com/ServiceStack/ServiceStack/wiki/Messaging), enable [SOAP support](https://github.com/ServiceStack/ServiceStack/wiki/SOAP-support) in addition to ServiceStack's strong HTTP Web Services story. This release extends these existing options with a new MQ Server for the extremely popular and robust Open Source AMQP messaging broker: [Rabbit MQ](http://www.rabbitmq.com).
 
 ## Getting Started
 
