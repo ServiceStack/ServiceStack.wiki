@@ -58,8 +58,7 @@ Provides ServiceStack's [pre-defined routes](http://www.servicestack.net/Service
     Plugins.RemoveAll(x => x is PredefinedRoutesFeature); 
 
 ### Request Info
-Provides ServiceStack's Request Info feature useful for debugging requests. Just add **_requestinfo** in 
-your `/pathinfo` and ServiceStack will return a dump of all the HTTP Request parameters to help with with debugging interoperability issues. The RequestInfoFeature is only enabled for **Debug** builds.
+Provides ServiceStack's Request Info feature useful for debugging requests. Just add **?debug=requestinfo** in your `/pathinfo` and ServiceStack will return a dump of all the HTTP Request parameters to help with with debugging interoperability issues. The RequestInfoFeature is only enabled for **Debug** builds.
 
     var feature = Plugins.FirstOrDefault(x => x is RequestInfoFeature); 
     Plugins.RemoveAll(x => x is RequestInfoFeature); 
