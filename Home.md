@@ -55,6 +55,7 @@ _This is the documentation about the core web service framework. The documentati
     10. [Validation](https://github.com/ServiceStack/ServiceStack/wiki/Validation)
     11. [[Error Handling]]
     12. [[Security]]
+    13. [[Debugging]]
 3. Clients
     1. [Overview](https://github.com/ServiceStack/ServiceStack/wiki/Clients-overview)
     2. [[C# client]]
