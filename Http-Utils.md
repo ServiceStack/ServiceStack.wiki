@@ -181,6 +181,23 @@ catch (Exception ex)
 }
 ```
 
+### HTTP Utils are mockable
+
+The one disadvantage of using Extension methods is that by default they can be hard or impossible to mock which is why we've added explicit support for [support for Mocking in OrmLite](https://github.com/ServiceStack/ServiceStack.OrmLite/blob/master/tests/ServiceStack.OrmLite.Tests/MockAllApiTests.cs) and now the above HTTP Util extension methods, e.g:
+
+    using (new HttpResultsFilter {
+        StringResult = "mocked"
+    })
+    {
+        //All return "mocked"
+        "http://google.com".GetJsonFromUrl();
+        "http://google.com".GetXmlFromUrl();
+        "http://google.com".GetStringFromUrl(accept: "text/csv");
+        "http://google.com".PostJsonToUrl(json: "{\"postdata\":1}");
+    }
+
+See the [HttpUtilsMockTests.cs](https://github.com/ServiceStack/ServiceStack.Text/blob/master/tests/ServiceStack.Text.Tests/HttpUtilsMockTests.cs) for more examples showing how the HTTP Apis can be mocked.
+
 ## HTTP API Reference
 
 The above description should give you a good idea of how to make use of the APIs, although for a more complete reference we'll post the full signatures here.
