@@ -15,6 +15,10 @@ To install ServiceStack into your application, you have two options to get the b
 
 > **Tip:** You can find an explanation about all NuGet packages which ServiceStack offers [here](https://github.com/ServiceStack/ServiceStack/wiki/NuGet). The package above only adds the binaries, but there also exist some packages which add the required configurations etc.
 
+After installing it's highly recommended to Update all NuGet packages so they're using the latest version, e.g:
+
+    PM> Update-Packages
+
 ### Manual Download
 
 Only current option for manual download is to download source and build yourself.
