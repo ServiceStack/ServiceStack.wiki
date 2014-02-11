@@ -32,9 +32,14 @@ The general recommendation is to use typed sessions, which will give you type-sa
 
 An example of using Typed Sessions is in the [Social Bootstrap Api](https://github.com/ServiceStack/SocialBootstrapApi) demo where a [CustomUserSession](https://github.com/ServiceStack/SocialBootstrapApi/blob/master/src/SocialBootstrapApi/Models/CustomUserSession.cs) is defined as:
 
-	public class CustomUserSession : AuthUserSession {
-		public string CustomId { get; set; }
-	}
+```csharp
+[DataContract]
+public class CustomUserSession : AuthUserSession 
+{
+    [DataMember]
+    public string CustomId { get; set; }
+}
+```
 
 By inheriting [AuthUserSession](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/Auth/AuthUserSession.cs) you're able to keep all the users session together in 1 POCO, which allows you to access everything in 1 cache read or write.
 
