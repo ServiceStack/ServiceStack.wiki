@@ -1,10 +1,10 @@
 The `AuthFeature` (plugin) already enables the SessionFeature, but if you want to make use of sessions and don't want to enable the built-in [Authentication](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization), you will need to register it manually in your AppHost with:
 
 ```csharp
-     public override void Configure(Container container)
-     {
-         Plugins.Add(new SessionFeature());
-     }
+public override void Configure(Container container)
+{
+    Plugins.Add(new SessionFeature());
+}
 ```
 When the SessionFeature is enabled, a [Global RequestFilter](https://github.com/ServiceStack/ServiceStack/wiki/Request-and-response-filters) is added to ServiceStack to ensure that all requests have a Temporary `ss-id` and a Permanent `ss-pid` session cookies set. These Cookies just contain a unique Base64-encoded Guid. The `ss-opt` cookie just stores the users preference on whether they want their current session to be temporary or permanent (i.e. to **Remember Me** or not - Default is Temporary). Permanent session cookie `ss-pid` will be created even if `ss-opt` is Temporary - that helps you to link subsequent requests together and can be used for user request analyzing. 
 
@@ -41,7 +41,7 @@ public class CustomUserSession : AuthUserSession
 }
 ```
 
-By inheriting [AuthUserSession](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/Auth/AuthUserSession.cs) you're able to keep all the users session together in 1 POCO, which allows you to access everything in 1 cache read or write.
+By inheriting [AuthUserSession](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/AuthUserSession.cs) you're able to keep all the users session together in 1 POCO, which allows you to access everything in 1 cache read or write.
 
 ### Accessing Typed Session
 
@@ -78,11 +78,11 @@ This will then enable you to access your users Session in your ServiceStack serv
 
 ASP.NET's Session Provider model still maintains its old legacy .NET 1.0 roots with it's heavy XML-encumbered config model, it's coupled and un-testable API, and its [degrading performance limitations by design](http://stackoverflow.com/questions/3629709/i-just-discovered-why-all-asp-net-websites-are-slow-and-i-am-trying-to-work-out) makes it difficult for any web service framework to share the same User Sessions with the base ASP.NET Web Forms or MVC web host. 
 
-ServiceStack gets around these limitations by providing its own de-coupled, testable and dependency-free [ICacheClient](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/CacheAccess/ICacheClient.cs) and [ISession](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/CacheAccess/ISession.cs) APIs - which all work simply together as they're just plain Guid Session Keys stored in Caches pointing to POCOs.
+ServiceStack gets around these limitations by providing its own de-coupled, testable and dependency-free [ICacheClient](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/Caching/ICacheClient.cs) and [ISession](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/Caching/ISession.cs) APIs - which all work simply together as they're just plain Guid Session Keys stored in Caches pointing to POCOs.
 
 The method SessionFeature.GetSessionKey allows you to get a Session Key for a current request if you are trying to access it in ASP.NET Web Forms or MVC web host. Using a Session Key you can have a full control over Session object:
 
-```
+```csharp
 // CacheClient is instance of ICacheClient
 
 var sessionKey = SessionFeature.GetSessionKey();
@@ -100,23 +100,29 @@ CacheClient.CacheSet(sessionKey , userSession);
 
 ### Saving in Service
 
-As a typed session is just a disconnected POCO, it needs to explicitly saved to be persisted - which you can do with the [base.SaveSession()](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/ServiceExtensions.cs#L93) Extension method.
+As a typed session is just a disconnected POCO, it needs to explicitly saved to be persisted - which you can do with the [base.SaveSession()](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/ServiceExtensions.cs#L65) Extension method.
 
 ### Typed Sessions in MVC
 
-To make use of it in MVC, you effectively do the same thing, although this time you can simply inherit the existing [ServiceStackController](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.FluentValidation.Mvc3/Mvc/ServiceStackController.cs#L18) which has the above templated code in a generic MVC Controller Template:
+To make use of it in MVC, you effectively do the same thing, although this time you can simply inherit the existing [ServiceStackController](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Mvc/ServiceStackController.cs) which has the above templated code in a generic MVC Controller Template:
 
-	public class ControllerBase : ServiceStackController<CustomUserSession> {}
+```csharp
+public class ControllerBase : ServiceStackController<CustomUserSession> {}
+```
 
 From there it's just a basic property which you can use in your Controller or assign to your views [like this](https://github.com/ServiceStack/SocialBootstrapApi/blob/master/src/SocialBootstrapApi/Controllers/HomeController.cs#L12):
 
-	public partial class HomeController : ControllerBase {
-		public virtual ActionResult Index() {
-			ViewBag.Message = "MVC + ServiceStack PowerPack!";
-			ViewBag.UserSession = base.UserSession;
-			return View();
-		}	
-	}
+```csharp
+public partial class HomeController : ControllerBase 
+{
+    public virtual ActionResult Index() 
+    {
+        ViewBag.Message = "MVC + ServiceStack PowerPack!";
+        ViewBag.UserSession = base.UserSession;
+        return View();
+    }   
+}
+```
 
 ### Typed Sessions in ASP.NET Web Forms
 
@@ -124,11 +130,12 @@ It's the same thing in ASP.NET Web Forms although this comes in the form of a [b
 
 ## Using Dynamic / Untyped Sessions in ServiceStack
 
-You can access the dynamic UserSession Bag in ServiceStack services via the `base.Session` property already built-in ServiceStack's [ServiceBase](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/ServiceBase.cs) base class, e.g:
+You can access the dynamic UserSession Bag in ServiceStack services via the `base.Session` property already built-in ServiceStack's [ServiceBase](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/Service.cs) base class, e.g:
 
-    base.Session["cart"] = new Cart { ... };
-    var cart = base.Session.Get<Cart>("cart");
-
+```csharp
+base.SessionBag["cart"] = new Cart { ... };
+var cart = base.SessionBag.Get<Cart>("cart");
+```
 
 # Community Resources
 
