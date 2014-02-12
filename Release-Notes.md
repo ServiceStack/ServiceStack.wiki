@@ -16,7 +16,7 @@ appHost.GetPlugin<MetadataFeature>().AddPluginLink("swagger-ui/", "Swagger UI");
 appHost.GetPlugin<MetadataFeature>().AddDebugLink("?debug=requestinfo", "Request Info");
 ```
 
-`AddPluginLink` adds links under the **Plugin Links** section and should be used if your plugin can be viewed by anyone otherwise you can use `AddDebugLink` for plugins used during debugging or development.
+`AddPluginLink` adds links under the **Plugin Links** section and should be used if your plugin is publicly visible, otherwise use `AddDebugLink` for plugins only available during debugging or development.
 
 ### [Auto Mapping](https://github.com/ServiceStack/ServiceStack/wiki/Auto-mapping)
 
@@ -33,7 +33,9 @@ var usersSet = new[] { new User(1), new User(2) }.ConvertTo<HashSet<User>>();
 
 A better caching strategy is used for conversions paths and now mapping fields utilize cached Delegate expressions so POCO's with fields Map much faster. 
 
-### Improved Server Async Support
+## Async Support
+
+#### Consistent handling of Async Responses
 
 Previously Response Filters were called with the Task response returned from async services for the Response DTO, e.g. `Task<TResponse>`. The response filters are now chained to the task so Response filters see the same native `TResponse` DTO that are passed in from Sync services.
 
@@ -41,7 +43,7 @@ Previously Response Filters were called with the Task response returned from asy
 
 Async responses now block for results which is in-line with sync Services behavior where Message Queue Handlers only process one message at a time for each worker thread assigned to the Request type.
 
-### NuGet packages now specify minimum dependencies
+## NuGet packages specify min dependency versions
 
 A minimum version is now specified in all NuGet package dependencies to ensure NuGet pulls the latest dependencies when installing any ServiceStack package. This [should alleviate dependency issues](http://stackoverflow.com/a/21670294/85785) people are seeing from NuGet's default behavior of pulling down old packages. 
 
