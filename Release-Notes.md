@@ -5,9 +5,9 @@
 
 To provide better visibility to the hidden functionality in ServiceStack we've added **Debug Info** links section to the `/metadata` page which add links to any Plugins with Web UI's, e.g:
 
-![Debug Info Links](http://i.imgur.com/BRwWHfP.png)
+![Debug Info Links](http://i.imgur.com/2Hf3P9L.png)
 
-The Debug Links section is only available in **DebugMode** (recap: set by default for Debug builds or when explicitly set with `Config.DebugMode = true`). Users in the **Admin** role (or when `Config.AdminAuthSecret` is enabled) can also view the Debug plugins UI's in production.
+The Debug Links section is only available in **DebugMode** (recap: set by default for Debug builds or when explicitly with `Config.DebugMode = true`). Users in the **Admin** role (or when `Config.AdminAuthSecret` is enabled) can also view the debug Plugins UI's in production.
 
 You can add links to your own [Plugins](https://github.com/ServiceStack/ServiceStack/wiki/Plugins) in the metadata pages with:
 
