@@ -1,11 +1,11 @@
 .
 # v4.10 Release Notes
 
-## Debug Links
+### Debug Links
 
-To provide better visibility to the hidden functionality in ServiceStack we've added **Debug Links** to the `/metadata` page which add links to any Plugins with Web UI's, e.g:
+To provide better visibility to the hidden functionality in ServiceStack we've added **Debug Info** links section to the `/metadata` page which add links to any Plugins with Web UI's, e.g:
 
-![Debug Links](http://i.imgur.com/OqeE1op.png)
+![Debug Info Links](http://i.imgur.com/BRwWHfP.png)
 
 The Debug Links section is only available in **DebugMode** (recap: set by default for Debug builds or when explicitly set with `Config.DebugMode = true`). Users in the **Admin** role (or when `Config.AdminAuthSecret` is enabled) can also view the Debug plugins UI's in production.
 
@@ -18,9 +18,9 @@ appHost.GetPlugin<MetadataFeature>().AddDebugLink("?debug=requestinfo", "Request
 
 `AddPluginLink` adds links under the **Plugin Links** section and should be used if your plugin can be viewed by anyone otherwise you can use `AddDebugLink` for plugins used during debugging or development.
 
-## [Auto Mapping](https://github.com/ServiceStack/ServiceStack/wiki/Auto-mapping)
+### [Auto Mapping](https://github.com/ServiceStack/ServiceStack/wiki/Auto-mapping)
 
-### Improved Support for non-POCO types
+#### Improved Support for non-POCO types
 Previously you could only map between top-level POCO models, now you can map between scalars and collections directly, e.g:
 
 ```csharp
@@ -29,19 +29,19 @@ var decimalVal = 4.4d.ConvertTo<decimal>();
 var usersSet = new[] { new User(1), new User(2) }.ConvertTo<HashSet<User>>();
 ```
 
-### Improved Auto-Mapping Performance
+#### Improved Auto-Mapping Performance
 
 A better caching strategy is used for conversions paths and now mapping fields utilize cached Delegate expressions so POCO's with fields Map much faster. 
 
-## Improved Server Async Support
+### Improved Server Async Support
 
 Previously Response Filters were called with the Task response returned from async services for the Response DTO, e.g. `Task<TResponse>`. The response filters are now chained to the task so Response filters see the same native `TResponse` DTO that are passed in from Sync services.
 
-### Async services can now be used in MQ Servers
+#### Async services can now be used in MQ Servers
 
 Async responses now block for results which is in-line with sync Services behavior where Message Queue Handlers only process one message at a time for each worker thread assigned to the Request type.
 
-## NuGet packages now specify minimum dependencies
+### NuGet packages now specify minimum dependencies
 
 A minimum version is now specified in all NuGet package dependencies to ensure NuGet pulls the latest dependencies when installing any ServiceStack package. This [should alleviate dependency issues](http://stackoverflow.com/a/21670294/85785) people are seeing from NuGet's default behavior of pulling down old packages. 
 
