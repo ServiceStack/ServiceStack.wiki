@@ -1,7 +1,7 @@
 .
 # v4.10 Release Notes
 
-### Debug Links
+## Debug Links
 
 To provide better visibility to the hidden functionality in ServiceStack we've added **Debug Info** links section to the `/metadata` page which add links to any Plugins with Web UI's, e.g:
 
@@ -18,7 +18,7 @@ appHost.GetPlugin<MetadataFeature>().AddDebugLink("?debug=requestinfo", "Request
 
 `AddPluginLink` adds links under the **Plugin Links** section and should be used if your plugin is publicly visible, otherwise use `AddDebugLink` for plugins only available during debugging or development.
 
-### [Auto Mapping](https://github.com/ServiceStack/ServiceStack/wiki/Auto-mapping)
+## [Auto Mapping](https://github.com/ServiceStack/ServiceStack/wiki/Auto-mapping)
 
 #### Improved Support for non-POCO types
 Previously you could only map between top-level POCO models, now you can map between scalars and collections directly, e.g:
@@ -43,9 +43,9 @@ Previously Response Filters were called with the Task response returned from asy
 
 Async responses now block for results which is in-line with sync Services behavior where Message Queue Handlers only process one message at a time for each worker thread assigned to the Request type.
 
-## NuGet packages specify min dependency versions
+## NuGet packages specify min versions
 
-A minimum version is now specified in all NuGet package dependencies to ensure NuGet pulls the latest dependencies when installing any ServiceStack package. This [should alleviate dependency issues](http://stackoverflow.com/a/21670294/85785) people are seeing from NuGet's default behavior of pulling down old packages. 
+To ensure NuGet pulls the latest dependencies when installing any ServiceStack package, a minimum version is now specified for all NuGet package dependencies. This [should alleviate dependency issues](http://stackoverflow.com/a/21670294/85785) people are seeing from NuGet's default behavior of pulling down old packages. 
 
 # v4.09 Release Notes
 
