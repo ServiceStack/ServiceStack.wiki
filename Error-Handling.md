@@ -177,8 +177,6 @@ public class MyServiceRunner<T> : ServiceRunner<T>
 }
 ```
 
-
-
 # Community Resources
 
   - [ServiceStack Exceptions and Errors](http://www.philliphaydon.com/2012/03/service-stack-exceptions-and-errors/) by [@philliphaydon](https://twitter.com/philliphaydon)
