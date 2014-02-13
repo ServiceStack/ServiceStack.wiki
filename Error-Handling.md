@@ -126,6 +126,30 @@ public override void Configure(Container container)
 }
 ```
 
+### Decorating Error responses
+
+You can also catch and decorate the ResponseStatus returned by overriding `OnExceptionTypeFilter` in your AppHost, e.g. [ServiceStack uses this](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/ServiceStackHost.Runtime.cs#L310) to customize the returned ResponseStatus to create a field error for ArgumentExceptions, e.g:
+
+```csharp
+public virtual void OnExceptionTypeFilter(Exception ex, ResponseStatus responseStatus)
+{ 
+    var argEx = ex as ArgumentException;
+    var isValidationSummaryEx = argEx is ValidationException;
+    if (argEx != null && !isValidationSummaryEx && argEx.ParamName != null)
+    {
+        var paramMsgIndex = argEx.Message.LastIndexOf("Parameter name:");
+        var errorMsg = paramMsgIndex > 0
+            ? argEx.Message.Substring(0, paramMsgIndex)
+            : argEx.Message;
+
+        responseStatus.Errors.Add(new ResponseError {
+            ErrorCode = ex.GetType().Name,
+            FieldName = argEx.ParamName,
+            Message = errorMsg,
+        });
+    }
+}
+```
 ### Fine grain error handling using the New API's ServiceRunner
 
 If you want to provide different error handlers for different actions and services you can just tell ServiceStack to run your services in your own custom [IServiceRunner](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/Web/IServiceRunner.cs) and implement the **HandleExcepion** event hook in your AppHost:
@@ -153,23 +177,6 @@ public class MyServiceRunner<T> : ServiceRunner<T>
 }
 ```
 
-## Using Old API - inherit a custom base class
-
-If you have old services you still can handle all exceptions in one single place. Create a base class for  your services and override ```HandleException``` method like shown below. 
-
-```csharp
-public class MyServiceBase<TRequest> : RestService<TRequest>
-{
-   public override object HandleException(TRequest request, Exception exception)
-   {
-       //log your exceptions here
-       ...
-       //call default exception handler or prepare your own custom response with 
-       return base.HandleException(request, exception);
-       // or prepare new customer response with new HttpError(...)
-   }
-}
-```
 
 
 # Community Resources
