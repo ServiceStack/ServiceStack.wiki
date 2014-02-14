@@ -36,6 +36,7 @@ let main args =
 
 # Community Resources
 
+  - [Servicestack F# template. Starting from the Start](http://kunjan.in/2014/02/servicestack-fsharp-template-starting-from-start/) by [@kunjee](https://twitter.com/kunjee)
   - [Simple.Web and ServiceStack F# Templates](http://bloggemdano.blogspot.co.uk/2013/12/simpleweb-and-servicestack-templates.html) by [@dmohl](https://twitter.com/dmohl)
   - [Web services using ServiceStack framework in F#](https://github.com/chirdeeptomar/ServiceStackFSharpSample) by [@chirdeeptomar](https://twitter.com/chirdeeptomar)
   - [Last-Fi (F#, Raspberry Pi, Last.Fm, FunScript and ServiceStack)](http://pinksquirrellabs.com/post/2013/07/04/Last-Fi.aspx) by [@pezi_pink](https://twitter.com/pezi_pink)
