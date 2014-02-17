@@ -121,7 +121,7 @@ public override void Configure(Container container)
     //E.g. in Request binding or filters:
     this.ExceptionHandler = (req, res, operationName, ex) => {
          res.Write("Error: {0}: {1}".Fmt(ex.GetType().Name, ex.Message));
-         res.EndServiceStackRequest(skipHeaders: true);
+         res.EndRequest(skipHeaders: true);
     };
 }
 ```
