@@ -311,9 +311,9 @@ Overriding the default exception handling in ServiceStack just got a lot easier 
 ```csharp
 void Configure(Container container) 
 {
-    this.ServiceExceptionHandler = (req, ex) => {
+    this.ServiceExceptionHandlers.Add((req, reqDto, ex) => {
         return ...;
-    };
+    });
 }
 ```
 
