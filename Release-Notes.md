@@ -22,7 +22,7 @@ MySqlDialect.Provider.StringSerializer = new JsonDataContractSerializer();
 //.NET XmlSerializer
 OracleDialect.Provider.StringSerializer = new XmlSerializableSerializer();
 ```
-You can also provide a custom serialization strategy by implementing the 
+You can also provide a custom serialization strategy by implementing 
 [IStringSerializer](https://github.com/ServiceStack/ServiceStack.Text/blob/master/src/ServiceStack.Text/IStringSerializer.cs).
 
 By default all dialects use the existing JsvStringSerializer, except for PostgreSQL which due to its built-in support for JSON, now uses the JSON format by default.  
