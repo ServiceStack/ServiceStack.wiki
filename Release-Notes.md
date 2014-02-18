@@ -134,7 +134,7 @@ public class TableWithSeedData
 }
 ```
 
-This also just like other ServiceStack attributes where they can also be added dynamically, e.g:
+And just like other ServiceStack attributes where they can also be added dynamically, e.g:
 
 ```csharp
 typeof(TableWithSeedData)
