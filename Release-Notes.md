@@ -13,18 +13,17 @@ to enable pluggable serialization for complex types in OrmLite is now supported.
 available RDBMS provider, e.g:
 
 ```csharp
-SqliteDialect.Provider.StringSerializer = new JsvStringSerializer();       //ServiceStack's JSV Format
-PostgreSqlDialect.Provider.StringSerializer = new JsonStringSerializer();  //ServiceStack's JSON Serializer
-SqlServerDialect.Provider.StringSerializer = new DataContractSerializer(); //.NET's XML DataContract Serializer
-MySqlDialect.Provider.StringSerializer = new JsonDataContractSerializer(); //.NET's JSON DataContract Serializer
-OracleDialect.Provider.StringSerializer = new XmlSerializableSerializer(); //.NET's XmlSerializer
+SqliteDialect.Provider.StringSerializer = new JsvStringSerializer();       //ServiceStack JSV
+PostgreSqlDialect.Provider.StringSerializer = new JsonStringSerializer();  //ServiceStack JSON
+SqlServerDialect.Provider.StringSerializer = new DataContractSerializer(); //.NET XML
+MySqlDialect.Provider.StringSerializer = new JsonDataContractSerializer(); //.NET JSON
+OracleDialect.Provider.StringSerializer = new XmlSerializableSerializer(); //XmlSerializer
 FirebirdDialect.Provider.StringSerializer = new JsvStringSerializer();
 ```
-You can also provide your own Serialization strategy by implementing the 
-[IStringSerializer](https://github.com/ServiceStack/ServiceStack.Text/blob/master/src/ServiceStack.Text/IStringSerializer.cs) interface.
+You can also provide a custom serialization strategy by implementing the 
+[IStringSerializer](https://github.com/ServiceStack/ServiceStack.Text/blob/master/src/ServiceStack.Text/IStringSerializer.cs).
 
-By default all dialects use the existing JsvStringSerializer, except for PostgreSQL which because of its built-in
-support for JSON, uses the more appropriate JSON format by default.  
+By default all dialects use the existing JsvStringSerializer, except for PostgreSQL which due to its built-in support for JSON, now uses the JSON format by default.  
 
 #### Breaking Change
 
@@ -37,8 +36,7 @@ PostgreSqlDialect.Provider.StringSerializer = new JsvStringSerializer();
 
 ### New Global Insert / Update Filters
 
-Similar to interceptors in some heavy ORM's, new Insert and Update filters were added which get fired just before any 
-**insert** or **update** operation using OrmLite's typed API's (i.e. not dynamic SQL or partial updates using anon types).
+Similar to interceptors in some heavy ORM's, new Insert and Update filters were added which get fired just before any **insert** or **update** operation using OrmLite's typed API's (i.e. not dynamic SQL or partial updates using anon types).
 This functionality can be used for easily auto-maintaining Audit information for your POCO data models, e.g:
 
 ```csharp
@@ -234,7 +232,7 @@ Examples of this can be seen in [ManageRolesTests.cs](https://github.com/Service
 ### Flexible Queue Name strategies
 
 There are now more flexible options for specifying the Queue Names used in [ServiceStack's MQ Servers](https://github.com/ServiceStack/ServiceStack/wiki/Messaging).
-You can categorize queue names avoid conflicts with other MQ services by specifying a global prefix to be used for all Queue Names, e.g:
+You can categorize queue names or avoid conflicts with other MQ services by specifying a global prefix to be used for all Queue Names, e.g:
 
 ```csharp
 QueueNames.SetQueuePrefix("site1.");
