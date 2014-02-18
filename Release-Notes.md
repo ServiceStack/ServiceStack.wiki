@@ -13,12 +13,14 @@ to enable pluggable serialization for complex types in OrmLite is now supported.
 available RDBMS provider, e.g:
 
 ```csharp
-SqliteDialect.Provider.StringSerializer = new JsvStringSerializer();       //ServiceStack JSV
-PostgreSqlDialect.Provider.StringSerializer = new JsonStringSerializer();  //ServiceStack JSON
-SqlServerDialect.Provider.StringSerializer = new DataContractSerializer(); //.NET XML
-MySqlDialect.Provider.StringSerializer = new JsonDataContractSerializer(); //.NET JSON
-OracleDialect.Provider.StringSerializer = new XmlSerializableSerializer(); //XmlSerializer
-FirebirdDialect.Provider.StringSerializer = new JsvStringSerializer();
+//ServiceStack's JSON and JSV Format
+SqliteDialect.Provider.StringSerializer = new JsvStringSerializer();       
+PostgreSqlDialect.Provider.StringSerializer = new JsonStringSerializer();
+//.NET's XML and JSON DataContract serializers
+SqlServerDialect.Provider.StringSerializer = new DataContractSerializer();
+MySqlDialect.Provider.StringSerializer = new JsonDataContractSerializer();
+//.NET XmlSerializer
+OracleDialect.Provider.StringSerializer = new XmlSerializableSerializer();
 ```
 You can also provide a custom serialization strategy by implementing the 
 [IStringSerializer](https://github.com/ServiceStack/ServiceStack.Text/blob/master/src/ServiceStack.Text/IStringSerializer.cs).
