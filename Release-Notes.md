@@ -97,7 +97,6 @@ The new `[CustomField]` can be used for specifying custom field declarations in 
 ```csharp
 public class PocoTable
 {
-    [AutoIncrement]
     public int Id { get; set; }
 
     [CustomField("CHAR(20)")]
@@ -130,6 +129,7 @@ A number of custom SQL hooks were added that allow you to inject custom SQL befo
                  "INSERT INTO TableWithSeedData (Name) VALUES ('Bar');")]
 public class TableWithSeedData
 {
+    [AutoIncrement]
     public int Id { get; set; }
     public string Name { get; set; }
 }
