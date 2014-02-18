@@ -99,10 +99,10 @@ public class PocoTable
 {
     public int Id { get; set; }
 
-    [CustomField("CHAR(20) null")]
+    [CustomField("CHAR(20)")]
     public string CharColumn { get; set; }
 
-    [CustomField("DECIMAL(18,4) null")]
+    [CustomField("DECIMAL(18,4)")]
     public decimal? DecimalColumn { get; set; }
 }
 
@@ -115,8 +115,8 @@ Generates and executes the following SQL:
 CREATE TABLE "PocoTable" 
 (
   "Id" INTEGER PRIMARY KEY, 
-  "CharColumn" CHAR(20) null NULL, 
-  "DecimalColumn" DECIMAL(18,4) null NULL 
+  "CharColumn" CHAR(20) NULL, 
+  "DecimalColumn" DECIMAL(18,4) NULL 
 );  
 ```
 
