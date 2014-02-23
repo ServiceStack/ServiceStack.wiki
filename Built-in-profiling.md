@@ -3,8 +3,6 @@ It's the same profiler used to profile and help speed up sites like [Stack Overf
 
 As the MVC Mini Profiler is optimized for a .NET 4.0 MVC app, we've made some changes in order to integrate it into ServiceStack:
   
-  - Make it work in .NET 3.0 by backporting .NET 4.0 classes into **ServiceStack.Net30** namespace (Special thanks to OSS! :)
-    - Using Mono's **ConcurrentDictionary** classes
   - Switched to using ServiceStack's much faster [Json Serializer](https://github.com/ServiceStack/ServiceStack.Text)
   - Reduced the overall footprint by replacing the use of jQuery and jQuery.tmpl with a much smaller [jquip (jQuery-in-parts)](https://github.com/mythz/jquip) dependency.
   - Moved to the **ServiceStack.MiniProfiler** namespace and renamed to **Profiler** to avoid clashing with another Mvc Mini Profiler in the same project
