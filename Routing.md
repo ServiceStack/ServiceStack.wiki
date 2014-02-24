@@ -239,4 +239,6 @@ Since [Routing in ASP.NET MVC can be slow](http://samsaffron.com/archive/2011/10
 
 # Community Resources
 
+  - [Use routes to customize service endpoints](http://dilanperera.wordpress.com/2014/02/23/servicestack-use-routes-to-customise-service-endpoints/)
+    - [More on Routes](http://dilanperera.wordpress.com/2014/02/24/servicestack-more-on-routes/)
   - [Using PostSharp to Add ServiceStack Route Attributes](http://jokecamp.wordpress.com/2013/06/11/using-postsharp-to-add-servicestack-route-attributes/) by [@jokecamp](https://twitter.com/jokecamp)
