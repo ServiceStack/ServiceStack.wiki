@@ -1,5 +1,10 @@
 ### Blog posts
 
+  - New Getting Started Blog Post series by [Dilan Perera](http://dilanperera.wordpress.com/author/dilanperera/)
+    - [Getting started with ServiceStack – Creating a service](http://dilanperera.wordpress.com/2014/02/22/getting-started-with-servicestack-creating-a-service/)
+    - [ServiceStack – Testing services with Chrome REST Console](http://dilanperera.wordpress.com/2014/02/23/servicestack-testing-services-with-chrome-rest-console/)
+    - [ServiceStack – Use routes to customize service endpoints](http://dilanperera.wordpress.com/2014/02/23/servicestack-use-routes-to-customise-service-endpoints/)
+    - [ServiceStack – more on Routes](http://dilanperera.wordpress.com/2014/02/24/servicestack-more-on-routes/)
   - [Upgrading Servicestack to 4.0 – Notes](http://www.binoot.com/2014/02/23/upgrading-servicestack-to-4-0-notes/) by [@binu_thayamkery](https://twitter.com/binu_thayamkery)
   - [Servicestack F# template. Starting from the Start](http://kunjan.in/2014/02/servicestack-fsharp-template-starting-from-start/) by [@kunjee](https://twitter.com/kunjee)
   - [ServiceStack + AngularDart - Getting Started](http://www.layoric.org/2014/01/servicestack-angulardart-getting-started.html) by [@layoric](https://twitter.com/layoric)
