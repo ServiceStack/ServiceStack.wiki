@@ -6,6 +6,7 @@
     - [ServiceStack – Use routes to customize service endpoints](http://dilanperera.wordpress.com/2014/02/23/servicestack-use-routes-to-customise-service-endpoints/)
     - [ServiceStack – more on Routes](http://dilanperera.wordpress.com/2014/02/24/servicestack-more-on-routes/)
   - [Upgrading Servicestack to 4.0 – Notes](http://www.binoot.com/2014/02/23/upgrading-servicestack-to-4-0-notes/) by [@binu_thayamkery](https://twitter.com/binu_thayamkery)
+  - [ServiceStack Quick Start](http://mediocresoft.com/things/servicestack-quick-start) by [@aarondandy](https://github.com/aarondandy)
   - [Servicestack F# template. Starting from the Start](http://kunjan.in/2014/02/servicestack-fsharp-template-starting-from-start/) by [@kunjee](https://twitter.com/kunjee)
   - [ServiceStack + AngularDart - Getting Started](http://www.layoric.org/2014/01/servicestack-angulardart-getting-started.html) by [@layoric](https://twitter.com/layoric)
   - [Using AngularJS with ServiceStack while keeping ASP.NET MVC in the background](http://alexvpop.blogspot.co.uk/2013/12/angularjs-servicestack.html) by [@alexandruvpop](https://twitter.com/AlexandruVPop)
