@@ -19,7 +19,7 @@ _([IRequest](https://github.com/ServiceStack/ServiceStack/blob/master/src/Servic
 
 ```csharp
 //Add a response filter to add a 'Content-Disposition' header so browsers treat it as a native .csv file
-this.GlobalResponseFilters.Add((req, res, dto) => {
+this.ResponseFilters.Add((req, res, dto) => {
     if (req.ResponseContentType == ContentType.Csv)
     {
         res.AddHeader(HttpHeaders.ContentDisposition,
