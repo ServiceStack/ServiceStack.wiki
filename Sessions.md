@@ -43,6 +43,17 @@ public class CustomUserSession : AuthUserSession
 
 By inheriting [AuthUserSession](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/AuthUserSession.cs) you're able to keep all the users session together in 1 POCO, which allows you to access everything in 1 cache read or write.
 
+### Session events
+
+Inheriting from the AuthUserSession also lets you add custom logic for different events in the User Session life-cycle:
+
+```csharp
+public virtual void OnCreated(IRequest httpReq) {}
+public virtual void OnRegistered(IServiceBase registrationService) {}
+public virtual void OnAuthenticated(IServiceBase authService, IAuthSession session, 
+    IAuthTokens tokens, Dictionary<string, string> authInfo) {}
+public virtual void OnLogout(IServiceBase authService) {}
+```
 ### Accessing Typed Session
 
 You can access your custom UserAuth session inside your service using the `SesssionAs<T>()` extension method, e.g:
