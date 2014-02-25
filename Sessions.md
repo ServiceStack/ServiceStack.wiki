@@ -48,11 +48,11 @@ By inheriting [AuthUserSession](https://github.com/ServiceStack/ServiceStack/blo
 Inheriting from the AuthUserSession also lets you add custom logic for different events in the User Session life-cycle:
 
 ```csharp
-public virtual void OnCreated(IRequest httpReq) {}
-public virtual void OnRegistered(IServiceBase registrationService) {}
-public virtual void OnAuthenticated(IServiceBase authService, IAuthSession session, 
+virtual void OnCreated(IRequest httpReq) {}
+virtual void OnRegistered(IServiceBase registrationService) {}
+virtual void OnAuthenticated(IServiceBase authService, IAuthSession session, 
     IAuthTokens tokens, Dictionary<string, string> authInfo) {}
-public virtual void OnLogout(IServiceBase authService) {}
+virtual void OnLogout(IServiceBase authService) {}
 ```
 ### Accessing Typed Session
 
