@@ -24,12 +24,12 @@ When mapping logic becomes more complicated we like to use extension methods to 
 
     public static class ConvertExtensions
     {
-        public static MyDto ToDto(this MyViewModel to)
+        public static MyDto ToDto(this MyViewModel from)
         {
-            var from = to.ConvertTo<MyDto>();
-            from.Items = to.Items.ConvertAll(x => x.ToDto());
-            from.CalculatedProperty = Calculate(to.Seed);
-            return from;
+            var to = from.ConvertTo<MyDto>();
+            to.Items = from.Items.ConvertAll(x => x.ToDto());
+            to.CalculatedProperty = Calculate(from.Seed);
+            return to;
         }
     }
 
