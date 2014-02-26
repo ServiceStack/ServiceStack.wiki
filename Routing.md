@@ -4,6 +4,8 @@ Without any configuration required, ServiceStack already includes [pre-defined r
 
     /api?/[xml|json|html|jsv|csv]/[reply|oneway]/[servicename]
 
+> servicename is the name of the Request DTO
+
 e.g. the pre-defined url to call a JSON 'Hello' Service is:
 
     /json/reply/hello
