@@ -1,9 +1,45 @@
 In the [README.txt][1] page when you install the [ServiceStack.Host.Mvc NuGet package][2] shows the instructions needed for installing ServiceStack with MVC, we've added an [extra line for support with MVC4][3] since it comes bundled with a conflicting WepApi.
 
-For MVC4 applications you also need to unregister WebApi, by commenting out this line:
+For MVC applications that include WebApi, you would need to unregister it by commenting out this line:
 
 ```csharp
 //WebApiConfig.Register(GlobalConfiguration.Configuration);
+```
+
+### Enabling ServiceStack in Web.Config
+
+Typically when hosting ServiceStack with MVC you'd want to host it at the `/api` custom route which you can do by adding the IIS7+ configuration below to your **Web.config**:
+
+```
+<location path="api">
+  <system.web>
+    <httpHandlers>
+      <add path="*" type="ServiceStack.HttpHandlerFactory, ServiceStack" verb="*"/>
+    </httpHandlers>
+  </system.web>
+
+  <system.webServer>
+    <modules runAllManagedModulesForAllRequests="true"/>
+    <validation validateIntegratedModeConfiguration="false" />
+    <handlers>
+      <add path="*" name="ServiceStack.Factory" 
+           type="ServiceStack.HttpHandlerFactory, ServiceStack" verb="*" 
+           preCondition="integratedMode" resourceType="Unspecified" allowPathInfo="true" />
+    </handlers>
+  </system.webServer>
+</location>
+```
+
+See [Run Side-by-Side with another web framework](https://github.com/ServiceStack/ServiceStack/wiki/Run-servicestack-side-by-side-with-another-web-framework) for other web.config examples of hosting ServiceStack, e.g with IIS6/Mono.
+
+### Inferring ServiceStack's HandlerFactoryPath (/api)
+
+Whilst ServiceStack automatically tries to infer the handler path based on the `<location>` tag, if there's an uncommon Web.config setup or there are some other issue inferring it, it' recommended to also explicitly set the `/api` handler path in `Config.HandlerFactoryPath`, e.g:
+
+```csharp
+SetConfig(new HostConfig { 
+    HandlerFactoryPath = "api",
+});
 ```
 
 ### Initializing ServiceStack
@@ -28,22 +64,6 @@ routes.IgnoreRoute("{*favicon}", new { favicon = @"(.*/)?favicon.ico(/.*)?" });
 ```
 
 Place them before the current entries the method.
-
-For MVC4 applications you also need to unregister WebApi, by commenting out this line:
-
-```csharp
-//WebApiConfig.Register(GlobalConfiguration.Configuration);
-```
-
-### Inferring ServiceStack's HandlerFactoryPath (/api)
-
-ServiceStack automatically infers the handler path based on the `<location>` tag, if there's more than one in your Web.config or there is some other issue inferring it, it can be explicitly set in `Config.ServiceStackHandlerFactoryPath`, e.g:
-
-```csharp
-SetConfig(new EndpointHostConfig { 
-    ServiceStackHandlerFactoryPath = "api",
-});
-```
 
 ## Optional Configuration
 
