@@ -1,10 +1,13 @@
-In the [README.txt][1] page when you install the [ServiceStack.Host.Mvc NuGet package][2] shows the instructions needed for installing ServiceStack with MVC, we've added an [extra line for support with MVC4][3] since it comes bundled with a conflicting WepApi.
 
-For MVC applications that include WebApi, you would need to unregister it by commenting out this line:
+### Add ServiceStack to an existing MVC Project
 
-```csharp
-//WebApiConfig.Register(GlobalConfiguration.Configuration);
+You can easily add ServiceStack to any ASP.NET MVC project by getting it from NuGet with:
+
 ```
+PM>Install-Package ServiceStack.Mvc
+```
+
+This install ServiceStack with additional integration support for MVC letting you use ServiceStack's IOC to initialize MVC controllers or create MVC Controllers with built-in access to ServiceStack's components.
 
 ### Enabling ServiceStack in Web.Config
 
@@ -65,6 +68,14 @@ routes.IgnoreRoute("{*favicon}", new { favicon = @"(.*/)?favicon.ico(/.*)?" });
 ```
 
 Place them before the current entries the method.
+
+### Removing Web API
+
+For MVC applications that include WebApi, you would need to unregister it by commenting out this line:
+
+```csharp
+//WebApiConfig.Register(GlobalConfiguration.Configuration);
+```
 
 ## Optional Configuration
 
