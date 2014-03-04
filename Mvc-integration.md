@@ -99,7 +99,7 @@ public HelloController : ServiceStackController
 {
     public void Index(string name) 
     {
-        using (var hello = AppHostBase.ResolveService<HelloService>(HttpContext.Current))
+        using (var hello = HostContext.ResolveService<HelloService>(base.HttpContext))
         {
            ViewBag.GreetResult = hello.Get(name).Result;
            return View();
