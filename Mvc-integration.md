@@ -122,8 +122,8 @@ For more info on the MiniProfiler see the [[Built in profiling]] wiki.
 The Urls for metadata page and included Services:
 
   * /api/metadata - Auto generated metadata pages
-  * /api/hello - Simple Hello World Service see: http://www.servicestack.net/ServiceStack.Hello/
-  * /api/todos - Simple REST Service see: http://www.servicestack.net/Backbone.Todos/
+  * /api/hello - Simple Hello World Service see: http://mono.servicestack.net/ServiceStack.Hello/
+  * /api/todos - Simple REST Service see: http://mono.servicestack.net/Backbone.Todos/
   * /default.htm - Backbone.js TODO application talking to the TODO REST service at /api/todos
 
   [1]: https://github.com/ServiceStack/ServiceStack/blob/master/NuGet/ServiceStack.Host.Mvc/content/README.txt
