@@ -117,7 +117,7 @@ protected void Application_EndRequest(object src, EventArgs e)
 }
 ```
 
-For more info on the MiniProfiler see v3.09 of the https://github.com/ServiceStack/ServiceStack/wiki/Release-Notes
+For more info on the MiniProfiler see the [[Built in profiling]] wiki.
 
 The Urls for metadata page and included Services:
 
