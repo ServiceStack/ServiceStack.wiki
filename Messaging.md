@@ -2,7 +2,7 @@
 
 One of the benefits of using ServiceStack is its integrated support for hosting MQ Servers
 allowing your Services to be invoked via a MQ Broker. There are a number of reasons why you'd want 
-to use a MQ as an alternative to HTTP include:
+to use a MQ as an alternative to HTTP including:
     
   - Sender is decoupled from Receiver, eliminating point-to-point coupling and configuration
   - Allows no-touch deploy of new clients and servers without updating any configuration
