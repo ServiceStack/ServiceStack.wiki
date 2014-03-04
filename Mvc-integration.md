@@ -24,7 +24,8 @@ Typically when hosting ServiceStack with MVC you'd want to host it at the `/api`
     <handlers>
       <add path="*" name="ServiceStack.Factory" 
            type="ServiceStack.HttpHandlerFactory, ServiceStack" verb="*" 
-           preCondition="integratedMode" resourceType="Unspecified" allowPathInfo="true" />
+           preCondition="integratedMode" 
+           resourceType="Unspecified" allowPathInfo="true" />
     </handlers>
   </system.webServer>
 </location>
