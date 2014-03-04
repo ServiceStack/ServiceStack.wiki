@@ -1,4 +1,3 @@
-
 ### Add ServiceStack to an existing MVC Project
 
 You can easily add ServiceStack to any ASP.NET MVC project by getting it from NuGet with:
@@ -34,7 +33,7 @@ Typically when hosting ServiceStack with MVC you'd want to host it at the `/api`
 </location>
 ```
 
-See [Run Side-by-Side with another web framework](https://github.com/ServiceStack/ServiceStack/wiki/Run-servicestack-side-by-side-with-another-web-framework) for other web.config examples of hosting ServiceStack, e.g with IIS6/Mono.
+> See [Run Side-by-Side with another web framework](https://github.com/ServiceStack/ServiceStack/wiki/Run-servicestack-side-by-side-with-another-web-framework) for other web.config examples of hosting ServiceStack, e.g with IIS6/Mono.
 
 ### Inferring ServiceStack's HandlerFactoryPath (/api)
 
