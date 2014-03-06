@@ -39,7 +39,7 @@ container.RegisterAs<OrmLiteCacheClient, ICacheClient>();
 
 //Create 'CacheEntry' RDBMS table if it doesn't exist already
 container.Resolve<ICacheClient>().InitSchema(); 
-```csharp 
+``` 
 
 #### Memcached:
 ```csharp 
