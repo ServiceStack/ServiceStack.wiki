@@ -5,7 +5,7 @@ As caching is an essential technology in the development of high-performance web
 for the following cache providers:
 
   * [Redis](https://github.com/ServiceStack/ServiceStack.Redis) - A very fast key-value store that has  non-volatile persistent storage and support for rich data structures such as lists and sets.
-  * [OrmLiteCacheClient](https://www.nuget.org/packages/ServiceStack.Server) - Supports all [OrmLite's RDBMS providers](https://github.com/ServiceStack/ServiceStack.OrmLite/#download). Utilize your existing RDBMS as a distributed cache.
+  * [OrmLiteCacheClient](https://www.nuget.org/packages/ServiceStack.Server) - Supports all [OrmLite's RDBMS providers](https://github.com/ServiceStack/ServiceStack.OrmLite/#download) for using an existing RDBMS as a distributed cache.
   * [Memcached](https://nuget.org/packages/ServiceStack.Caching.Memcached) - The tried and tested most widely used cache provider.
   * [In Memory Cache](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/Caching/MemoryCacheClient.cs) - Useful for single host web services and enabling unit tests to run without needing access to a cache server.
   * [Azure Cache Client](https://nuget.org/packages/ServiceStack.Caching.Azure) - For using the Azure DataCache client when your application is hosted on Azure.
