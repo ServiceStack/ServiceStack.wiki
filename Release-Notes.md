@@ -17,7 +17,7 @@ The purpose of EmailContacts is to manage contacts (in [any RDBMS](https://githu
 provide a form to be able to send them messages and maintain a rolling history of any emails sent. 
 The application also provides an option to have emails instead sent and processed via [Rabbit MQ](https://github.com/ServiceStack/ServiceStack/wiki/Rabbit-MQ).
 
-#### Functional Single Page App in under 130 Lines of HTML and 70 Lines of JS
+#### Functional Single Page App in under 130 Lines of HTML and 70 Lines JS
 
 The entire EmailContacts UI is maintained in a single 
 [default.cshtml](https://github.com/ServiceStack/EmailContacts/blob/master/src/EmailContacts/default.cshtml) 
