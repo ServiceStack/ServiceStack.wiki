@@ -47,18 +47,26 @@ ServiceStack.Logging also includes adapters for the following logging providers:
 Once on your App Startup, either In your AppHost.cs or Global.asax file inject the concrete logging implementation that your app should use, e.g.
 
 ## Log4Net
-    LogManager.LogFactory = new Log4NetFactory(true); //Also runs log4net.Config.XmlConfigurator.Configure()
+
+```csharp
+//Also runs log4net.Config.XmlConfigurator.Configure()
+LogManager.LogFactory = new Log4NetFactory(true); 
+```
 
 ## Event Log
-    LogManager.LogFactory = new EventLogFactory("ServiceStack.Logging.Tests", "Application");
+
+```csharp
+LogManager.LogFactory = new EventLogFactory("Logging.Tests", "Application");
+```
 
 Then your application logic can bind to and use a lightweight implementation-free ILog which at runtime will be an instance of the concrete implementation configured in your host:
 
-    ILog log = LogManager.GetLogger(GetType());
+```csharp
+ILog log = LogManager.GetLogger(GetType());
 
-    log.Debug("Debug Event Log Entry.");
-    log.Warn("Warning Event Log Entry.");
-
+log.Debug("Debug Event Log Entry.");
+log.Warn("Warning Event Log Entry.");
+```
 
 # Community Resources
 
