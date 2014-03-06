@@ -31,7 +31,7 @@ all services to be immediately available, naturally, via an end-to-end typed API
 During this release all Example projects, Demos, Starter Templates, etc in the 
 [ServiceStack.Example](https://github.com/ServiceStack/ServiceStack.Examples) and 
 [ServiceStack.UseCases](https://github.com/ServiceStack/ServiceStack.UseCases/) 
-master repositories were upgraded to ServiceStack v4.
+master repositories were upgraded to ServiceStack v4. A new [ServiceStack + MVC5 project](https://github.com/ServiceStack/ServiceStack.UseCases/tree/master/Mvc5) was also added to UseCases, it just follows the instructions at [[MVC Integration]] wiki, but starts with an empty MVC5 project.
 
 ### Added new OrmLiteCacheClient
 
