@@ -1,6 +1,6 @@
 .
 
-## v4.0.12 Release Notes
+# v4.0.12 Release Notes
 
 ## New [Email Contact Services](https://github.com/ServiceStack/EmailContacts/)
 
