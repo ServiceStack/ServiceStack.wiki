@@ -158,6 +158,7 @@ You can resolve this issue by adding the following line to your AssemblyInfo fil
 ```
 
 Rebuild and regenerate the request from the updated wsdl. You should get a correct request this time.
+
 ```xml
 <soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:typ="http://schemas.servicestack.net/types">
    <soap:Header/>
