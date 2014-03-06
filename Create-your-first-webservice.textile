@@ -170,6 +170,10 @@ Rebuild and regenerate the request from the updated wsdl. You should get a corre
 </soap:Envelope>
 ```
 
+## Explore more ServiceStack features
+
+The [EmailContacts solution](https://github.com/ServiceStack/EmailContacts/) is a new guidance available that walks through the recommended setup and physical layout structure of typical medium-sized ServiceStack projects, including complete documentation of how to create the solution from scratch, whilst explaining all the ServiceStack features it makes use of along the way.
+
 # Community Resources
 
   - [Getting started with ServiceStack – Creating a service](http://dilanperera.wordpress.com/2014/02/22/getting-started-with-servicestack-creating-a-service/)
