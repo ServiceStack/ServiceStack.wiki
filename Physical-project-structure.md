@@ -22,3 +22,7 @@ The order of the projects also show its dependencies, e.g. the top-level `EventM
           EventReview.cs            //EventReview type
 
 With the `EventMan.ServiceModel` DTO's kept in their own separate implementation and dependency-free dll, you're freely able to share this dll in any .NET client project as-is - which you can use with any of the generic [C# Service Clients](https://github.com/ServiceStack/ServiceStack/wiki/C%23-client) to provide an end-to-end typed API without any code-gen.
+
+### Example of Recommended Project Structure
+
+The [EmailContacts solution](https://github.com/ServiceStack/EmailContacts/) details the recommended setup and physical layout structure of typical medium-sized ServiceStack projects. It includes the complete documentation going through how to create the solution from scratch, and explains all the ServiceStack hidden features it makes use of along the way.
