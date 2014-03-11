@@ -89,6 +89,10 @@ container.Resolve<ICacheClient>().InitSchema();
   - Moved `JsConfig.RegisterForAot()` to `PclExport.RegisterForAot()`
     - Fine-grained AOT hints available on `IosPclExport` static methods in PCL builds
 
+## Breaking Changes
+
+The [ServiceStack.Stripe](https://www.nuget.org/packages/ServiceStack.Stripe/) NuGet package is now a normal .NET 4.0 release. A new portable NuGet package was created for PCL clients at [ServiceStack.Stripe.Pcl](https://www.nuget.org/packages/ServiceStack.Stripe.Pcl/).
+
 # v4.0.11 Release Notes
 
 ## OrmLite
