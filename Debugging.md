@@ -39,6 +39,23 @@ By-pass protected services using query string:
 
     /my-service?authsecret=secretz
 
+## Debug Links
+
+To provide better visibility to the hidden functionality in ServiceStack we've added **Debug Info** links section to the `/metadata` page which add links to any Plugins with Web UI's, e.g:
+
+![Debug Info Links](http://i.imgur.com/2Hf3P9L.png)
+
+The **Debug Links** section is only available in **DebugMode**.
+
+You can add links to your own [Plugins](https://github.com/ServiceStack/ServiceStack/wiki/Plugins) in the metadata pages with:
+
+```csharp
+appHost.GetPlugin<MetadataFeature>().AddPluginLink("swagger-ui/", "Swagger UI");
+appHost.GetPlugin<MetadataFeature>().AddDebugLink("?debug=requestinfo", "Request Info");
+```
+
+`AddPluginLink` adds links under the **Plugin Links** section and should be used if your plugin is publicly visible, otherwise use `AddDebugLink` for plugins only available during debugging or development.
+
 ## Plugins
 
 There are a number of plugins that can help with debugging:
