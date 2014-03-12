@@ -15,6 +15,16 @@ And with that you should now be able to debug into the source code of any NuGet 
 
 ## Configuration
 
+### DebugMode
+
+ServiceStack allows additional debug information when in **DebugMode**, which is automatically set by default in Debug builds or explicitly with:
+
+```csharp
+SetConfig(new HostConfig { DebugMode = true });
+```
+
+In addition, users with the **Admin** role or Requests with an **AuthSecret** can also view Debug Info in production.
+
 ### Admin Role
 
 Users in the `Admin` role have super-user access giving them access to any services or plugins protected with Roles and Permissions.
