@@ -1,5 +1,6 @@
 ### Blog posts
 
+  - [ServiceStack CSV serializer with custom filenames](http://enehana.nohea.com/general/servicestack-csv-serializer-with-custom-filenames/) by [@rngoodness](https://twitter.com/rngoodness)
   - New Getting Started Blog Post series by [Dilan Perera](http://dilanperera.wordpress.com/author/dilanperera/)
     - [Getting started with ServiceStack – Creating a service](http://dilanperera.wordpress.com/2014/02/22/getting-started-with-servicestack-creating-a-service/)
     - [ServiceStack – Testing services with Chrome REST Console](http://dilanperera.wordpress.com/2014/02/23/servicestack-testing-services-with-chrome-rest-console/)
