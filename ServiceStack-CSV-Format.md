@@ -82,4 +82,8 @@ Unlike most CSV serializers that can only serialize rows of primitive values, th
 
 Feel free to discuss or find more about any of these features at the [Service Stack Google Group](https://groups.google.com/forum/#!forum/servicestack)
 
+# Community Resources
+
+  - [ServiceStack CSV serializer with custom filenames](http://enehana.nohea.com/general/servicestack-csv-serializer-with-custom-filenames/) by [@rngoodness](https://twitter.com/rngoodness)
+
 [<Wiki Home](https://github.com/ServiceStack/ServiceStack/wiki)
