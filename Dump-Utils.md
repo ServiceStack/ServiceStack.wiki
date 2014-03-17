@@ -13,7 +13,7 @@ There's also a convenient `PrintDump` extension which just writes the output to 
 
 ## Example Usage
 
-After importing the **ServiceStack.Text** namespace you can view the values of all fields as seen in the following example:
+After importing the **ServiceStack.Text** namespace you can view the values of all fields as seen in [the following example](https://github.com/ServiceStack/ServiceStack.Text/blob/master/tests/ServiceStack.Text.Tests/Utils/JsvFormatterTests.cs):
 
 ```csharp
 var model = new TestModel();
