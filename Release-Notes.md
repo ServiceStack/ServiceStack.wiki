@@ -4,7 +4,7 @@
 
 ### Individual Products now available
 
-In this release we've added the most requested non-technical "feature" by creating new licenses for [individual ServiceStack products](https://servicestack.net/#products) which provide
+In this release we've added the most requested "non-technical feature" by creating new licenses for [individual ServiceStack products](https://servicestack.net/#products) which provide
 much better value when only using one of ServiceStack's stand-alone libraries on their own. 
 
 New products available:
@@ -99,7 +99,7 @@ using (var db = OpenDbConnection())
     db.DropAndCreateTable<PocoTable>();
     db.Insert(new PocoTable { Name = "Multiplicity" });
 
-    var rowsInserted = db.Count<PocoTable>(q => q.Name == "Multiplicity"); ..3
+    var rowsInserted = db.Count<PocoTable>(q => q.Name == "Multiplicity"); //3
 }
 ```
 
