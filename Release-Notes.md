@@ -34,7 +34,37 @@ Continuing in efforts to make OrmLite more introspectable and configurable, OrmL
 
 This now makes it possible to inject a custom managed exec function where you can inject your own behavior, tracing, profiling, etc.
 
-It also enables you to do things like executing each operation multiple times, e.g:
+It comes in useful for situations when you want to use SqlServer in production but use an `in-memory` Sqlite database in tests and you want to emulate any missing SQL Server Stored Procedures in code:
+
+```csharp
+public class MockStoredProcExecFilter : OrmLiteExecFilter
+{
+    public override T Exec<T>(IDbConnection dbConn, Func<IDbCommand, T> filter)
+    {
+        try
+        {
+            return base.Exec(dbConn, filter);
+        }
+        catch (Exception ex)
+        {
+            if (dbConn.GetLastSql() == "exec sp_name @firstName, @age")
+                return (T)(object)new Person { FirstName = "Mocked" };
+            throw;
+        }
+    }
+}
+
+OrmLiteConfig.ExecFilter = new MockStoredProcExecFilter();
+
+using (var db = OpenDbConnection())
+{
+    var person = db.SqlScalar<Person>("exec sp_name @firstName, @age",
+        new { firstName = "aName", age = 1 });
+
+    person.FirstName.Print(); //Mocked
+}
+```
+Or if you want to do things like executing each operation multiple times, e.g:
 
 ```csharp
 public class ReplayOrmLiteExecFilter : OrmLiteExecFilter
@@ -70,37 +100,6 @@ using (var db = OpenDbConnection())
     db.Insert(new PocoTable { Name = "Multiplicity" });
 
     var rowsInserted = db.Count<PocoTable>(q => q.Name == "Multiplicity"); ..3
-}
-```
-
-Or for situations when you want to use SqlServer in production but **in memory** Sqlite in tests and you want to emulate any missing SQL Server Stored Procedures in code:
-
-```csharp
-public class MockStoredProcExecFilter : OrmLiteExecFilter
-{
-    public override T Exec<T>(IDbConnection dbConn, Func<IDbCommand, T> filter)
-    {
-        try
-        {
-            return base.Exec(dbConn, filter);
-        }
-        catch (Exception ex)
-        {
-            if (dbConn.GetLastSql() == "exec sp_name @firstName, @age")
-                return (T)(object)new Person { FirstName = "Mocked" };
-            throw;
-        }
-    }
-}
-
-OrmLiteConfig.ExecFilter = new MockStoredProcExecFilter();
-
-using (var db = OpenDbConnection())
-{
-    var person = db.SqlScalar<Person>("exec sp_name @firstName, @age",
-        new { firstName = "aName", age = 1 });
-
-    person.FirstName.Print(); //Mocked
 }
 ```
 
