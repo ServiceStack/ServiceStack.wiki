@@ -35,7 +35,7 @@
     3. [Silverlight client](https://github.com/ServiceStack/ServiceStack/wiki/SilverlightServiceClient)
     4. [[JavaScript client]]
     5. [[Dart Client]]
-    6. [MQ Clients](https://github.com/ServiceStack/ServiceStack/wiki/Messaging-and-redis)
+    6. [MQ Clients](https://github.com/ServiceStack/ServiceStack/wiki/Messaging)
 4. Formats
     1. [Overview](https://github.com/ServiceStack/ServiceStack/wiki/Formats)
     2. [[JSON/JSV and XML]]
