@@ -11,7 +11,7 @@ New products available:
 
   - [servicestack.net/text](https://servicestack.net/text)
   - [servicestack.net/redis](https://servicestack.net/redis)
-  - [servicestack.net/ormlite](https://servicestack.net/text)
+  - [servicestack.net/ormlite](https://servicestack.net/ormlite)
 
 > Both OrmLite and Redis includes an implicit license for ServiceStack.Text
 
