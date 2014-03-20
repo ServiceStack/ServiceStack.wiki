@@ -18,11 +18,13 @@ Initialize DTO and populate it with **non-default** matching properties on a vie
 
 Initialize DTO and populate it with matching properties that are annotated with the **Attr** Attribute on a view model:
 
-    var dto = new MyDto { A=1 }.PopulateFromPropertiesWithAttribute(viewModel, typeof(CopyAttribute));
+    var dto = new MyDto { A=1 }
+        .PopulateFromPropertiesWithAttribute(viewModel, typeof(CopyAttribute));
 
 There is also the inverse for mapping all properties that don't include a specific attribute:
 
-    var updated = model.PopulateFromPropertiesWithoutAttribute(dto, typeof(ReadOnlyAttribute));
+    var safeUpdate = db.SingleById<MyTable>(id)
+        .PopulateFromPropertiesWithoutAttribute(dto, typeof(ReadOnlyAttribute));
 
 When mapping logic becomes more complicated we like to use extension methods to keep code DRY and maintain the mapping in one place that's easily consumable from within your application, e.g:
 
