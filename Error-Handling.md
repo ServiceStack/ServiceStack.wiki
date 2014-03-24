@@ -113,7 +113,7 @@ public override void Configure(Container container)
 
 ## Customized Error handling
 
-ServiceStack and its [[new API]] provides a flexible way to intercept exceptions. If you need a single entry point for all service exceptions, you can add a handler to `AppHostBase.ServiceExceptionHandler` in `Configure`. To handle exceptions occurring outside of services you can set the global `AppHostBase.ExceptionHandler` handler, e.g.:
+ServiceStack and its [[new API]] provides a flexible way to intercept exceptions. If you need a single entry point for all service exceptions, you can add a handler to `AppHost.ServiceExceptionHandler` in `Configure`. To handle exceptions occurring outside of services you can set the global `AppHost.UncaughtExceptionHandlers` handler, e.g.:
 
 ```csharp
 public override void Configure(Container container)
@@ -128,11 +128,11 @@ public override void Configure(Container container)
     });
 
     //Handle Unhandled Exceptions occurring outside of Services
-    //E.g. in Request binding or filters:
-    this.ExceptionHandler = (req, res, operationName, ex) => {
+    //E.g. Exceptions during Request binding or in filters:
+    this.UncaughtExceptionHandlers.Add((req, res, operationName, ex) => {
          res.Write("Error: {0}: {1}".Fmt(ex.GetType().Name, ex.Message));
          res.EndRequest(skipHeaders: true);
-    };
+    });
 }
 ```
 
