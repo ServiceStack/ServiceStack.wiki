@@ -22,12 +22,12 @@ ServiceStack serializes and deserializes your DTOs automatically. If you want to
 
 ```csharp
 string contentType = "application/yourformat"; //To override JSON eg, write "application/json"
-var serialize = (IRequestContext requestContext, object response, Stream stream) => ...;
+var serialize = (IRequest req, object response, Stream stream) => ...;
 var deserialize = (Type type, Stream stream) => ...;
 
 //In AppHost Configure method
 //Pass two delegates for serialization and deserialization
-this.ContentTypeFilters.Register(contentType, serialize, deserialize);	
+this.ContentTypes.Register(contentType, serialize, deserialize);	
 ```
 The [[Protobuf-format]] shows an example of registering a new format whilst the [Northwind VCard Format](http://www.servicestack.net/ServiceStack.Northwind/vcard-format.htm) shows an example of creating a custom media type in ServiceStack.
 
