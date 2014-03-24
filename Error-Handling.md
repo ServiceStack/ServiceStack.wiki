@@ -79,27 +79,32 @@ In addition to the above options, you can override the serialization of ad-hoc e
 
 Use `Config.MapExceptionToStatusCode` to change what error codes are returned for different exceptions, e.g.:
 
+```csharp 
     SetConfig(new HostConfig { 
         MapExceptionToStatusCode = {
             { typeof(CustomInvalidRoleException), 403 },
             { typeof(CustomerNotFoundException), 404 },
         }
     });
-
-Use `Config.CustomHttpHandlers` for specifying custom HttpHandlers to use with specific error status codes, e.g.:
-
-    SetConfig(new HostConfig {
-        CustomHttpHandlers = {
-            { HttpStatusCode.NotFound, new RazorHandler("/notfound") },
-            { HttpStatusCode.Unauthorized, new RazorHandler("/login") },
-        }
-    });
+```
 
 Use `Config.GlobalHtmlErrorHttpHandler` for specifying a **fallback HttpHandler** for all error status codes, e.g.:
 
-    SetConfig(new HostConfig {
-        GlobalHtmlErrorHttpHandler = new RazorHandler("/oops"),
-    });
+```csharp 
+SetConfig(new HostConfig {
+    GlobalHtmlErrorHttpHandler = new RazorHandler("/oops"),
+});
+```
+
+For more fine-grained control, use `AppHost.CustomHttpHandlers` for specifying custom HttpHandlers to use with specific error status codes, e.g.:
+
+```csharp 
+public override void Configure(Container container)
+{
+    this.CustomHttpHandlers[HttpStatusCode.NotFound] = new RazorHandler("/notfound");
+    this.CustomHttpHandlers[HttpStatusCode.Unauthorized] = new RazorHandler("/login");
+}
+```
 
 ## Customized Error handling
 
