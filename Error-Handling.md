@@ -67,7 +67,11 @@ public object Get(User request) {
 }
 ```
 
-the above is a short-hand for `new HttpError(HttpStatusCode.NotFound, string.Format("User {0} does not exist", request.Name))` which returns a **404** NotFound StatusCode on the wire.
+the above returns a **404** NotFound StatusCode on the wire and is a short-hand for: 
+
+```csharp 
+new HttpError(HttpStatusCode.NotFound, "User {0} does not exist".Fmt(request.Name)); 
+```
 
 ### Fine-grained control over serialization of custom C# Exceptions
 
