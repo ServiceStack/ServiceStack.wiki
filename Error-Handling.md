@@ -92,15 +92,16 @@ Use `Config.MapExceptionToStatusCode` to change what error codes are returned fo
     });
 ```
 
-Use `Config.GlobalHtmlErrorHttpHandler` for specifying a **fallback HttpHandler** for all error status codes, e.g.:
+Use `IAppHost.GlobalHtmlErrorHttpHandler` for specifying a **fallback HttpHandler** for all error status codes, e.g.:
 
 ```csharp 
-SetConfig(new HostConfig {
-    GlobalHtmlErrorHttpHandler = new RazorHandler("/oops"),
-});
+public override void Configure(Container container)
+{
+    this.GlobalHtmlErrorHttpHandler = new RazorHandler("/oops"),
+}
 ```
 
-For more fine-grained control, use `AppHost.CustomHttpHandlers` for specifying custom HttpHandlers to use with specific error status codes, e.g.:
+For more fine-grained control, use `IAppHost.CustomHttpHandlers` for specifying custom HttpHandlers to use with specific error status codes, e.g.:
 
 ```csharp 
 public override void Configure(Container container)
