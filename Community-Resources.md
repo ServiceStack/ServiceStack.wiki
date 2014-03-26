@@ -1,5 +1,6 @@
 ### Blog posts
 
+  - [Geek Love: ServiceStack](http://blog.fredlackey.com/2014/02/15/geek-love-servicestack/) by [Fred Lackey](http://blog.fredlackey.com/)
   - [ServiceStack CSV serializer with custom filenames](http://enehana.nohea.com/general/servicestack-csv-serializer-with-custom-filenames/) by [@rngoodness](https://twitter.com/rngoodness)
   - New Getting Started Blog Post series by [Dilan Perera](http://dilanperera.wordpress.com/author/dilanperera/)
     - [Getting started with ServiceStack – Creating a service](http://dilanperera.wordpress.com/2014/02/22/getting-started-with-servicestack-creating-a-service/)
