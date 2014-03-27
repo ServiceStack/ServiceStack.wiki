@@ -17,7 +17,7 @@ And with that you should now be able to debug into the source code of any NuGet 
 
 ### DebugMode
 
-ServiceStack allows additional debug information when in **DebugMode**, which is automatically set by default in Debug builds or explicitly with:
+ServiceStack allows additional debug information when in **DebugMode**, which is automatically set by default in **Debug** builds or explicitly with:
 
 ```csharp
 SetConfig(new HostConfig { DebugMode = true });
@@ -64,7 +64,7 @@ appHost.GetPlugin<MetadataFeature>()
 There are a number of plugins that can help with debugging:
 
 ### Request Info
-Provides ServiceStack's Request Info feature useful for debugging requests. Just add **?debug=requestinfo** in your `/pathinfo` and ServiceStack will return a dump of all the HTTP Request parameters to help with with debugging interoperability issues. The RequestInfoFeature is only enabled for **Debug** builds.
+Provides ServiceStack's Request Info feature useful for debugging requests. Just add **?debug=requestinfo** in your `/pathinfo` and ServiceStack will return a dump of all the HTTP Request parameters to help with with debugging interoperability issues. The RequestInfoFeature is only enabled in [DebugMode](https://github.com/ServiceStack/ServiceStack/wiki/Debugging#debugmode).
 
     var feature = Plugins.FirstOrDefault(x => x is RequestInfoFeature); 
     Plugins.RemoveAll(x => x is RequestInfoFeature); 
