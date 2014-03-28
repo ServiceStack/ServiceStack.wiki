@@ -106,8 +106,8 @@ For more fine-grained control, use `IAppHost.CustomHttpHandlers` for specifying 
 ```csharp 
 public override void Configure(Container container)
 {
-    this.CustomHttpHandlers[HttpStatusCode.NotFound] = new RazorHandler("/notfound");
-    this.CustomHttpHandlers[HttpStatusCode.Unauthorized] = new RazorHandler("/login");
+    this.CustomErrorHttpHandlers[HttpStatusCode.NotFound] = new RazorHandler("/notfound");
+    this.CustomErrorHttpHandlers[HttpStatusCode.Unauthorized] = new RazorHandler("/login");
 }
 ```
 
