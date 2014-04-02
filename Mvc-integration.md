@@ -92,7 +92,7 @@ void Configure(Funq.Container container)
 
 ### Calling ServiceStack Services from MVC Controllers
 
-Just like in ServiceStack, you can retrieve an auto-wired Service and execute it using `AppHostBase.ResolveService<TService>()`, e.g:
+Just like in ServiceStack, you can retrieve an auto-wired Service and execute it using `HostContext.ResolveService<TService>()`, e.g:
 
 ```csharp
 public HelloController : ServiceStackController 
