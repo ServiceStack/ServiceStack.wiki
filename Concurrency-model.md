@@ -8,9 +8,9 @@ For ASP.NET web hosts, ServiceStack **doesn't create any new threads** itself, t
 
 ServiceStack only creates a new thread on **Startup** when you call `new AppHost().Start(url)`. There are no new threads created at run-time, i.e. the request is handled on the HttpListener async callback thread.
 
-### HttpListener Long Running Self-Host (AppHostHttpListenerLongRunningBase)
+### HttpListener Long Running Self-Host (AppHostHttpListenerPoolBase)
 
-This is another Self-Host HttpListener option for ServiceStack that uses its own managed ThreadPool to execute requests on (free-ing up the HttpListener async callback thread). The default poolSize of the ThreadPool is **500** threads, though this is configurable in the `AppHostHttpListenerLongRunningBase(poolSize)` constructor.
+This is another Self-Host HttpListener option for ServiceStack that uses its own managed ThreadPool to execute requests on (free-ing up the HttpListener async callback thread). The default poolSize of the ThreadPool is **500** threads, though this is configurable in the `AppHostHttpListenerPoolBase(serviceName, handlerPath, poolSize, assembliesWithServices)` constructor.
 
 ### RedisMQ Host (RedisMqServer)
 
