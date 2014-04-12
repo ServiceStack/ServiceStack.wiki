@@ -5,6 +5,7 @@ It's very easy to host ServiceStack in a console app or in a windows service. Yo
 ```csharp
 class Program {
 
+    [Route("/hello/{Name}")]
     public class Hello {
         public string Name { get; set; }
     }
@@ -26,20 +27,16 @@ class Program {
         public AppHost() 
         : base("HttpListener Self-Host", typeof(HelloService).Assembly) {}
 
-        public override void Configure(Funq.Container container) {
-            Routes
-            .Add<Hello>("/hello")
-            .Add<Hello>("/hello/{Name}");
-        }
+        public override void Configure(Funq.Container container) { }
     }
 
     //Run it!
     static void Main(string[] args)
     {
         var listeningOn = args.Length == 0 ? "http://*:1337/" : args[0];
-        var appHost = new AppHost();
-        appHost.Init();
-        appHost.Start(listeningOn);
+        var appHost = new AppHost()
+            .Init();
+            .Start(listeningOn);
 
         Console.WriteLine("AppHost Created at {0}, listening on {1}", 
             DateTime.Now, listeningOn);
