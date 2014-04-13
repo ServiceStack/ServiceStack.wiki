@@ -3,8 +3,11 @@ It's very easy to host ServiceStack in a console app or in a windows service. Yo
 ### Complete C# Console Host Example
 
 ```csharp
-class Program {
+using System;
+using ServiceStack;
 
+class Program 
+{
     [Route("/hello/{Name}")]
     public class Hello {
         public string Name { get; set; }
@@ -25,7 +28,7 @@ class Program {
     //Define the Web Services AppHost
     public class AppHost : AppHostHttpListenerBase {
         public AppHost() 
-        : base("HttpListener Self-Host", typeof(HelloService).Assembly) {}
+          : base("HttpListener Self-Host", typeof(HelloService).Assembly) {}
 
         public override void Configure(Funq.Container container) { }
     }
@@ -50,8 +53,7 @@ class Program {
 
 ```fsharp
 open System
-open ServiceStack.ServiceHost
-open ServiceStack.WebHost.Endpoints
+open ServiceStack
  
 type Hello = { mutable Name: string; }
 type HelloResponse = { mutable Result: string; }
