@@ -209,11 +209,11 @@ public List<Table> Any(Request request)
 }
 ```
 
-Which will filter the results if any of the values were provided. Aliases for `Skip()` and `Take()` are also available if LINQ naming is preferred.
+Which will only filter the results for the values provided. Aliases for `Skip()` and `Take()` are also available if LINQ naming is preferred.
 
 #### New AliasNamingStrategy
 
-A new alias naming strategy was added (in addition to [Alias] attribute) that lets you specify a dictionary of Table and Column aliases OrmLite should used instead, e.g:
+A new alias naming strategy was added (in addition to `[Alias]` attribute) that lets you specify a dictionary of Table and Column aliases OrmLite should used instead, e.g:
 
 ```csharp
 OrmLiteConfig.DialectProvider.NamingStrategy = new AliasNamingStrategy {
