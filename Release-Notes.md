@@ -483,7 +483,7 @@ MyConfig config = appSettings.Get("PocoKey", new MyConfig { Key = "DefaultValue"
 As we expect this to be a popular combination we've combined them into a single class that accepts a filePath, providing a simple alternative to custom Web.config configurations:
 
 ```csharp
-var appSettings = new TextFileSettings("app.settings");
+var appSettings = new TextFileSettings("~/app.settings".MapHostAbsolutePath());
 ```
 
 ### PerfUtils
