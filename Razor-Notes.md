@@ -1,5 +1,5 @@
 <style> 
-#wiki-rightbar { display:none; 
+#wiki-rightbar { display:none; }
 </style>
 
 ## VS.NET Intelli-sense for self-hosting projects
