@@ -315,7 +315,7 @@ void Publish<T>(T requestDto);
 void Publish<T>(IMessage<T> message);
 ```
 
-When publishing a `IMessage<T>` the message metadata are sent as HTTP Headers using an `X-` prefix.
+When publishing a `IMessage<T>` the message metadata are sent as HTTP Headers with an `X-` prefix.
 
 ### UploadProgress added on Service Clients
 
@@ -392,7 +392,7 @@ $("form").bindForm({
     validate: function(){
         var params = $(this).serializeMap();
         if (params.Password != params.Confirm){
-            $("form").setFieldError('Password', 'Passwords to not match');
+            $(this).setFieldError('Password', 'Passwords to not match');
             return false;
         }
     }
@@ -423,8 +423,8 @@ public class LocalHostOnlyServices : Service { ... }
 
 ### New OrmLiteAppSettings
 
-Added new read/write AppSettings config option utilizing OrmLite as the back-end.
-This now lets you maintain your applications configuration in any [RDBMS back-end OrmLite supports](https://github.com/ServiceStack/ServiceStack.OrmLite/#download). It works like a mini Key/Value database which can store any serializable value against any key which is maintained into the simple Id/Value `ConfigSettings` table.
+Added new read/write AppSettings config option utilizing OrmLite as the back-end. 
+This now lets you maintain your applications configuration in any [RDBMS back-end OrmLite supports](https://github.com/ServiceStack/ServiceStack.OrmLite/#download). It basically works like a mini Key/Value database in which can store any serializable value against any key which is maintained into the simple Id/Value `ConfigSettings` table.
 
 #### Usage
 
@@ -470,13 +470,17 @@ When combined with the existing `DictionarySettings`, enables a rich, simple and
 IAppSettings appSettings = new DictionarySettings(configMap);
 
 string value = appSettings.Get("StringKey");
+
 int value = appSettings.Get("IntKey", defaultValue:1);
+
 List<string> values = appSettings.GetList("ListKey");
+
 Dictionary<string,string> valuesMap = appSettings.GetList("DictionaryKey");
+
 MyConfig config = appSettings.Get("PocoKey", new MyConfig { Key = "DefaultValue"});
 ```
 
-As we expect this to be a popular combination we've combined them into a single class that accepts a filePath and provides a simple alternative to custom Web.config configurations:
+As we expect this to be a popular combination we've combined them into a single class that accepts a filePath, providing a simple alternative to custom Web.config configurations:
 
 ```csharp
 var appSettings = new TextFileSettings("app.settings");
