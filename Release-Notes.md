@@ -165,7 +165,7 @@ List<string> lastNames = db.Column<string>(db.From<Person>().Select(x => x.LastN
 
 HashSet<int> uniqueAges = db.ColumnDistinct<int>(db.From<Person>().Select(x => x.Age).Where(q => q.Age < 50));
 
-Dictionary<int,string> userMap = db.Dictionary<int, string>(db.From<Person>().Select(x => new { x.Id, x.LastName }));
+Dictionary<int,string> map = db.Dictionary<int,string>(db.From<Person>().Select(x => new {x.Id, x.LastName}));
 ```
 
 #### Partial Selects
