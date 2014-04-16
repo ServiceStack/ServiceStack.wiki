@@ -35,6 +35,36 @@ Typically when hosting ServiceStack with MVC you'd want to host it at the `/api`
 
 > See [Run Side-by-Side with another web framework](https://github.com/ServiceStack/ServiceStack/wiki/Run-servicestack-side-by-side-with-another-web-framework) for other web.config examples of hosting ServiceStack, e.g with IIS6/Mono.
 
+### Add your ServiceStack AppHost
+
+The smallest ServiceStack AppHost for MVC would look something like:
+
+```csharp
+public class AppHost : AppHostBase
+{
+    public AppHost() : base("MVC 4", typeof(MyServices).Assembly) {}
+
+    public override void Configure(Container container)
+    {            
+        ControllerBuilder.Current.SetControllerFactory(new FunqControllerFactory(container));
+    }
+}
+
+[Route("/hello/{Name}")]
+public class Hello
+{
+    public string Name { get; set; }
+}
+
+public class MyServices : Service
+{
+    public object Any(Hello request)
+    {
+        return request;
+    }
+}
+```
+
 ### Inferring ServiceStack's HandlerFactoryPath (/api)
 
 Whilst ServiceStack automatically tries to infer the handler path based on the `<location>` tag, if there's an uncommon Web.config setup or there are some other issue inferring it, it' recommended to also explicitly set the `/api` handler path in `Config.HandlerFactoryPath`, e.g:
