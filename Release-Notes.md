@@ -16,88 +16,59 @@ This [Self-hosting performance analysis](http://en.rdebug.com/2013/05/06/service
 The new Smart Pool self-host routinely outperforms all other self hosting options, and does especially well in heavy IO scenarios as seen in the benchmarks below: 
 
 <table>
-    <tr>
-        <th></tb>
-        <th>Smart Pool</tb>
-        <th>Http Listener</tb>
-        <th>Http Listener Pool</tb>
-    </tr>
-    <tr>
-        <th>/updates</th>
-        <td>1x</td>
-        <td>7.1x</td>
-        <td>1.9x</td>
-    </tr>
-    <tr>
-        <th>/db</th>
-        <td>1x</td>
-        <td>3.4x</td>
-        <td>1.2x</td>
-    </tr>
-    <tr>
-        <th>/queries</th>
-        <td>1x</td>
-        <td>3.4x</td>
-        <td>1.2x</td>
-    </tr>
-    <tr>
-        <th>/plaintext</th>
-        <td>1x</td>
-        <td>2x</td>
-        <td>2.9x</td>
-    </tr>
-    <tr>
-        <th>/fortunes</th>
-        <td>1x</td>
-        <td>2.2x</td>
-        <td>1.5x</td>
-    </tr>
-    <tr>
-        <th>/json</th>
-        <td>1.07x</td>
-        <td>1x</td>
-        <td>1.4x</td>
-    </tr>
-</table>
-
-Although still not quite as well as ASP.NET (IIS Express), which has varied results:
-
-<table>
-    <tr>
-        <th></tb>
-        <th>ASP.NET</tb>
-        <th>Smart Pool</tb>
-    </tr>
-    <tr>
-        <th>/plaintext</th>
-        <td>2.09x</td>
-        <td>1x</td>
-    </tr>
-    <tr>
-        <th>/db</th>
-        <td>1x</td>
-        <td>2.06x</td>
-    </tr>
-    <tr>
-        <th>/queries</th>
-        <td>1x</td>
-        <td>1.8x</td>
-    </tr>
-    <tr>
-        <th>/updates</th>
-        <td>1x</td>
-        <td>1.7x</td>
-    </tr>
-    <tr>
-        <th>/fortunes</th>
-        <td>1x</td>
-        <td>1.36x</td>
-    </tr>
-    <tr>
-        <th>/json</th>
-        <td>1x</td>
-        <td>1.2x</td>
-    </tr>
+    <thead>
+        <tr>
+            <th></th>
+            <th>Self Host</th>
+            <th>ASP.NET/IIS Express</th>
+            <th>HttpListener Pool</th>
+            <th>HttpListener</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <th>Database updates</th>
+            <td>1x</td>
+            <td>1.9x</td>
+            <td>2x</td>
+            <td>4.1x</td>
+        </tr>
+        <tr>
+            <th>Single database query</th>
+            <td>1x</td>
+            <td>1.2x</td>
+            <td>1.5x</td>
+            <td>2.6x</td>
+        </tr>
+        <tr>
+            <th>Multiple database queries</th>
+            <td>1x</td>
+            <td>1.2x</td>
+            <td>1.4x</td>
+            <td>2.6x</td>
+        </tr>
+        <tr>
+            <th>Plaintext</th>
+            <td>1x</td>
+            <td>2.3x</td>
+            <td>2.4x</td>
+            <td>1.6x</td>
+        </tr>
+        <tr>
+            <th>Fortunes Razor View</th>
+            <td>1x</td>
+            <td>1.2x</td>
+            <td>1.5x</td>
+            <td>1.8x</td>
+        </tr>
+        <tr>
+            <th>JSON serialization</th>
+            <td>1x</td>
+            <td>1.2x</td>
+            <td>1.4x</td>
+            <td>1x</td>
+        </tr>
+    </tbody>
 </table>
 
 ### Using different Self Host options
