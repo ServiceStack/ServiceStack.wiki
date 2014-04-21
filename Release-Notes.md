@@ -1,5 +1,35 @@
 .
 
+# [New HTTP Benchmarks example released!](https://github.com/ServiceStack/HttpBenchmarks)
+
+[![HTTP Benchmarks](https://raw.githubusercontent.com/ServiceStack/HttpBenchmarks/master/src/ResultsView/Content/img/AdminUI.png)](https://benchmarks.servicestack.net/)
+
+Following the release of the [Email Contacts](https://github.com/ServiceStack/EmailContacts/) solution, a new documented ServiceStack example project allowing you to uploaded Apache HTTP Benchmarks to visualize and analyze their results has been released at: [github.com/ServiceStack/HttpBenchmarks](https://github.com/ServiceStack/HttpBenchmarks) and is hosted at [benchmarks.servicestack.net](https://benchmarks.servicestack.net/).
+
+### Example Results
+
+  - [Performance of different RDBMS in an ASP.NET Host](https://benchmarks.servicestack.net/databases-in-asp-net)
+  - [Performance of different ServiceStack Hosts](https://benchmarks.servicestack.net/servicestack-hosts)
+
+The documentation includes a development guide that walks through the projects different features:
+
+ - Integration with `Glimpse` with support for `DotNetOpenAuth`
+ - Allow authentication with Twitter, Facebook, Google and LinkedIn OAuth providers
+ - Enables registration of new user accounts
+ - Use of `[FallbackRoute]` attribute to allow users to create top-level routes (e.g. twitter.com/name) 
+ - Explains why you want to aim for minimal JS dependencies
+ - Introduction of **Really Simple MV Pattern** using plain JavaScript
+ - Integration with multi-file Uploader `FineUploader`
+ - Processes multiple file uploads including files in **.zip** packages using `DotNetZip`
+ - Integration with `Highcharts.js`
+ - Hosting differences of ASP.NET with AWS
+ - Deploying to AWS and creating customized deployment packages with MSDeploy
+ - Configuring SSL
+ - Forcing SSL Redirects
+
+The repository also includes benchmark scripts and host projects of [all ServiceStack HTTP Hosts](https://github.com/ServiceStack/HttpBenchmarks/tree/master/servers
+), which all support runtime configuration of different RDBMS's: 
+
 # v4.0.18 Release Notes
 
 ## New, much faster Self-Host!
