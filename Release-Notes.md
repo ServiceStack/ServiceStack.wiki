@@ -1,6 +1,6 @@
 .
 
-# [New HTTP Benchmarks example released!](https://github.com/ServiceStack/HttpBenchmarks)
+# New HTTP Benchmarks example project
 
 [![HTTP Benchmarks](https://raw.githubusercontent.com/ServiceStack/HttpBenchmarks/master/src/ResultsView/Content/img/AdminUI.png)](https://benchmarks.servicestack.net/)
 
