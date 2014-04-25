@@ -1,5 +1,35 @@
 .
 
+# New HTTP Benchmarks example project
+
+[![HTTP Benchmarks](https://raw.githubusercontent.com/ServiceStack/HttpBenchmarks/master/src/ResultsView/Content/img/AdminUI.png)](https://benchmarks.servicestack.net/)
+
+Following the release of the [Email Contacts](https://github.com/ServiceStack/EmailContacts/) solution, a new documented ServiceStack example project allowing you to uploaded Apache HTTP Benchmarks to visualize and analyze their results has been released at: [github.com/ServiceStack/HttpBenchmarks](https://github.com/ServiceStack/HttpBenchmarks) and is hosted at [benchmarks.servicestack.net](https://benchmarks.servicestack.net/).
+
+### Example Results
+
+  - [Performance of different RDBMS in an ASP.NET Host](https://benchmarks.servicestack.net/databases-in-asp-net)
+  - [Performance of different ServiceStack Hosts](https://benchmarks.servicestack.net/servicestack-hosts)
+
+The documentation includes a development guide that walks through the projects different features:
+
+ - Integration with `Glimpse` with support for `DotNetOpenAuth`
+ - Allow authentication with Twitter, Facebook, Google and LinkedIn OAuth providers
+ - Enables registration of new user accounts
+ - Use of `[FallbackRoute]` attribute to allow users to create top-level routes (e.g. twitter.com/name) 
+ - Explains why you want to aim for minimal JS dependencies
+ - Introduction of **Really Simple MV Pattern** using plain JavaScript
+ - Integration with multi-file Uploader `FineUploader`
+ - Processes multiple file uploads including files in **.zip** packages using `DotNetZip`
+ - Integration with `Highcharts.js`
+ - Hosting differences of ASP.NET with AWS
+ - Deploying to AWS and creating customized deployment packages with MSDeploy
+ - Configuring SSL
+ - Forcing SSL Redirects
+
+The repository also includes benchmark scripts and host projects of [all ServiceStack HTTP Hosts](https://github.com/ServiceStack/HttpBenchmarks/tree/master/servers
+), which all support runtime configuration of different RDBMS's: 
+
 # v4.0.18 Release Notes
 
 ## New, much faster Self-Host!
@@ -16,88 +46,59 @@ This [Self-hosting performance analysis](http://en.rdebug.com/2013/05/06/service
 The new Smart Pool self-host routinely outperforms all other self hosting options, and does especially well in heavy IO scenarios as seen in the benchmarks below: 
 
 <table>
-    <tr>
-        <th></tb>
-        <th>Smart Pool</tb>
-        <th>Http Listener</tb>
-        <th>Http Listener Pool</tb>
-    </tr>
-    <tr>
-        <th>/updates</th>
-        <td>1x</td>
-        <td>7.1x</td>
-        <td>1.9x</td>
-    </tr>
-    <tr>
-        <th>/db</th>
-        <td>1x</td>
-        <td>3.4x</td>
-        <td>1.2x</td>
-    </tr>
-    <tr>
-        <th>/queries</th>
-        <td>1x</td>
-        <td>3.4x</td>
-        <td>1.2x</td>
-    </tr>
-    <tr>
-        <th>/plaintext</th>
-        <td>1x</td>
-        <td>2x</td>
-        <td>2.9x</td>
-    </tr>
-    <tr>
-        <th>/fortunes</th>
-        <td>1x</td>
-        <td>2.2x</td>
-        <td>1.5x</td>
-    </tr>
-    <tr>
-        <th>/json</th>
-        <td>1.07x</td>
-        <td>1x</td>
-        <td>1.4x</td>
-    </tr>
-</table>
-
-Although still not quite as well as ASP.NET (IIS Express), which has varied results:
-
-<table>
-    <tr>
-        <th></tb>
-        <th>ASP.NET</tb>
-        <th>Smart Pool</tb>
-    </tr>
-    <tr>
-        <th>/plaintext</th>
-        <td>2.09x</td>
-        <td>1x</td>
-    </tr>
-    <tr>
-        <th>/db</th>
-        <td>1x</td>
-        <td>2.06x</td>
-    </tr>
-    <tr>
-        <th>/queries</th>
-        <td>1x</td>
-        <td>1.8x</td>
-    </tr>
-    <tr>
-        <th>/updates</th>
-        <td>1x</td>
-        <td>1.7x</td>
-    </tr>
-    <tr>
-        <th>/fortunes</th>
-        <td>1x</td>
-        <td>1.36x</td>
-    </tr>
-    <tr>
-        <th>/json</th>
-        <td>1x</td>
-        <td>1.2x</td>
-    </tr>
+    <thead>
+        <tr>
+            <th></th>
+            <th>Self Host</th>
+            <th>ASP.NET/IIS Express</th>
+            <th>HttpListener Pool</th>
+            <th>HttpListener</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <th>Database updates</th>
+            <td>1x</td>
+            <td>1.9x</td>
+            <td>2x</td>
+            <td>4.1x</td>
+        </tr>
+        <tr>
+            <th>Single database query</th>
+            <td>1x</td>
+            <td>1.2x</td>
+            <td>1.5x</td>
+            <td>2.6x</td>
+        </tr>
+        <tr>
+            <th>Multiple database queries</th>
+            <td>1x</td>
+            <td>1.2x</td>
+            <td>1.4x</td>
+            <td>2.6x</td>
+        </tr>
+        <tr>
+            <th>Plaintext</th>
+            <td>1x</td>
+            <td>2.3x</td>
+            <td>2.4x</td>
+            <td>1.6x</td>
+        </tr>
+        <tr>
+            <th>Fortunes Razor View</th>
+            <td>1x</td>
+            <td>1.2x</td>
+            <td>1.5x</td>
+            <td>1.8x</td>
+        </tr>
+        <tr>
+            <th>JSON serialization</th>
+            <td>1x</td>
+            <td>1.2x</td>
+            <td>1.4x</td>
+            <td>1x</td>
+        </tr>
+    </tbody>
 </table>
 
 ### Using different Self Host options
@@ -165,7 +166,7 @@ List<string> lastNames = db.Column<string>(db.From<Person>().Select(x => x.LastN
 
 HashSet<int> uniqueAges = db.ColumnDistinct<int>(db.From<Person>().Select(x => x.Age).Where(q => q.Age < 50));
 
-Dictionary<int,string> userMap = db.Dictionary<int, string>(db.From<Person>().Select(x => new { x.Id, x.LastName }));
+Dictionary<int,string> map = db.Dictionary<int,string>(db.From<Person>().Select(x => new {x.Id, x.LastName}));
 ```
 
 #### Partial Selects
@@ -209,11 +210,11 @@ public List<Table> Any(Request request)
 }
 ```
 
-Which will filter the results if any of the values were provided. Aliases for `Skip()` and `Take()` are also available if LINQ naming is preferred.
+Which will only filter the results for the values provided. Aliases for `Skip()` and `Take()` are also available if LINQ naming is preferred.
 
 #### New AliasNamingStrategy
 
-A new alias naming strategy was added (in addition to [Alias] attribute) that lets you specify a dictionary of Table and Column aliases OrmLite should used instead, e.g:
+A new alias naming strategy was added (in addition to `[Alias]` attribute) that lets you specify a dictionary of Table and Column aliases OrmLite should used instead, e.g:
 
 ```csharp
 OrmLiteConfig.DialectProvider.NamingStrategy = new AliasNamingStrategy {
@@ -315,7 +316,7 @@ void Publish<T>(T requestDto);
 void Publish<T>(IMessage<T> message);
 ```
 
-When publishing a `IMessage<T>` the message metadata are sent as HTTP Headers using an `X-` prefix.
+When publishing a `IMessage<T>` the message metadata are sent as HTTP Headers with an `X-` prefix.
 
 ### UploadProgress added on Service Clients
 
@@ -392,7 +393,7 @@ $("form").bindForm({
     validate: function(){
         var params = $(this).serializeMap();
         if (params.Password != params.Confirm){
-            $("form").setFieldError('Password', 'Passwords to not match');
+            $(this).setFieldError('Password', 'Passwords to not match');
             return false;
         }
     }
@@ -423,8 +424,8 @@ public class LocalHostOnlyServices : Service { ... }
 
 ### New OrmLiteAppSettings
 
-Added new read/write AppSettings config option utilizing OrmLite as the back-end.
-This now lets you maintain your applications configuration in any [RDBMS back-end OrmLite supports](https://github.com/ServiceStack/ServiceStack.OrmLite/#download). It works like a mini Key/Value database which can store any serializable value against any key which is maintained into the simple Id/Value `ConfigSettings` table.
+Added new read/write AppSettings config option utilizing OrmLite as the back-end. 
+This now lets you maintain your applications configuration in any [RDBMS back-end OrmLite supports](https://github.com/ServiceStack/ServiceStack.OrmLite/#download). It basically works like a mini Key/Value database in which can store any serializable value against any key which is maintained into the simple Id/Value `ConfigSettings` table.
 
 #### Usage
 
@@ -470,16 +471,20 @@ When combined with the existing `DictionarySettings`, enables a rich, simple and
 IAppSettings appSettings = new DictionarySettings(configMap);
 
 string value = appSettings.Get("StringKey");
+
 int value = appSettings.Get("IntKey", defaultValue:1);
+
 List<string> values = appSettings.GetList("ListKey");
+
 Dictionary<string,string> valuesMap = appSettings.GetList("DictionaryKey");
+
 MyConfig config = appSettings.Get("PocoKey", new MyConfig { Key = "DefaultValue"});
 ```
 
-As we expect this to be a popular combination we've combined them into a single class that accepts a filePath and provides a simple alternative to custom Web.config configurations:
+As we expect this to be a popular combination we've combined them into a single class that accepts a filePath, providing a simple alternative to custom Web.config configurations:
 
 ```csharp
-var appSettings = new TextFileSettings("app.settings");
+var appSettings = new TextFileSettings("~/app.settings".MapHostAbsolutePath());
 ```
 
 ### PerfUtils

@@ -1,5 +1,6 @@
 ### Blog posts
 
+  - [Getting Started with ServiceStack: Part 1](http://blogs.askcts.com/2014/04/23/getting-started-with-servicestack-part-one/) by [Lydon Bergin](http://blogs.askcts.com/)
   - [ServiceStack.Redis and StructureMap](http://evolutionarydeveloper.blogspot.com/2014/04/servicestackredis-and-structuremap.html) by [@nickblair](https://twitter.com/NickBlair)
   - [Geek Love: ServiceStack](http://blog.fredlackey.com/2014/02/15/geek-love-servicestack/) by [Fred Lackey](http://blog.fredlackey.com/)
   - [ServiceStack CSV serializer with custom filenames](http://enehana.nohea.com/general/servicestack-csv-serializer-with-custom-filenames/) by [@rngoodness](https://twitter.com/rngoodness)

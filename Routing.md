@@ -231,6 +231,16 @@ relativeUrl.Print(); //=  /reqstars/aged/20
 absoluteUrl.Print(); //=  http://www.myhost.com/reqstars/aged/20
 ```
 
+#### Other Reverse Routing Extension methods
+
+```csharp
+new RequestDto().ToPostUrl();
+new RequestDto().ToPutUrl();
+new RequestDto().ToDeleteUrl();
+new RequestDto().ToOneWayUrl();
+new RequestDto().ToReplyUrl();
+```
+
 ## Routing Metadata
 
 Most of the metadata ServiceStack knows about your services are accessible internally via `HostContext.Config.Metadata` from within ServiceStack and externally via the `/operations/metadata` route. A link to the **Operations Metadata** page is displayed at the bottom of the /metadata when in ServiceStack is in `DebugMode`.
