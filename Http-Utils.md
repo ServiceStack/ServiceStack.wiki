@@ -172,7 +172,6 @@ catch (Exception ex)
         || ex.IsForbidden() 
         || ex.IsInternalServerError();
 
-    var isAnyRedirectionError = ex.IsAny300();
     var isAnyClientError = ex.IsAny400();
     var isAnyServerError = ex.IsAny500();
 
@@ -319,4 +318,4 @@ UploadFile(this WebRequest webRequest, Stream fileStream, string fileName, strin
 void UploadFile(this WebRequest webRequest, Stream fileStream, string fileName)
 ```
 
-Which is located in the [ServiceStack.Common NuGet package](https://nuget.org/packages/ServiceStack.Common/)
+Which is located in the [ServiceStack.Text NuGet package](https://nuget.org/packages/ServiceStack.Text/)
