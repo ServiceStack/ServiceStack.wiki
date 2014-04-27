@@ -8,7 +8,7 @@
 - **The [Definitive list of Example Projects, Use-Cases, Demos, Starter Templates](http://stackoverflow.com/a/15869816)**
 
 ## Resources
-- [Release Notes](https://github.com/ServiceStack/ServiceStack/wiki/Release-Notes)
+- [Release Notes](https://github.com/ServiceStack/ServiceStack/blob/master/release-notes.md)
 - [[Architecture Overview]]
 - [Official ServiceStack website](http://www.servicestack.net/)
 - [Feature Requests](http://servicestack.uservoice.com/forums/176786-feature-requests)
