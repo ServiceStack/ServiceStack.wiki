@@ -25,18 +25,20 @@ After you've added the binaries, you need to register ServiceStack in `web.confi
 If you want to host ServiceStack at root path (`/`), you should use this configuration:
 
 ```xml
+<!-- For IIS 6.0/Mono -->
 <system.web>
-  <httpHandlers>
+  <httpHandlers>    
     <add path="*" type="ServiceStack.HttpHandlerFactory, ServiceStack" verb="*"/>
   </httpHandlers>
 </system.web>
 
-<!-- Required for IIS 7.0 (and above?) -->
+<!-- For IIS 7.0+ -->
 <system.webServer>
   <validation validateIntegratedModeConfiguration="false" />
   <handlers>
-    <add path="*" name="ServiceStack.Factory" type="ServiceStack.HttpHandlerFactory, ServiceStack" 
-         verb="*" preCondition="integratedMode" resourceType="Unspecified" allowPathInfo="true" />
+    <add path="*" name="ServiceStack.Factory" preCondition="integratedMode" 
+         type="ServiceStack.HttpHandlerFactory, ServiceStack" 
+         verb="*" resourceType="Unspecified" allowPathInfo="true" />
   </handlers>
 </system.webServer>
 ```
