@@ -22,21 +22,26 @@ public interface IPreInitPlugin
 All built-in Plugins are Registered and available via **base.Plugins** before your **Configure()** script is run so you have a chance to modify the behaviour or remove un-used plugins which is exactly what the short-hand:
 
 ```csharp
-SetConfig(new EndpointHostConfig { 
+SetConfig(new HostConfig { 
     EnableFeatures = Features.All.Remove(Features.Csv)
 });
 ```
 
 Which under the covers just does:
 
-	if ((Feature.Csv & config.EnableFeatures) != Feature.Csv)
-		Plugins.RemoveAll(x => x is CsvFormat);
+
+```csharp
+if ((Feature.Csv & config.EnableFeatures) != Feature.Csv)
+    Plugins.RemoveAll(x => x is CsvFormat);
+```
 
 Which you now also have an opportunity to also do in your AppHost Configure() start-up script yourself - if you want to remove or customize any pre-loaded plugins.
 
 You can easily use LINQ to fetch any specific plugin:
 
-	var htmlFormat = (HtmlFormat)base.Plugins.First(x => x is HtmlFormat);
+```csharp
+var htmlFormat = (HtmlFormat)base.Plugins.First(x => x is HtmlFormat);
+```
 
 # List of Plugins added by Default
 
@@ -48,40 +53,52 @@ These plugins below **are already added by default**, you can remove or customiz
 ### Metadata Feature
 Provides ServiceStack's [auto-generated metadata pages](http://www.servicestack.net/RedisAdminUI/metadata).  
 
-    var feature = Plugins.FirstOrDefault(x => x is MetadataFeature); 
-    Plugins.RemoveAll(x => x is MetadataFeature); 
+```csharp
+var feature = Plugins.FirstOrDefault(x => x is MetadataFeature); 
+Plugins.RemoveAll(x => x is MetadataFeature); 
+```
 
 ### Predefined Routes
 Provides ServiceStack's [pre-defined routes](http://www.servicestack.net/ServiceStack.Hello/#predefinedroutes) used in the built-in [C# Service Clients](https://github.com/ServiceStack/ServiceStack/wiki/C%23-client).  
 
-    var feature = Plugins.FirstOrDefault(x => x is PredefinedRoutesFeature); 
-    Plugins.RemoveAll(x => x is PredefinedRoutesFeature); 
+```csharp
+var feature = Plugins.FirstOrDefault(x => x is PredefinedRoutesFeature); 
+Plugins.RemoveAll(x => x is PredefinedRoutesFeature); 
+```
 
 ### Request Info
 Provides ServiceStack's Request Info feature useful for debugging requests. Just add **?debug=requestinfo** in your `/pathinfo` and ServiceStack will return a dump of all the HTTP Request parameters to help with with debugging interoperability issues. The RequestInfoFeature is only enabled for **Debug** builds.
 
-    var feature = Plugins.FirstOrDefault(x => x is RequestInfoFeature); 
-    Plugins.RemoveAll(x => x is RequestInfoFeature); 
+```csharp
+var feature = Plugins.FirstOrDefault(x => x is RequestInfoFeature); 
+Plugins.RemoveAll(x => x is RequestInfoFeature); 
+```
 
 ### [CSV Format](https://github.com/ServiceStack/ServiceStack/wiki/ServiceStack-CSV-Format)
 Providing ServiceStack's [CSV Format](https://github.com/ServiceStack/ServiceStack/wiki/ServiceStack-CSV-Format). 
 
-    var feature = Plugins.FirstOrDefault(x => x is CsvFormat); 
-    Plugins.RemoveAll(x => x is CsvFormat); 
+```csharp
+var feature = Plugins.FirstOrDefault(x => x is CsvFormat); 
+Plugins.RemoveAll(x => x is CsvFormat); 
+```
 
 Note: By default the CSV Format tries serialize the Response object directly into CSV which is only ideal if your responses return `List<Poco>`. If however you mark your Response DTO with the **[Csv(CsvBehavior.FirstEnumerable)]** attribute the CSV Format instead will only serialize the first `IEnumerable<T>` it finds on your Response DTO e.g. if you had a `List<Poco> Results` property it will only serialize this list in the tabular CSV Format which is typically the behaviour you want.
 
 ### [Html Format](https://github.com/ServiceStack/ServiceStack/wiki/HTML5ReportFormat)
 Providing ServiceStack's [Html Format](https://github.com/ServiceStack/ServiceStack/wiki/HTML5ReportFormat). 
 
-    var feature = Plugins.FirstOrDefault(x => x is HtmlFormat); 
-    Plugins.RemoveAll(x => x is HtmlFormat); 
+```csharp
+var feature = Plugins.FirstOrDefault(x => x is HtmlFormat); 
+Plugins.RemoveAll(x => x is HtmlFormat); 
+```
 
 ### [Razor Markdown Format](https://github.com/ServiceStack/ServiceStack/wiki/Markdown-Razor)
 This provides ServiceStack's [Razor Markdown Format](https://github.com/ServiceStack/ServiceStack/wiki/Markdown-Razor) and also enables ServiceStack to serve static **.md** or **.markdown** files in either plain text, rendered as HTML (partial), or rendered in HTML inside a static **_Layout.shtml** HTML template. 
 
-    var feature = Plugins.FirstOrDefault(x => x is MarkdownFormat); 
-    Plugins.RemoveAll(x => x is MarkdownFormat); 
+```csharp
+var feature = Plugins.FirstOrDefault(x => x is MarkdownFormat); 
+Plugins.RemoveAll(x => x is MarkdownFormat); 
+```
 
 The entire [www.servicestack.net/docs](http://www.servicestack.net/docs) website is rendered using static Markdown. More information of Razor Markdown features can be found in:
 
@@ -99,7 +116,9 @@ Swagger support an optional add-on available in the [ServiceStack.Api.Swagger](h
 
 After installing the NuGet package enable the Swagger with:
 
-    Plugins.Add(new SwaggerFeature());
+```csharp
+Plugins.Add(new SwaggerFeature());
+```
 
 Now you can enjoy your shiny new Swagger UI at: `http://yoursite/swagger-ui/index.html`
 
@@ -107,27 +126,33 @@ Now you can enjoy your shiny new Swagger UI at: `http://yoursite/swagger-ui/inde
 
 You can further document your services in the Swagger UI with the new `[Api]` and `[ApiMember]` annotation attributes, e,g: Here's an example of a fully documented service:
 
-    [Api("Service Description")]
-    [Route("/swagger/{Name}", "GET", Summary = @"GET Summary", Notes = "GET Notes")]
-    [Route("/swagger/{Name}", "POST", Summary = @"POST Summary", Notes = "POST Notes")]
-    public class MyRequestDto
-    {
-        [ApiMember(Name="Name", Description = "Name Description", 
-                   ParameterType = "path", DataType = "string", IsRequired = true)]
-        public string Name { get; set; }
-    }
+```csharp
+[Api("Service Description")]
+[Route("/swagger/{Name}", "GET", Summary = @"GET Summary", Notes = "GET Notes")]
+[Route("/swagger/{Name}", "POST", Summary = @"POST Summary", Notes = "POST Notes")]
+public class MyRequestDto
+{
+    [ApiMember(Name="Name", Description = "Name Description", 
+               ParameterType = "path", DataType = "string", IsRequired = true)]
+    public string Name { get; set; }
+}
+```
 
 ### [Razor Format](http://razor.servicestack.net/)
 Provides ServiceStack's primary HTML story with support for the MVC Razor view engine.
 
-    Plugins.Add(new RazorFormat()); 
+```csharp
+Plugins.Add(new RazorFormat()); 
+```
 
 It's an optional .NET 4.0 plugin that is available in the [ServiceStack.Razor](https://nuget.org/packages/ServiceStack.Razor) NuGet package.
 
 ### [Validation](https://github.com/ServiceStack/ServiceStack/wiki/Validation)
 Enable the validation feature if you want to ensure all of ServiceStack's Fluent validators for Request DTOs `IValidator<TRequestDto>` are automatically validated on every request. 
 
-    Plugins.Add(new ValidationFeature());
+```csharp
+Plugins.Add(new ValidationFeature());
+```
 
 More information on ServiceStack's built-in Fluent Validation support is described on the [[Validation]] page.
 
@@ -136,14 +161,16 @@ The Authentication Feature enables the [Authentication and Authorization](https:
 
 An example AuthFeature registration (taken from the [SocialBootstrapApi](https://github.com/ServiceStack/SocialBootstrapApi/blob/master/src/SocialBootstrapApi/App_Start/AppHost.cs#L161) project):
 
-	Plugins.Add(new AuthFeature(
-		() => new CustomUserSession(), //Use your own typed Custom UserSession type
-		new IAuthProvider[] {
-		    new CredentialsAuthProvider(),         //HTML Form post of UserName/Password credentials
-		    new TwitterAuthProvider(appSettings),  //Sign-in with Twitter
-		    new FacebookAuthProvider(appSettings), //Sign-in with Facebook
-		    new BasicAuthProvider(),               //Sign-in with Basic Auth
-		}));
+```csharp
+Plugins.Add(new AuthFeature(
+    () => new CustomUserSession(), //Use your own typed Custom UserSession type
+    new IAuthProvider[] {
+        new CredentialsAuthProvider(),         //HTML Form post of UserName/Password credentials
+        new TwitterAuthProvider(appSettings),  //Sign-in with Twitter
+        new FacebookAuthProvider(appSettings), //Sign-in with Facebook
+        new BasicAuthProvider(),               //Sign-in with Basic Auth
+    }));
+```
 
 This registers and provides your ServiceStack host a myriad of different Authentication options as described above.
 
@@ -151,7 +178,9 @@ This registers and provides your ServiceStack host a myriad of different Authent
 
 If you're **not** using the AuthFeature above and you still want Session support you need to enable it explicitly with:
 
-    Plugins.Add(new SessionFeature());
+```csharp
+Plugins.Add(new SessionFeature());
+```
 
 This will add a [Request Filter](https://github.com/ServiceStack/ServiceStack/wiki/Request-and-response-filters) to instruct any HTTP client calling a ServiceStack web service to create a Temporary (ss-id) and Permanent (ss-pid) cookie if not already done so.
 
@@ -159,25 +188,33 @@ This will add a [Request Filter](https://github.com/ServiceStack/ServiceStack/wi
 
 Related to Authentication is Registration which enables the Registration Service at the default route `/register` which lets new Users to be registered and validated with the Credentials and Basic AuthProviders.
 
-    Plugins.Add(new RegistrationFeature());
+```csharp
+Plugins.Add(new RegistrationFeature());
+```
 
 See the [SocialBootstrapApi](https://github.com/ServiceStack/SocialBootstrapApi) project for a working example of Registration and Authentication.
 
 ### [MessagePack format](https://github.com/ServiceStack/ServiceStack/wiki/MessagePack-Format)
 To add fast binary [MessagePack support](https://github.com/ServiceStack/ServiceStack/wiki/MessagePack-Format) to ServiceStack install the **[ServiceStack.Plugins.MsgPack](https://nuget.org/packages/ServiceStack.Plugins.MsgPack)** NuGet package and register the plugin with:
 
-    Plugins.Add(new MsgPackFormat());
+```csharp
+Plugins.Add(new MsgPackFormat());
+```
 
 ### [ProtoBuf format](https://github.com/ServiceStack/ServiceStack/wiki/Protobuf-format)
 To enable [ProtoBuf support](https://github.com/ServiceStack/ServiceStack/wiki/Protobuf-format) install the **[ServiceStack.Plugins.ProtoBuf](https://nuget.org/packages/ServiceStack.Plugins.ProtoBuf)** NuGet package and register the plugin with:
 
-    Plugins.Add(new ProtoBufFormat());
+```csharp
+Plugins.Add(new ProtoBufFormat());
+```
 
 ### [Request Logger](https://github.com/ServiceStack/ServiceStack/wiki/Request-logger)
 
 Add an In-Memory `IRequestLogger` and service with the default route at `/requestlogs` which maintains a live log of the most recent requests (and their responses). Supports multiple config options incl. Rolling-size capacity, error and session tracking, hidden request bodies for sensitive services, etc.
 
-    Plugins.Add(new RequestLogsFeature());
+```csharp
+Plugins.Add(new RequestLogsFeature());
+```
 
 The `IRequestLogger` is a great way to introspect and analyze your service requests in real-time. Here's a screenshot from the [http://bootstrapapi.apphb.com](http://bootstrapapi.apphb.com) website:
 
