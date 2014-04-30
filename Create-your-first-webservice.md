@@ -15,12 +15,12 @@ To install ServiceStack into your application, you have two options to get the b
 
 > **Tip:** You can find an explanation about all NuGet packages which ServiceStack offers [here](https://github.com/ServiceStack/ServiceStack/wiki/NuGet). The package above only adds the binaries, but there also exist some packages which add the required configurations etc.
 
-### Manual Download
+#### Manual Download
 
 Only current option for manual download is to download source and build yourself.
 ***
 
-#### Register ServiceStack Handler
+### Register ServiceStack Handler
 
 After you've added the binaries, you need to register ServiceStack in `web.config`:
 
@@ -101,7 +101,7 @@ public class Global : System.Web.HttpApplication
 {
     public class AppHost : AppHostBase
     {
-        //Tell Service Stack the name of your application and where to find your web services
+        //Tell ServiceStack the name of your application and where to find your services
         public AppHost() : base("Hello Web Services", typeof(HelloService).Assembly) { }
 
         public override void Configure(Funq.Container container)
@@ -159,7 +159,8 @@ If you happen to generate requests from the wsdls with a tool like soapUI you ma
 
 You can resolve this issue by adding the following line to your AssemblyInfo file
 ```csharp
-[assembly: ContractNamespace("http://schemas.servicestack.net/types", ClrNamespace = "<YOUR NAMESPACE>")]
+[assembly: ContractNamespace("http://schemas.servicestack.net/types", 
+           ClrNamespace = "<YOUR NAMESPACE>")]
 ```
 
 Rebuild and regenerate the request from the updated wsdl. You should get a correct request this time.
