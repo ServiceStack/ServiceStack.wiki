@@ -20,6 +20,8 @@ To install ServiceStack into your application, you have two options to get the b
 Only current option for manual download is to download source and build yourself.
 ***
 
+#### Register ServiceStack Handler
+
 After you've added the binaries, you need to register ServiceStack in `web.config`:
 
 If you want to host ServiceStack at root path (`/`), you should use this configuration:
