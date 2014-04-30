@@ -60,6 +60,7 @@ public override void Configure(Container container)
 ```
 
 > **Note:** If you used Nuget to install the bits, remove the original handler from the web.config system.webserver node e.g: 
+
 ```xml
 
 <add path="*" name="ServiceStack.Factory"
