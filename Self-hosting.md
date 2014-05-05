@@ -99,5 +99,6 @@ As both AppHostBase and AppHostHttpListenerBase follow the same API they are eas
 
 # Community Resources
 
+  - [ServiceStack how to: SelfHost + Razor + WebForm Auth](http://lderache.github.io/servicestack-how-to-selfhost-plus-razor-plus-webform/) by [@laurentderache](https://twitter.com/laurentderache)  
   - [ServiceStack SelfHosted Performance Boost](http://en.rdebug.com/2013/05/servicestack-selfhosted-performance-boost/) by [@rudygt](https://twitter.com/rudygt)
   - [Self-hosting ServiceStack serving razor'd HTML](http://www.ienablemuch.com/2012/12/self-hosting-servicestack-serving.html) by [@ienablemuch](http://twitter.com/ienablemuch)
