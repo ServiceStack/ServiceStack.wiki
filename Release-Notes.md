@@ -1,1 +1,1 @@
-Release notes are now at [https://github.com/ServiceStack/ServiceStack/blob/master/release-notes.md](https://github.com/ServiceStack/ServiceStack/blob/master/release-notes.md)
+Release notes moved to [https://github.com/ServiceStack/ServiceStack/blob/master/release-notes.md](https://github.com/ServiceStack/ServiceStack/blob/master/release-notes.md)
