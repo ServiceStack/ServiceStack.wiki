@@ -95,7 +95,6 @@ Comparatively there is almost no win for a remote RPC API, except to maybe [hide
   - ["Service Stack" framework](http://dragansr.blogspot.com/2012/12/service-stack-framework.html) by [@dragansr](https://twitter.com/dragansr)
   - [servicestack.net – Skip WCF and use this](http://fafx.wordpress.com/category/tools/servicestack-net/) by [thefafxproject](http://fafx.wordpress.com/)
   - [Libraries and components used by DiceFeud](http://dicefeud.blogspot.se/2012/08/libraries-and-components.html) by [John Hård](http://www.blogger.com/profile/17364481663076074340)
-  - [A Usability Issue with ASP.NET Web Api with A Solution](http://amirrajan.net/blog/a-usability-issue-with-asp-net-web-api-with-a-solution) by [@amirrajan](https://twitter.com/amirrajan)
   - [ServiceStack: a good alternative to WCF (French)](http://sgbd.arbinada.com/node/77)
   - [ReST Web Services in .NET Framework](http://www.aminemami.com/blog/2011/09/rest-web-services-in-net-framework/) by [@amin_emami](https://twitter.com/amin_emami)
   - [ServiceStack Awesomeness](http://emmanuelnelson.com/blogs/service-stack-awesomeness) by [@emmanuelnelson](http://emmanuelnelson.com/about-me)
