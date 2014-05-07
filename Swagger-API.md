@@ -36,15 +36,15 @@ If it's MVC4 project, then don't forget to disable WebAPI:
 Enable Swagger plugin in AppHost.cs with:
 
 ```csharp
-    public override void Configure(Container container)
-    {
-        ...
-        Plugins.Add(new SwaggerFeature());
-	
-        // uncomment CORS feature if it's has to be available from external sites 
-        //Plugins.Add(new CorsFeature()); 
-        ...
-    }
+public override void Configure(Container container)
+{
+    ...
+    Plugins.Add(new SwaggerFeature());
+
+    // uncomment CORS feature if it's has to be available from external sites 
+    //Plugins.Add(new CorsFeature()); 
+    ...
+}
 ```
 
 Compile it. Now you can access swagger UI with:
@@ -66,10 +66,10 @@ Each route could have a separate summary and description. You can set it with `R
 You can set specific description for each HTTP method like shown below:
 
 ```csharp
-    [Route("/hello/{Name}", "GET", Summary = @"Says ""Hello"" to provided Name with GET.", 
-        Notes = "Longer description of the GET method which says 'Hello'")]
-    [Route("/hello/{Name}", "POST", Summary = @"Says ""Hello"" to provided Name with POST.", 
-        Notes = "Longer description of the POST method which says 'Hello'")]
+[Route("/hello/{Name}", "GET", Summary = @"Says ""Hello"" to provided Name with GET.", 
+    Notes = "Longer description of the GET method which says 'Hello'")]
+[Route("/hello/{Name}", "POST", Summary = @"Says ""Hello"" to provided Name with POST.", 
+    Notes = "Longer description of the POST method which says 'Hello'")]
 ```
 
 You can further document your services in the Swagger UI with the new `[Api]` and `[ApiMember]` annotation attributes, e,g: Here's an example of a fully documented service:
@@ -77,7 +77,8 @@ You can further document your services in the Swagger UI with the new `[Api]` an
 ```csharp
 [Api("Service Description")]
 [ApiResponse(HttpStatusCode.BadRequest, "Your request was not understood")]
-[ApiResponse(HttpStatusCode.InternalServerError, "Oops, something broke")][Route("/swagger/{Name}", "GET", Summary = @"GET Summary", Notes = "GET Notes")]
+[ApiResponse(HttpStatusCode.InternalServerError, "Oops, something broke")]
+[Route("/swagger/{Name}", "GET", Summary = @"GET Summary", Notes = "GET Notes")]
 [Route("/swagger/{Name}", "POST", Summary = @"POST Summary", Notes = "POST Notes")]
 public class MyRequestDto
 {
