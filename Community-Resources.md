@@ -1,5 +1,6 @@
 ### Blog posts
 
+  - [Creating a Data Access Layer using OrmLite](http://blogs.askcts.com/2014/05/07/getting-started-with-servicestack-part-2/) by [Lydon Bergin](http://blogs.askcts.com/)
   - [ServiceStack how to: SelfHost + Razor + WebForm Auth](http://lderache.github.io/servicestack-how-to-selfhost-plus-razor-plus-webform/) by [@laurentderache](https://twitter.com/laurentderache)  
   - [Getting Started with ServiceStack: Part 1](http://blogs.askcts.com/2014/04/23/getting-started-with-servicestack-part-one/) by [Lydon Bergin](http://blogs.askcts.com/)
   - [ServiceStack.Redis and StructureMap](http://evolutionarydeveloper.blogspot.com/2014/04/servicestackredis-and-structuremap.html) by [@nickblair](https://twitter.com/NickBlair)
