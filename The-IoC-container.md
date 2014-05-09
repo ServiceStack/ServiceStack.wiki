@@ -115,7 +115,7 @@ Here are some example how to use some popular IoC containers side-by-side with F
 
         public T TryResolve<T>()
         {
-            return this.kernel.TryGet<T>();
+            return kernel.CanResolve<T>() ? _kernel.Get<T>() : default(T);
         }
     }
 ```
