@@ -100,21 +100,21 @@ Plugins.Add(new PostmanFeature {
 
 ## Other PostmanFeature options
 
-Like all [ServiceStack plugins](https://github.com/ServiceStack/ServiceStack/wiki/Plugins) the available options for each Feature is available on the Plugin itself:
+Like other [ServiceStack plugins](https://github.com/ServiceStack/ServiceStack/wiki/Plugins) the available options for each Feature can be configured on the Plugin itself at registration:
 
-### Registering at a custom path
+#### Registering at a custom path
 
-Hosting the postman metadata collection on an alternate path to `/postman`, e.g:
+Use `AtRestPath` to host the postman metadata route on an alternate:
 
 ```csharp
 Plugins.Add(new PostmanFeature { 
-    AtRestPath = "/alt-postman-link"
+    AtRestPath = "/alt-postman-link"  //default /postman
 });
 ```
 
-### Sending Custom HTTP Headers
+#### Sending Custom HTTP Headers
 
-You can get Postman to send custom HTTP Headers with each request by specifying it on `Headers`, e.g:
+Use `Headers` to get Postman to send custom HTTP Headers on each request, e.g:
 
 ```csharp
 Plugins.Add(new PostmanFeature { 
@@ -122,11 +122,11 @@ Plugins.Add(new PostmanFeature {
 });
 ```
 
-By default the Postman feature specifies `Accept: application/json` as the default header which ensures each request returns its response as JSON.
+The default is `Accept: application/json` to ensure each request returns its response as JSON. Multiple headers can be separated with the `\n` new-line character.
 
-### Friendly Type Names
+#### Friendly Type Aliases
 
-You can customize the friendly aliases returned for Request DTO Property Types visible to external users by adding them to the `FriendlyTypeNames` Dictionary. E.g. we can show `DateTime` types as `Date` in Postmans UI with:
+The names of the type for Request DTO Property Types displayed can also be customized by adding them to the `FriendlyTypeNames` Dictionary. E.g. we can show `DateTime` types as `Date` in Postmans UI with:
 
 ```csharp
 Plugins.Add(new PostmanFeature { 
