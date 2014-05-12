@@ -46,6 +46,7 @@
 5. View Engines
     4. [Razor & Markdown Razor](http://razor.servicestack.net/)
       - [[View and Template Selection]]
+      - [[Compiled Razor Views]]
       - [Razor Views vs Content Pages](http://stackoverflow.com/questions/13206038/servicestack-razor-default-page/13206221#13206221)
       - [Self-Hosted Razor Views](http://www.ienablemuch.com/2012/12/self-hosting-servicestack-serving.html) 
     5. [[Markdown Razor]]
