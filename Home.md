@@ -74,6 +74,7 @@ _This is the documentation about the core web service framework. The documentati
     4. [Razor & Markdown Razor](http://razor.servicestack.net/)
       - [[Razor Notes]]
       - [[View and Template Selection]]
+      - [[Compiled Razor Views]]
       - [Razor Views vs Content Pages](http://stackoverflow.com/questions/13206038/servicestack-razor-default-page/13206221#13206221)
       - [Self-Hosted Razor Views](http://www.ienablemuch.com/2012/12/self-hosting-servicestack-serving.html) 
       - [Theming Razor Views](http://www.mattjcowan.com/funcoding/2013/06/24/theming-servicestack-razor-views/)
