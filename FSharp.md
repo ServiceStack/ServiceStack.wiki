@@ -4,8 +4,7 @@ Thanks to the simplicity, elegance, strong typing and philosophy of both solutio
 
 ```fsharp
 open System
-open ServiceStack.ServiceHost
-open ServiceStack.WebHost.Endpoints
+open ServiceStack
  
 type Hello = { mutable Name: string; }
 type HelloResponse = { mutable Result: string; }
@@ -15,7 +14,7 @@ type HelloService() =
  
 //Define the Web Services AppHost
 type AppHost =
-    inherit AppHostHttpListenerBase
+    inherit AppSelfHostBase
     new() = { inherit AppHostHttpListenerBase("Hi F#!", typeof<HelloService>.Assembly) }
     override this.Configure container =
         base.Routes
