@@ -146,6 +146,26 @@ var response = "http://example.org/login"
 
 The above API's also apply to **PUT** data as well by using the `PutToUrl` extension methods.
 
+## Async HTTP Utils
+
+Many of HTTP Utils also have async versions allowing them to participate in C#'s `async/await` workflows. The available async APIs include:
+
+```csharp
+Task<string> GetStringFromUrlAsync(...)
+Task<string> PostStringToUrlAsync(...)
+Task<string> PostToUrlAsync(...)
+Task<string> PostJsonToUrlAsync(...)
+Task<string> PostXmlToUrlAsync(...)
+Task<string> PutStringToUrlAsync(...)
+Task<string> PutToUrlAsync(...)
+Task<string> PutJsonToUrlAsync(...)
+Task<string> PutXmlToUrlAsync(...)
+Task<string> DeleteFromUrlAsync(...)
+Task<string> OptionsFromUrlAsync(...)
+Task<string> HeadFromUrlAsync(...)
+Task<string> SendStringToUrlAsync(...)
+```
+
 ## Uploading Files
 
 In the `ServiceStack.ServiceClient.Web` namespace there are more HTTP extensions available including the `UploadFile` extension methods to upload files using multi-part/formdata:
