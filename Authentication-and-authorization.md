@@ -291,7 +291,7 @@ Of course `Authenticate` can also be placed on top of a service instead on top o
 
 ## The `RequiredRole` and `RequiredPermission` attributes
 
-ServiceStack also includes a built-in permission based authorization mechanism. More details about how Roles and Permissions work is in this [StackOverflow Answer](http://stackoverflow.com/questions/12095094/servicestack-web-services-security/12096813#12096813).
+ServiceStack also includes a built-in permission based authorization mechanism. More details about how Roles and Permissions work is in this [StackOverflow Answer](http://stackoverflow.com/a/12096813).
 
 Your request DTO can require specific permissions:
 
