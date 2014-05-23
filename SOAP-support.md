@@ -132,6 +132,28 @@ Exceptions in SOAP responses are returned with an `200 OK` HTTP Status so they a
 
 To check if the response was an error in non ServiceStack SOAP clients, check the response.ResponseStatus.ErrorCode property for a non-null value.
 
+#### Convert SOAP Exceptions to SOAP Faults
+
+If preferred, you can also convert SOAP Exceptions into a SOAP Fault by adding a ServiceExceptionHandler, e.g:
+
+```csharp
+ServiceExceptionHandlers.Add((req, request, ex) => {
+    var requestMsg = req.GetItem("SoapMessage") as System.ServiceModel.Channels.Message;
+    if (requestMsg != null)
+    {
+        var msgVersion = requestMsg.Version;
+        using (var response = XmlWriter.Create(req.Response.OutputStream))
+        {
+            var message = System.ServiceModel.Channels.Message.CreateMessage(
+                msgVersion, new FaultCode("Receiver"), ex.ToString(), null);
+            message.WriteMessage(response);
+        }
+        req.Response.End();
+    }
+    return null;
+});
+```
+
 ### Visual Studios Add Service Reference
 
 Since VS.NET's `Add Service Reference` is optimized for consuming **.asmx** or **WCF** RPC method calls it doesn't properly support multiple return values (e.g. when you also want a ResponseStatus property) where it will generate an ugly proxy API complete with **out** parameters.
