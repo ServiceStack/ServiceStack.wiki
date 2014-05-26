@@ -2,6 +2,10 @@
 
 The easiest way to ask support questions is on [Stack Overflow](http://stackoverflow.com/search?q=servicestack) using the #ServiceStack hash tag.
 
+## Proposing a Feature 
+
+Feature requests can be proposed on [ServiceStack's User Voice](http://servicestack.uservoice.com/forums/176786-feature-requests)
+
 ## Contributing code
 
 Our source is developed & published on GitHub.com ([learn more](https://help.github.com/)). If you are new to [Git](http://git-scm.com), check out the [Pro Git Book](http://git-scm.com/book) online or at your bookseller of choice.
@@ -70,7 +74,7 @@ Please keep in mind that not all requests will be approved. Requests are reviewe
 
 ## Code Reviews
 
-The ServiceStack community has a [discussion group](https://plus.google.com/u/0/communities/112445368900682590445) used for submitting code reviews and discussing design changes, best practices, and other important topics. Any disruptive changes to any project should be discussed here before any code is contributed.
+Feature requests should be proposed on [ServiceStack's User Voice](http://servicestack.uservoice.com/forums/176786-feature-requests), whilst the ServiceStack community has a [discussion group](https://plus.google.com/u/0/communities/112445368900682590445) used for submitting code reviews and discussing design changes, best practices, and other important topics. Any disruptive changes to any project should be discussed here before any code is contributed.
 
 Expect a good amount of feedback as part of any pull request: not only which branch to merge to and from, but also consistency guidelines, matching existing code, and making targeted, smart changes when fixing bugs.
 
