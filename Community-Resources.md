@@ -1,5 +1,7 @@
 ### Blog posts
 
+
+  - [OrmLite and Redis: New alternatives for handling db communication](http://www.abtosoftware.com/blog/servicestack-ormlite-and-redis-new-alternatives-for-handling-db-communication) by [@abtosoftware](https://twitter.com/abtosoftware)
   - [Regression testing ServiceStack services with RavenDB embedded](http://iwayneo.blogspot.co.uk/2014/05/regression-testing-servicestack.html) by [@wayne_douglas](https://twitter.com/wayne_douglas)
   - [Creating a Web API using ServiceStack](http://blogs.askcts.com/2014/05/15/getting-started-with-servicestack-part-3/) by [Lydon Bergin](http://blogs.askcts.com/)
   - [Object Serialization as Step Towards Normalization](http://www.unpluggeddevelopment.com/post/85225892120/object-serialization-as-step-towards-normalization) by [@ 82unpluggd](https://twitter.com/82unpluggd)
