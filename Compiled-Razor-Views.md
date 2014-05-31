@@ -12,9 +12,11 @@ This doesn't add any additional dlls to your project, instead it just sets the *
 
 To register assemblies containing compiled razor views with Razor Format you just need to add it to RazorFormat.LoadFromAssemblies, e.g:
 
+```csharp
 Plugins.Add(new RazorFormat {
     LoadFromAssemblies = { typeof(RockstarsService).Assembly }
 });
+```
 
 ### Retains optimal development workflow
 
