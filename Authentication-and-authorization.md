@@ -213,8 +213,8 @@ e.g. The `AuthService` is registered at paths `/auth` and `/auth/{provider}` whe
   * `/auth/linkedin` - LinkedInOAuth2Provider
   * `/auth/googleoauth` - GoogleOAuth2Provider
   * `/auth/yandex` - YandexAuthProvider
-  * /auth/vkcom - VkAuthProvider
-  * /auth/odnoklassniki - OdnoklassnikiAuthProvider
+  * `/auth/vkcom` - VkAuthProvider
+  * `/auth/odnoklassniki` - OdnoklassnikiAuthProvider
 
 ***
 e.g. to Authenticate with your CustomCredentialsAuthProvider (which inherits from CredentialsAuthProvider) you would POST:
