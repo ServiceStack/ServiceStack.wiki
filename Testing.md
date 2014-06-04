@@ -175,6 +175,7 @@ This example doesn't need a container as we're injecting all the dependencies ma
 
 # Community Resources
 
+  - [ServiceStack 4 HTTP Utilities: Contract Testing](http://kylehodgson.com/2014/06/03/servicestack-4-http-utilities-contract-testing/) by [@kylehodgson](https://twitter.com/kylehodgson)
   - [Regression testing ServiceStack services with RavenDB embedded](http://iwayneo.blogspot.co.uk/2014/05/regression-testing-servicestack.html) by [@wayne_douglas](https://twitter.com/wayne_douglas)
   - [ServiceStack – Testing services with Chrome REST Console](http://dilanperera.wordpress.com/2014/02/23/servicestack-testing-services-with-chrome-rest-console/)
   - [ServiceStack and RavenDB End to End Testing](http://tech.pro/tutorial/1276/servicestack-and-ravendb-end-to-end-testing) by [@aquabirdconsult](https://twitter.com/AquaBirdConsult)
