@@ -104,7 +104,7 @@ mqHost.Start();
 
 //Client - Process Response:
 mqHost.RegisterHandler<HelloResponse>(m => {
-    Consle.Log("Received: " + m.GetBody().Result);
+    Console.WriteLine("Received: " + m.GetBody().Result);
 });
 mqHost.Start();
 
