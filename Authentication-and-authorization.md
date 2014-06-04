@@ -36,7 +36,11 @@ From the overview we can see the built-in AuthProviders that are included:
   * **Custom Credentials** - By inheriting CredentialsAuthProvider and providing your own Username/Password `TryAuthenticate` implementation
   * **Twitter OAuth** ([open standard for authorization](http://en.wikipedia.org/wiki/OAuth)) - Allow users to Register and Authenticate with Twitter
   * **Facebook OAuth** - Allow users to Register and Authenticate with Facebook 
+  * **GitHub OAuth** - Allow users to Register and Authenticate with GitHub 
   * **Yammer OAuth** - Allow users to Register and Authenticate with Yammer
+  * **Yandex OAuth** - Allow users to Register and Authenticate with Yandex
+  * **VK OAuth** - Allow users to Register and Authenticate with VK
+  * **Odnoklassni OAuth** - Allow users to Register and Authenticate with Odnoklassni
 
 ### [OpenId Auth Providers](https://github.com/ServiceStack/ServiceStack/wiki/OpenId)
 
@@ -65,6 +69,10 @@ The OAuth providers below require you to register your application with them in 
   - **Google OAuth2** [code.google.com/apis/console/](https://code.google.com/apis/console/)
   - **LinkedIn OAuth2** [www.linkedin.com/secure/developer](https://www.linkedin.com/secure/developer)
   - **Yammer** [www.yammer.com/client_applications](http://www.yammer.com/client_applications)
+  - **GitHub** [github.com/settings/applications/new](https://github.com/settings/applications/new)
+  - **Yandex** [oauth.yandex.ru/client/new](https://oauth.yandex.ru/client/new)
+  - **VK** [vk.com/editapp?act=create](http://vk.com/editapp?act=create)
+  - **Odnoklassniki** [www.odnoklassniki.ru/devaccess](http://www.odnoklassniki.ru/devaccess)
 
 [AuthWebTests](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.AuthWeb.Tests/) is a simple project that shows all Auth Providers configured and working in the same app. See the [AppHost](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.AuthWeb.Tests/AppHost.cs) for an example of the code and the [Web.config](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.AuthWeb.Tests/Web.config) for an example of the configuration required to enable each Auth Provider.
 
@@ -196,6 +204,7 @@ e.g. The `AuthService` is registered at paths `/auth` and `/auth/{provider}` whe
   * /auth/basic - BasicAuthProvider
   * /auth/twitter - TwitterAuthProvider
   * /auth/facebook - FacebookAuthProvider
+  * /auth/github - GithubAuthProvider
   * /auth/yammer - YammerAuthProvider
   * /auth/googleopenid - GoogleOpenIdOAuthProvider
   * /auth/yahooopenid - YahooOpenIdOAuthProvider
@@ -203,6 +212,9 @@ e.g. The `AuthService` is registered at paths `/auth` and `/auth/{provider}` whe
   * /auth/openid - OpenIdOAuthProvider (Any Custom OpenId provider)
   * /auth/linkedin - LinkedInOAuth2Provider
   * /auth/googleoauth - GoogleOAuth2Provider
+  * /auth/yandex - YandexAuthProvider
+  * /auth/vkcom - VkAuthProvider
+  * /auth/odnoklassniki - OdnoklassnikiAuthProvider
 
 ***
 e.g. to Authenticate with your CustomCredentialsAuthProvider (which inherits from CredentialsAuthProvider) you would POST:
