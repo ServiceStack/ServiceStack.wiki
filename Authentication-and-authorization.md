@@ -200,19 +200,19 @@ new AuthFeature = {
 ```
 e.g. The `AuthService` is registered at paths `/auth` and `/auth/{provider}` where the Provider maps to the `IAuthProvider.Provider` property of the registered AuthProviders. The urls for clients authenticating against the built-in AuthProviders are:
 
-  * /auth/credentials - CredentialsAuthProvider
-  * /auth/basic - BasicAuthProvider
-  * /auth/twitter - TwitterAuthProvider
-  * /auth/facebook - FacebookAuthProvider
-  * /auth/github - GithubAuthProvider
-  * /auth/yammer - YammerAuthProvider
-  * /auth/googleopenid - GoogleOpenIdOAuthProvider
-  * /auth/yahooopenid - YahooOpenIdOAuthProvider
-  * /auth/myopenid - MyOpenIdOAuthProvider
-  * /auth/openid - OpenIdOAuthProvider (Any Custom OpenId provider)
-  * /auth/linkedin - LinkedInOAuth2Provider
-  * /auth/googleoauth - GoogleOAuth2Provider
-  * /auth/yandex - YandexAuthProvider
+  * `/auth/credentials` - CredentialsAuthProvider
+  * `/auth/basic` - BasicAuthProvider
+  * `/auth/twitter` - TwitterAuthProvider
+  * `/auth/facebook` - FacebookAuthProvider
+  * `/auth/github` - GithubAuthProvider
+  * `/auth/yammer` - YammerAuthProvider
+  * `/auth/googleopenid` - GoogleOpenIdOAuthProvider
+  * `/auth/yahooopenid` - YahooOpenIdOAuthProvider
+  * `/auth/myopenid` - MyOpenIdOAuthProvider
+  * `/auth/openid` - OpenIdOAuthProvider (Any Custom OpenId provider)
+  * `/auth/linkedin` - LinkedInOAuth2Provider
+  * `/auth/googleoauth` - GoogleOAuth2Provider
+  * `/auth/yandex` - YandexAuthProvider
   * /auth/vkcom - VkAuthProvider
   * /auth/odnoklassniki - OdnoklassnikiAuthProvider
 
