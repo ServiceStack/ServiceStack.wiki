@@ -341,10 +341,10 @@ As with `Authenticate`, you can mark services (instead of DTO) with `RequiredPer
 You can protect services by adding the `[Authenticate]` attribute on either the Action:
 
 ```csharp
-    class MyService : Service {
-        [Authenticate] 
-        public object Get(Protected request) { ... }
-    }
+class MyService : Service {
+    [Authenticate] 
+    public object Get(Protected request) { ... }
+}
 ```
 
 The Request DTO
@@ -357,21 +357,21 @@ The Request DTO
 Or the service implementation
 
 ```csharp
-    [Authenticate] 
-    class MyService : Service {
-        public object Get(Protected request) { ... }
-    }
+[Authenticate] 
+class MyService : Service {
+    public object Get(Protected request) { ... }
+}
 ```
 
 Or by inheriting from a base class
 
 ```csharp
-    [Authenticate] 
-    class MyServiceBase : Service { ... }
+[Authenticate] 
+class MyServiceBase : Service { ... }
 
-    class MyService : MyServiceBase {
-        public object Get(Protected request) { ... }
-    }
+class MyService : MyServiceBase {
+    public object Get(Protected request) { ... }
+}
 ```
 
 ### Using a Global Request Filter
@@ -379,13 +379,12 @@ Or by inheriting from a base class
 Otherwise you can use a [global Request Filter](https://github.com/ServiceStack/ServiceStack/wiki/Request-and-response-filters) if you wanted to restrict all requests any other way, e.g something like:
 
 ```csharp
-    appHost.RequestFilters.Add((httpReq, httpResp, requestDto) =>
-    {
-        if (IsAProtectedPath(httpReq.PathInfo)) {
-           new AuthenticateAttribute()
-             .Execute(httpReq, httpResp, requestDto);
-        }
-    });
+appHost.RequestFilters.Add((httpReq, httpResp, requestDto) =>
+{
+    if (IsAProtectedPath(httpReq.PathInfo)) {
+        new AuthenticateAttribute().Execute(httpReq, httpResp, requestDto);
+    }
+});
 ```
 ## Extending User Auth tables
 
