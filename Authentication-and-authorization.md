@@ -350,8 +350,8 @@ class MyService : Service {
 The Request DTO
 
 ```csharp
-    [Authenticate] 
-    class Protected { ... }
+[Authenticate] 
+class Protected { ... }
 ```
 
 Or the service implementation
