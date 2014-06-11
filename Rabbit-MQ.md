@@ -163,7 +163,7 @@ responseMsg.GetBody().Result //= Hello, World!
 
 A nice feature unique in ServiceStack is that the ReplyTo address can even be a **HTTP Uri**, in which case ServiceStack will attempt to **POST** the raw response at that address. This works nicely with ServiceStack Services which excel at accepting serialized DTO's.
 
-### Messages that generate exceptions can be re-tried, then publishd to the dead-letter-queue (.dlq)
+### Messages that generate exceptions can be re-tried, then published to the dead-letter-queue (.dlq)
 
 By default Rabbit Mq Server lets you specify whether or not you want messages that cause an exception to be retried by specifying a RetryCount of 1 (default), or if you don't want any messages re-tried, specify a value of 0, e.g:
 
