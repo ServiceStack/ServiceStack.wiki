@@ -1,5 +1,6 @@
 ### Blog posts
 
+  - [SignalR + Servciestack with F# hosted on Azure](http://kunjan.in/2014/06/signalr-servicestack-azure-with-fsharp/) by [@kunjee](https://twitter.com/kunjee)
   - [Self-hosting ServiceStack With Mono, NuGet, Xbuild, Linux, and a Text Editor](http://hxmd.herokuapp.com/blog/2013/05/04/self-hosting-servicestack-with-mono-nuget-xbuild-linux-and-a-text-editor)
   - [ServiceStack 4 HTTP Utilities: Contract Testing](http://kylehodgson.com/2014/06/03/servicestack-4-http-utilities-contract-testing/) by [@kylehodgson](https://twitter.com/kylehodgson)
   - [OrmLite and Redis: New alternatives for handling db communication](http://www.abtosoftware.com/blog/servicestack-ormlite-and-redis-new-alternatives-for-handling-db-communication) by [@abtosoftware](https://twitter.com/abtosoftware)
