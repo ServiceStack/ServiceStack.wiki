@@ -84,9 +84,9 @@ let main args =
 
 When either of those are running you can call your hello service at `http://localhost:1337/hello/World!`
 
-### Serving static files from HttpListener
+### Serving Razor Views or Static Files from HttpListener
 
-The PhysicalPath for self-hosted HttpListener hosts is at the same directory where the `.exe` is run (e.g. in `/bin`). To serve any static files you need to set the **Copy Output Directory** of all static assets you want available to `Copy if newer`.
+The PhysicalPath for self-hosted HttpListener hosts is at the same directory where the `.exe` is run (e.g. in `/bin`). To serve any static files or execute any Razor Views you need to set the **Copy Output Directory** of all static assets you want available to `Copy if newer`. The [ServiceStack.Gap](https://github.com/ServiceStack/ServiceStack.Gap) feature provides an alternative packaging approach that can embed static resources and pre-compile razor views into a single `.exe` for the most optimal deployment.
 
 ### Host as a Windows or Linux Console Host, Windows Service or Linux Daemon
 
