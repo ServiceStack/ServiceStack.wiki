@@ -4,6 +4,10 @@ Using DTOs to define your web service interface makes it possible to provide str
 
     PM> Install-Package ServiceStack.Client
 
+There are also PCL versions of the Service Clients available with support for [Xamarin.iOS, Xamarin.Android, Windows Store, WPF and Silverlight 5](https://github.com/ServiceStack/Hello) platforms, which can be installed with:
+
+    PM> Install-Package ServiceStack.Client.Pcl
+
 ## REST API
 
 All ServiceStack's C# clients share the same interfaces and are created by passing in the **Base URI** of your ServiceStack service in the clients constructor, e.g. if your ServiceStack instance was hosted on the root path `/` on the 8080 custom port:
