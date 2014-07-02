@@ -1,15 +1,32 @@
 ServiceStack supports 6 response formats out of the box:
 
-- JSON
+- [JSON](https://github.com/ServiceStack/ServiceStack.Text)
 - XML
-- JSV _(hybrid CSV-style escaping + JSON format that is optimized for both size and speed)_
-- HTML 5 _(provides a readable and semantic HTML layout letting you visualize all the data returned by your web service)_
-- CSV
-- Markdown Razor _(Razor combined with markdown)_
+- [SOAP 1.1/1.2](https://github.com/ServiceStack/ServiceStack/wiki/SOAP-support)
+- [JSV](https://github.com/ServiceStack/ServiceStack.Text#servicestacktypeserializer-and-the-jsv-format) _(hybrid CSV-style escaping + JSON format that is optimized for both size and speed)_
+- [CSV](https://github.com/ServiceStack/ServiceStack/wiki/ServiceStack-CSV-Format)
+- [HTML5 Report](https://github.com/ServiceStack/ServiceStack/wiki/HTML5ReportFormat) _(provides a readable and semantic HTML layout letting you visualize all the data returned by your web service)_
+- [HTML with Markdown Razor](https://github.com/ServiceStack/ServiceStack/wiki/Markdown-Razor) _(Razor combined with markdown)_
+
+### Additional Formats
+
+Additional Formats are available as [external Plugins](https://github.com/ServiceStack/ServiceStack/wiki/Plugins):
+
+- [HTML with MVC Razor](http://razor.servicestack.net/)
+- [Message Pack](https://github.com/ServiceStack/ServiceStack/wiki/MessagePack-Format)
+- [Protocol Buffers](https://github.com/ServiceStack/ServiceStack/wiki/Protobuf-format)
 
 ## Rest endpoint
 
-You can define which format should be used by adding `?format={format}` to the end of the URL.
+You can define which format should be used by adding a `.{format}` extension:
+
+ - `.json`
+ - `.xml`
+ - `.jsv`
+ - `.csv`
+ - `.html`
+
+Or by appending `?format={format}` to the end of the URL:
 
 - `?format=json`
 - `?format=xml`
