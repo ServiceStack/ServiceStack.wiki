@@ -48,6 +48,8 @@ A Services ability to encapsulate complexity is what empowers consumers to be ab
 
 Another reason we're opposed to considering technologies like OData is the sheer amount of unnecessary complexity of the implementation itself. Minimizing complexity is at the core essence of ServiceStack, it's why ServiceStack exists and remains the primary design goal in how features are implemented with the least complexity and cognitive overhead required.
 
+### OData is Big
+
 By contrast OData is comically large, there's literally an [entire Organization](http://www.odata.org/) created around it, sporting its own [blog](http://www.odata.org/blog/), [mailing list](http://www.odata.org/join-the-odata-discussion/), multiple [spec versions](http://www.odata.org/documentation/odata-version-4-0/) and [client libraries](http://www.odata.org/documentation/odata-version-4-0/) of which it appears only the Microsoft sponsored client libraries implement the latest v4 of the OData spec, as-is the nature of complicated rolling specs. 
 
 Measuring size by weight shows `Microsoft.Data.OData.dll` alone weighs in at **1,287kb**, even more than `ServiceStack.dll`, surprising given [ServiceStack does a lot](https://servicestack.net/features). Include OData's required `Microsoft.Data.Edm.dll` and `System.Spatial.dll` NuGet dependencies and the payload increases another 50%! including integration with WebApi and client OData libraries and it bloats up further again.
@@ -81,7 +83,8 @@ Plugins.Add(new AutoQueryFeature { MaxLimit = 100 });
 Which is all that's needed to enable the AutoQuery feature. If you don't have OrmLite configured it can be registered with a 1-liner by specifying your preferred DialectProvider and Connection String, e.g:
 
 ```csharp
-container.Register<IDbConnectionFactory>(new OrmLiteConnectionFactory(":memory:", SqliteDialect.Provider));
+container.Register<IDbConnectionFactory>(
+    new OrmLiteConnectionFactory(":memory:", SqliteDialect.Provider));
 ```
 
 The above config registers an In Memory Sqlite database although as the AutoQuery test suite works in all [supported RDBMS providers](https://github.com/ServiceStack/ServiceStack.OrmLite/#download) you're free to use your registered DB of choice.
@@ -186,7 +189,8 @@ Basically just returns the results in an `QueryResponse<Into>` Response DTO. We 
 To specify returning results in a custom Response DTO you can inherit from the `QueryBase<From, Into>` convenience base class:
 
 ```csharp
-public abstract class QueryBase<From, Into> : QueryBase, IQuery<From, Into>, IReturn<QueryResponse<Into>> { }
+public abstract class QueryBase<From, Into> 
+    : QueryBase, IQuery<From, Into>, IReturn<QueryResponse<Into>> { }
 ```
 
 As we can tell from the class definition this tells AutoQuery you want to query against `From` but return results into the specified `Into` type. This allows being able to return a curated set of columns, e.g:
@@ -212,7 +216,8 @@ AutoQuery lets us take advantage of OrmLite's recent [support for JOINs in typed
 We can tell AutoQuery to join on multiple tables using the `IJoin<T1,T2>` interface marker:
 
 ```csharp
-public class QueryRockstarAlbums : QueryBase<Rockstar, CustomRockstar>, IJoin<Rockstar, RockstarAlbum>
+public class QueryRockstarAlbums 
+    : QueryBase<Rockstar, CustomRockstar>, IJoin<Rockstar, RockstarAlbum>
 {
     public int? Age { get; set; }
     public string RockstarAlbumName { get; set; }
@@ -271,13 +276,13 @@ public class QueryRockstars : QueryBase<Rockstar>
     [QueryField(Template = "UPPER({Field}) LIKE UPPER({Value})", Field = "FirstName")]
     public string FirstNameCaseInsensitive { get; set; }
 
-    [QueryField(Template = "{Field} LIKE {Value}", Field = "FirstName", ValueFormat = "{0}%")]
+    [QueryField(Template="{Field} LIKE {Value}", Field="FirstName", ValueFormat="{0}%")]
     public string FirstNameStartsWith { get; set; }
 
-    [QueryField(Template = "{Field} LIKE {Value}", Field = "LastName", ValueFormat = "%{0}")]
+    [QueryField(Template="{Field} LIKE {Value}", Field="LastName", ValueFormat="%{0}")]
     public string LastNameEndsWith { get; set; }
 
-    [QueryField(Template = "{Field} BETWEEN {Value1} AND {Value2}", Field = "FirstName")]
+    [QueryField(Template = "{Field} BETWEEN {Value1} AND {Value2}", Field="FirstName")]
     public string[] FirstNameBetween { get; set; }
 
     [QueryField(Type = QueryTerm.Or)]
@@ -342,10 +347,10 @@ The `Field="FirstName"` tells AutoQuery to ignore the property name and use the 
 You can use the `ValueFormat` modifier to insert custom characters within the quoted `{Value}` placeholder which we use to insert the `%` wildcard in with the quoted value enabling StartsWith and EndsWith queries, e.g:
 
 ```csharp
-[QueryField(Template = "{Field} LIKE {Value}", Field = "FirstName", ValueFormat = "{0}%")]
+[QueryField(Template="{Field} LIKE {Value}", Field="FirstName", ValueFormat="{0}%")]
 public string FirstNameStartsWith { get; set; }
 
-[QueryField(Template = "{Field} LIKE {Value}", Field = "LastName", ValueFormat = "%{0}")]
+[QueryField(Template="{Field} LIKE {Value}", Field="LastName", ValueFormat="%{0}")]
 public string LastNameEndsWith { get; set; }
 ```
 
@@ -451,12 +456,12 @@ ImplicitConventions = new Dictionary<string, string>
 
 EndsWithConventions = new Dictionary<string, QueryFieldAttribute>
 {
-    { "StartsWith", 
-       new QueryFieldAttribute { Format = "UPPER({Field}) LIKE UPPER({Value})", ValueFormat = "{0}%" }},
-    { "Contains", 
-       new QueryFieldAttribute { Format = "UPPER({Field}) LIKE UPPER({Value})", ValueFormat = "%{0}%" }},
-    { "EndsWith", 
-       new QueryFieldAttribute { Format = "UPPER({Field}) LIKE UPPER({Value})", ValueFormat = "%{0}" }},
+    { "StartsWith", new QueryFieldAttribute { 
+          Template= "UPPER({Field}) LIKE UPPER({Value})", ValueFormat= "{0}%" }},
+    { "Contains", new QueryFieldAttribute { 
+          Template= "UPPER({Field}) LIKE UPPER({Value})", ValueFormat= "%{0}%" }},
+    { "EndsWith", new QueryFieldAttribute { 
+          Template= "UPPER({Field}) LIKE UPPER({Value})", ValueFormat= "%{0}" }},
 };
 ```
 
@@ -526,12 +531,12 @@ More advanced conventions can be specified directly on the `StartsWithConvention
 ```csharp
 EndsWithConventions = new Dictionary<string, QueryFieldAttribute>
 {
-    { "StartsWith", 
-       new QueryFieldAttribute { Format = "UPPER({Field}) LIKE UPPER({Value})", ValueFormat = "{0}%" }},
-    { "Contains", 
-       new QueryFieldAttribute { Format = "UPPER({Field}) LIKE UPPER({Value})", ValueFormat = "%{0}%" }},
-    { "EndsWith", 
-       new QueryFieldAttribute { Format = "UPPER({Field}) LIKE UPPER({Value})", ValueFormat = "%{0}" }},
+    { "StartsWith", new QueryFieldAttribute { 
+          Template= "UPPER({Field}) LIKE UPPER({Value})", ValueFormat= "{0}%" }},
+    { "Contains", new QueryFieldAttribute { 
+          Template= "UPPER({Field}) LIKE UPPER({Value})", ValueFormat= "%{0}%" }},
+    { "EndsWith", new QueryFieldAttribute { 
+          Template= "UPPER({Field}) LIKE UPPER({Value})", ValueFormat= "%{0}" }},
 };
 ```
 
@@ -669,7 +674,7 @@ One of the major benefits of using Typed DTO's to define your Service Contract i
 With the richer semantics available in queries, we've been able to enhance the Service Clients new `GetLazy()` API that allows lazy streaming of responses to provide transparent paging of large result-sets, e.g:
 
 ```csharp
-var results = client.GetLazy(new QueryMovies { Ratings = new[]{ "G", "PG-13"} }).ToList();
+var results = client.GetLazy(new QueryMovies { Ratings = new[]{"G","PG-13"}}).ToList();
 ```
 
 Since GetLazy returns a lazy `IEnumerable<T>` sequence it can also be used within LINQ expressions, e.g:
