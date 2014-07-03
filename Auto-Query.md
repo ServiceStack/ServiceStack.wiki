@@ -455,6 +455,7 @@ ImplicitConventions = new Dictionary<string, string>
     {"<%",              LessThanFormat},
 
     {"Like%",           "UPPER({Field}) LIKE UPPER({Value})"},
+    {"%Ids",            "{Field} IN ({Values})"},
     {"%In",             "{Field} IN ({Values})"},
     {"%Between%",       "{Field} BETWEEN {Value1} AND {Value2}"},
 };
@@ -522,13 +523,15 @@ Which uses the appropriate operand based on whether the `< >` operators come bef
 The use of `{Values}` or the `Value{N}` formats specifies the query should be treated as a collection, e.g:
 
 ```csharp
+{"%Ids",       "{Field} IN ({Values})"},
 {"%In",        "{Field} IN ({Values})"},
 {"%Between%",  "{Field} BETWEEN {Value1} AND {Value2}"},
 ```
 
-Which allows mutliple values to be specified on the QueryString:
+Which allows multiple values to be specified on the QueryString:
 
-    /rockstars?IdsIn=1,2,3
+    /rockstars?Ids=1,2,3
+    /rockstars?FirstNamesIn=Jim,Kurt
     /rockstars?FirstNameBetween=A,F
 
 More advanced conventions can be specified directly on the `StartsWithConventions` and `EndsWithConventions` dictionaries which allow customizations using the full `[QueryField]` attribute, e.g:
