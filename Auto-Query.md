@@ -743,3 +743,36 @@ Plugins.Add(autoQuery);
 ```
 
 Registering an interface like `IFilterRockstars` is especially useful as it enables applying custom logic to a number of different Query Services sharing the same interface. 
+
+### Intercept and Introspect Every Query
+
+As mentioned earlier AutoQuery works by auto-generating ServiceStack Services for each Request DTO marked with `IQuery` unless an custom implementation has been defined for that Query. It's also possible to change the base class for the generated services so that all queries executes your custom implementation instead.
+
+To do this, create a custom Service that inherits from `AutoQueryServiceBase` and overrides both `Exec` methods with your own implementation, e.g:
+
+```csharp
+public abstract class MyAutoQueryServiceBase : AutoQueryServiceBase
+{
+    public override object Exec<From>(IQuery<From> dto)
+    {
+        var q = AutoQuery.CreateQuery(dto, Request.GetRequestParams());
+        return AutoQuery.Execute(dto, q);
+    }
+
+    public override object Exec<From, Into>(IQuery<From, Into> dto)
+    {
+        var q = AutoQuery.CreateQuery(dto, Request.GetRequestParams());
+        return AutoQuery.Execute(dto, q);
+    }
+}
+```
+
+Then tell AutoQuery to use your base class instead, e.g:
+
+```csharp
+Plugins.Add(new AutoQueryFeature { 
+    AutoQueryServiceBaseType = typeof(MyAutoQueryServiceBase)
+});
+```
+
+Which will now get AutoQuery to execute your implementations instead.
