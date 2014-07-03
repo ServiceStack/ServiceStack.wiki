@@ -1,4 +1,4 @@
-As of v3.55 ServiceStack introduces a new Plugin API that all of ServiceStack **add-ons** now implement:
+ServiceStack Plugin API provides a declarative way to enable modular functionality in ServiceStack:
 
 ### Plugin API
 
@@ -109,6 +109,14 @@ The entire [www.servicestack.net/docs](http://www.servicestack.net/docs) website
 ## Available Plugins
 
 The rest of ServiceStack's plugins are not enabled by default by can easily be added on adhoc basis, as and when needed.
+
+### [[Auto Query]]
+
+AutoQuery enables instant querying support on RDBMS tables behind clean self-describing APIs by enhancing the ideal API the developer would naturally write and completing their implementation for them! This is essentially the philosophy behind AutoQuery which utilizes conventions to automate creation of intent-based self-descriptive APIs that are able to specify configurable conventions and leverage extensibility options to maximize the utility of AutoQuery services.
+
+## [[Postman]]
+
+The [Postman Rest Client](http://www.getpostman.com/) is a very popular and easy to use HTTP Request composer that makes it easy to call web services, similar to [Fiddler's Composer](https://www.blackbaud.com/files/support/guides/infinitydevguide/Subsystems/inwebapi-developer-help/Content/InfinityWebAPI/coUsingFiddlerCreateHTTPRequest.htm). It also provides as an alternative for auto-generating API documentation to [ServiceStack's Swagger support](https://github.com/ServiceStack/ServiceStack/wiki/Swagger-API) that makes it easier to call existing services but does require users to install the [Postman Rest Client](http://www.getpostman.com/).
 
 ### [Swagger support](https://github.com/ServiceStack/ServiceStack/wiki/Swagger-API)
 
