@@ -110,7 +110,7 @@ The entire [www.servicestack.net/docs](http://www.servicestack.net/docs) website
 
 The rest of ServiceStack's plugins are not enabled by default by can easily be added on adhoc basis, as and when needed.
 
-### Swagger support
+### [Swagger support](https://github.com/ServiceStack/ServiceStack/wiki/Swagger-API)
 
 Swagger support an optional add-on available in the [ServiceStack.Api.Swagger](https://nuget.org/packages/ServiceStack.Api.Swagger/) NuGet package.
 
