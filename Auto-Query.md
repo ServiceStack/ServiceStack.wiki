@@ -50,13 +50,13 @@ Another reason we're opposed to considering technologies like OData is the sheer
 
 By contrast OData is comically large, there's literally an [entire Organization](http://www.odata.org/) created around it, sporting its own [blog](http://www.odata.org/blog/), [mailing list](http://www.odata.org/join-the-odata-discussion/), multiple [spec versions](http://www.odata.org/documentation/odata-version-4-0/) and [client libraries](http://www.odata.org/documentation/odata-version-4-0/) of which it appears only the Microsoft sponsored client libraries implement the latest v4 of the OData spec, as-is the nature of complicated rolling specs. 
 
-Measuring size by weight shows `Microsoft.Data.OData.dll` alone weighs in at **1,287kb**, even more than `ServiceStack.dll`, surprising given [ServiceStack does a lot](https://servicestack.net/features). Include OData's required `Microsoft.Data.Edm.dll` and `System.Spatial.dll` NuGet dependencies and the payload increases another 50%. including integration with WebApi and client OData libraries and it bloats up further again.
+Measuring size by weight shows `Microsoft.Data.OData.dll` alone weighs in at **1,287kb**, even more than `ServiceStack.dll`, surprising given [ServiceStack does a lot](https://servicestack.net/features). Include OData's required `Microsoft.Data.Edm.dll` and `System.Spatial.dll` NuGet dependencies and the payload increases another 50%, include integration with WebApi and client OData libraries and it bloats up further again.
 
 ### Why not Complexity
 
 Imagine how much knowledge and cognitive knowledge would be required to create a simple web app if every feature was over-engineered in this way? Every new feature introduces a complexity cost which is [why it's critically important](http://mythz.servicestack.net/#engineering) to ensure any complexity introduced [remains proportional](https://gist.github.com/cookrn/4015437) with the [needs being solved](http://worrydream.com/ABriefRantOnTheFutureOfInteractionDesign/). 
 
-The needs in this case is [simplifying](http://www.infoq.com/presentations/Simple-Made-Easy) the creation and consumption of data-driven services, something which could easily have been implemented as a single feature point, has instead [been over-engineered beyond belief](http://www.tele-task.de/player/embed/5819/0/?iframe) and turned into something you can go on a training course and get certifications for! 
+The needs in this case is [simplifying](http://www.infoq.com/presentations/Simple-Made-Easy) the creation and consumption of data-driven services, something which could easily have been implemented as a single feature point, has instead [been over-engineered](http://www.tele-task.de/player/embed/5819/0/?iframe) beyond belief and turned into something you can go on a training course and get certifications for! 
 
 [Large implementations](http://steve-yegge.blogspot.com/2007/12/codes-worst-enemy.html) weakens our ability to reason about a system, to make informed decisions, to understand the impact of customization's and optimizations or identify the underlying cause of unintended behavior.
 
