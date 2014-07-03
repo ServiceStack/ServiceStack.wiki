@@ -28,7 +28,7 @@ In order to understand how to consume this service you also have to be familiar 
 
 This service also requires knowledge of the internal structure of Netflix's DB schema to know what table and columns to query, more importantly once an OData API for your data model is published and has clients binded to it in production, the DB schema effectively becomes frozen since the OData query-space can reference any table and any column that was exposed.
 
-### The ideal implementation-agnostic API
+### The ideal impl-agnostic movie ratings API
 
 In contrast, if you were to create the service without using OData it would something like:
 
