@@ -20,7 +20,7 @@ This service is effectively coupled to a Table/View called `Titles` and a column
 
 ### Out of band knowledge in Free-form expressions
 
-In order to understand how to consume this service you also have to be familiar with [the OData specification](http://www.odata.org/documentation/odata-version-4-0/) which due to its size and complexity ensures OData queries effectively become an opaque text blob invisible to your application that can only be processed by an OData binary that understands the OData spec. This was one of the major disadvantages of SOAP and WS-* specifications which due to its size and complexity forced the use of a SOAP Framework to be able to create services as opposed to simple HTTP API's which allow any language on any platform with a HTTP Server to be able to create Web Services. 
+In order to understand how to consume this service you also have to be familiar with [the OData specification](http://www.odata.org/documentation/odata-version-4-0/) which due to its size and complexity ensures OData queries effectively become an opaque text blob invisible to your application that can only be processed by an OData binary that understands the OData spec. This was one of the major disadvantages of SOAP and WS-* specifications which due to its size and complexity forced the use of a SOAP Framework to be able to create services as opposed to simple HTTP API's which allow any language on any platform with a HTTP Server to be able to create Web Services. A pitfall free-form expressions encourage is having knowledge and opinions baked into client libraries, eventually mandating the use of specific consumer implementations. This is avoided with well-defined API boundaries ensuring that any service, of any complexity, can be called with just a URL and published message forms.
 
 ### Tight Coupling of Internals
 
@@ -40,7 +40,7 @@ The primary benefits of Services are that they offer the highest level of softwa
 
 Extra special attention should be given to Service design with the primary goals of exposing its capabilities behind [consistent and self-describing](http://stackoverflow.com/a/15941229/85785), intent-based [tell-dont-ask](http://pragprog.com/articles/tell-dont-ask) APIs - given its importance, it's not something that should be dictated by an internal implementation. 
 
-A Services ability to encapsulate complexity is what empowers consumers to be able to perform higher-level tasks like provisioning a cluster of AWS servers or being able to send a tweet to millions of followers in seconds with just a simple HTTP request, i.e. being able to re-use existing hardened functionality without the required effort, resources and infrastructure to facilitate the request yourself. To maximize interoperability it's recommended for Service Interfaces to retain a flat structure, customizable with key value pairs so they're accessible via the built-in QueryString and FormData support present in all HTTP clients, from HTML Forms to command-line utilities like [curl](http://curl.haxx.se/).
+A Services ability to encapsulate complexity is what empowers consumers to be able to perform higher-level tasks like provisioning a cluster of AWS servers or being able to send a tweet to millions of followers in seconds with just a simple HTTP request, i.e. being able to re-use existing hardened functionality without the required effort, resources and infrastructure to facilitate the request yourself. To maximize accessibility it's recommended for Service Interfaces to retain a flat structure, customizable with key value pairs so they're accessible via the built-in QueryString and FormData support present in all HTTP clients, from HTML Forms to command-line utilities like [curl](http://curl.haxx.se/).
 
 ## Unnecessary Complexity
 
@@ -566,6 +566,12 @@ public class QueryRockstars : QueryBase<Rockstar>
     public int? RockstarIdOnOrAfter { get; set; }
 }
 ```
+
+### Preemptive client requests
+
+A hidden gem in AutoQuery's approach that's not immediately obvious is how everything will still work when concrete properties are only added to client Request DTO's that the server doesn't even know about yet! This is possible as the service client generates the same HTTP Request that matches the implicit conventions, making it possible to perform new preemptive typed queries on the client without having to redeploy the server. Although unlikely to be a popular use-case given that in most cases the client and server shares the same DTOs, it's a nice surprise feature when needed.
+
+### Advantages of well-defined Service Contracts
 
 The advantages of formalizing the conventions you end up using is that they can be consumed with ServiceStack's [Typed Service Clients](https://github.com/ServiceStack/ServiceStack/wiki/C%23-client):
 
