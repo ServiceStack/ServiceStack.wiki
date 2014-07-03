@@ -1,5 +1,3 @@
-# AutoQuery
-
 The new AutoQuery support in ServiceStack adds Auto Querying functionality akin to OData's querying support for Web Api, although we've disregarded their approach which we've long considered [promotes web service anti-patterns](http://stackoverflow.com/a/9579090/85785). To explain the design goals behind AutoQuery it's important to identify and avoid the parts of OData we consider make it a poor fit for services:
 
 ## Why not OData
@@ -266,9 +264,10 @@ The queries up to this point showcase the default behavior of Request DTO fields
 ```csharp
 public class QueryRockstars : QueryBase<Rockstar>
 {
-    public string FirstName { get; set; }    //Defaults to 'AND FirstName = {Value}'
+    public string FirstName { get; set; }  //Defaults to 'AND FirstName = {Value}'
 
-    public string[] FirstNames { get; set; } //Collections defaults to 'FirstName IN ({Values})'
+    //Collections defaults to 'FirstName IN ({Values})'
+    public string[] FirstNames { get; set; } 
 
     [QueryField(Operand = ">=")]
     public int? Age { get; set; }
