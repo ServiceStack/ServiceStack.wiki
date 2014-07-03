@@ -684,7 +684,7 @@ var top250 = client.GetLazy(new QueryMovies { Ratings = new[]{ "G", "PG-13" } })
     .ConvertTo(x => x.Title);
 ```
 
-## Mime Types and Content-Negotiation support
+## Mime Types and Content-Negotiation
 
 Another benefit we get from AutoQuery Services being regular ServiceStack services is taking advantage of [ServiceStack's built-in formats](https://github.com/ServiceStack/ServiceStack/wiki/Formats). 
 
