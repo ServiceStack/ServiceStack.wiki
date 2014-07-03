@@ -12,16 +12,23 @@ The new AutoQuery support in ServiceStack adds Auto Querying functionality akin 
  - Consumers are expected to be familiar with the database and table structures prior to consuming the Web service. This results in a tight coupling between service providers and consumers.
  - Performance will suffer due to dependencies on late binding and encoding/decoding between boundaries within the same service.
 
+### OData Example
+
 We previously used one of [Netflix's OData examples to illustrate this](http://stackoverflow.com/a/9579090/85785) showing how to query for movies with specific ratings, a service available before [Netflix retired their OData catalog](http://developer.netflix.com/blog/read/Changes_to_the_Public_API_Program):
 
- > http://odata.netflix.com/Catalog/Titles?
- > $filter=Type%20eq%20'Movie'%20and%20(Rating%20eq%20'G'%20or%20Rating%20eq%20'PG-13')
+ > http://odata.netflix.com/Catalog/Titles?$filter=Type%20eq%20'Movie'%20and%20(Rating%20eq%20'G'%20or%20Rating%20eq%20'PG-13')
 
 This service is effectively coupled to a Table/View called `Titles` and a column called `Type`. You're also coupled to the OData binary implementation inhibiting future optimizations or the ability to move to an optimal implementation in future e.g. leveraging a Search Index to serve part or the entire request. Use of special operators illegal in C#/.NET variable names like `$filter` shows that OData makes a point of exposing an API that wouldn't be developed naturally, it's effectively an isolated technology stack processing queries tunneled within its own custom namespace.
 
+### Out of band knowledge when using Free-form expressions
+
 In order to understand how to consume this service you also have to be familiar with [the OData specification](http://www.odata.org/documentation/odata-version-4-0/) which due to its size and complexity ensures OData queries effectively become an opaque text blob invisible to your application that can only be processed by an OData binary that understands the OData spec. This was one of the major disadvantages of SOAP and WS-* specifications which due to its size and complexity forced the use of a SOAP Framework to be able to create services as opposed to simple HTTP API's which allow any language on any platform with a HTTP Server to be able to create Web Services. 
 
+### Tight Coupling of Internals
+
 This service also requires knowledge of the internal structure of Netflix's DB schema to know what table and columns to query, more importantly once an OData API for your data model is published and has clients binded to it in production, the DB schema effectively becomes frozen since the OData query-space can reference any table and any column that was exposed.
+
+### The ideal implementation-agnostic API
 
 In contrast, if you were to create the service without using OData it would something like:
 
@@ -45,7 +52,9 @@ By contrast OData is comically large, there's literally an [entire Organization]
 
 Measuring size by weight shows `Microsoft.Data.OData.dll` alone weighs in at **1,287kb**, even more than `ServiceStack.dll`, surprising given [ServiceStack does a lot](https://servicestack.net/features). Include OData's required `Microsoft.Data.Edm.dll` and `System.Spatial.dll` NuGet dependencies and the payload increases another 50%! including integration with WebApi and client OData libraries and it bloats up further again.
 
-Imagine how much knowledge and congitive knowledge would be required to create a simple web app if every feature was overengineered in this way? Every new feature introduces a complexity cost which is [why it's critically important](http://mythz.servicestack.net/#engineering) to ensure any complexity introduced [remains proportional](https://gist.github.com/cookrn/4015437) with the [needs being solved](http://worrydream.com/ABriefRantOnTheFutureOfInteractionDesign/). The needs in this case is [simplifying](http://www.infoq.com/presentations/Simple-Made-Easy) the creation and consumption of data-driven services, something which could easily have been implemented as a single feature point, has instead [been overengineered beyond belief](http://www.tele-task.de/player/embed/5819/0/?iframe) and turned into something you can go on a training course and get certifications for! [Large implementations](http://steve-yegge.blogspot.com/2007/12/codes-worst-enemy.html) weakens our ability to reason about a system, to make informed decisions, to understand the impact of customizations and optimizations or identify the underlying cause of unintended behavior.
+### Why not Complexity
+
+Imagine how much knowledge and cognitive knowledge would be required to create a simple web app if every feature was over-engineered in this way? Every new feature introduces a complexity cost which is [why it's critically important](http://mythz.servicestack.net/#engineering) to ensure any complexity introduced [remains proportional](https://gist.github.com/cookrn/4015437) with the [needs being solved](http://worrydream.com/ABriefRantOnTheFutureOfInteractionDesign/). The needs in this case is [simplifying](http://www.infoq.com/presentations/Simple-Made-Easy) the creation and consumption of data-driven services, something which could easily have been implemented as a single feature point, has instead [been over-engineered beyond belief](http://www.tele-task.de/player/embed/5819/0/?iframe) and turned into something you can go on a training course and get certifications for! [Large implementations](http://steve-yegge.blogspot.com/2007/12/codes-worst-enemy.html) weakens our ability to reason about a system, to make informed decisions, to understand the impact of customization's and optimizations or identify the underlying cause of unintended behavior.
 
 Rather than tacking on new libraries or inventing different ways/concepts/specs/dsl's for doing new things, features in ServiceStack are applied thoughtfully so they naturally integrate with its [existing architecture](https://github.com/ServiceStack/ServiceStack/wiki/Architecture-overview) maximizing re-use and leveraging existing functionality wherever possible, strengthening the existing mental model and ensuring new abstractions or concepts only get added for that of which is truly new.
 
@@ -53,7 +62,7 @@ Rather than tacking on new libraries or inventing different ways/concepts/specs/
 
 The solution to overcome most of OData issues is ultimately quite simple: enhance the ideal API the developer would naturally write and complete their implementation for them! This is essentially the philosophy behind AutoQuery which utilizes conventions to automate creation of intent-based self-descriptive APIs that are able to specify configurable conventions and leverage extensibility options to maximize the utility of AutoQuery services.
 
-AutoQuerying aims to work like optional typing by making it easy to expose contract-less data services for rapid protyping, then allowing the API to be gradually formalized by decorating Request DTO's with its supported usage, whilst allowing complete freedom in either utilizing and extending AutoQuery's built-in functionality or replacing it entirely without breaking the Service Contract.
+AutoQuerying aims to work like optional typing by making it easy to expose contract-less data services for rapid prototyping, then allowing the API to be gradually formalized by decorating Request DTO's with its supported usage, whilst allowing complete freedom in either utilizing and extending AutoQuery's built-in functionality or replacing it entirely without breaking the Service Contract.
 
 ### AutoQuery Services are ServiceStack Services
 
@@ -149,7 +158,7 @@ The first line constructs an [OrmLite SqlExpression](https://github.com/ServiceS
 
 At this point you can inspect the SqlExpression that AutoQuery has constructed or append any additional custom criteria to limit the scope of the request like limiting results to the authenticated user.
 
-After constructng the query from the Request all that's left is executing it:
+After constructing the query from the Request all that's left is executing it:
 
 ```csharp
 return AutoQuery.Execute(request, q);
@@ -290,7 +299,7 @@ Will populate the string array:
 public string[] FirstNames { get; set; } 
 ```
 
-That by default IEnumerable properties are queried using an SQL `{Field} IN ({Values})` template which will convert the string array into a quoted and escaped comma-delimited list of values suitable for use in SQL that looks like:
+That by default `IEnumerable` properties are queried using an SQL `{Field} IN ({Values})` template which will convert the string array into a quoted and escaped comma-delimited list of values suitable for use in SQL that looks like:
 
 ```sql
 "FirstName" IN ('A','B','C')
@@ -302,7 +311,7 @@ AutoQuerying also supports pluralized versions by trimming the `s` off Field nam
 
 ### Customizable Operands
 
-One of the easiest customizations available is changing the operand used in the query, e.g:
+One of the easiest customization's available is changing the operand used in the query, e.g:
 
 ```csharp 
 [QueryField(Operand = ">=")]
@@ -351,7 +360,7 @@ public string[] FirstNameBetween { get; set; }
 
 ### Changing Querying Behavior
 
-By default queries act like a filter and every condition is combined with **AND** boolean term to further filter the resultset. This can be changed to use an **OR** at the field-level by specifying `Term=QueryTerm.Or` modifier, e.g:
+By default queries act like a filter and every condition is combined with **AND** boolean term to further filter the result-set. This can be changed to use an **OR** at the field-level by specifying `Term=QueryTerm.Or` modifier, e.g:
 
 ```csharp
 [QueryField(Term=QueryTerm.Or)]
@@ -370,7 +379,7 @@ public class QueryRockstars : QueryBase<Rockstar>
 }
 ```
 
-In this example each property is inclusive where every value specified is added to the returned resultset. 
+In this example each property is inclusive where every value specified is added to the returned result-set. 
 
 ### Dynamic Attributes
 
@@ -603,7 +612,7 @@ Once enabled you can use the `_select`, `_from`, `_where` modifiers to append cu
 
 > Note: url encoding in the above examples are omitted for readability
 
-Whilst RawSqlFilters affect the query executed, they don't change what Response DTO is returned.
+Whilst Raw SqlFilters affect the query executed, they don't change what Response DTO is returned.
 
 ## Paging and Ordering
 
@@ -619,7 +628,7 @@ public interface IQuery
 }
 ```
 
-This works as you would expect where you can modify the returned resultset with:
+This works as you would expect where you can modify the returned result set with:
 
     /rockstars?skip=10&take=20&orderBy=Id
 
@@ -657,7 +666,7 @@ client.Get(new QueryRockstars { OrderBy = "Id,Age,FirstName" });
 
 One of the major benefits of using Typed DTO's to define your Service Contract is that it allows usage of ServiceStack's [.NET Service Clients](https://github.com/ServiceStack/ServiceStack/wiki/C%23-client) which enables an end-to-end API without code-gen for [most .NET and PCL client platforms](https://github.com/ServiceStack/Hello). 
 
-With the richer semantics available in queries, we've been able to enhance the Service Clients new `GetLazy()` API that allows lazy streaming of responses to provide transparent paging of large resultsets, e.g:
+With the richer semantics available in queries, we've been able to enhance the Service Clients new `GetLazy()` API that allows lazy streaming of responses to provide transparent paging of large result-sets, e.g:
 
 ```csharp
 var results = client.GetLazy(new QueryMovies { Ratings = new[]{ "G", "PG-13"} }).ToList();
