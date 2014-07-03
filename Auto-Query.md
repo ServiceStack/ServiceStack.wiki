@@ -507,10 +507,10 @@ So to can the field name, which matches both these rules:
 
 An alternative to using wordy suffixes are the built-in short-hand syntax:
 
- - **>Age** -> `Age >= {Value}`
- - **Age>** -> `Age >  {Value}`
- - **<Age** -> `Age <  {Value}`
- - **Age<** -> `Age <= {Value}`
+ - **>Age**  `Age >= {Value}`
+ - **Age>**  `Age >  {Value}`
+ - **<Age**  `Age <  {Value}`
+ - **Age<**  `Age <= {Value}`
 
 Which uses the appropriate operand based on whether the `< >` operators come before or after the field name:
 
