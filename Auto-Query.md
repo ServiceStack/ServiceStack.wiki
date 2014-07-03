@@ -50,7 +50,7 @@ Another reason we're opposed to considering technologies like OData is the sheer
 
 By contrast OData is comically large, there's literally an [entire Organization](http://www.odata.org/) created around it, sporting its own [blog](http://www.odata.org/blog/), [mailing list](http://www.odata.org/join-the-odata-discussion/), multiple [spec versions](http://www.odata.org/documentation/odata-version-4-0/) and [client libraries](http://www.odata.org/documentation/odata-version-4-0/) of which it appears only the Microsoft sponsored client libraries implement the latest v4 of the OData spec, as-is the nature of complicated rolling specs. 
 
-Measuring size by weight shows `Microsoft.Data.OData.dll` alone weighs in at **1,287kb**, even more than `ServiceStack.dll`, surprising given [ServiceStack does a lot](https://servicestack.net/features). Include OData's required `Microsoft.Data.Edm.dll` and `System.Spatial.dll` NuGet dependencies and the payload increases another 50%! including integration with WebApi and client OData libraries and it bloats up further again.
+Measuring size by weight shows `Microsoft.Data.OData.dll` alone weighs in at **1,287kb**, even more than `ServiceStack.dll`, surprising given [ServiceStack does a lot](https://servicestack.net/features). Include OData's required `Microsoft.Data.Edm.dll` and `System.Spatial.dll` NuGet dependencies and the payload increases another 50%. including integration with WebApi and client OData libraries and it bloats up further again.
 
 ### Why not Complexity
 
