@@ -20,7 +20,7 @@ We previously used one of [Netflix's OData examples to illustrate this](http://s
 
 This service is effectively coupled to a Table/View called `Titles` and a column called `Type`. You're also coupled to the OData binary implementation inhibiting future optimizations or the ability to move to an optimal implementation in future e.g. leveraging a Search Index to serve part or the entire request. Use of special operators illegal in C#/.NET variable names like `$filter` shows that OData makes a point of exposing an API that wouldn't be developed naturally, it's effectively an isolated technology stack processing queries tunneled within its own custom namespace.
 
-### Out of band knowledge when using Free-form expressions
+### Out of band knowledge in Free-form expressions
 
 In order to understand how to consume this service you also have to be familiar with [the OData specification](http://www.odata.org/documentation/odata-version-4-0/) which due to its size and complexity ensures OData queries effectively become an opaque text blob invisible to your application that can only be processed by an OData binary that understands the OData spec. This was one of the major disadvantages of SOAP and WS-* specifications which due to its size and complexity forced the use of a SOAP Framework to be able to create services as opposed to simple HTTP API's which allow any language on any platform with a HTTP Server to be able to create Web Services. 
 
