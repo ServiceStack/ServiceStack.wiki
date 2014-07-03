@@ -85,8 +85,10 @@
     16. [[Modularizing Services]]
     17. [[MVC Integration]]
 9. Plugins
-    3. [[Request logger]]
-    4. [[Swagger API]]
+    1. [[Auto Query]]
+    2. [[Request logger]]
+    3. [[Swagger API]]
+    4. [[Postman]]
 10. Tests
     1. [[Testing]] 
     2. [HowTo write unit/integration tests](https://github.com/ServiceStack/ServiceStack/wiki/HowTo-write-unit-integration-tests)
