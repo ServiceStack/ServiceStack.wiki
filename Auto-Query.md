@@ -84,7 +84,11 @@ Like ServiceStack's [other composable features](https://github.com/ServiceStack/
 Plugins.Add(new AutoQueryFeature { MaxLimit = 100 });
 ```
 
-Which is all that's needed to enable the AutoQuery feature. If you don't have OrmLite configured it can be registered with a 1-liner by specifying your preferred DialectProvider and Connection String, e.g:
+Which is all that's needed to enable the AutoQuery feature. The AutoQueryFeature is inside [ServiceStack.Server](https://servicestack.net/download#get-started) NuGet package which contains value-added features that utilize either OrmLite and Redis which can be added to your project with:
+
+    PM> Install-Package ServiceStack.Server
+
+If you don't have OrmLite configured it can be registered with a 1-liner by specifying your preferred DialectProvider and Connection String:
 
 ```csharp
 container.Register<IDbConnectionFactory>(
