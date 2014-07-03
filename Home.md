@@ -115,9 +115,10 @@ _This is the documentation about the core web service framework. The documentati
     17. [[MVC Integration]]
 
 9. Plugins
-    1. [[Request logger]]
-    2. [[Swagger API]]
-    3. [[Postman]]
+    1. [[Auto Query]]
+    2. [[Request logger]]
+    3. [[Swagger API]]
+    4. [[Postman]]
 10. Tests
     1. [[Testing]] 
     2. [HowTo write unit/integration tests](https://github.com/ServiceStack/ServiceStack/wiki/HowTo-write-unit-integration-tests)
