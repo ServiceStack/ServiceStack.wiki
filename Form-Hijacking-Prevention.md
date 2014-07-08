@@ -7,7 +7,7 @@ To use this, first register the httpmodule:
 ```xml
 <system.web>
     <modules>
-      <add name="FormsAuthenticationDisposition" type="ServiceStack.SuppressFormsAuthenticationRedirectModule, ServiceStack.ServiceInterface" />
+      <add name="FormsAuthenticationDisposition" type="ServiceStack.SuppressFormsAuthenticationRedirectModule, ServiceStack" />
     </modules>
 </system.web>
 
@@ -15,7 +15,7 @@ To use this, first register the httpmodule:
 <system.webServer>
   <validation validateIntegratedModeConfiguration="false" />
     <modules>
-      <add name="FormsAuthenticationDisposition" type="ServiceStack.SuppressFormsAuthenticationRedirectModule, ServiceStack.ServiceInterface" />
+      <add name="FormsAuthenticationDisposition" type="ServiceStack.SuppressFormsAuthenticationRedirectModule, ServiceStack" />
     </modules>
 </system.webServer>
 ```
