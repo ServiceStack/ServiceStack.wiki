@@ -29,8 +29,7 @@ public override void Configure(Funq.Container container)
     var appConfig = new AppConfig(appSettings);
     container.Register(appConfig);  
 
-    var config = new EndpointHostConfig
-    {
+    var config = new HostConfig {
         ServiceStackHandlerFactoryPath = "/yourapipath",
     };
 
