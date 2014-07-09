@@ -18,6 +18,14 @@ public interface IPreInitPlugin
 }
 ```
 
+If your plugin implements `IPostInitPlugin` it will get run after all plugins are registered:
+
+```csharp
+public interface IPostInitPlugin
+{
+    void AfterPluginsLoaded(IAppHost appHost);
+}
+```
 
 All built-in Plugins are Registered and available via **base.Plugins** before your **Configure()** script is run so you have a chance to modify the behaviour or remove un-used plugins which is exactly what the short-hand:
 
