@@ -198,7 +198,10 @@ new AuthFeature = {
   }
 };
 ```
-e.g. The `AuthService` is registered at paths `/auth` and `/auth/{provider}` where the Provider maps to the `IAuthProvider.Provider` property of the registered AuthProviders. The urls for clients authenticating against the built-in AuthProviders are:
+
+## Auth Provider Routes
+
+The `AuthService` is registered at paths `/auth` and `/auth/{provider}` where the Provider maps to the `IAuthProvider.Provider` property of the registered AuthProviders. The urls for clients authenticating against the built-in AuthProviders are:
 
   * `/auth/credentials` - CredentialsAuthProvider
   * `/auth/basic` - BasicAuthProvider
