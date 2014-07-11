@@ -180,7 +180,7 @@ See the implementation of [RouteNamingConvention](https://github.com/ServiceStac
 
 ### Dynamically adding Route Attributes
 
-Routes attributes can also be added dynamically but as Services are auto-wired before `AppHost.Configure()` runs, Route attributes need to be added before this like in the AppHost Constructor or before `new AppHost().Init()`, i.e:
+Routes attributes can also be added dynamically but as Services are auto-registered before `AppHost.Configure()` runs, Route attributes need to be added before this happens like in the AppHost Constructor or before `new AppHost().Init()`, i.e:
 
 ```csharp
 public class AppHost : AppHostBase {
