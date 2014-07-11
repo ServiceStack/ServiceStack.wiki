@@ -255,12 +255,11 @@ public class SearchReqstars : IReturn<ReqstarsResponse>
 var relativeUrl = new SearchReqstars { Age = 20 }.ToGetUrl();
 var absoluteUrl = new SearchReqstars { Age = 20 }.ToAbsoluteUri();
 
-//Alternatively you can just concatenate with the WebHostUrl
-//var absoluteUrl = EndpointHost.Config.WebHostUrl.CombineWith(relativeUrl);
-
 relativeUrl.Print(); //=  /reqstars/aged/20
 absoluteUrl.Print(); //=  http://www.myhost.com/reqstars/aged/20
 ```
+
+The [Email Contacts demo](https://github.com/ServiceStack/EmailContacts/) shows an example of using the above Reverse Routing extension methods to [populate routes for HTML Forms and Links in Razor Views](https://github.com/ServiceStack/EmailContacts/#bootstrap-forms). 
 
 #### Other Reverse Routing Extension methods
 
