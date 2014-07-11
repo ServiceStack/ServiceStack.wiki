@@ -178,6 +178,23 @@ Generate the following routes:
 
 See the implementation of [RouteNamingConvention](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/Host/RouteNamingConvention.cs) for examples of how to add your own auto-generated route conventions.
 
+### Customizing Defined Routes
+
+You can customize existing routes by overriding `GetRouteAttributes()` in your AppHost, the example below adds a `/api` prefix to all existing routes:
+
+```csharp
+public class AppHost : AppHostBase
+{
+    //...
+    public override RouteAttribute[] GetRouteAttributes(System.Type requestType)
+    {
+        var routes = base.GetRouteAttributes(requestType);
+        routes.Each(x => x.Path = "/api" + x.Path);
+        return routes;
+    }
+}
+```
+
 ## Routing Resolution Order
 
 This is described in more detail on the [New API Design wiki][4] but the weighting used to select a route is based on:
