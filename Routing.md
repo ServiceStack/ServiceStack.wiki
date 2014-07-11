@@ -178,6 +178,20 @@ Generate the following routes:
 
 See the implementation of [RouteNamingConvention](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/Host/RouteNamingConvention.cs) for examples of how to add your own auto-generated route conventions.
 
+### Dynamically adding Route Attributes
+
+Routes attributes can also be added dynamically but as Services are auto-wired before `AppHost.Configure()` runs, Route attributes need to be added before this like in the AppHost Constructor or before `new AppHost().Init()`, i.e:
+
+```csharp
+public class AppHost : AppHostBase {
+    public AppHost() {
+        typeof(MyRequest)
+           .AddAttributes(new RouteAttribute("/myrequest"))
+           .AddAttributes(new RouteAttribute("/myrequest/{UniqueId}"));
+    }
+}
+```
+
 ### Customizing Defined Routes
 
 You can customize existing routes by overriding `GetRouteAttributes()` in your AppHost, the example below adds a `/api` prefix to all existing routes:
