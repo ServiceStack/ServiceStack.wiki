@@ -425,14 +425,14 @@ const string LessThanOrEqualFormat =    "{Field} <= {Value}";
 
 ImplicitConventions = new Dictionary<string, string> 
 {
-    {"Above%",          GreaterThanFormat},
+    {"%Above%",         GreaterThanFormat},
     {"Begin%",          GreaterThanFormat},
-    {"Beyond%",         GreaterThanFormat},
-    {"Over%",           GreaterThanFormat},
+    {"%Beyond%",        GreaterThanFormat},
+    {"%Over%",          GreaterThanFormat},
     {"%OlderThan",      GreaterThanFormat},
-    {"After%",          GreaterThanFormat},
+    {"%After%",         GreaterThanFormat},
     {"OnOrAfter%",      GreaterThanOrEqualFormat},
-    {"From%",           GreaterThanOrEqualFormat},
+    {"%From%",          GreaterThanOrEqualFormat},
     {"Since%",          GreaterThanOrEqualFormat},
     {"Start%",          GreaterThanOrEqualFormat},
     {"%Higher%",        GreaterThanOrEqualFormat},
@@ -445,10 +445,10 @@ ImplicitConventions = new Dictionary<string, string>
     {"%LessThanOrEqualTo%",    LessThanOrEqualFormat},
 
     {"Behind%",         LessThanFormat},
-    {"Below%",          LessThanFormat},
-    {"Under%",          LessThanFormat},
+    {"%Below%",         LessThanFormat},
+    {"%Under%",         LessThanFormat},
     {"%Lower%",         LessThanFormat},
-    {"Before%",         LessThanFormat},
+    {"%Before%",        LessThanFormat},
     {"%YoungerThan",    LessThanFormat},
     {"OnOrBefore%",     LessThanOrEqualFormat},
     {"End%",            LessThanOrEqualFormat},
@@ -459,8 +459,8 @@ ImplicitConventions = new Dictionary<string, string>
     {"<%",              LessThanFormat},
 
     {"Like%",           "UPPER({Field}) LIKE UPPER({Value})"},
-    {"%Ids",            "{Field} IN ({Values})"},
     {"%In",             "{Field} IN ({Values})"},
+    {"%Ids",            "{Field} IN ({Values})"},
     {"%Between%",       "{Field} BETWEEN {Value1} AND {Value2}"},
 };
 
@@ -517,7 +517,7 @@ An alternative to using wordy suffixes are the built-in short-hand syntax:
  - **<Age**  `Age <  {Value}`
  - **Age<**  `Age <= {Value}`
 
-Which uses the appropriate operand based on whether the `< >` operators come before or after the field name:
+Which uses the appropriate operand based on whether the `<` `>` operators come before or after the field name:
 
     /rockstars?>Age=42
     /rockstars?Age>=42
