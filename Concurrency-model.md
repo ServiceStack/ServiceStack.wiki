@@ -4,11 +4,15 @@ ServiceStack doesn't have a configurable concurrency model per AppHost, it is de
 
 For ASP.NET web hosts, ServiceStack **doesn't create any new threads** itself, the requests are simply handled on the same IIS/Nginx/etc ASP.NET HTTP WebWorker that handles the request.
 
-### HttpListener Self-Host (AppHostHttpListenerBase)
+### HttpListener Self-Host (AppSelfHostBase) 
+
+The default Self-Host HttpListener option for ServiceStack that executes requests on the [SmartThreadPool](http://www.codeproject.com/Articles/7933/Smart-Thread-Pool) managed ThreadPool. By default it executes on `Environment.ProcessorCount * 2` or maximum of 16 worker threads.
+
+### HttpListener Single Self-Host (AppHostHttpListenerBase)
 
 ServiceStack only creates a new thread on **Startup** when you call `new AppHost().Start(url)`. There are no new threads created at run-time, i.e. the request is handled on the HttpListener async callback thread.
 
-### HttpListener Long Running Self-Host (AppHostHttpListenerPoolBase)
+### HttpListener Pool Self-Host (AppHostHttpListenerPoolBase)
 
 This is another Self-Host HttpListener option for ServiceStack that uses its own managed ThreadPool to execute requests on (free-ing up the HttpListener async callback thread). The default poolSize of the ThreadPool is **500** threads, though this is configurable in the `AppHostHttpListenerPoolBase(serviceName, handlerPath, poolSize, assembliesWithServices)` constructor.
 
