@@ -48,7 +48,13 @@ Which you now also have an opportunity to also do in your AppHost Configure() st
 You can easily use LINQ to fetch any specific plugin:
 
 ```csharp
-var htmlFormat = (HtmlFormat)base.Plugins.First(x => x is HtmlFormat);
+var htmlFormat = base.Plugins.First(x => x is HtmlFormat) as HtmlFormat;
+```
+
+Which is also what the `GetPlugin<T>()` convenience API does:
+
+```csharp
+var htmlFormat = base.GetPlugin<HtmlFormat>();
 ```
 
 # List of Plugins added by Default
