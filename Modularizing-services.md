@@ -36,7 +36,7 @@ You can also provide your own strategy for discovering and resolving the service
 
 One way of modularizing services is to encapsulate them inside [Plugins](https://github.com/ServiceStack/ServiceStack/wiki/Plugins) which allows you to manually register services, custom routes, filters, content types, allow customization and anything else your module needs.
 
-To illustrate this point, we'll show what a Basic [Auth Feature](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/AuthFeature.cs) example might look like:
+To illustrate this point, we'll show what a Basic [Auth Feature](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/AuthFeature.cs) example might look like:
 
     public class BasicAuthFeature : IPlugin 
     {
