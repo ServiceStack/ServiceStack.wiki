@@ -4,33 +4,37 @@ ServiceStack only allows a **single App Host** for each App Domain. As you might
 
 Whilst you can only have 1 AppHost, you can have multiple services spread across multiple assemblies. In that case you have to provide a list of assemblies containing the services to the AppHostBase constructor, e.g:
 
-    public class AppHost : AppHostBase
-    {
-        //Tell ServiceStack the name of your app and which assemblies to scan for services
-        public AppHost() : base("Hello ServiceStack!", 
-           typeof(ServicesFromDll1).Assembly,
-           typeof(ServicesFromDll2).Assembly
-           /*, etc */) {}
+```C#
+public class AppHost : AppHostBase
+{
+    //Tell ServiceStack the name of your app and which assemblies to scan for services
+    public AppHost() : base("Hello ServiceStack!", 
+       typeof(ServicesFromDll1).Assembly,
+       typeof(ServicesFromDll2).Assembly
+       /*, etc */) {}
 
-        public override void Configure(Container container) {}
-    }
+    public override void Configure(Container container) {}
+}
+```
 
 You can also provide your own strategy for discovering and resolving the service types that ServiceStack should auto-wire by overriding `CreateServiceManager`, e.g:
 
-    public class AppHost : AppHostBase
-    {
-        public AppHost(): base("Hello ServiceStack!", typeof(ServicesFromDll1).Assembly) {}
-        public override void Configure(Container container) {}
+```C#
+public class AppHost : AppHostBase
+{
+    public AppHost(): base("Hello ServiceStack!", typeof(ServicesFromDll1).Assembly) {}
+    public override void Configure(Container container) {}
 
-        //Provide Alternative way to inject IOC Container + Service Resolver strategy
-        protected override ServiceManager CreateServiceManager(
-            params Assembly[] assembliesWithServices)
-        {       
-            return new ServiceManager(new Container(),
-                new ServiceController(() => assembliesWithServices.ToList()
-                    .SelectMany(x => x.GetTypes())));
-        }
+    //Provide Alternative way to inject IOC Container + Service Resolver strategy
+    protected override ServiceManager CreateServiceManager(
+        params Assembly[] assembliesWithServices)
+    {       
+        return new ServiceManager(new Container(),
+            new ServiceController(() => assembliesWithServices.ToList()
+                .SelectMany(x => x.GetTypes())));
     }
+}
+```
 
 ### Encapsulating Services inside Plugins
 
@@ -38,22 +42,26 @@ One way of modularizing services is to encapsulate them inside [Plugins](https:/
 
 To illustrate this point, we'll show what a Basic [Auth Feature](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/AuthFeature.cs) example might look like:
 
-    public class BasicAuthFeature : IPlugin 
+```C#
+public class BasicAuthFeature : IPlugin 
+{
+    public string HtmlRedirect { get; set; }   //User-defined configuration
+
+    public void Register(IAppHost appHost)
     {
-        public string HtmlRedirect { get; set; }   //User-defined configuration
+        //Register Services exposed by this module
+        appHost.RegisterService<AuthService>("/auth", "/auth/{provider}");
+        appHost.RegisterService<AssignRolesService>("/assignroles");
+        appHost.RegisterService<UnAssignRolesService>("/unassignroles");
 
-        public void Register(IAppHost appHost)
-        {
-            //Register Services exposed by this module
-            appHost.RegisterService<AuthService>("/auth", "/auth/{provider}");
-            appHost.RegisterService<AssignRolesService>("/assignroles");
-            appHost.RegisterService<UnAssignRolesService>("/unassignroles");
-
-            //Load dependent plugins
-            appHost.LoadPlugin(new SessionFeature());
-        }
+        //Load dependent plugins
+        appHost.LoadPlugin(new SessionFeature());
     }
+}
+```
 
 With everything encapsulated inside a plugin, your users can easily enable them in your AppHost with:
 
-    Plugins.Add(new BasicAuthFeature { HtmlRedirect = "~/login" });
+```C#
+Plugins.Add(new BasicAuthFeature { HtmlRedirect = "~/login" });
+```
