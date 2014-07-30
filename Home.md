@@ -36,8 +36,8 @@ _This is the documentation about the core web service framework. The documentati
   - [Why remote services should use separate Data Transfer Objects](http://stackoverflow.com/a/15369736/85785)
 
 1. Getting Started
-    1. [[Create your first webservice]]
-    2. [ServiceStackVS](https://github.com/ServiceStack/ServiceStackVS)
+    1. [Get Started using a ServiceStackVS VS.NET Template](https://github.com/ServiceStack/ServiceStackVS)
+    1. [Create a ServiceStack WebService from scratch](https://github.com/ServiceStack/ServiceStack/wiki/Create-your-first-webservice)
     3. [[Your first webservice explained]]
     4. [ServiceStack's new API Design](https://github.com/ServiceStack/ServiceStack/wiki/New-API)
     5. [Designing a REST-ful service with ServiceStack](http://stackoverflow.com/a/15235822/85785)
