@@ -38,28 +38,16 @@ The above service can be called with **Any** HTTP Verb (e.g. GET, POST,..) and f
 ```csharp
 public class HelloService : Service
 {
-   public object Get(Hello  request)
-   {
-   	return new HelloResponse { Result = "Hello, " + request.Name };
-   }
+    public object Get(Hello  request)
+    {
+        return new HelloResponse { Result = "Hello, " + request.Name };
+    }
 }
 ```
 
 ***
 
-Let's look at the `AppHost`'s `Configure` method:
-
-```csharp
-public override void Configure(Container container)
-{
-    //register user-defined REST-ful urls (Optional):
-    Routes
-        .Add<Hello>("/hello")
-        .Add<Hello>("/hello/{Name}");
-}
-```
-
-To register your custom REST URLs, you can either use the `Route` attribute on the request DTO instead of `Routes.Add` in the `AppHost`:
+To register your custom REST URLs, you can use the `Route` attribute on the request DTO:
 
 ```csharp
 //Request DTO
@@ -99,25 +87,28 @@ In general we think you should look to decorate your Request DTO's with the abov
 
 > **Routing Tips:** 
 
->     [Route("/hello/{Name}")]
+```csharp
+[Route("/hello/{Name}")]
+```
 
-> only matches:
+only matches:
 
-> - /hello/name
+    /hello/name
 
->whereas:
+whereas:
 
->     [Route("/hello/{Name*}")]
-> matches:
+```csharp
+[Route("/hello/{Name*}")]
+```
 
-> - /hello
-- /hello/name
-- /hello/my/name/is/ServiceStack 
-- ...
+matches:
 
-More details about Routing is explained in this [answer on StackOverflow](http://stackoverflow.com/questions/12164201/servicestack-routing-does-not-work-with-querystring/12165439#12165439)
+    /hello
+    /hello/name
+    /hello/my/name/is/ServiceStack 
 
-In the `Configure` method, you can also access the built-in IoC container and set other application-wide configurations. You can find out more about the IoC container in the next wiki page! 
 
-	Next wikipage: [[The IoC container]]
+More details about Routing is available on the [Routing page](https://github.com/ServiceStack/ServiceStack/wiki/Routing).
+
+    Next wikipage: [[The IoC container]]
  
