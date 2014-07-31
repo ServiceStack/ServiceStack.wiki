@@ -128,9 +128,28 @@ The rest of ServiceStack's plugins are not enabled by default by can easily be a
 
 AutoQuery enables instant querying support on RDBMS tables behind clean self-describing APIs by enhancing the ideal API the developer would naturally write and completing their implementation for them! This is essentially the philosophy behind AutoQuery which utilizes conventions to automate creation of intent-based self-descriptive APIs that are able to specify configurable conventions and leverage extensibility options to maximize the utility of AutoQuery services.
 
+```csharp
+Plugins.Add(new AutoQueryFeature { MaxLimit = 100 });
+```
+
+> Requires ServiceStack.Server
+
+## [Server Events](https://github.com/ServiceStackApps/Chat#server-sent-events)
+
+Server Events enables server push notifications to create real-time responsive web apps with its support for [Server Sent Events](http://www.html5rocks.com/en/tutorials/eventsource/basics/). It offers a number of different API's for sending notifications to select users at different levels of granularity, letting you interact and modify live-running web apps. 
+
+```csharp
+Plugins.Add(new ServerEventsFeature());
+```
+
 ## [[Postman]]
 
 The [Postman Rest Client](http://www.getpostman.com/) is a very popular and easy to use HTTP Request composer that makes it easy to call web services, similar to [Fiddler's Composer](https://www.blackbaud.com/files/support/guides/infinitydevguide/Subsystems/inwebapi-developer-help/Content/InfinityWebAPI/coUsingFiddlerCreateHTTPRequest.htm). It also provides as an alternative for auto-generating API documentation to [ServiceStack's Swagger support](https://github.com/ServiceStack/ServiceStack/wiki/Swagger-API) that makes it easier to call existing services but does require users to install the [Postman Rest Client](http://www.getpostman.com/).
+
+```csharp
+Plugins.Add(new PostmanFeature());
+Plugins.Add(new CorsFeature());
+```
 
 ### [Swagger support](https://github.com/ServiceStack/ServiceStack/wiki/Swagger-API)
 
