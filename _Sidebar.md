@@ -10,7 +10,7 @@
 ***
 
 1. Getting Started
-    1. [Create Service from VS.NET Template](https://github.com/ServiceStack/ServiceStackVS#servicestackvs)
+    1. [Creating your first project](https://github.com/ServiceStack/ServiceStack/wiki/Creating-your-first-project)
       1. [Create Service from scratch](https://github.com/ServiceStack/ServiceStack/wiki/Create-your-first-webservice)
     2. [[Your first webservice explained]]
     3. [ServiceStack's new API Design](https://github.com/ServiceStack/ServiceStack/wiki/New-API)
