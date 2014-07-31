@@ -85,7 +85,9 @@ HelloResponse response = client.Get(new Hello { Name = "World!" });
 
 In general we think you should look to decorate your Request DTO's with the above marker as it will give your clients the choice on which C# client API they prefer to use.
 
-> **Routing Tips:** 
+More details on the Service Clients is available on the [C# Clients page](https://github.com/ServiceStack/ServiceStack/wiki/C%23-client).
+
+### Routing Tips
 
 ```csharp
 [Route("/hello/{Name}")]
