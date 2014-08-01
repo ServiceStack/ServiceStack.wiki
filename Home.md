@@ -117,9 +117,10 @@ _This is the documentation about the core web service framework. The documentati
 
 9. Plugins
     1. [[Auto Query]]
-    2. [[Request logger]]
+    2. [Server Sent Events](https://github.com/ServiceStackApps/Chat#server-sent-events)
     3. [[Swagger API]]
     4. [[Postman]]
+    5. [[Request logger]]
 10. Tests
     1. [[Testing]] 
     2. [HowTo write unit/integration tests](https://github.com/ServiceStack/ServiceStack/wiki/HowTo-write-unit-integration-tests)
