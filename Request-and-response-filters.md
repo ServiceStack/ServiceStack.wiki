@@ -57,6 +57,8 @@ public override void Configure(Container container)
 }
 ```
 
+### Apply custom behavior to multiple DTO's with Interfaces
+
 Typed Filters can also be used to apply custom behavior on Request DTO's sharing a common interface, e.g:
 
 ```csharp
