@@ -30,6 +30,44 @@ this.ResponseFilters.Add((req, res, dto) => {
 
 Tip: If you're writing your own response to the response stream inside the response filter, add `res.EndRequest();` to signal to ServiceStack not to do anymore processing for this request.
 
+### Typed Request Filters
+
+A more typed API to register Global Request and Response filters per Request DTO Type are available under the `RegisterTyped*` API's in AppHost where you can register both typed Request and Response Filters for HTTP and MQ Services independently:
+
+```csharp
+void RegisterTypedRequestFilter<T>(Action<IRequest, IResponse, T> filterFn);
+void RegisterTypedResponseFilter<T>(Action<IRequest, IResponse, T> filterFn);
+void RegisterTypedMessageRequestFilter<T>(Action<IRequest, IResponse, T> filterFn);
+void RegisterTypedMessageResponseFilter<T>(Action<IRequest, IResponse, T> filterFn);
+```
+
+Here's an example usage that enables more flexibility in multi-tenant solutions by attaching custom data on incoming requests, e.g:
+
+```csharp
+public override void Configure(Container container)
+{
+    RegisterTypedRequestFilter<Resource>((req, res, dto) =>
+    {
+        var route = req.GetRoute();
+        if (route != null && route.Path == "/tenant/{TenantName}/resource")
+        {
+            dto.SubResourceName = "CustomResource";
+        }
+    });
+}
+```
+
+Typed Filters can also be used to apply custom behavior on Request DTO's sharing a common interface, e.g:
+
+```csharp
+public override void Configure(Container container)
+{
+    RegisterTypedRequestFilter<IHasSharedProperty>((req, res, dtoInterface) => {
+        dtoInterface.SharedProperty = "Is Shared";    
+    });
+}
+```
+
 ### Message Queue Endpoints
 
 Non-HTTP requests like [Redis MQ](https://github.com/ServiceStack/ServiceStack/wiki/Messaging-and-Redis) are treated as _Internal Requests_ which only execute the alternate `GlobalMessageRequestFilters` and `GlobalMessageResponseFilters` and Action [[Filter attributes]]. 
