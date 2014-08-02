@@ -31,6 +31,7 @@ The high-level overview below shows how all the different parts fit together and
 From the overview we can see the built-in AuthProviders that are included:
 
   * **Credentials** - For authenticating with username/password credentials by posting to the `/auth/credentials` service
+  * **AspNetWindowsAuthProvider** - Allowing users to authenticate with Windows Authentication
   * **Basic Auth** - Allowing users to authenticate with Basic Authentication
   * **Digest Auth** - Allowing users to authenticate with HTTP Digest Authentication 
   * **Custom Credentials** - By inheriting CredentialsAuthProvider and providing your own Username/Password `TryAuthenticate` implementation
@@ -419,14 +420,43 @@ An IAuthMetadataProvider provides a way to customize the authInfo in all AuthPro
 ```csharp
 public interface IAuthMetadataProvider
 {
-    void AddMetadata(IAuthTokens tokens, Dictionary<string, string> authInfo);
+   void AddMetadata(IAuthTokens tokens, Dictionary<string,string> authInfo);
 
-    string GetProfileUrl(IAuthSession authSession, string defaultUrl = null);
+   string GetProfileUrl(IAuthSession authSession, string defaultUrl = null);
 }
 ```
 
 > To override with a custom implementation, register `IAuthMetadataProvider` in the IOC
 
+#### LoadUserAuthFilter
+
+The LoadUserAuthFilter on `AspNetWindowsAuthProvider` lets you retrieve more detailed information about Windows Authenticated users during Windows Auth Authentication by using the .NET's ActiveDirectory services, e.g:
+
+```csharp
+//...
+new AspNetWindowsAuthProvider(this) {
+    LoadUserAuthFilter = LoadUserAuthInfo
+}
+//...
+
+public void LoadUserAuthInfo(AuthUserSession userSession, 
+    IAuthTokens tokens, Dictionary<string, string> authInfo)
+{
+    if (userSession == null) return;
+    using (PrincipalContext pc = new PrincipalContext(ContextType.Domain))
+    {
+        var user = UserPrincipal.FindByIdentity(pc, userSession.UserAuthName);
+        tokens.DisplayName = user.DisplayName;
+        tokens.Email = user.EmailAddress;
+        tokens.FirstName = user.GivenName;
+        tokens.LastName = user.Surname;
+        tokens.FullName = (String.IsNullOrWhiteSpace(user.MiddleName))
+            ? "{0} {1}".Fmt(user.GivenName, user.Surname)
+            : "{0} {1} {2}".Fmt(user.GivenName, user.MiddleName, user.Surname);
+        tokens.PhoneNumber = user.VoiceTelephoneNumber;
+    }
+}
+```
 
 
 <a name="community"></a>
