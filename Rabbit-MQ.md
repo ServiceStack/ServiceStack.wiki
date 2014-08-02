@@ -151,7 +151,7 @@ responseMsg.GetBody().Result //= Hello, World!
 Whilst for the most part you'll only need to publish POCO messages, you can also alter the default behavior by providing a customized `IMessage<T>` wrapper which ServiceStack will send instead, e.g. you can specify your own **ReplyTo** address to change the queue where the response gets published, e.g:
 
 ```csharp
-const string replyToMq = "mq:Hello.replyto";
+const string replyToMq = mqClient.GetTempQueueName();
 mqClient.Publish(new Message<Hello>(new Hello { Name = "World" }) {
     ReplyTo = replyToMq
 });
