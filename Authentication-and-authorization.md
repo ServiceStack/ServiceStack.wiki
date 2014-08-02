@@ -389,9 +389,45 @@ appHost.RequestFilters.Add((httpReq, httpResp, requestDto) =>
     }
 });
 ```
-## Extending User Auth tables
+## Extending UserAuth tables
 
-The different customization and extension points and strategies to extend the UserAuth tables with your own data are further explained in this [StackOverflow answer](http://stackoverflow.com/a/11118747/85785).
+Different customization and extension points and strategies to extend the UserAuth tables with your own data are explained in this [StackOverflow answer](http://stackoverflow.com/a/11118747/85785).
+
+## Customizing AuthProviders
+
+#### CustomValidationFilter
+
+The `CustomValidationFilter` on all AuthProviders lets you add post verification logic after a user has signed in with an OAuth provider and their OAuth metadata is retrieved. The filter lets you return a `IHttpResult` to control what error response is returned, e.g: 
+
+```csharp
+new FacebookAuthProvider(appSettings) { 
+    CustomValidationFilter = authCtx => CustomIsValid(authCtx) 
+        ? authCtx.Service.Redirect(authCtx.Session.ReferrerUrl
+            .AddHashParam("f","CustomErrorCode"))
+        : null,
+}
+```
+
+#### Saving Extended OAuth Metadata
+
+The new `SaveExtendedUserInfo` property (enabled by default) on all OAuth providers let you control whether to save the extended OAuth metadata available (into `UserAuthDetails.Items`) when logging in via OAuth.
+
+#### IAuthMetadataProvider
+
+An IAuthMetadataProvider provides a way to customize the authInfo in all AuthProviders. It also allows overriding of how extended Auth metadata like profileUrl is returned.
+
+```csharp
+public interface IAuthMetadataProvider
+{
+    void AddMetadata(IAuthTokens tokens, Dictionary<string, string> authInfo);
+
+    string GetProfileUrl(IAuthSession authSession, string defaultUrl = null);
+}
+```
+
+> To override with a custom implementation, register `IAuthMetadataProvider` in the IOC
+
+
 
 <a name="community"></a>
 # Community Resources
