@@ -275,3 +275,46 @@ As we expect these features to be popular when developing ajax apps we've provid
 return HttpResult.SoftRedirect(new ViewContact { Id = newContact.Id }.ToGetUrl(), newContact);
 return HttpResult.TriggerEvent(contact, eventName:"showLoginPopup");
 ```
+
+## API Reference
+
+```javascript
+$.ss.onSubmitDisable = "[type=submit]"  // Disable elements during form submission
+
+$.ss.validation = {                     // Customize Validation
+    overrideMessages: false,            // Whether to override Server Error Messages
+    messages: {                         // List of Server ErrorCodes to override
+      NotEmpty: "Required",             // Override `NotEmpty` ErrorCode with `Required`
+    },
+}
+$.fn.serializeMap()                     // Return the FORM's INPUT values as a map
+$.fn.setFieldError(name,msg)            // Set the error for field `name` with `msg`
+$.fn.applyErrors(status,options)        // Apply errors in ResponseStatus to Element
+$.fn.clearErrors()                      // Clear all errors applied to Element
+$.ss.clearAdjacentError()               // Clear adjacent errors in help-block/inline
+
+$.fn.bindForm(options)                  // Bind and Ajaxify the HTML Form
+
+$.fn.applyValues(map)                   // Databind values in `map` to HTML Element
+
+$.fn.bindHandlers(handlers)             // Register global declarative JS handlers
+$.ss.listenOn = "click ..."             // Specify DOM events for declarative events
+
+$.fn.setActiveLinks()                   // Add `active` class to links with current url
+
+$.ss.todate(string)                     // Convert String to Date
+$.ss.todfmt(string)                     // Convert String to `YYYY-MM-DD` Date Format
+$.ss.dfmt(date)                         // Convert Date to `YYYY-MM-DD` Date Format
+$.ss.dfmthm(date)                       // Convert Date to `YYYY-MM-DD HH:MM:SS PM`
+$.ss.tfmt12(date)                       // Convert Date to `HH:MM:SS PM`
+
+$.ss.splitOnFirst(string,needle)        // Split on first occurrence of needle
+$.ss.splitOnLast(string,needle)         // Split on last occurrence of needle
+
+$.ss.getSelection()                     // Get currently selected text (if any)
+
+$.ss.queryString(url)                   // Return a map of key value pairs
+
+$.fn.handleServerEvents()               // Handle ServiceStack ServerEvents
+$.ss.eventReceivers = {}                // Specify global receivers for ServerEvents
+```
