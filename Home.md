@@ -57,6 +57,7 @@ _This is the documentation about the core web service framework. The documentati
     11. [[Error Handling]]
     12. [[Security]]
     13. [[Debugging]]
+    14. [JavaScript Client Library](https://github.com/ServiceStack/ServiceStack/wiki/ss-utils.js-JavaScript-Client-Library)
 3. Clients
     1. [Overview](https://github.com/ServiceStack/ServiceStack/wiki/Clients-overview)
     2. [[C# client]]
