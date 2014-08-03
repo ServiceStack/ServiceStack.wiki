@@ -1,4 +1,4 @@
-## Configuration AppSettings
+## Configuration and AppSettings
 
 Instead of building verbose nested XML configSection classes we prefer to instead store structured configuration in Web.config's appSetting's values which is still able to express rich config graphs but does so in a much more human-friendly and manageable size.
 
