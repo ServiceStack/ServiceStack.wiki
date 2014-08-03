@@ -52,7 +52,18 @@ appHost.GetPlugin<MetadataFeature>()
 
 `AddPluginLink` adds links under the **Plugin Links** section and should be used if your plugin is publicly visible, otherwise use `AddDebugLink` for plugins only available during debugging or development.
 
-## How to customize the metadata pages?
+## Metadata Page Filters 
+
+Use the `IndexPageFilter` and `DetailPageFilter` on the `MetadataFeature` plugin to customize the Master and detail metadata pages before they're rendered. E.g. you can reverse the order of operation names with:
+
+```csharp
+var metadata = appHost.GetPlugins<MetadataFeature>();
+metadata.IndexPageFilter = page => {
+    page.OperationNames.Sort((x,y) => y.CompareTo(x));
+};
+```
+
+## Updating HTML and Metadata Page Templates
 
 The HTML templates for the metadata pages are maintained as [embedded html template resources](https://github.com/ServiceStack/ServiceStack/tree/master/src/ServiceStack/Templates). 
 
