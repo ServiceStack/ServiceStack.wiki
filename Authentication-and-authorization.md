@@ -396,6 +396,26 @@ Different customization and extension points and strategies to extend the UserAu
 
 ## Customizing AuthProviders
 
+### IManageRoles API
+
+The [IManageRoles API](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/Auth/IAuthRepository.cs#L26) 
+can be implemented by any `IAuthRepository` to provide an alternative strategy for querying and managing Users Roles and permissions. 
+
+This API is being used in the `OrmLiteAuthRepository` to provide an alternative way to store 
+Roles and Permission in their own distinct table rather than being blobbed with the rest of the User Auth data. 
+You can enable this new behavior by specifying `UseDistinctRoleTables=true` when registering the OrmLiteAuthRepository, e.g:
+
+```csharp
+container.Register<IAuthRepository>(c =>
+new OrmLiteAuthRepository(c.Resolve<IDbConnectionFactory>()) {
+    UseDistinctRoleTables = true,
+});
+```
+
+When enabled, roles and permissions are persisted in the distinct **UserAuthRole** table instead of being blobbed on the UserAuth. The `IAuthSession.HasRole()` and `IAuthSession.HasPermission()` on the Users Session should be used to check if a User has a specified Role or Permission.
+ 
+More examples of this are in [ManageRolesTests.cs](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.Common.Tests/ManageRolesTests.cs).
+
 #### CustomValidationFilter
 
 The `CustomValidationFilter` on all AuthProviders lets you add post verification logic after a user has signed in with an OAuth provider and their OAuth metadata is retrieved. The filter lets you return a `IHttpResult` to control what error response is returned, e.g: 
