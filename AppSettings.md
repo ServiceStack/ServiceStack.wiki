@@ -1,6 +1,6 @@
 ## Configuration AppSettings
 
-Instead of building complex nested XML configSection classes we prefer to instead store structured configuration in Web.config's appSetting's values which is still able to express rich config graphs but does so in a much more human-friendly and manageable size.
+Instead of building verbose nested XML configSection classes we prefer to instead store structured configuration in Web.config's appSetting's values which is still able to express rich config graphs but does so in a much more human-friendly and manageable size.
 
 ServiceStack's pluggable `IAppSettings` is a cleaner alternative for storing your Application structured configuration, providing a high-level API to read your Web.config's `<appSetting/>` values into a `List`, `Dictionary` or your own clean Custom POCO Types using the human friendly [JSV format](https://github.com/ServiceStack/ServiceStack.Text/wiki/JSV-Format). 
 
@@ -14,7 +14,7 @@ public interface IAppSettings
 }
 ``` 
 
-Benefits over existing Configuration API include the ability to store rich data structures in appSettings values, more succinct access to typed data and since its an interface it's decoupled from .NET Configuration classes, can easily be swapped to source your configuration from an different sources without a rewrite, e.g. from a text file or central DB.
+Benefits over existing Configuration API include the ability to store rich data structures in appSettings values, more succinct access to typed data and since its an interface it's decoupled from .NET Configuration classes smf can easily be swapped to source your configuration from an different sources without a rewrite, e.g. from a text file or central DB.
 
 ### Example Usage
 
@@ -22,7 +22,8 @@ Benefits over existing Configuration API include the ability to store rich data 
 <appSettings>
     <add key="LastUpdated" value="01/01/2012 12:00:00" />
     <add key="AllowedUsers" value="Tom,Mick,Harry" />
-    <add key="RedisConfig" value="{Host:localhost,Port:6379,Database:1,Timeout:10000}" />
+    <add key="RedisConfig" 
+         value="{Host:localhost,Port:6379,Database:1,Timeout:10000}" />
 </appSettings>
 ```
 
@@ -32,7 +33,7 @@ Reading the above configuration in code:
 IAppSettings appSettings = new AppSettings();
 DateTime lastUpdate = appSettings.Get<DateTime>("LastUpdated");
 IList<string> allowedUsers = appSettings.GetList("AllowedUsers");
-var redisConf = appSettings.Get<RedisConfig>("RedisConf");
+RedisConfig redisConf = appSettings.Get<RedisConfig>("RedisConf");
 
 //use default value if no config exists
 var searchUrl = appSettings.Get("SearchUrl", "http://www.google.com"); 
@@ -58,13 +59,15 @@ It then can be accessed like any [AppSetting APIs](https://github.com/ServiceSta
 
 ```csharp
 //Read the `MyConfig` POCO stored at `config` otherwise use default value if it doesn't exist
-MyConfig config = appSettings.Get("config", new MyConfig { Key = "DefaultValue" });
+var config = appSettings.Get("config", 
+    new MyConfig { Key = "DefaultValue" });
 ```
 
 In addition to the AppSettings read-only API's, it also supports writing config values , e.g:
 
 ```csharp
-var latestStats = appSettings.GetOrCreate("stats", () => statsProvider.GetLatest());
+var latestStats = appSettings.GetOrCreate("stats", 
+    () => statsProvider.GetLatest());
 ```
 
 ## TextFileSettings
