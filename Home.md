@@ -46,18 +46,19 @@ _This is the documentation about the core web service framework. The documentati
 2. Reference
     1. [[Order of Operations]]
     2. [[The IoC container]]
-    3. [Metadata page](https://github.com/ServiceStack/ServiceStack/wiki/Metadata-page)
-    4. [Rest, SOAP & default endpoints](https://github.com/ServiceStack/ServiceStack/wiki/Endpoints)
-    5. [[SOAP support]]
-    6. [[Routing]]
-    7. [[Service return types]]
-    8. [[Customize HTTP Responses]]
-    9. [[Plugins]]
-    10. [Validation](https://github.com/ServiceStack/ServiceStack/wiki/Validation)
-    11. [[Error Handling]]
-    12. [[Security]]
-    13. [[Debugging]]
-    14. [JavaScript Client Library](https://github.com/ServiceStack/ServiceStack/wiki/ss-utils.js-JavaScript-Client-Library)
+    3. [Configuration and AppSettings](https://github.com/ServiceStack/ServiceStack/wiki/AppSettings)
+    4. [Metadata page](https://github.com/ServiceStack/ServiceStack/wiki/Metadata-page)
+    5. [Rest, SOAP & default endpoints](https://github.com/ServiceStack/ServiceStack/wiki/Endpoints)
+    6. [[SOAP support]]
+    7. [[Routing]]
+    8. [[Service return types]]
+    9. [[Customize HTTP Responses]]
+    10. [[Plugins]]
+    11. [Validation](https://github.com/ServiceStack/ServiceStack/wiki/Validation)
+    12. [[Error Handling]]
+    13. [[Security]]
+    14. [[Debugging]]
+    15. [JavaScript Client Library](https://github.com/ServiceStack/ServiceStack/wiki/ss-utils.js-JavaScript-Client-Library)
 3. Clients
     1. [Overview](https://github.com/ServiceStack/ServiceStack/wiki/Clients-overview)
     2. [[C# client]]
