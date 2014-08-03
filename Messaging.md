@@ -38,7 +38,7 @@ to use a MQ as an alternative to HTTP including:
 More details of these and other advantages can be found in the definitive
 [Enterprise Integration Patterns](http://www.eaipatterns.com).
 
-## OneWay MQ and HTTP Service Clients are Substitutable
+### OneWay MQ and HTTP Service Clients are Substitutable
 
 Service Clients and MQ Clients are also interoperable where all MQ Clients implement the Service Clients `IOneWayClient` API which enables writing code that works with both HTTP and MQ Clients:
 
