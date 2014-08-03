@@ -301,7 +301,7 @@ The Async API's support on progress updates with the `OnDownloadProgress` and `O
 ```csharp
 var client = new JsonServiceClient(ListeningOn);
 
-//Available in ASP.NET or in HttpListener when downloading responses with known lengths: 
+//Available in ASP.NET/HttpListener when downloading responses with known lengths 
 //E.g: Strings, Files, etc.
 client.OnDownloadProgress = (done, total) =>
     "{0}/{1} bytes downloaded".Print(done, total);
