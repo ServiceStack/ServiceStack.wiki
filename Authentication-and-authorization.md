@@ -181,12 +181,12 @@ public class CustomCredentialsAuthProvider : CredentialsAuthProvider
 Then you need to register your custom credentials auth provider: 
  
 ```csharp
-    //Register all Authentication methods you want to enable for this web app.
-    Plugins.Add(new AuthFeature(() => new AuthUserSession(),
-        new IAuthProvider[] {
-	    new CustomCredentialsAuthProvider(), //HTML Form post of User/Pass
-        }
-    ));
+//Register all Authentication methods you want to enable for this web app.
+Plugins.Add(new AuthFeature(() => new AuthUserSession(),
+    new IAuthProvider[] {
+        new CustomCredentialsAuthProvider(), //HTML Form post of User/Pass
+    }
+));
 ```
 
 By default the AuthFeature plugin automatically registers the following (overrideable) Service Routes:
