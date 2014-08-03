@@ -38,3 +38,20 @@ to use a MQ as an alternative to HTTP including:
 More details of these and other advantages can be found in the definitive
 [Enterprise Integration Patterns](http://www.eaipatterns.com).
 
+## OneWay MQ and HTTP Service Clients are Substitutable
+
+Service Clients and MQ Clients are also interoperable where all MQ Clients implement the Service Clients `IOneWayClient` API which enables writing code that works with both HTTP and MQ Clients:
+
+```csharp
+IOneWayClient client = GetClient();
+client.SendOneWay(new RequestDto { ... });
+```
+
+Likewise the HTTP Service Clients implement the Messaging API `IMessageProducer`:
+
+```csharp
+void Publish<T>(T requestDto);
+void Publish<T>(IMessage<T> message);
+```
+
+When publishing a `IMessage<T>` the message metadata are sent as HTTP Headers with an `X-` prefix.
