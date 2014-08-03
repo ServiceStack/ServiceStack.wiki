@@ -44,8 +44,10 @@ The Debug Links section is only available in **DebugMode** (recap: set by defaul
 You can add links to your own [Plugins](https://github.com/ServiceStack/ServiceStack/wiki/Plugins) in the metadata pages with:
 
 ```csharp
-appHost.GetPlugin<MetadataFeature>().AddPluginLink("swagger-ui/", "Swagger UI");
-appHost.GetPlugin<MetadataFeature>().AddDebugLink("?debug=requestinfo", "Request Info");
+appHost.GetPlugin<MetadataFeature>()
+    .AddPluginLink("swagger-ui/", "Swagger UI");
+appHost.GetPlugin<MetadataFeature>()
+    .AddDebugLink("?debug=requestinfo", "Request Info");
 ```
 
 `AddPluginLink` adds links under the **Plugin Links** section and should be used if your plugin is publicly visible, otherwise use `AddDebugLink` for plugins only available during debugging or development.
