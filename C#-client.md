@@ -294,6 +294,32 @@ var response = client.Send<SecureResponse>(request);
 
 After a successful call to the `Auth` service the client is Authenticated and if **RememberMe** is set, the client will retain the Session Cookies added by the Server on subsequent requests which is what enables future requests from that client to be authenticated.
 
+### Upload and Download Progress on Async API's
+
+The Async API's support on progress updates with the `OnDownloadProgress` and `OnUploadProgress` callbacks which can be used to provide UX Progress updates, e.g:
+
+```csharp
+var client = new JsonServiceClient(ListeningOn);
+
+//Available in ASP.NET or in HttpListener when downloading responses with known lengths: 
+//E.g: Strings, Files, etc.
+client.OnDownloadProgress = (done, total) =>
+    "{0}/{1} bytes downloaded".Print(done, total);
+
+var response = await client.GetAsync(new Request());
+```
+> Note: total = -1 when 'Transfer-Encoding: chunked'
+
+Whilst the `OnUploadProgress` callback gets fired when uploading files, e.g:
+
+```csharp
+client.OnUploadProgress = (bytesWritten, total) => 
+    "Written {0}/{1} bytes...".Print(bytesWritten, total);
+
+client.PostFileWithRequest<UploadResponse>(url, 
+    new FileInfo(path), new Upload { CreatedBy = "Me" });
+```
+
 *** 
 
 ## Built-in Clients
