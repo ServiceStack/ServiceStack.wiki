@@ -14,14 +14,12 @@ ss-utils.js validation and error handling support works with Bootstrap's standar
 
 ```html
 <form id="form-addcontact" action="@(new CreateContact().ToPostUrl())" method="POST">
-    <div class="row">
-        <div class="col-sm-3 form-group">
-            <label for="Name">Name</label>
-            <input class="form-control input-sm" type="text" id="Name" name="Name" value="">
-            <span class="help-block"></span>
-        </div>
-        ...
+    <div class="col-sm-3 form-group">
+        <label for="Name">Name</label>
+        <input class="form-control input-sm" type="text" id="Name" name="Name" value="">
+        <span class="help-block"></span>
     </div>
+    ...
 </form>
 ```
 
