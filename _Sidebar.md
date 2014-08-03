@@ -85,7 +85,7 @@
     15. [[Physical Project Structure]]
     16. [[Modularizing Services]]
     17. [[MVC Integration]]
-    18. [Embedded Native Desktop Apps](https://github.com/ServiceStack/ServiceStack.Gap)
+    18. [Embedded Desktop Apps](https://github.com/ServiceStack/ServiceStack.Gap)
 9. Plugins
     1. [[Auto Query]]
     2. [Server Sent Events](https://github.com/ServiceStackApps/Chat#server-sent-events)
