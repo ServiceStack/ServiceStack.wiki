@@ -55,10 +55,9 @@ var appSettings = container.Resolve<OrmLiteAppSettings>();
 appSettings.InitSchema(); //Create the ConfigSettings table if it doesn't exist
 ```
 
-It then can be accessed like any [AppSetting APIs](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.Common.Tests/Configuration/AppSettingsTests.cs):
+It then can be accessed like any [AppSetting APIs](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.Common.Tests/Configuration/AppSettingsTests.cs). The example below reads the `MyConfig` POCO stored at `config` otherwise use default value if it doesn't exist: 
 
 ```csharp
-//Read the `MyConfig` POCO stored at `config` otherwise use default value if it doesn't exist
 var config = appSettings.Get("config", 
     new MyConfig { Key = "DefaultValue" });
 ```
