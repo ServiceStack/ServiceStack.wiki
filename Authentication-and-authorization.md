@@ -407,9 +407,9 @@ You can enable this new behavior by specifying `UseDistinctRoleTables=true` when
 
 ```csharp
 container.Register<IAuthRepository>(c =>
-new OrmLiteAuthRepository(c.Resolve<IDbConnectionFactory>()) {
-    UseDistinctRoleTables = true,
-});
+    new OrmLiteAuthRepository(c.Resolve<IDbConnectionFactory>()) {
+        UseDistinctRoleTables = true,
+    });
 ```
 
 When enabled, roles and permissions are persisted in the distinct **UserAuthRole** table instead of being blobbed on the UserAuth. The `IAuthSession.HasRole()` and `IAuthSession.HasPermission()` on the Users Session should be used to check if a User has a specified Role or Permission.
