@@ -112,7 +112,8 @@ If you would leave the services as they are, the REST endpoint wouldn't exist. S
 If you happen to generate requests from the WSDLs with a tool like SoapUI you may end up with an incorrectly generated request like this:
 
 ```xml
-<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:typ="http://schemas.servicestack.net/types">
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" 
+               xmlns:type="http://schemas.servicestack.net/types">
   <soap:Header/>
   <soap:Body>
     <typ:Hello/>
