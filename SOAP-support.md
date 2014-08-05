@@ -109,7 +109,48 @@ If you would leave the services as they are, the REST endpoint wouldn't exist. S
 
 ### Single WSDL Namespace
 
-The other requirement with SOAP endpoints is for all DTO types to share the same single namespace which should match the `Config.WsdlServiceNamespace` if you want to change it from the default namespace: `http://schemas.servicestack.net/types`. E.g. You can change the default WSDL Namespace in your AppConfig with:
+If you happen to generate requests from the WSDLs with a tool like SoapUI you may end up with an incorrectly generated request like this:
+
+```xml
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:typ="http://schemas.servicestack.net/types">
+  <soap:Header/>
+  <soap:Body>
+    <typ:Hello/>
+  </soap:Body>
+</soap:Envelope>
+```
+
+You can resolve this issue by adding the following line to your AssemblyInfo file
+```csharp
+[assembly: ContractNamespace("http://schemas.servicestack.net/types", 
+           ClrNamespace = "<YOUR NAMESPACE>")]
+```
+e.g:
+
+```csharp
+[assembly: ContractNamespace("http://schemas.servicestack.net/types",
+           ClrNamespace = "MyApp.ServiceModel")]
+[assembly: ContractNamespace("http://schemas.servicestack.net/types",
+           ClrNamespace = "MyApp.ServiceModel.Types")]
+```
+
+Rebuild and regenerate the request from the updated wsdl. You should get a correct request this time.
+
+```xml
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:typ="http://schemas.servicestack.net/types">
+   <soap:Header/>
+   <soap:Body>
+      <typ:Hello>
+         <!--Optional:-->
+         <typ:Name>?</typ:Name>
+      </typ:Hello>
+   </soap:Body>
+</soap:Envelope>
+```
+
+## Changing the default namespace
+
+A requirement with SOAP endpoints is for all DTO types to share the same single namespace which should match the `Config.WsdlServiceNamespace` if you want to change it from the default namespace: `http://schemas.servicestack.net/types`. E.g. You can change the default WSDL Namespace in your AppConfig with:
 
 ```csharp
 SetConfig(new HostConfig {
@@ -120,9 +161,9 @@ SetConfig(new HostConfig {
 This can easily be done by using the `[assembly:ContractNamespace]` attribute usually defined in the DTO project's AssemblyInfo.cs file, here is how this is done in the [ServiceStack.Examples project](https://github.com/ServiceStack/ServiceStack.Examples/blob/master/src/ServiceStack.Examples/ServiceStack.Examples.ServiceModel/Properties/AssemblyInfo.cs#L39):
 
 ```csharp
-[assembly: ContractNamespace("http://schemas.servicestack.net/types",
+[assembly: ContractNamespace("http://my.new.namespace.com/types",
            ClrNamespace = "ServiceStack.Examples.ServiceModel.Operations")]
-[assembly: ContractNamespace("http://schemas.servicestack.net/types",
+[assembly: ContractNamespace("http://my.new.namespace.com/types",
            ClrNamespace = "ServiceStack.Examples.ServiceModel.Types")]
 ```
 
