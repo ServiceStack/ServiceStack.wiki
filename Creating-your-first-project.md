@@ -104,38 +104,6 @@ The simple HelloWorld angular application that is provided in the template calls
 ### Testing
 The project templates from the ServiceStackVS extension also include a Tests project. The project structure and addition of the Tests project is there to encourage a pattern that will scale to larger applications whilst maintaining a easy to understand and testable application.
 
-### SOAP Troubleshooting
-If you happen to generate requests from the wsdls with a tool like soapUI you may end up with an incorrectly generated request like this:
-
-```xml
-<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:typ="http://schemas.servicestack.net/types">
-  <soap:Header/>
-  <soap:Body>
-    <typ:Hello/>
-  </soap:Body>
-</soap:Envelope>
-```
-
-You can resolve this issue by adding the following line to your AssemblyInfo file
-```csharp
-[assembly: ContractNamespace("http://schemas.servicestack.net/types", 
-           ClrNamespace = "<YOUR NAMESPACE>")]
-```
-
-Rebuild and regenerate the request from the updated wsdl. You should get a correct request this time.
-
-```xml
-<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:typ="http://schemas.servicestack.net/types">
-   <soap:Header/>
-   <soap:Body>
-      <typ:Hello>
-         <!--Optional:-->
-         <typ:Name>?</typ:Name>
-      </typ:Hello>
-   </soap:Body>
-</soap:Envelope>
-```
-
 ## Explore more ServiceStack features
 
 The [EmailContacts solution](https://github.com/ServiceStack/EmailContacts/) is a new guidance available that walks through the recommended setup and physical layout structure of typical medium-sized ServiceStack projects, including complete documentation of how to create the solution from scratch, whilst explaining all the ServiceStack features it makes use of along the way.
