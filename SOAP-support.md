@@ -116,7 +116,7 @@ If you happen to generate requests from the WSDLs with a tool like SoapUI you ma
                xmlns:type="http://schemas.servicestack.net/types">
   <soap:Header/>
   <soap:Body>
-    <typ:Hello/>
+    <type:Hello/>
   </soap:Body>
 </soap:Envelope>
 ```
@@ -138,13 +138,14 @@ e.g:
 Rebuild and regenerate the request from the updated wsdl. You should get a correct request this time.
 
 ```xml
-<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:typ="http://schemas.servicestack.net/types">
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" 
+               xmlns:type="http://schemas.servicestack.net/types">
    <soap:Header/>
    <soap:Body>
-      <typ:Hello>
+      <type:Hello>
          <!--Optional:-->
-         <typ:Name>?</typ:Name>
-      </typ:Hello>
+         <type:Name>?</type:Name>
+      </type:Hello>
    </soap:Body>
 </soap:Envelope>
 ```
