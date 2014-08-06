@@ -1,5 +1,6 @@
 ### Blog posts
 
+  - [Create web services in .NET in a snap with ServiceStack](http://www.techrepublic.com/article/create-web-services-in-net-in-a-snap-with-servicestack/) by [@techrepublic](https://twitter.com/techrepublic)
   - [How to build web services in MS.Net using ServiceStack](http://kborra.wordpress.com/2014/07/29/how-to-build-web-services-in-ms-net-using-service-stack/) by [@kishoreborra](http://kborra.wordpress.com/about/)
   - [SignalR + Servciestack with F# hosted on Azure](http://kunjan.in/2014/06/signalr-servicestack-azure-with-fsharp/) by [@kunjee](https://twitter.com/kunjee)
   - [Self-hosting ServiceStack With Mono, NuGet, Xbuild, Linux, and a Text Editor](http://hxmd.herokuapp.com/blog/2013/05/04/self-hosting-servicestack-with-mono-nuget-xbuild-linux-and-a-text-editor)
