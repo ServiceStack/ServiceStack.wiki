@@ -68,6 +68,52 @@ log.Debug("Debug Event Log Entry.");
 log.Warn("Warning Event Log Entry.");
 ```
 
+## Elmah
+
+To configure Elmah register it before initializing ServiceStack's AppHost, passing in the Global HttpApplication Instance and an alternate logger you'd like to use to for your Debug and Info messages, e.g:
+
+```csharp
+public class Global : System.Web.HttpApplication
+{
+    protected void Application_Start(object sender, EventArgs e)
+    {
+        var degbugMessagesLog = new ConsoleLogFactory();
+        LogManager.LogFactory = new ElmahLogFactory(debugMessagesLog, this);
+        new AppHost().Init();
+    }
+}
+```
+
+Elmah also requires its handlers and modules to be registered in the **Web.config** which lets you view your Elmah Error Log at: `/elmah.xsd`:
+
+```xml
+<configuration>
+  <system.web>
+    ...
+    <httpHandlers>
+      <add verb="POST,GET,HEAD" path="elmah.axd" type="Elmah.ErrorLogPageFactory, Elmah" />
+    </httpHandlers>
+    <httpModules>
+      <add name="ErrorLog" type="Elmah.ErrorLogModule, Elmah"/>
+    </httpModules>
+  </system.web>
+
+  <system.webServer>
+    <handlers>
+      ...
+      <add name="Elmah" path="elmah.axd" verb="POST,GET,HEAD" 
+           type="Elmah.ErrorLogPageFactory, Elmah" preCondition="integratedMode" />
+    </handlers>
+    <modules>
+      <add name="Elmah.ErrorLog" type="Elmah.ErrorLogModule, Elmah" preCondition="managedHandler" />
+    </modules>
+  </system.webServer>
+
+</configuration>
+```
+
+For a working example see the [Logging.Elmah UseCase](https://github.com/ServiceStack/ServiceStack.UseCases/tree/master/Logging.Elmah) which has ServiceStack and Elmah configured together.
+
 # Community Resources
 
   - [Elmah, Emails, and ServiceStack](http://rossipedia.com/blog/2013/03/elmah-emails-and-servicestack/) by [@rossipedia](https://twitter.com/rossipedia)
