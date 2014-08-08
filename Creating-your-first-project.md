@@ -103,7 +103,7 @@ The simple HelloWorld angular application that is provided in the template calls
 
 ### Home Page
 
-The `default.cshtml` home page shows how clean it is calling ServiceStack from within AngularJS:
+The `default.cshtml` home page shows how easy it is to call ServiceStack Services from within AngularJS:
 
 ![AngularJS Home](https://github.com/ServiceStack/ServiceStackVS/raw/master/Images/angularjs_hello_app.png)
 
