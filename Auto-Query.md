@@ -130,7 +130,8 @@ Which just like other Request DTO's in ServiceStack falls back to using ServiceS
 `QueryBase<T>` is just an abstract class that implements `IQuery<T>` and returns a typed `QueryResponse<T>`:
 
 ```csharp
-public abstract class QueryBase<T> : QueryBase, IQuery<T>, IReturn<QueryResponse<T>> { }
+public abstract class QueryBase<T> : QueryBase, 
+    IQuery<T>, IReturn<QueryResponse<T>> { }
 
 public interface IQuery
 {
@@ -185,7 +186,7 @@ public QueryResponse<Into> Execute<Into>(IDbConnection db, ISqlExpression query)
     {
         Offset = q.Offset.GetValueOrDefault(0),
         Total = (int)db.Count(q),
-        Results = db.Select<Into, From>(q),
+        Results = db.LoadSelect<Into, From>(q),
     };
 }
 ```
@@ -216,6 +217,25 @@ public class CustomRockstar
 ```
 
 In the example above we're returning only a subset of results. Unmatched properties like `RockstarAlbumName` are ignored enabling the re-use of custom DTO's for different queries.
+
+## Returning Nested Related Results
+
+AutoQuery also takes advantage of [OrmLite's References Support](https://github.com/ServiceStack/ServiceStack.OrmLite/#reference-support-poco-style) which lets you return related child records that are annotated with `[Reference]` attribute, e.g:
+
+```csharp
+public class QueryRockstars : QueryBase<Rockstar> {}
+
+public class Rockstar
+{
+    public int Id { get; set; }
+    public string FirstName { get; set; }
+    public string LastName { get; set; }
+    public int? Age { get; set; }
+
+    [Reference]
+    public List<RockstarAlbum> Albums { get; set; } 
+}
+```
 
 ## Joining Tables
 
