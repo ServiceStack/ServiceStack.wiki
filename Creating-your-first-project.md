@@ -99,7 +99,13 @@ The Unit Testing project, also as a dependency on these projects as it tests the
 
 The simple HelloWorld angular application that is provided in the template calls the `/hello/{Name}` route and displays the result in the `<p>` below. 
 
-![AngularJS Demo](https://github.com/ServiceStack/ServiceStackVS/raw/master/Images/angularjs_hello_app.png)
+![AngularJS Demo](https://raw.githubusercontent.com/ServiceStack/ServiceStackVS/master/servicestackvs-templates.gif)
+
+### Home Page
+
+The `default.cshtml` home page shows how clean it is calling ServiceStack from within AngularJS:
+
+![AngularJS Home](https://github.com/ServiceStack/ServiceStackVS/raw/master/Images/angularjs_hello_app.png)
 
 ### [[Testing]]
 The project templates from the ServiceStackVS extension also include a Tests project. The project structure and addition of the Tests project is there to encourage a pattern that will scale to larger applications whilst maintaining a easy to understand and testable application.
