@@ -82,18 +82,22 @@ To be able to add custom hooks without needing to subclass any service, we've in
 To add your own Service Hooks you just need to override the default Service Runner in your AppHost from its default implementation:
 
 ```csharp
-public virtual IServiceRunner<TRequest> CreateServiceRunner<TRequest>(ActionContext actionContext)
-{           
-    return new ServiceRunner<TRequest>(this, actionContext); //Cached per Service Action
+public virtual IServiceRunner<TRequest> CreateServiceRunner<TRequest>(
+    ActionContext actionContext)
+{
+    //Cached per Service Action
+    return new ServiceRunner<TRequest>(this, actionContext); 
 }
 ```
 
 With your own:
 
 ```csharp
-public override IServiceRunner<TRequest> CreateServiceRunner<TRequest>(ActionContext actionContext)
+public override IServiceRunner<TRequest> CreateServiceRunner<TRequest>(
+    ActionContext actionContext)
 {           
-    return new MyServiceRunner<TRequest>(this, actionContext); //Cached per Service Action
+    //Cached per Service Action
+    return new MyServiceRunner<TRequest>(this, actionContext); 
 }
 ```
 
@@ -103,20 +107,20 @@ Where `MyServiceRunner<T>` is just a custom class implementing the custom hooks 
 public class MyServiceRunner<T> : ServiceRunner<T> 
 {
     public override void OnBeforeExecute(
-        IRequestContext requestContext, TRequest request) 
+        IRequest requestContext, TRequest request) 
     {
       // Called just before any Action is executed
     }
 
     public override object OnAfterExecute(
-        IRequestContext requestContext, object response) 
+        IRequest requestContext, object response) 
     {
       // Called just after any Action is executed.
       // You can modify the response returned here as well
     }
 
     public override object HandleException(
-        IRequestContext requestContext, TRequest request, Exception ex) 
+        IRequest requestContext, TRequest request, Exception ex) 
     {
       // Called whenever an exception is thrown in your Services Action
     }
