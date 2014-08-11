@@ -200,7 +200,7 @@ You can customize existing routes by overriding `GetRouteAttributes()` in your A
 public class AppHost : AppHostBase
 {
     //...
-    public override RouteAttribute[] GetRouteAttributes(System.Type requestType)
+    public override RouteAttribute[] GetRouteAttributes(Type requestType)
     {
         var routes = base.GetRouteAttributes(requestType);
         routes.Each(x => x.Path = "/api" + x.Path);
@@ -211,7 +211,7 @@ public class AppHost : AppHostBase
 
 ## Routing Resolution Order
 
-This is described in more detail on the [New API Design wiki][4] but the weighting used to select a route is based on:
+This is described in more detail on the [New API Design wiki](https://github.com/ServiceStack/ServiceStack/wiki/New-API) but the weighting used to select a route is based on:
 
   1. Any exact Literal Matches are used first
   2. Exact Verb match is preferred over All Verbs
