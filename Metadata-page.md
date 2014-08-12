@@ -19,12 +19,12 @@ You can also optionally add custom annotations and documentation on services whi
 
 ```csharp
 [Api("Service Description")]
-[Route("/swagger/{Name}", "GET", Summary = @"GET Summary", Notes = "GET Notes")]
-[Route("/swagger/{Name}", "POST", Summary = @"POST Summary", Notes = "POST Notes")]
+[Route("/swagger/{Name}", "GET", Summary = "GET Summary", Notes="Notes")]
+[Route("/swagger/{Name}", "POST", Summary ="POST Summary", Notes="Notes")]
 public class MyRequestDto
 {
     [ApiMember(Name="Name", Description = "Name Description", 
-               ParameterType = "path", DataType = "string", IsRequired = true)]
+        ParameterType = "path", DataType = "string", IsRequired = true)]
     public string Name { get; set; }
 }
 ```
