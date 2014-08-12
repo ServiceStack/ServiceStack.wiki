@@ -67,9 +67,9 @@ Each route could have a separate summary and description. You can set it with `R
 You can set specific description for each HTTP method like shown below:
 
 ```csharp
-[Route("/hello/{Name}", "GET", Summary="Says \"Hello\" to provided Name", 
+[Route("/hello/{Name}", "GET", Summary="Says 'Hello' to provided Name", 
     Notes = "Longer description of the GET method which says 'Hello'")]
-[Route("/hello/{Name}", "POST", Summary="Says \"Hello\" to provided Name", 
+[Route("/hello/{Name}", "POST", Summary="Says 'Hello' to provided Name", 
     Notes = "Longer description of the POST method which says 'Hello'")]
 ```
 
