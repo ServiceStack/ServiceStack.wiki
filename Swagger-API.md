@@ -5,18 +5,18 @@
 Default configuration expects that ServiceStack services are available under '/api' path. For services hosted at custom paths, e.g. '/service-stack', set the 'discoveryUrl' configuration property of swagger initialization script (located in your /swagger-ui/index.html file) as given below:
 ```html
 <script type="text/javascript">
-        $(function () {
-            window.swaggerUi = new SwaggerUi({
-             // discoveryUrl:'../api/resources' /* old value */
-                discoveryUrl:'../service-stack/resources',  /* new value */
-                apiKey:"",
-                dom_id:"swagger-ui-container",
-                supportHeaderParams: false,
-                supportedSubmitMethods: ['get', 'post', 'put']
-            });
+$(function () {
+    window.swaggerUi = new SwaggerUi({
+     // discoveryUrl:'../api/resources' /* old value */
+        discoveryUrl:'../service-stack/resources',  /* new value */
+        apiKey:"",
+        dom_id:"swagger-ui-container",
+        supportHeaderParams: false,
+        supportedSubmitMethods: ['get', 'post', 'put']
+    });
 
-            window.swaggerUi.load();
-        });
+    window.swaggerUi.load();
+});
 </script>
 ...
 ```
