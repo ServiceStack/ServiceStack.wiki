@@ -63,7 +63,7 @@ VS.NET provides a good user experience around T4 Templates which automatically r
 
 The Add ServiceStack Reference dialog just takes a copy of the T4 template below (configured with the url specified) and adds it to the target project with the filename provided. It's then automatically run, letting you see the generated DTO's side-by-side. As this is all it does, it could easily be added it to your projects manually without needing [ServiceStackVS](https://github.com/ServiceStack/ServiceStackVS) installed.
 
-As seen from the implementation below the T4 template just downloads the CSharp source code from the remote ServiceStack url, appending any custom options specified on the query string:
+As seen from the implementation below the T4 template just downloads the CSharp source code from the remote ServiceStack url, appending any user-defined options on the query string:
 
 ```csharp
 <#@ template debug="false" hostspecific="false" language="C#" #>
