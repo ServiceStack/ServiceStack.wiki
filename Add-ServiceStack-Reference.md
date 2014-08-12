@@ -43,8 +43,8 @@ Behind the scenes ServiceStack captures all metadata on your Services DTO's incl
 
 #### Live examples
 
-  - [httpbenchmarks.servicestack.net/types/metadata](https://httpbenchmarks.servicestack.net/types/metadata) ([JSON](https://httpbenchmarks.servicestack.net/types/metadata))
-  - [stackapis.servicestack.net/types/metadata](http://stackapis.servicestack.net/types/metadata) ([JSON](http://stackapis.servicestack.net/types/metadata))
+  - [httpbenchmarks.servicestack.net/types/metadata](https://httpbenchmarks.servicestack.net/types/metadata) ([JSON](https://httpbenchmarks.servicestack.net/types/metadata.json))
+  - [stackapis.servicestack.net/types/metadata](http://stackapis.servicestack.net/types/metadata) ([JSON](http://stackapis.servicestack.net/types/metadata.json))
 
 This model is then used to generate the generated types, which for C# is at `/types/csharp`.
 
