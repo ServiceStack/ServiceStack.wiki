@@ -29,7 +29,7 @@ Thanks to [ServiceStack.Client](https://www.nuget.org/packages/ServiceStack.Clie
  - **Flexible** DTO generation is customizable, Server and Clients can override built-in defaults
  - **Integrated** Rich Service metadata annotated on DTO's, [Internal Services](https://github.com/ServiceStack/ServiceStack/wiki/Restricting-Services) are excluded when accessed externally
 
-### Available from v4.0.24+ ServiceStack Projects
+### Enabled by default from v4.0.30+ ServiceStack Projects
 
 Native Types is now available by default on all **v4.0.30+** ServiceStack projects. It can be disabled by removing the `NativeTypesFeature` plugin with:
 
