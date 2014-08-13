@@ -23,6 +23,8 @@ By Default C# Exceptions:
 
 This list can be extended with user-defined mappings on `Config.MapExceptionToStatusCode`.
 
+### WebServiceException 
+
 All Exceptions get injected into the `ResponseStatus` property of your Response DTO that is serialized into your ServiceClient's preferred Content-Type making error handling transparent regardless of your preferred format - i.e., the same C# Error handling code can be used for all ServiceClients.
 
 ```csharp 
@@ -49,7 +51,9 @@ catch (WebServiceException webEx)
 
 By default displaying StackTraces in Response DTOs are only enabled in Debug builds, although this behavior is overridable with:
 
-    SetConfig(new HostConfig { DebugMode = true });
+```csharp
+SetConfig(new HostConfig { DebugMode = true });
+```
 
 ### Error Response Types
 
@@ -68,15 +72,17 @@ The [Service Clients](https://github.com/ServiceStack/ServiceStack/wiki/Clients-
 If you want even finer grained control of your HTTP errors you can either **throw** or **return** an **HttpError** letting you customize the **Http Headers** and **Status Code** and HTTP Response **body** to get exactly what you want on the wire:
 
 ```csharp 
-public object Get(User request) {
-       throw HttpError.NotFound("User {0} does not exist".Fmt(request.Name));
+public object Get(User request) 
+{
+    throw HttpError.NotFound("User {0} does not exist".Fmt(request.Name));
 }
 ```
 
-the above returns a **404** NotFound StatusCode on the wire and is a short-hand for: 
+The above returns a **404** NotFound StatusCode on the wire and is a short-hand for: 
 
 ```csharp 
-new HttpError(HttpStatusCode.NotFound, "User {0} does not exist".Fmt(request.Name)); 
+new HttpError(HttpStatusCode.NotFound, 
+    "User {0} does not exist".Fmt(request.Name)); 
 ```
 
 ### Fine-grained control over serialization of custom C# Exceptions
@@ -90,12 +96,12 @@ In addition to the above options, you can override the serialization of ad-hoc e
 Use `Config.MapExceptionToStatusCode` to change what error codes are returned for different exceptions, e.g.:
 
 ```csharp 
-    SetConfig(new HostConfig { 
-        MapExceptionToStatusCode = {
-            { typeof(CustomInvalidRoleException), 403 },
-            { typeof(CustomerNotFoundException), 404 },
-        }
-    });
+SetConfig(new HostConfig { 
+    MapExceptionToStatusCode = {
+        { typeof(CustomInvalidRoleException), 403 },
+        { typeof(CustomerNotFoundException), 404 },
+    }
+});
 ```
 
 Use `IAppHost.GlobalHtmlErrorHttpHandler` for specifying a **fallback HttpHandler** for all error status codes, e.g.:
