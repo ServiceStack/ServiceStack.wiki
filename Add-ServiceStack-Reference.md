@@ -68,7 +68,7 @@ As seen from the implementation below the T4 template just downloads the CSharp 
 ```csharp
 <#@ template debug="false" hostspecific="false" language="C#" #>
 <#@ output extension=".cs" #>
-<#= DownloadCSharpDtos("http://httpbenchmarks.servicestack.net/types/csharp") #>
+<#= DownloadCSharpDtos("http://stackapis.servicestack.net/types/csharp") #>
 <#+
 public class CodegenOptions 
 {
