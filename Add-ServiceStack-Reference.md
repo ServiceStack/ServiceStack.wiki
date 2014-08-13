@@ -2,7 +2,7 @@ ServiceStack's new **Add ServiceStack Reference** feature shows our initial supp
 
 The first language supported is C#, effectively providing a flexible alternative than sharing your DTO assembly with clients, now clients can easily add a reference to a remote ServiceStack instance and update DTO's directly from within VS.NET. This also lays the groundwork and signals our approach on adding support for typed API's in other languages in future. Add a [feature request for your favorite language](http://servicestack.uservoice.com/forums/176786-feature-requests) to prioritize support for it sooner!
 
-Our goal with Native Types is to provide Typed APIs to clients in their native language, reducing the burden and effort required to consume ServiceStack Services whilst benefiting from clients native language strong-typing feedback.
+Our goal with Native Types is to provide an alternative for sharing DTO dlls, that can enable a better dev workflow for external clients who are now able to generate (and update) Typed APIs for your Services from a remote url - reducing the burden and effort required to consume ServiceStack Services whilst benefiting from clients native language strong-typing feedback.
 
 ## Example Usage
 
