@@ -10,14 +10,20 @@ public object Post(User request)
 }
 ```
 
+### Default Mapping of C# Exceptions to HTTP Errors
+
 By Default C# Exceptions:
 
-  - Inheriting from `ArgumentException` are returned as a HTTP StatusCode of **400 BadRequest**
-  - `NotImplementedException` is returned as a **405 MethodNotAllowed** 
+  - Inheriting from `ArgumentException` are returned with a HTTP StatusCode of **400 BadRequest**
+  - `NotImplementedException` or `NotSupportedException ` is returned as a **405 MethodNotAllowed** 
+  - `AuthenticationException` is returned as **401 Unauthorized**
   - `UnauthorizedAccessException` is returned as **403 Forbidden**
+  - `OptimisticConcurrencyException` is returned as **409 Conflict**
   - Other normal C# Exceptions are returned as **500 InternalServerError**
 
-All Exceptions get injected into the ResponseStatus property of your Response DTO that is serialized into your ServiceClient's preferred Content-Type making error handling transparent regardless of your preferred format - i.e., the same C# Error handling code can be used for all ServiceClients.
+This list can be extended with user-defined mappings on `Config.MapExceptionToStatusCode`.
+
+All Exceptions get injected into the `ResponseStatus` property of your Response DTO that is serialized into your ServiceClient's preferred Content-Type making error handling transparent regardless of your preferred format - i.e., the same C# Error handling code can be used for all ServiceClients.
 
 ```csharp 
 try 
@@ -31,7 +37,7 @@ catch (WebServiceException webEx)
       webEx.StatusCode  = 400
       webEx.ErrorCode   = ArgumentNullException
       webEx.Message     = Value cannot be null. Parameter name: Name
-      webEx.StackTrace  = (your Server Exception StackTrace - if DebugMode is enabled)
+      webEx.StackTrace  = (your Server Exception StackTrace - in DebugMode)
       webEx.ResponseDto = (your populated Response DTO)
       webEx.ResponseStatus   = (your populated Response Status DTO)
       webEx.GetFieldErrors() = (individual errors for each field if any)
