@@ -116,7 +116,7 @@ That's all the code needed! Which we can now call using the ideal route:
 and because it's a just regular Request DTO, we also get an end-to-end typed API for free with:
 
 ```csharp
-var response = client.Get(new FindMovies { Ratings = new[] {"G","PG-13"} });
+var movies = client.Get(new FindMovies { Ratings = new[]{"G","PG-13"} });
 ```
 
 Whilst that gives us the ideal API we want, the minimum code required is to just declare a new Request DTO with the table you wish to query:
@@ -150,9 +150,9 @@ public class MyQueryServices : Service
     public IAutoQuery AutoQuery { get; set; }
 
     //Override with custom implementation
-    public object Any(FindMovies request)
+    public object Any(FindMovies dto)
     {
-        var q = AutoQuery.CreateQuery(request, Request.GetRequestParams());
+        var q = AutoQuery.CreateQuery(dto, Request.GetRequestParams());
         return AutoQuery.Execute(request, q);
     }
 }
@@ -163,7 +163,7 @@ This is essentially what the AutoQuery feature generates for each `IQuery` Reque
 We can inspect the 2 lines to understand how AutoQuery works:
 
 ```csharp
-var q = AutoQuery.CreateQuery(request, Request.GetRequestParams());
+var q = AutoQuery.CreateQuery(dto, Request.GetRequestParams());
 ```
 
 The first line constructs an [OrmLite SqlExpression](https://github.com/ServiceStack/ServiceStack.OrmLite/#examples) from typed properties on the Request DTO as well as any untyped key/value pairs on the HTTP Requests **QueryString** or **FormData**.
@@ -173,13 +173,14 @@ At this point you can inspect the SqlExpression that AutoQuery has constructed o
 After constructing the query from the Request all that's left is executing it:
 
 ```csharp
-return AutoQuery.Execute(request, q);
+return AutoQuery.Execute(dto, q);
 ```
 
 As the implementation is trivial we can show the implementation inline:
 
 ```csharp
-public QueryResponse<Into> Execute<Into>(IDbConnection db, ISqlExpression query)
+public QueryResponse<Into> Execute<Into>(
+    IDbConnection db, ISqlExpression query)
 {
     var q = (SqlExpression<From>)query;
     return new QueryResponse<Into>
@@ -245,7 +246,7 @@ We can tell AutoQuery to join on multiple tables using the `IJoin<T1,T2>` interf
 
 ```csharp
 public class QueryRockstarAlbums 
-    : QueryBase<Rockstar, CustomRockstar>, IJoin<Rockstar, RockstarAlbum>
+  : QueryBase<Rockstar,CustomRockstar>, IJoin<Rockstar,RockstarAlbum>
 {
     public int? Age { get; set; }
     public string RockstarAlbumName { get; set; }
@@ -294,7 +295,8 @@ The queries up to this point showcase the default behavior of Request DTO fields
 ```csharp
 public class QueryRockstars : QueryBase<Rockstar>
 {
-    public string FirstName { get; set; }  //Defaults to 'AND FirstName = {Value}'
+    //Defaults to 'AND FirstName = {Value}'
+    public string FirstName { get; set; }  
 
     //Collections defaults to 'FirstName IN ({Values})'
     public string[] FirstNames { get; set; } 
@@ -302,16 +304,20 @@ public class QueryRockstars : QueryBase<Rockstar>
     [QueryField(Operand = ">=")]
     public int? Age { get; set; }
 
-    [QueryField(Template = "UPPER({Field}) LIKE UPPER({Value})", Field = "FirstName")]
+    [QueryField(Template = "UPPER({Field}) LIKE UPPER({Value})", 
+                Field = "FirstName")]
     public string FirstNameCaseInsensitive { get; set; }
 
-    [QueryField(Template="{Field} LIKE {Value}", Field="FirstName", ValueFormat="{0}%")]
+    [QueryField(Template="{Field} LIKE {Value}", 
+                Field="FirstName", ValueFormat="{0}%")]
     public string FirstNameStartsWith { get; set; }
 
-    [QueryField(Template="{Field} LIKE {Value}", Field="LastName", ValueFormat="%{0}")]
+    [QueryField(Template="{Field} LIKE {Value}", 
+                Field="LastName", ValueFormat="%{0}")]
     public string LastNameEndsWith { get; set; }
 
-    [QueryField(Template = "{Field} BETWEEN {Value1} AND {Value2}", Field="FirstName")]
+    [QueryField(Template = "{Field} BETWEEN {Value1} AND {Value2}", 
+                Field="FirstName")]
     public string[] FirstNameBetween { get; set; }
 
     [QueryField(Type = QueryTerm.Or)]
@@ -363,7 +369,8 @@ Will change how the Age is compared to:
 By providing a customized template  even greater customization achieved and by sticking with TSQL compatible fragments will ensure it's supported by every RDBMS provider, e.g: 
 
 ```csharp
-[QueryField(Template = "UPPER({Field}) LIKE UPPER({Value})", Field="FirstName")]
+[QueryField(Template = "UPPER({Field}) LIKE UPPER({Value})",
+            Field="FirstName")]
 public string FirstNameCaseInsensitive { get; set; }
 ```
 
@@ -376,10 +383,12 @@ The `Field="FirstName"` tells AutoQuery to ignore the property name and use the 
 You can use the `ValueFormat` modifier to insert custom characters within the quoted `{Value}` placeholder which we use to insert the `%` wildcard in with the quoted value enabling StartsWith and EndsWith queries, e.g:
 
 ```csharp
-[QueryField(Template="{Field} LIKE {Value}", Field="FirstName", ValueFormat="{0}%")]
+[QueryField(Template="{Field} LIKE {Value}", 
+            Field="FirstName", ValueFormat="{0}%")]
 public string FirstNameStartsWith { get; set; }
 
-[QueryField(Template="{Field} LIKE {Value}", Field="LastName", ValueFormat="%{0}")]
+[QueryField(Template="{Field} LIKE {Value}", 
+            Field="LastName", ValueFormat="%{0}")]
 public string LastNameEndsWith { get; set; }
 ```
 
@@ -388,7 +397,8 @@ public string LastNameEndsWith { get; set; }
 An alternate way to format multiple values is to use `Value{N}` variable placeholders which allows supporting statements with multiple values like SQL's **BETWEEN** statement:
 
 ```csharp
-[QueryField(Template = "{Field} BETWEEN {Value1} AND {Value2}", Field = "FirstName")]
+[QueryField(Template = "{Field} BETWEEN {Value1} AND {Value2}", 
+            Field = "FirstName")]
 public string[] FirstNameBetween { get; set; }
 ```
 
@@ -487,11 +497,14 @@ ImplicitConventions = new Dictionary<string, string>
 EndsWithConventions = new Dictionary<string, QueryFieldAttribute>
 {
     { "StartsWith", new QueryFieldAttribute { 
-          Template= "UPPER({Field}) LIKE UPPER({Value})", ValueFormat= "{0}%" }},
+          Template= "UPPER({Field}) LIKE UPPER({Value})", 
+          ValueFormat= "{0}%" }},
     { "Contains", new QueryFieldAttribute { 
-          Template= "UPPER({Field}) LIKE UPPER({Value})", ValueFormat= "%{0}%" }},
+          Template= "UPPER({Field}) LIKE UPPER({Value})", 
+          ValueFormat= "%{0}%" }},
     { "EndsWith", new QueryFieldAttribute { 
-          Template= "UPPER({Field}) LIKE UPPER({Value})", ValueFormat= "%{0}" }},
+          Template= "UPPER({Field}) LIKE UPPER({Value})", 
+          ValueFormat= "%{0}" }},
 };
 ```
 
@@ -564,11 +577,14 @@ More advanced conventions can be specified directly on the `StartsWithConvention
 EndsWithConventions = new Dictionary<string, QueryFieldAttribute>
 {
     { "StartsWith", new QueryFieldAttribute { 
-          Template= "UPPER({Field}) LIKE UPPER({Value})", ValueFormat= "{0}%" }},
+          Template = "UPPER({Field}) LIKE UPPER({Value})", 
+          ValueFormat = "{0}%" }},
     { "Contains", new QueryFieldAttribute { 
-          Template= "UPPER({Field}) LIKE UPPER({Value})", ValueFormat= "%{0}%" }},
+          Template = "UPPER({Field}) LIKE UPPER({Value})", 
+          ValueFormat = "%{0}%" }},
     { "EndsWith", new QueryFieldAttribute { 
-          Template= "UPPER({Field}) LIKE UPPER({Value})", ValueFormat= "%{0}" }},
+          Template = "UPPER({Field}) LIKE UPPER({Value})", 
+          ValueFormat = "%{0}" }},
 };
 ```
 
@@ -678,19 +694,21 @@ This works as you would expect where you can modify the returned result set with
 Or when accessing via a ServiceClient:
 
 ```csharp
-client.Get(new QueryRockstars { Skip = 10, Take = 20, OrderBy = "Id" });
+client.Get(new QueryRockstars { Skip=10, Take=20, OrderBy="Id" });
 ``` 
 
 When results are paged an implicit OrderBy is added using the PrimaryKey of the `IQuery<Table>` to ensure predictable ordering of results are returned. You can change the OrderBy used by specifying your own: 
 
 ```csharp
-client.Get(new QueryRockstars { Skip = 10, Take = 20, OrderByDesc = "FirstName" });
+client.Get(new QueryRockstars { Skip=10, Take=20, OrderByDesc="Id" });
 ``` 
 
 Or remove the default behavior with:
 
 ```csharp
-Plugins.Add(new AutoQueryFeature { OrderByPrimaryKeyOnPagedQuery = false });
+Plugins.Add(new AutoQueryFeature { 
+    OrderByPrimaryKeyOnPagedQuery = false 
+});
 ```
 
 ### Multiple OrderBy's
@@ -712,13 +730,17 @@ One of the major benefits of using Typed DTO's to define your Service Contract i
 With the richer semantics available in queries, we've been able to enhance the Service Clients new `GetLazy()` API that allows lazy streaming of responses to provide transparent paging of large result-sets, e.g:
 
 ```csharp
-var results = client.GetLazy(new QueryMovies { Ratings = new[]{"G","PG-13"}}).ToList();
+var results = client.GetLazy(new QueryMovies { 
+    Ratings = new[]{"G","PG-13"}
+}).ToList();
 ```
 
 Since GetLazy returns a lazy `IEnumerable<T>` sequence it can also be used within LINQ expressions, e.g:
 
 ```csharp
-var top250 = client.GetLazy(new QueryMovies { Ratings = new[]{ "G", "PG-13" } })
+var top250 = client.GetLazy(new QueryMovies { 
+        Ratings = new[]{ "G", "PG-13" } 
+    })
     .Take(250)
     .ConvertTo(x => x.Title);
 ```
@@ -744,9 +766,9 @@ public class MyQueryServices : Service
     public IAutoQuery AutoQuery { get; set; }
 
     //Override with custom implementation
-    public object Any(FindMovies request)
+    public object Any(FindMovies dto)
     {
-        var q = AutoQuery.CreateQuery(request, Request.GetRequestParams());
+        var q = AutoQuery.CreateQuery(dto, Request.GetRequestParams());
         return AutoQuery.Execute(request, q);
     }
 }
@@ -756,12 +778,12 @@ There's also a lighter weight option by registering a typed Query Filter, e.g:
 
 ```csharp
 var autoQuery = new AutoQueryFeature()
-    .RegisterQueryFilter<QueryRockstarsFilter, Rockstar>((req, q, dto) =>
-        q.And(x => x.LastName.EndsWith("son"))
-    )
-    .RegisterQueryFilter<IFilterRockstars, Rockstar>((req, q, dto) =>
-        q.And(x => x.LastName.EndsWith("son"))
-    );
+  .RegisterQueryFilter<QueryRockstarsFilter, Rockstar>((req, q, dto) =>
+      q.And(x => x.LastName.EndsWith("son"))
+  )
+  .RegisterQueryFilter<IFilterRockstars, Rockstar>((req, q, dto) =>
+      q.And(x => x.LastName.EndsWith("son"))
+  );
 
 Plugins.Add(autoQuery);
 ```
