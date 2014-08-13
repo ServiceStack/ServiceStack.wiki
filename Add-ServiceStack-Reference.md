@@ -68,7 +68,7 @@ As seen from the implementation below the T4 template just downloads the CSharp 
 ```csharp
 <#@ template debug="false" hostspecific="false" language="C#" #>
 <#@ output extension=".cs" #>
-<#= DownloadCSharpDtos("http://stackapis.servicestack.net/types/csharp") #>
+<#= DownloadCSharpDtos("http://localhost:1337/types/csharp") #>
 <#+
 public class CodegenOptions 
 {
@@ -90,7 +90,8 @@ public class CodegenOptions
 public static string DownloadCSharpDtos(string baseUrl) {
     var sb = new System.Text.StringBuilder();
     var fields = typeof(CodegenOptions).GetFields(
-        System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+        System.Reflection.BindingFlags.NonPublic | 
+        System.Reflection.BindingFlags.Instance);
     var config = new CodegenOptions();
     foreach (var f in fields) {
         var value = f.GetValue(config);
@@ -200,8 +201,10 @@ public class GetAnswers { ... }
 Decorates all DTO types with `[DataContract]` and properties with `[DataMember]` as well as adding default XML namespaces for all C# namespaces used:
 
 ```csharp
-[assembly: ContractNamespace("http://schemas.servicestack.net/types", ClrNamespace="StackApis.ServiceModel.Types")]
-[assembly: ContractNamespace("http://schemas.servicestack.net/types", ClrNamespace="StackApis.ServiceModel")]
+[assembly: ContractNamespace("http://schemas.servicestack.net/types", 
+           ClrNamespace="StackApis.ServiceModel.Types")]
+[assembly: ContractNamespace("http://schemas.servicestack.net/types", 
+           ClrNamespace="StackApis.ServiceModel")]
 ...
 
 [DataContract]
@@ -279,7 +282,9 @@ public class SearchQuestions
 Intialized collections lets you take advantage of C#'s collection initializers for a nicer client API:
 
 ```csharp
-var response = client.Get(new SearchQuestions { Tags = { "redis", "ormlite" }});
+var response = client.Get(new SearchQuestions { 
+    Tags = { "redis", "ormlite" }
+});
 ```
 
 ### AddDefaultXmlNamespace
@@ -287,8 +292,10 @@ var response = client.Get(new SearchQuestions { Tags = { "redis", "ormlite" }});
 This lets you change the default DataContract XML namespace used for all C# namespaces:
 
 ```csharp
-[assembly: ContractNamespace("http://my.types.net", ClrNamespace="StackApis.ServiceModel.Types")]
-[assembly: ContractNamespace("http://my.types.net", ClrNamespace="StackApis.ServiceModel")]
+[assembly: ContractNamespace("http://my.types.net", 
+           ClrNamespace="StackApis.ServiceModel.Types")]
+[assembly: ContractNamespace("http://my.types.net", 
+           ClrNamespace="StackApis.ServiceModel")]
 ```
 
 > Requires AddDataContractAttributes=true
