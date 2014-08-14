@@ -131,18 +131,20 @@ _This is the documentation about the core web service framework. The documentati
 11. Other Languages
     1. [[FSharp]]
     2. [[VB.NET]]
-12. Use Cases
+12. Deployment
+    1. [[Deploy Multiple Sites to single AWS Instance]]
+13. Use Cases
     1. [[Single Page Apps]] 
     2. [[Azure]]
     3. [[Logging]] 
     4. [[Bundling and Minification]]
     5. [[NHibernate]] 
-13. Performance
+14. Performance
     1. [[Real world performance]] 
-14. How To
+15. How To
     1. [Sending stream to ServiceStack](http://www.codeproject.com/Articles/501608/SendingplusstreamplustoplusServiceStack)
     2. [Setting UserAgent in ServiceStack JsonServiceClient](http://www.serverside-developer.com/2012/09/setting-useragent-in-servicestack.html)
     3. [ServiceStack adding to allowed file extensions](http://jaspreetchahal.org/servicestack-adding-to-allowed-file-extensions/)
     4. [Default web service page how to](http://jaspreetchahal.org/servicestack-default-web-index-page/)
-15. Future
+16. Future
     1. [[Roadmap]]
