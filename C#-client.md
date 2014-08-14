@@ -31,7 +31,8 @@ response.Result.Print();
 Using C# `await`:
 
 ```csharp
-HelloResponse response = await client.GetAsync(new Hello { Name = "World!" });
+HelloResponse response = await client.GetAsync(
+    new Hello { Name = "World!" });
 ```
 
 Using Tasks:
@@ -84,7 +85,8 @@ response.Result.Print();
 **Async Example**
 
 ```csharp
-var response = await client.SendAsync<HelloResponse>(new Hello { Name = "World!" });
+var response = await client.SendAsync<HelloResponse>(
+    new Hello { Name = "World!" });
 ```
 
 The service clients use the automatic [pre-defined routes](https://github.com/ServiceStack/ServiceStack/wiki/Endpoints#) for each service.
@@ -111,7 +113,9 @@ public class NativeTypesExamples : Service
     public PocoResponse Any(Poco request)
     {
         base.Response.AddHeader("X-Response", request.Text);
-        return new PocoResponse { Result = "Hello, " + (request.Text ?? "World!") };
+        return new PocoResponse { 
+            Result = "Hello, " + (request.Text ?? "World!") 
+        };
     }
 }
 ```
@@ -140,7 +144,9 @@ dto.Result //Hello, World
 Or as a Stream:
 ```csharp
 using (Stream responseStream = client.Get<Stream>("/poco/World")) {
-    var dto = responseStream.ReadFully().FromUtf8Bytes().FromJson<PocoResponse>();
+    var dto = responseStream.ReadFully()
+        .FromUtf8Bytes()
+        .FromJson<PocoResponse>();
     dto.Result //Hello, World
 }
 ```
@@ -219,20 +225,26 @@ response.Headers["X-Response"] // "World"
 string response = client.Get(new Strings { Text = "World" });
 response // Hello, World
 
-byte[] response = client.Get(new Bytes { Text = Guid.NewGuid().ToString() });
+byte[] response = client.Get(new Bytes { 
+    Text = Guid.NewGuid().ToString() 
+});
 var guid = new Guid(response);
 
-Stream response = client.Get(new Streams { Text = Guid.NewGuid().ToString() });
+Stream response = client.Get(new Streams { 
+    Text = Guid.NewGuid().ToString() 
+});
 using (response)
     var guid = new Guid(response.ReadFully());
 ```
 
 All these APIs are also available asynchronously as well:
 ```csharp
-HttpWebResponse response = await client.GetAsync(new Strings { Text = "Test" });
+HttpWebResponse response = await client.GetAsync(
+    new Strings { Text = "Test" });
 response.Headers["X-Response"] // "World"
 
-string response = await client.GetAsync(new Strings { Text = "World" });
+string response = await client.GetAsync(
+    new Strings { Text = "World" });
 response // Hello, World
 
 byte[] response = await client.GetAsync(new Bytes { Text = Guid.NewGuid().ToString() });
