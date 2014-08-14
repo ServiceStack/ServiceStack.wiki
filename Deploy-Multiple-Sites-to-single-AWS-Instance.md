@@ -203,7 +203,7 @@ Notes on Release number, by using the method shown above, running the deploy ste
 
 You will also need to add a trigger to this step so it is fired on the completion of a successful build of the previous build configuration which produced the NuGet package. One way to achieve this is to first add a snapshot and artifact dependency on the Build package step.
 
-![](https://github.com/ServiceStack/Assets/commits/master/img/wikis/octopus-deploy/tc-add-artifact-dep.png)
+![](https://github.com/ServiceStack/Assets/raw/master/img/wikis/octopus-deploy/tc-add-artifact-dep.png)
 
 ![](https://github.com/ServiceStack/Assets/raw/master/img/wikis/octopus-deploy/tc-add-snapshot-dep.png)
 
