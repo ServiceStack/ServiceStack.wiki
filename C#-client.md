@@ -245,12 +245,18 @@ string response = await client.GetAsync(
     new Strings { Text = "World" });
 response // Hello, World
 
-byte[] response = await client.GetAsync(new Bytes { Text = Guid.NewGuid().ToString() });
+byte[] response = await client.GetAsync(new Bytes { 
+    Text = Guid.NewGuid().ToString() 
+});
 var guid = new Guid(response);
 
-Stream response = await client.GetAsync(new Streams { Text = Guid.NewGuid().ToString() });
-using (response)
+Stream response = await client.GetAsync(new Streams { 
+    Text = Guid.NewGuid().ToString() 
+});
+using (response) 
+{
     var guid = new Guid(response.ReadFully());
+}
 ```
 
 They all behave the same as the sync versions except for `HttpWebResponse` which gets returned just after
