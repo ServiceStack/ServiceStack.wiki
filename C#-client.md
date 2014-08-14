@@ -257,8 +257,12 @@ They all behave the same as the sync versions except for `HttpWebResponse` which
 the request is sent (asynchronously) and before any response is read so you can still access the HTTP Headers e.g:
 
 ```csharp
-client.GetAsync(new Headers { Text = "World" }, r => r.Headers["X-Response"], //World
-    (r, ex) => { throw ex; });
+var client = new JsonServiceClient("http://localhost:2020/") {
+    ResponseFilter = httpRes => {
+        var header = httpRes.Headers["X-Response"];
+    }
+};
+var response = await client.GetAsync(new Headers { Text = "World" });
 ```
 
 Which makes a great starting point if you want to stream the responses back asynchronously as seen in this
