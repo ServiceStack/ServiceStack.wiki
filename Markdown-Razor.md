@@ -12,21 +12,28 @@ This allows you to call util methods on your base class or helpers directly from
 You can define a base class for all your markdown pages by implementing **MarkdownViewBase** and
 register it in your AppHost with:
 
-    SetConfig(new EndpointHostConfig {
-        WebHostUrl = "http://servicestack.net/docs",   //Replace prefix with the Url supplied
-        MarkdownBaseType = typeof(CustomMarkdownPage), //Set base class for all Markdown pages
-        MarkdownGlobalHelpers = new Dictionary<string, Type> { 
-            {"Ext", typeof(CustomStaticHelpers)}       //Define global Helpers e.g. at Ext.
-        }
-    });
+```csharp
+SetConfig(new HostConfig {
+    //Replace prefix with the Url supplied
+    WebHostUrl = "http://servicestack.net/docs",   
+    //Set base class for all Markdown pages
+    MarkdownBaseType = typeof(CustomMarkdownPage), 
+    //Define global Helpers e.g. at Ext.
+    MarkdownGlobalHelpers = new Dictionary<string, Type> { 
+        {"Ext", typeof(CustomStaticHelpers)}
+    }
+});
+```
 
 If a **WebHostUrl** is specified, it replaces all **~/** in all static website and Markdown 
 pages with it. The **MarkdownGlobalHelpers** allow you to define global helper methods 
 available to all your pages. This has the same effect of declaring it in your base class e.g:
 
-    public class CustomMarkdownPage : MarkdownViewBase {
-	    public CustomStaticHelpers Ext = new CustomStaticHelpers();
-	}
+```csharp
+public class CustomMarkdownPage : MarkdownViewBase {
+    public CustomStaticHelpers Ext = new CustomStaticHelpers();
+}
+```
 
 Which you can access in your pages via **@Ext.MyHelper(Model)**. Declaring instance methods on
 your custom base class allows you to access them without any prefix.
@@ -34,28 +41,35 @@ your custom base class allows you to access them without any prefix.
 ## MarkdownViewBase base class
 By default the **MarkdownViewBase** class provides the following properties and hooks:
 
-    public class MarkdownViewBase {
-		
-		public IAppHost AppHost; //Access Config, resolve dependencies, etc.
-		public MarkdownPage MarkdownPage; //This precompiled Markdown page with Metadata
-		public HtmlHelper Html; //ASP.NET MVC's HtmlHelper
-		public bool RenderHtml; //Flag to on whether you should you generate HTML or Markdown
+```csharp
+public class MarkdownViewBase 
+{
+    //Access Config, resolve dependencies, etc.
+    public IAppHost AppHost; 
+    //This precompiled Markdown page with Metadata
+    public MarkdownPage MarkdownPage; 
+    //ASP.NET MVC's HtmlHelper
+    public HtmlHelper Html; 
+    //Flag to on whether you should you generate HTML or Markdown
+    public bool RenderHtml; 
 
-		/*
-		  All variables passed to and created by your page. 
-		  The Response DTO is stored and accessible via the 'Model' variable.
+    /*
+      All variables passed to and created by your page. 
+      The Response DTO is stored and accessible via the 'Model' variable.
 
-		  All variables and outputs created are stored in ScopeArgs which is what's available
-		  to your website template. The Generated page is stored in the 'Body' variable.
-        */
-		public Dictionary<string,object> ScopeArgs;
+      All variables and outputs created are stored in ScopeArgs which 
+      is what's available to your website template. The Generated page 
+      is stored in the 'Body' variable.
+    */
+    public Dictionary<string,object> ScopeArgs;
 
-		//Called before page is executed
-        public virtual void InitHelpers(){} 
+    //Called before page is executed
+    public virtual void InitHelpers(){} 
 
-        //Called after page is executed before it's merged with the website template if any
-		public virtual void OnLoad(){}      
-    }
+    //Called after page is executed before it's merged with website template if any
+    public virtual void OnLoad(){}      
+}
+```
 
 See this websites 
 **[CustomMarkdownPage.cs](https://github.com/ServiceStack/ServiceStack.Examples/blob/master/src/Docs/Docs.Logic/CustomMarkdownPage.cs)** 
@@ -78,42 +92,39 @@ Unit tests. For reference most features of Mardown Razor view engine are capture
 
 ### Hello World Sample with Razor
 
-
 The following basic page: 
 
-![Hello World Output](http://weblogs.asp.net/blogs/scottgu/image_thumb_0E9E3527.png)
-
+![Hello World Output](https://mscblogs.blob.core.windows.net/media/scottgu/Media/image_thumb_155D5078.png)
 
 Can be generated in MVC Razor with:
 
-![Hello World MVC Razor](http://weblogs.asp.net/blogs/scottgu/image_3276E6B4.png)
-
+![Hello World MVC Razor](https://mscblogs.blob.core.windows.net/media/scottgu/Media/image_3276E6B4.png)
 
 And Markdown Razor with:
 
-	# Razor Example
+    # Razor Example
 
-	###  Hello @name, the year is @DateTime.Now.Year
+    ###  Hello @name, the year is @DateTime.Now.Year
 
-	Checkout [this product](/Product/Details/@productId)
+    Checkout [this product](/Product/Details/@productId)
 
 ### Loops and Nested HTML Sample
 
 The simple loop example:
 
-![Simple Loop Output](http://weblogs.asp.net/blogs/scottgu/image_thumb_155D5078.png)
+![Simple Loop Output](https://mscblogs.blob.core.windows.net/media/scottgu/Media/image_thumb_155D5078.png)
 
 
 With MVC Razor:
 
-![Simple Loop MVC Razor](http://weblogs.asp.net/blogs/scottgu/image_thumb_39360205.png)
+![Simple Loop MVC Razor](https://mscblogs.blob.core.windows.net/media/scottgu/Media/image_thumb_39360205.png)
 
 
 With Markdown Razor:
 
-	@foreach (var p in products) {
-	  - @p.Name: (@p.Price)
-	}
+    @foreach (var p in products) {
+      - @p.Name: (@p.Price)
+    }
 
 ### Parens-Free
 At this point I think it would be a good to introduce some niceties in Markdown Razor of its own. 
@@ -122,43 +133,43 @@ Borrowing a page out of [BrendanEich](http://twitter.com/BrendanEich) proposal f
 [Parens free syntax](http://brendaneich.com/2010/11/paren-free/) for JS.Next - you can simply 
 remove the parens from all block statements e.g:
 
-	@foreach var p in products {
-	  - @p.Name: (@p.Price)
-	}
+    @foreach var p in products {
+      - @p.Name: (@p.Price)
+    }
 
 Produces the same output, and to go one step further you can remove the redundant **var** as well :)
 
-	@foreach p in products {
-	  - @p.Name: (@p.Price)
-	}
+    @foreach p in products {
+      - @p.Name: (@p.Price)
+    }
 
 Which makes the Markdown Razor's version a bit more wrist-friendly then its MVCs cousin :)
 
 ### If-Blocks and Multi-line Statements
 
 #### If statements in MVC Razor:
-![If Statements](http://weblogs.asp.net/blogs/scottgu/image_thumb_4C76B8A4.png)
+![If Statements](https://mscblogs.blob.core.windows.net/media/scottgu/Media/image_thumb_4C76B8A4.png)
 
 #### If statements in Markdown Razor:
 
-	@if (products.Count == 0) {
-	Sorry - no products in this category
-	} else {
-	We have products for you!
-	}
+    @if (products.Count == 0) {
+    Sorry - no products in this category
+    } else {
+    We have products for you!
+    }
 
 #### Multi-line and Multi-token statements
-![MVC Razor Multi-line statements](http://weblogs.asp.net/blogs/scottgu/image_thumb_4B321FC5.png)
+![MVC Razor Multi-line statements](https://mscblogs.blob.core.windows.net/media/scottgu/Media/image_thumb_4B321FC5.png)
 
 Markdown Razor doesn't support multi-line or multi-token statements, instead you are directed to
 take advantage for variable syntax declarations, e.g:
 
 #### Markdown replacement for Multi-line Statements
 
-	@var number = 1
-	@var message = ""Number is "" + number
+    @var number = 1
+    @var message = ""Number is "" + number
 
-	Your Message: @message
+    Your Message: @message
 
 
 ### Integrating Content and Code
@@ -166,29 +177,29 @@ take advantage for variable syntax declarations, e.g:
 Does it break with email addresses and other usages of  in HTML?
 
 #### With MVC Razor
-![MVC Razor Content and Code](http://weblogs.asp.net/blogs/scottgu/image_22B33DB1.png)
+![MVC Razor Content and Code](https://mscblogs.blob.core.windows.net/media/scottgu/Media/image_22B33DB1.png)
 
 #### With Markdown Razor
 
-	Send mail to scottgu@microsoft.com telling him the time: @DateTime.Now.
+    Send mail to scottgu@microsoft.com telling him the time: @DateTime.Now.
 
 Both View engines generate the expected output, e.g:
 
-![MVC Razor Content and Code Output](http://weblogs.asp.net/blogs/scottgu/image_thumb_20963EE8.png)
+![MVC Razor Content and Code Output](https://mscblogs.blob.core.windows.net/media/scottgu/Media/image_thumb_20963EE8.png)
 
 
 ### Identifying Nested Content
 
 #### With MVC Razor
-![MVC Razor Identifying Nested Content](http://weblogs.asp.net/blogs/scottgu/image_thumb_4A2A0A1B.png)
+![MVC Razor Identifying Nested Content](https://mscblogs.blob.core.windows.net/media/scottgu/Media/image_thumb_4A2A0A1B.png)
 
 #### With Markdown Razor
 
-	@if (DateTime.Now.Year == 2011) {
-	If the year is 2011 then print this 
-	multi-line text block and 
-	the date: @DateTime.Now
-	}
+    @if (DateTime.Now.Year == 2011) {
+    If the year is 2011 then print this 
+    multi-line text block and 
+    the date: @DateTime.Now
+    }
 
 Markdown Razor doesn't need to do anything special with text blocks since all it does is look 
 for the ending brace '}'. This means if you want to output a brace literal '{' then you have to 
@@ -207,14 +218,14 @@ does not get converted to HTML. To tell Markdown Razor to evaulate the contents 
 **&lt;tag&gt;...&lt;/tag&gt;**'s need to prefixed with `^`, e.g. 
 (taken from the [/Views/Search.md](https://raw.github.com/ServiceStack/ServiceStack.Examples/master/src/Docs/Views/Search.md) page):
 
-	^<div id="searchresults">
+    ^<div id="searchresults">
 
-	@foreach page in Model.Results {
-	### @page.Category > [@page.Name](@page.AbsoluteUrl)
-	@page.Content
-	}
+    @foreach page in Model.Results {
+    ### @page.Category > [@page.Name](@page.AbsoluteUrl)
+    @page.Content
+    }
 
-	^</div>
+    ^</div>
 
 If we didn't prefix `^` we would see `### @page.Category ...` repeating.
 
@@ -226,7 +237,7 @@ website templates (we believe for the better :).
 ### Simple Layout Example
 
 #### MVC Razor's example of a simple website template
-![MVC Razor simple website template](http://weblogs.asp.net/blogs/scottgu/image_thumb_55CF2B80.png)
+![MVC Razor simple website template](https://mscblogs.blob.core.windows.net/media/scottgu/Media/image_thumb_55CF2B80.png)
 
 Rather then using a magic method like `@RenderBody()` we treat the output Body of View as just 
 another variable storing the output a in a variable called **'Body'**. This way we use the
@@ -234,24 +245,24 @@ same mechanism to embed the body like any other variable i.e. following the plac
 of **&lt;--@VarName--&gt;** so to embed the View page output in the above master template you 
 would do:
 
-	<!DOCTYPE html>
-	<html>
-		<head>
-			<title>Simple Site</title>
-		</head>
-		<body>
+    <!DOCTYPE html>
+    <html>
+        <head>
+            <title>Simple Site</title>
+        </head>
+        <body>
     
-			<div id=""header"">
-				<a href=""/"">Home</a>
-				<a href=""/About"">About</a>
-			</div>
+            <div id=""header"">
+                <a href=""/"">Home</a>
+                <a href=""/About"">About</a>
+            </div>
         
-			<div id=""body"">
-				<!--@Body-->
-			</div>
+            <div id=""body"">
+                <!--@Body-->
+            </div>
     
-		</body>
-	</html>
+        </body>
+    </html>
 
 By default we use convention to select the appropriate website template for the selected view 
 where it uses the nearest **default.shtml** static template it finds, looking first in the
@@ -263,21 +274,21 @@ need more granularity in selecting website templates than we provide similar opt
 selecting a custom template:
 
 #### Select Custom Template with MVC Razor
-![MVC Razor Custom Layout Page](http://weblogs.asp.net/blogs/scottgu/image_thumb_3B228F67.png)
+![MVC Razor Custom Layout Page](https://mscblogs.blob.core.windows.net/media/scottgu/Media/image_thumb_3B228F67.png)
 
 #### With Markdown Razor
 
-	@Layout http://www.servicestack.net/docs/websiteTemplate
+    @Layout http://www.servicestack.net/docs/websiteTemplate
 
-	# About this Site
+    # About this Site
 
-	This is some content that will make up the ""about"" 
-	page of our web-site. We'll use this in conjunction
-	with a layout template. The content you are seeing here
-	comes from ^^^websiteTemplate.
+    This is some content that will make up the ""about"" 
+    page of our web-site. We'll use this in conjunction
+    with a layout template. The content you are seeing here
+    comes from ^^^websiteTemplate.
 
-	And obviously I can have code in here too. Here is the
-	current date/year: @DateTime.Now.Year
+    And obviously I can have code in here too. Here is the
+    current date/year: @DateTime.Now.Year
 
 Note: In addition to **@Layout** we also support the more appropriate alias of **@template**.
 
@@ -287,65 +298,65 @@ MVC Razor allows you to define **sections** in your view pages which you can emb
 Master Template:
 
 #### With MVC Razor:
-![MVC Razor Sections in Views](http://weblogs.asp.net/blogs/scottgu/image_thumb_448B2810.png)
+![MVC Razor Sections in Views](https://mscblogs.blob.core.windows.net/media/scottgu/Media/image_thumb_448B2810.png)
 
 And you use in your website template like so:
 
-![MVC Razor use Sections](http://weblogs.asp.net/blogs/scottgu/image_thumb_6D0A0A24.png)
+![MVC Razor use Sections](https://mscblogs.blob.core.windows.net/media/scottgu/Media/image_thumb_6D0A0A24.png)
 
 #### With Markdown Razor:
 Markdown Razor supports the same **@section** construct but allows you to embed it in your template
 via the standard variable substitution convention, e.g:
 
-	@Layout http://www.servicestack.net/docs/websiteTemplate
+    @Layout http://www.servicestack.net/docs/websiteTemplate
 
-	# About this Site
+    # About this Site
 
-	This is some content that will make up the ""about"" 
-	page of our web-site. We'll use this in conjunction
-	with a layout template. The content you are seeing here
-	comes from ^^^websiteTemplate.
+    This is some content that will make up the ""about"" 
+    page of our web-site. We'll use this in conjunction
+    with a layout template. The content you are seeing here
+    comes from ^^^websiteTemplate.
 
-	And obviously I can have code in here too. Here is the
-	current date/year: @DateTime.Now.Year
+    And obviously I can have code in here too. Here is the
+    current date/year: @DateTime.Now.Year
 
-	@section Menu {
-	  - About Item 1
-	  - About Item 2
-	}
+    @section Menu {
+      - About Item 1
+      - About Item 2
+    }
 
-	@section Footer {
-	This is my custom footer for Home
-	}
+    @section Footer {
+    This is my custom footer for Home
+    }
 
 And these sections and body can be used in the website template like:
 
-	<!DOCTYPE html>
-	<html>
-		<head>
-			<title>Simple Site</title>
-		</head>
-		<body>
+    <!DOCTYPE html>
+    <html>
+        <head>
+            <title>Simple Site</title>
+        </head>
+        <body>
     
-			<div id="header">
-				<a href="/">Home</a>
-				<a href="/About">About</a>
-			</div>
+            <div id="header">
+                <a href="/">Home</a>
+                <a href="/About">About</a>
+            </div>
         
-			<div id="left-menu">
-				<!--@Menu-->
-			</div>
+            <div id="left-menu">
+                <!--@Menu-->
+            </div>
         
-			<div id="body">
-				<!--@Body-->
-			</div>
+            <div id="body">
+                <!--@Body-->
+            </div>
         
-			<div id="footer">
-				<!--@Footer-->
-			</div>
+            <div id="footer">
+                <!--@Footer-->
+            </div>
     
-		</body>
-	</html>
+        </body>
+    </html>
 
 ## Encapsulation and Re-Use with HTML Helpers
 
@@ -355,24 +366,24 @@ different ways to componentize and re-use code with HTMLHelper extension methods
 ### Code Based HTML Helpers
 
 #### HtmlHelper extension methods with MVC Razor:
-![MVC Razor HtmlHelper extension methods](http://weblogs.asp.net/blogs/scottgu/image_thumb_150C9377.png)
+![MVC Razor HtmlHelper extension methods](https://mscblogs.blob.core.windows.net/media/scottgu/Media/image_thumb_150C9377.png)
 
 Since we've ported MVC's HtmlHelper and its **Label**, **TextBox** extensions we can do something
 similar although to make this work we need to inherit from the **MarkdownViewBase&lt;TModel&gt;**
 generic base class so we know what Model to provide the strong-typed extensions for. You can do this
 using the **@model** directive specifying the full type name:
 
-	@model ServiceStack.ServiceHost.Tests.Formats.Product
-	<fieldset>
-		<legend>Edit Product</legend>
+    @model ServiceStack.ServiceHost.Tests.Formats.Product
+    <fieldset>
+        <legend>Edit Product</legend>
     
-		<div>
-			@Html.LabelFor(m => m.ProductID)
-		</div>
-		<div>
-			@Html.TextBoxFor(m => m.ProductID)
-		</div>
-	</fieldset>
+        <div>
+            @Html.LabelFor(m => m.ProductID)
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.ProductID)
+        </div>
+    </fieldset>
 
 Whilst we ported most of MVC HtmlHelper extension methods as-is, we did rip out all the validation
 logic which appeared to be unnecessarily complex and too coupled with MVC's code-base.
@@ -385,12 +396,12 @@ Whilst we don't support MVC Razors quasi C# quasi-html approach of defining decl
 we do allow you to on a per instance basis (or globally) import helpers in custom Fields using the 
 **@helper** syntax:
 
-	@helper Prod: MyHelpers.ExternalProductHelper
+    @helper Prod: MyHelpers.ExternalProductHelper
 
-	<fieldset>
-		<legend>All Products</legend>
-		@Prod.ProductTable(Model)
-	</fieldset
+    <fieldset>
+        <legend>All Products</legend>
+        @Prod.ProductTable(Model)
+    </fieldset
 
 You can register Global helpers and a custom base class using the **MarkdownGlobalHelpers** and
 **MarkdownBaseType** AppHost Config options as shown at the top of this article.
