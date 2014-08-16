@@ -133,18 +133,21 @@ _This is the documentation about the core web service framework. The documentati
     2. [[VB.NET]]
 12. Deployment
     1. [[Deploy Multiple Sites to single AWS Instance]]
-13. Use Cases
+13. Install 3rd Party Products
+    1. [Redis on Windows](https://github.com/mythz/redis-windows)
+    2. [RabbitMQ on Windows](https://github.com/mythz/rabbitmq-windows)
+14. Use Cases
     1. [[Single Page Apps]] 
     2. [[Azure]]
     3. [[Logging]] 
     4. [[Bundling and Minification]]
     5. [[NHibernate]] 
-14. Performance
+15. Performance
     1. [[Real world performance]] 
-15. How To
+16. How To
     1. [Sending stream to ServiceStack](http://www.codeproject.com/Articles/501608/SendingplusstreamplustoplusServiceStack)
     2. [Setting UserAgent in ServiceStack JsonServiceClient](http://www.serverside-developer.com/2012/09/setting-useragent-in-servicestack.html)
     3. [ServiceStack adding to allowed file extensions](http://jaspreetchahal.org/servicestack-adding-to-allowed-file-extensions/)
     4. [Default web service page how to](http://jaspreetchahal.org/servicestack-default-web-index-page/)
-16. Future
+17. Future
     1. [[Roadmap]]
