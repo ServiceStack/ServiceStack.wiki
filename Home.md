@@ -134,8 +134,8 @@ _This is the documentation about the core web service framework. The documentati
 12. Deployment
     1. [[Deploy Multiple Sites to single AWS Instance]]
 13. Install 3rd Party Products
-    1. [Redis on Windows](https://github.com/mythz/redis-windows)
-    2. [RabbitMQ on Windows](https://github.com/mythz/rabbitmq-windows)
+    1. [Redis on Windows](https://github.com/ServiceStack/redis-windows)
+    2. [RabbitMQ on Windows](https://github.com/ServiceStack/rabbitmq-windows)
 14. Use Cases
     1. [[Single Page Apps]] 
     2. [[Azure]]
