@@ -4,7 +4,7 @@ Using DTOs to define your web service interface makes it possible to provide str
 
     PM> Install-Package ServiceStack.Client
 
-This also contains PCL versions of the Service Clients available with support for [Xamarin.iOS, Xamarin.Android, Windows Store, WPF and Silverlight 5](https://github.com/ServiceStackApps/Hello) platforms.
+This also contains PCL versions of the Service Clients available with support for [Xamarin.iOS, Xamarin.Android, Windows Store, WPF and Silverlight 5](https://github.com/ServiceStackApps/HelloMobile) platforms.
 
 ## REST API
 
