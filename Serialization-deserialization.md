@@ -47,21 +47,21 @@ This gives you access to the IHttpRequest object letting you parse it manually s
 
 ### Uploading Files
 
-You can access uploaded files independently of the Request DTO using `RequestContext.Files`. e.g:
+You can access uploaded files independently of the Request DTO using `Request.Files`. e.g:
 
 ```csharp
 public object Post(MyFileUpload request)
 {
-    if (this.RequestContext.Files.Length > 0)
+    if (this.Request.Files.Length > 0)
     {
-        var uploadedFile = this.RequestContext.Files[0];
+        var uploadedFile = this.Request.Files[0];
         uploadedFile.SaveTo(MyUploadsDirPath.CombineWith(file.FileName));
     }
     return HttpResult.Redirect("/");
 }
 ```
 
-ServiceStack's [imgur.servicestack.net](http://imgur.servicestack.net) example shows how to access the [byte stream of multiple uploaded files](https://github.com/ServiceStack/ServiceStack.UseCases/blob/master/ImageResizer/Global.asax.cs#L63), e.g:
+ServiceStack's [imgur.servicestack.net](http://imgur.servicestack.net) example shows how to access the [byte stream of multiple uploaded files](https://github.com/ServiceStackApps/Imgur/blob/master/src/Imgur/Global.asax.cs#L62), e.g:
 
 ```csharp
 public object Post(Upload request)
