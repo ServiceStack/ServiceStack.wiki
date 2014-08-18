@@ -5,7 +5,7 @@
   - Support options for ServiceStack are listed in your account page: https://servicestack.net/account/support
 - **[ServiceStack G+ Community](https://plus.google.com/communities/112445368900682590445)** Get in touch with the ServiceStack Community
 - The [Definitive list of Example Projects, Use-Cases, Demos, Starter Templates](http://stackoverflow.com/a/15869816)
-  - [Live Demos!](https://github.com/ServiceStackApps/LiveDemos)
+  - **[Live Demos!](https://github.com/ServiceStackApps/LiveDemos)**
 
 ## Resources
 - [Release Notes](https://github.com/ServiceStack/ServiceStack/blob/master/release-notes.md)
