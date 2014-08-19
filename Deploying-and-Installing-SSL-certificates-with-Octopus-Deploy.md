@@ -1,5 +1,3 @@
-# Deploying and Installing SSL certificates with Octopus Deploy #
-
 There is a good chance, at some stage, you are going to want to have sensitive, environment specific information that you don't to want to store in source control, especially if your project is open source. This could be licence information, SSL certificates, database passwords or something else you need to run your application.
 
 One solution is to package all application settings and other dependencies on the build server. Using TeamCity and Octopus Deploy, packaging these settings up and deploying along with the application is easy to manage, flexible process that can streamline and automate even complicated application deployments.
