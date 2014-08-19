@@ -133,6 +133,7 @@ _This is the documentation about the core web service framework. The documentati
     2. [[VB.NET]]
 12. Deployment
     1. [[Deploy Multiple Sites to single AWS Instance]]
+    2. [[Advanced Deployments with OctopusDeploy]]
 13. Install 3rd Party Products
     1. [Redis on Windows](https://github.com/ServiceStack/redis-windows)
     2. [RabbitMQ on Windows](https://github.com/ServiceStack/rabbitmq-windows)
