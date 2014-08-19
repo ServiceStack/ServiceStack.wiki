@@ -139,7 +139,7 @@ The last new process step that is included is a straight forward copy from sourc
     Write-Output "Copying environment files from $src to $dst"
     Get-ChildItem $src | Copy-Item -Destination $dst -Exclude "*.pfx"
 
-The script also **excludes copying the pfx certificate** as this is not something we want to host in IIS application. Another step that can be added is one to delete the SSL certificate after step installation so this exclusion wouldn’t be required. Thankfully, Octopus Deploy has some common templates for common tasks like deleting files are available to add to your Octopus Deploy instance from an [open source project created by Octopus Deploy](https://github.com/OctopusDeploy/Library). 
+The script also **excludes copying the pfx certificate** as this is not something we want to host in IIS application. Another step that can be added is one to delete the SSL certificate after step installation so this exclusion wouldn’t be required. Thankfully, there are some templates for common tasks like deleting files are available to add to your Octopus Deploy instance from an [open source project](https://github.com/OctopusDeploy/Library). 
 
 Here is an example of the File System – Clean Directory template installed and used to clean pfx files from the output directory.
 
