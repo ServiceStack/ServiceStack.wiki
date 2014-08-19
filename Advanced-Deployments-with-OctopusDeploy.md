@@ -2,21 +2,21 @@
 
 ## Deploying and Installing SSL certificates with Octopus Deploy
 
-There is a good chance, at some stage, you are going to want to have sensitive, environment specific information that you don't to want to store in source control, especially if your project is open source. This could be SSL certificates, license information or Production AppSettings like private database passwords or something else you need to run your application.
+There's a good chance at some stage you're going to want to have sensitive environment specific information that you don't to want to store in source control, especially if your project is open source. This could be SSL certificates, license information or Production AppSettings like private database passwords, production connection strings or anything else you need to run your application.
 
 One solution is to package all application settings and other dependencies on the build server. Using [TeamCity](http://www.jetbrains.com/teamcity/) and [Octopus Deploy](https://octopusdeploy.com/), packaging these settings up and deploying along with the application is easy to manage, flexible process that can streamline and automate even complicated application deployments.
 
-Whilst the installation of SSL certificates, IIS bindings and other tasks here aren't time consuming to do manually, being able to get a new server up and running quickly by automating as much as possible has many benefits including consistent, replay-able deployments and not being tied to a particular infrastructure provider allowing you to easily switch to better valued hosting providers like [hetzner](http://www.hetzner.de/en/) should you wish to in future.
+Whilst the installation of SSL certificates, IIS bindings and other tasks here aren't time consuming to do manually, being able to get a new server up and running quickly by automating as much as possible has many benefits including consistent, replay-able deployments and not being tied to a particular infrastructure provider allowing you to easily switch to better valued hosting providers like [Hetzner](http://www.hetzner.de/en/) should you wish to in future.
 
 ## Getting started
 
-This example is going to be an extension on the pattern used in the [Deploy multiple sites to a single AWS instance deployment guide](https://github.com/ServiceStack/ServiceStack/wiki/Deploy-Multiple-Sites-to-single-AWS-Instance), but with an added TeamCity step and a few extra process steps for Octopus Deploy to deploy an application with additional components and configuration.
+This example is going to be an extension on the pattern used in the [Deploy multiple sites to a single AWS instance deployment guide](https://github.com/ServiceStack/ServiceStack/wiki/Deploy-Multiple-Sites-to-single-AWS-Instance), but with an additional TeamCity step and a few extra process steps for Octopus Deploy to deploy an application with additional components and configuration.
 
 1. **Settings** file read by ServiceStack application
 2. ServiceStack **license file**
 3. **SSL certificate** for HTTPs binding
 
-As an overview, the TeamCity steps for building and deploying a **simple application** goes something like this.
+As an overview, the TeamCity steps for building and deploying a **simple application** goes something like:
 
 ### [TeamCity Steps](https://github.com/ServiceStack/ServiceStack/wiki/Deploy-Multiple-Sites-to-single-AWS-Instance#teamcity-installation-and-setup)
 
@@ -66,15 +66,15 @@ In this example, we will be packing the files from a known path on build server.
 
 ![](https://github.com/ServiceStack/Assets/raw/master/img/wikis/octopus-deploy-ssl/tc-nuget-pack.png)
 
-Output directory is the same as the Artifact paths in the General Settings of the build configuration for building the application package.
+**Output directory** is the same as the **Artifact paths** in the **General Settings** of the build configuration for building the application package:
 
 ![](https://github.com/ServiceStack/Assets/raw/master/img/wikis/octopus-deploy-ssl/tc-build-config-paths.png)
 
-So now our build steps for our application build and packaging steps looks like this.
+So now our build steps for our application build and packaging steps looks like:
 
 ![](https://github.com/ServiceStack/Assets/raw/master/img/wikis/octopus-deploy-ssl/tc-build-config.png)
 
-If everything is building correctly, you should get two nupkg files as artifacts from the build configuration, your application and settings package.
+If everything is building correctly, you should get two **nupkg** files as artifacts from the build configuration, your application and settings package:
 
 ![](https://github.com/ServiceStack/Assets/raw/master/img/wikis/octopus-deploy-ssl/tc-project-output.png)
 
@@ -94,7 +94,7 @@ However, due to the need to automate the installation of all the projects depend
 4. **Copy Production Settings and License**
 5. Update permissions
 
-## Publish settings package ##
+## Publish settings package
 
 Publish settings is a "**Deploy Package**" process step looking at the TeamCity NuGet feed and using the new "BenchmarkAnalyzerSettings" package.
 
@@ -137,7 +137,7 @@ if(!$cert) {
 
 `$SSLKey`, `$CertFileName` and `$CertCn` are all **Octopus Deploy variables** we have declared in the project variables section, we access them just like any declared PowerShell object.
 
-The script itself is simply checking the LocalMachine/My certificate store that contains a specific string in the "subject" property, if no certificate that matches the CN value is present, it installs the certificate from where it was published using an encrypted password stored within Octopus Deploy.
+The script itself is simply checking the `LocalMachine\My certificate` store that contains a specific string in the **subject** property, if no certificate that matches the CN value is present, it installs the certificate from where it was published using an encrypted password stored within Octopus Deploy.
 
 Generally, this will only install the certificate once on first install of the new virtual machine, but will reinstall it if for whatever reason it has to be manually removed.
 
@@ -160,7 +160,7 @@ Here is an example of the File System – Clean Directory template installed and
 
 ## Using the SSL binding
 
-We can now set which binding to use in IIS in the Deploy Package step which deploys the main application. To use a specific SSL certificate you will need to provide the **SSL Thumbprint**. An easy way to find the Thumbprint of the certificate is to open the original .crt file, select the "Details" tab and select "Properties Only" from the "Show" drop down.
+We can now set which binding to use in IIS in the Deploy Package step which deploys the main application. To use a specific SSL certificate you will need to provide the **SSL Thumbprint**. An easy way to find the Thumbprint of the certificate is to open the original **.crt** file, select the **Details** tab and select **Properties Only** from the **Show** drop down.
 
 One you have this value, you will need to provide it in the Add binding menu when adding an IIS binding.
 
@@ -200,7 +200,7 @@ We will **also need a HTTP binding** so the redirects can take place. IIS config
 
 In this example we are storing both the application SSL certificate (.pfx file) for use with IIS, application settings and license in text files we are managing ourselves. To import a certificate and install it onto a new virtual machine we can’t get around the need to deploy the pfx file. However, there are many ways to handle application settings including the ServiceStack license.
 
-Octopus Deploy has some really useful feature when it comes to handling applications settings, even environment specific passwords etc. You could use this for storing the ServiceStack license itself as well as database credentials and other [sensitive information](http://docs.octopusdeploy.com/display/OD/Security+and+encryption). 
+Octopus Deploy has some really useful features when it comes to handling applications settings, even environment specific passwords etc. You could use this for storing the ServiceStack license itself as well as database credentials and other [sensitive information](http://docs.octopusdeploy.com/display/OD/Security+and+encryption). 
 
 ![Octopus Deploy Variables](https://github.com/ServiceStack/Assets/raw/master/img/wikis/octopus-deploy-ssl/od-variables.png)
 
