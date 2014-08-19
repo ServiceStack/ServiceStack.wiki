@@ -1,5 +1,3 @@
-## Deploy multiple ASP.NET WebApps to a single AWS instance
-
 *by [Darren Reid](https://twitter.com/layoric)*
 
 ### Why deploy multiple sites to a single AWS instance?
