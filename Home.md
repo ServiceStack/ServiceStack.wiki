@@ -1,4 +1,4 @@
-# Welcome to the ServiceStack wikibiki!
+# Welcome to the ServiceStack wiki!
 ## Where can I ask questions?
 
 - **[StackOverflow](http://stackoverflow.com/search?q=servicestack)** - Use `servicestack` tag for questions on StackOverflow
