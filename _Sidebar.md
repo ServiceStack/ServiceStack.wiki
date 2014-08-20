@@ -1,5 +1,4 @@
- - [Wiki home](https://github.com/ServiceStack/ServiceStack/wiki)
-  Bug?
+ - [Wiki home](https://github.com/ServiceStack/ServiceStack/wiki)?
 ***  
 
  - [Why ServiceStack?](https://github.com/ServiceStack/ServiceStack/wiki/Why-Servicestack)
