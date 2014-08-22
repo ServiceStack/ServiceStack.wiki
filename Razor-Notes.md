@@ -21,7 +21,9 @@ This holds the different version of ASP.NET Web pages installed, e.g:
     v1.0\
     v2.0\
 
-If this is missing, you can add it to your local machine by installing ASP.NET MVC3 using the [Web Platform Installer](http://www.microsoft.com/web/downloads/platform.aspx).
+#### Install [ASP.NET MVC3 using the Web Platform Installer](http://www.microsoft.com/web/downloads/platform.aspx)
+
+If this is missing, you can add it to your local machine by installing [ASP.NET MVC3 using the Web Platform Installer](http://www.microsoft.com/web/downloads/platform.aspx).
 
 Another option for installing [ASP.NET WebPages](https://www.nuget.org/packages/Microsoft.AspNet.WebPages) is via NuGet, i.e:
 
