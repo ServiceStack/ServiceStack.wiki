@@ -34,7 +34,7 @@ Or by appending `?format={format}` to the end of the URL:
 - `?format=csv`
 - `?format=html`
 
-> Example: http://www.servicestack.net/ServiceStack.Hello/servicestack/hello/World!?format=json
+> Example: http://mono.servicestack.net/hello/World!?format=json
 
 Alternatively ServiceStack also recognizes which format should be used with the `Accept` [http header](http://en.wikipedia.org/wiki/List_of_HTTP_header_fields):
 
@@ -45,7 +45,7 @@ As you can see, this approach only works with `json` and `xml`.
 
 ## Default endpoint
 
-`/[xml|json|html|jsv|csv]/[syncreply|asynconeway]/[servicename]`
+`/[xml|json|html|jsv|csv]/[reply|oneway]/[servicename]`
 
 Examples:
 
