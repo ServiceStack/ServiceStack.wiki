@@ -41,41 +41,41 @@ This makes the ProtoBuf format available in all of ServiceStack:
 However simply registering ProtoBuf is not enough to ensure end-to-end happiness so we also make it easy to create your own generic strong-typed ProtoBuf ServiceClient with the following code:
 
 ```csharp
-	public class ProtoBufServiceClient : ServiceClientBase
-	{
-		public ProtoBufServiceClient(string baseUri)
-		{
-			SetBaseUri(baseUri);
-		}
+public class ProtoBufServiceClient : ServiceClientBase
+{
+    public ProtoBufServiceClient(string baseUri)
+    {
+        SetBaseUri(baseUri);
+    }
 
-		public ProtoBufServiceClient(string syncReplyBaseUri, string asyncOneWayBaseUri)
-			: base(syncReplyBaseUri, asyncOneWayBaseUri) {}
+    public ProtoBufServiceClient(string syncReplyBaseUri, string asyncOneWayBaseUri)
+        : base(syncReplyBaseUri, asyncOneWayBaseUri) {}
 
-		public override void SerializeToStream(IRequestContext requestContext, object request, Stream stream)
-		{
-			Serializer.NonGeneric.Serialize(stream, request);
-		}
+    public override void SerializeToStream(IRequestContext requestContext, object request, Stream stream)
+    {
+        Serializer.NonGeneric.Serialize(stream, request);
+    }
 
-		public override T DeserializeFromStream<T>(Stream stream)
-		{
-			return Serializer.Deserialize<T>(stream);
-		}
+    public override T DeserializeFromStream<T>(Stream stream)
+    {
+        return Serializer.Deserialize<T>(stream);
+    }
 
-		public override string ContentType
-		{
-			get { return Common.Web.ContentType.ProtoBuf; }
-		}
+    public override string ContentType
+    {
+        get { return Common.Web.ContentType.ProtoBuf; }
+    }
 
-		public override StreamDeserializerDelegate StreamDeserializer
-		{
-			get { return Serializer.NonGeneric.Deserialize; }
-		}
+    public override StreamDeserializerDelegate StreamDeserializer
+    {
+        get { return Serializer.NonGeneric.Deserialize; }
+    }
 
-          public override string Format
-          {
-                  get { return "x-protobuf"; }
-          }
-	}
+    public override string Format
+    {
+        get { return "x-protobuf"; }
+    }
+}
 ```
 
 This now lets you call each of your services with a Strong Typed service client of your very own:
