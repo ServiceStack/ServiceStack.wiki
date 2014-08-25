@@ -136,14 +136,14 @@ Now that you have a working Web Service lets see what ServiceStack does for you 
 
 If everything is configured correctly you can go to `http://<root_path>/metadata` to see a list of your web services and the various end points its available on.
 
-![Metadata page](http://mono.servicestack.net/ServiceStack.Hello/img/MetadataIndex.png)
+![Metadata page](https://raw.githubusercontent.com/ServiceStack/Assets/master/img/wikis/metadata-chat.png)
 
 > **Tip:** In the screenshot the root path is `http://localhost/ServiceStack.Hello/servicestack`. On your development box the root path might be something like `http://localhost:60335` (ie the URL on which your webservice is hosted).
 
 Let's access the HelloWorld service you created in your browser, so write the following URL in your address bar:
 
 `GET http://<root_path>/hello/YourName`
-eg http://mono.servicestack.net/ServiceStack.Hello/servicestack/hello/Max. 
+eg http://mono.servicestack.net/hello/Max. 
     
 As you can see after clicking on this link, ServiceStack also contains a HTML response format, which makes the XML/Json (...) output human-readable. To change the return format to Json, simply add `?format=json` to the end of the URL. You'll learn more about formats, endpoints (URLs, etc) when you continue reading the documentation.
 
@@ -180,7 +180,7 @@ Rebuild and regenerate the request from the updated wsdl. You should get a corre
 
 ## Explore more ServiceStack features
 
-The [EmailContacts solution](https://github.com/ServiceStack/EmailContacts/) is a new guidance available that walks through the recommended setup and physical layout structure of typical medium-sized ServiceStack projects, including complete documentation of how to create the solution from scratch, whilst explaining all the ServiceStack features it makes use of along the way.
+The [EmailContacts solution](https://github.com/ServiceStackApps/EmailContacts/) is a new guidance available that walks through the recommended setup and physical layout structure of typical medium-sized ServiceStack projects, including complete documentation of how to create the solution from scratch, whilst explaining all the ServiceStack features it makes use of along the way.
 
 # Community Resources
 
