@@ -45,12 +45,12 @@ As you can see, this approach only works with `json` and `xml`.
 
 ## Default endpoint
 
-`/servicestack/[xml|json|html|jsv|csv]/[syncreply|asynconeway]/[servicename]`
+`/[xml|json|html|jsv|csv]/[syncreply|asynconeway]/[servicename]`
 
 Examples:
 
-- /servicestack/xml/[syncreply|asynconeway]/[servicename] will be XML
-- /servicestack/json/[syncreply|asynconeway]/[servicename] will be JSON
+- /xml/[reply|oneway]/[servicename] will be XML
+- /json/[reply|oneway]/[servicename] will be JSON
 
 ## SOAP endpoint
 
