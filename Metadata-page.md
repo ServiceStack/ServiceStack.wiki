@@ -1,6 +1,6 @@
 ServiceStack will automatically generate a metadata page about the webservice. The metadata can be found under the URL `/metadata`:
 
-![Example](http://mono.servicestack.net/ServiceStack.Hello/img/MetadataIndex.png)
+![Example](https://raw.githubusercontent.com/ServiceStack/Assets/master/img/wikis/metadata-chat.png)
 
 The Metadata page contains:
 
