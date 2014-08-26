@@ -2,25 +2,20 @@
 
 Developed in the modern age, Service Stack provides an alternate, cleaner POCO-driven way of creating web services.
  
-- **Simplicity**
-- **Speed**
-- **Best practices**
-- **Model-driven, code-first, friction-free development**
-- No XML config, no code gen - **convention-driven**!
-- Smart. Infers intelligence from **strongly typed DTOs**
-- **.Net** and **Mono**
-- Highly **testable** - services are completely decoupled from HTTP
-- ServiceStack has been around for 4+ years 
+- Simplicity
+- Speed
+- Best Practices
+- Model-driven, code-first, friction-free development
+- No XML config, no code-gen, conventional defaults
+- Smart - Infers intelligence from strongly typed DTOs
+- .NET and Mono
+- Highly testable - services are completely decoupled from HTTP
+- Mature - over 5+ years of development 
+- Commercially supported and [Continually Improved](https://github.com/ServiceStack/ServiceStack/wiki/Release-Notes)
 
 ***
 
-### Features:
-
-- **XML, JSON, SOAP** and more!
-- Built-in **validation** - with smart fluent syntax!
-- Automatic **Exception handling**
-- **Caching** (**Memcached** and **Redis** are supported out-of-the box!)
-- Authentication/authorization (with built-in OAuth providers for Twitter/Facebook)
+### [Features](https://servicestack.net/features)
 
 ### Define web services following Martin Fowlers Data Transfer Object Pattern with ServiceStack
 
@@ -42,11 +37,13 @@ The Request- and Response DTO's used to define web services in ServiceStack are 
 Service Stack re-uses the custom artefacts above and with zero-config and without imposing any extra burden on the developer adds discover-ability and provides hosting of your web service on a number of different physical end-points which as of today includes: **XML (+REST), JSON (+REST), JSV (+REST) and SOAP 1.1 / SOAP 1.2.**
 
 ### WCF the anti-DTO Web Services Framework
+
 Unfortunately this best-practices convention is effectively discouraged by Microsoft's WCF SOAP Web Services framework as they encourage you to develop API-specific RPC method calls by mandating the use of method signatures to define your web services API. This results in less re-usable, more client-specific APIs that encourages more remote method calls. 
 
 Unhappy with this perceived anti-pattern in WCF, ServiceStack was born providing a Web Sevice framework that embraces best-practices for calling remote services, using config-free, convention-based DTO's.
 
 ### ServiceStack encourages development of message-style, re-usable and batch-full web services
+
 Entire POCO types are used to define the request- and response DTO's to promote the creation well-defined coarse-grained web services. Message-based interfaces are best-practices when dealing with out-of-process calls as they can batch more work using less network calls and are ultimately more re-usable as the same operation can be called using different calling semantics. This is in stark contrast to WCF's Operation or Service contracts which encourage RPC-style, application-specific web services by using method signatures to define each operation.
 
 As it stands in general-purpose computing today, there is nothing more expensive you can do than a remote network call. Although easier for the newbie developer, by using _methods_ to define web service operations, WCF is promoting bad-practices by encouraging them to design and treat web-service calls like normal function calls even though they are millions of times slower. Especially at the app-server tier, nothing hurts performance and scalability of your client and server than multiple dependent and synchronous web service calls.
