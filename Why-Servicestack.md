@@ -15,7 +15,7 @@ Developed in the modern age, Service Stack provides an alternate, cleaner POCO-d
 
 ***
 
-### [Features](https://servicestack.net/features)
+### [Features Overview](https://servicestack.net/features)
 
 ### Define web services following Martin Fowlers Data Transfer Object Pattern with ServiceStack
 
