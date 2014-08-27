@@ -26,13 +26,14 @@ The VFS supports multiple file source locations where you can override embedded 
 
 The HTML templates for the metadata pages are maintained as [embedded html template resources](https://github.com/ServiceStack/ServiceStack/tree/master/src/ServiceStack/Templates). 
 
-The VFS now lets you replace built-in ServiceStack templates with your own by simply copying the metadata or [HtmlFormat Template files](http://bit.ly/164YbrQ) you want to customize and placing them in your Website Directory at:
+The VFS lets you replace built-in ServiceStack templates with your own by simply copying the metadata or [HtmlFormat Template files](http://bit.ly/164YbrQ) you want to customize and placing them in your Website Directory at:
 
     /Templates/HtmlFormat.html        // The auto HtmlFormat template
     /Templates/IndexOperations.html   // The /metadata template
     /Templates/OperationControl.html  // Individual operation template
 
 Which you can customize locally that ServiceStack will pick up and use instead.
+
 ## Implementing a new Virtual File System
 
 The VFS is designed to be implementation agnostic so can be changed to use any file repository, e.g. it could easily be made to support a Redis, RDBMS, embedded Sqlite or other NoSQL back-ends.
