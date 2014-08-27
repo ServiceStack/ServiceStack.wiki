@@ -93,6 +93,27 @@ public class MyRequestDto
 
 The complete list of available types could be find in [Swagger documentation](https://github.com/wordnik/swagger-core/wiki/Datatypes).
 
+
+
+Virtual File System
+The docs on the Virtual File System shows how to override embedded resources:
+
+## Overriding Embedded Resources with Custom Files
+
+ServiceStack's [[Virtual File System]] supports multiple file source locations where you can override Swagger's embedded files by including your own custom files in the same location as the existing embedded files. This lets you replace built-in ServiceStack embedded resources with your own by simply copying the [/swagger-ui](https://github.com/ServiceStack/ServiceStack/tree/master/src/ServiceStack.Api.Swagger/swagger-ui) or [/swagger-ui-bootstrap](https://github.com/ServiceStack/ServiceStack/tree/master/src/ServiceStack.Api.Swagger/swagger-ui-bootstrap) files you want to customize and placing them in your Website Directory at:
+
+```
+/swagger-ui
+  /css
+  /images
+  /lib
+  index.html
+
+/swagger-ui-bootstrap
+  index.html
+  swagger-like-template.html
+```
+
 ## Demo Project
 
 ServiceStack.UseCases project contains example [SwaggerHelloWorld](https://github.com/ServiceStack/ServiceStack.UseCases/tree/master/SwaggerHelloWorld). It demonstrates how to use and integrate [ServiceStack.Api.Swagger](http://nuget.org/packages/ServiceStack.Api.Swagger/). Take a look at [README.txt](https://github.com/ServiceStack/ServiceStack.UseCases/blob/master/SwaggerHelloWorld/README.txt) for more details. 
