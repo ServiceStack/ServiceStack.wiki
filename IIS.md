@@ -10,7 +10,8 @@ Add this configuration in your `Web.config` to host ServiceStack at the `/` root
 <!-- For IIS 6.0/Mono -->
 <system.web>
   <httpHandlers>    
-    <add path="*" type="ServiceStack.HttpHandlerFactory, ServiceStack" verb="*"/>
+    <add path="*" type="ServiceStack.HttpHandlerFactory, ServiceStack" 
+         verb="*"/>
   </httpHandlers>
 </system.web>
 
@@ -37,7 +38,8 @@ If you want to use ServiceStack together with an existing ASP.NET Web Framework,
 <location path="api">
   <system.web>
     <httpHandlers>
-      <add path="*" type="ServiceStack.HttpHandlerFactory, ServiceStack" verb="*"/>
+      <add path="*" type="ServiceStack.HttpHandlerFactory, ServiceStack" 
+           verb="*"/>
     </httpHandlers>
   </system.web>
 
@@ -46,8 +48,8 @@ If you want to use ServiceStack together with an existing ASP.NET Web Framework,
     <validation validateIntegratedModeConfiguration="false" />
     <handlers>
       <add path="*" name="ServiceStack.Factory" 
-           type="ServiceStack.HttpHandlerFactory, ServiceStack" verb="*" 
-           preCondition="integratedMode" 
+           type="ServiceStack.HttpHandlerFactory, ServiceStack" 
+           verb="*" preCondition="integratedMode" 
            resourceType="Unspecified" allowPathInfo="true" />
     </handlers>
   </system.webServer>
