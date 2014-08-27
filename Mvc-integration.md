@@ -12,7 +12,7 @@ This install ServiceStack with additional (and optional) integration support for
 
 Typically when hosting ServiceStack with MVC you'd want to host it at the `/api` custom route which you can do by adding the IIS7+ configuration below to your **Web.config**:
 
-```
+```xml
 <location path="api">
   <system.web>
     <httpHandlers>
