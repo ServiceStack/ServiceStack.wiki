@@ -67,7 +67,7 @@ metadata.IndexPageFilter = page => {
 
 The HTML templates for the metadata pages are maintained as [embedded html template resources](https://github.com/ServiceStack/ServiceStack/tree/master/src/ServiceStack/Templates). 
 
-The VFS now lets you replace built-in ServiceStack templates with your own by simply copying the metadata or [HtmlFormat Template files](http://bit.ly/164YbrQ) you want to customize and placing them in your Website Directory at:
+The VFS lets you replace built-in ServiceStack templates with your own by simply copying the metadata or [HtmlFormat Template files](http://bit.ly/164YbrQ) you want to customize and placing them in your Website Directory at:
 
     /Templates/HtmlFormat.html        // The auto HtmlFormat template
     /Templates/IndexOperations.html   // The /metadata template
