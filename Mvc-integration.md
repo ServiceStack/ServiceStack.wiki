@@ -16,7 +16,8 @@ Typically when hosting ServiceStack with MVC you'd want to host it at the `/api`
 <location path="api">
   <system.web>
     <httpHandlers>
-      <add path="*" type="ServiceStack.HttpHandlerFactory, ServiceStack" verb="*"/>
+      <add path="*" type="ServiceStack.HttpHandlerFactory, ServiceStack" 
+           verb="*"/>
     </httpHandlers>
   </system.web>
 
@@ -46,7 +47,8 @@ public class AppHost : AppHostBase
 
     public override void Configure(Container container)
     {            
-        ControllerBuilder.Current.SetControllerFactory(new FunqControllerFactory(container));
+        ControllerBuilder.Current.SetControllerFactory(
+            new FunqControllerFactory(container));
     }
 }
 
@@ -116,7 +118,8 @@ To register all your dependencies in your ServiceStack AppHost, register an MVC 
 void Configure(Funq.Container container) 
 {
     //Set MVC to use the same Funq IOC as ServiceStack
-    ControllerBuilder.Current.SetControllerFactory(new FunqControllerFactory(container));
+    ControllerBuilder.Current.SetControllerFactory(
+        new FunqControllerFactory(container));
 }
 ```
 
@@ -129,7 +132,8 @@ public HelloController : ServiceStackController
 {
     public void Index(string name) 
     {
-        using (var hello = HostContext.ResolveService<HelloService>(base.HttpContext))
+        using (var hello = HostContext.
+            ResolveService<HelloService>(base.HttpContext))
         {
            ViewBag.GreetResult = hello.Get(name).Result;
            return View();
