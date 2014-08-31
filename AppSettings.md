@@ -95,6 +95,8 @@ Under the hood TextFileSettings uses the ParseKeyValueText extension method to e
 
 ```csharp
 var configText = @"
+# comments starting with '#' and blank lines are ignored
+
 StringKey string value
 IntKey 42
 ListKey A,B,C,D,E
@@ -115,7 +117,7 @@ int value = appSettings.Get("IntKey", defaultValue:1);
 
 List<string> values = appSettings.GetList("ListKey");
 
-Dictionary<string,string> valuesMap = appSettings.GetList("DictionaryKey");
+Dictionary<string,string> valuesMap = appSettings.GetDictionary("key");
 
-MyConfig config = appSettings.Get("PocoKey", new MyConfig { Key = "DefaultValue"});
+MyConfig config = appSettings.Get("key", new MyConfig { Key = "Default"});
 ```
