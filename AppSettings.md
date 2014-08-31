@@ -103,21 +103,22 @@ ListKey A,B,C,D,E
 DictionaryKey A:1,B:2,C:3,D:4,E:5
 PocoKey {Foo:Bar,Key:Value}";
 
-Dictionary<string, string> configMap = configText.ParseKeyValueText(delimiter:" ");
+Dictionary<string, string> configMap = 
+    configText.ParseKeyValueText(delimiter:" ");
 ```
 
 When combined with the existing `DictionarySettings`, enables a rich, simple and clean alternative to .NET's App.config config section for reading structured configuration into clean data structures, e.g:
 
 ```csharp
-IAppSettings appSettings = new DictionarySettings(configMap);
+IAppSettings settings = new DictionarySettings(configMap);
 
-string value = appSettings.Get("StringKey");
+string value = settings.Get("StringKey");
 
-int value = appSettings.Get("IntKey", defaultValue:1);
+int value = settings.Get("IntKey", defaultValue:1);
 
-List<string> values = appSettings.GetList("ListKey");
+List<string> values = settings.GetList("ListKey");
 
-Dictionary<string,string> valuesMap = appSettings.GetDictionary("key");
+Dictionary<string,string> valuesMap = settings.GetDictionary("key");
 
-MyConfig config = appSettings.Get("key", new MyConfig { Key = "Default"});
+MyConfig config = settings.Get("key", new MyConfig { Key = "default"});
 ```
