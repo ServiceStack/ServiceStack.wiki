@@ -2,16 +2,13 @@
 
 ##New HTML5 + JSON Report Format - [Released in 1.82](https://github.com/ServiceStack/ServiceStack/wiki/Release-Notes)
 
-*Note: A stand-alone version of the HTML5 JSON report format is available at: [ajaxstack.com/jsonreport/](http://ajaxstack.com/jsonreport/)*
-
 These examples are simply links to existing ServiceStack web services, which based on your browsers user-agent (i.e. Accept: 'text/html') provides this HTML format instead of the other serialization formats. 
 
-  - Nortwind Database: [All Customers](http://mono.servicestack.net/ServiceStack.Northwind/customers), [Customer Detail](http://mono.servicestack.net/ServiceStack.Northwind/customers/ALFKI), [Customer Orders](http://mono.servicestack.net/ServiceStack.Northwind/orders)
-  - RedisStackOverflow:  [Latest Questions](http://mono.servicestack.net/RedisStackOverflow/questions) and [Site Stats](http://mono.servicestack.net/RedisStackOverflow/stats)
-  - RestMovies:  [All Movie listings](http://mono.servicestack.net/ServiceStack.MovieRest/movies)
-  - RestFiles:  [Root Directory](http://mono.servicestack.net/RestFiles/files)
+  - Nortwind Database: [All Customers](http://northwind.servicestack.net/customers), [Customer Detail](http://northwind.servicestack.net/customers/ALFKI), [Customer Orders](http://northwind.servicestack.net/orders)
+  - RedisStackOverflow:  [Latest Questions](http://redisstackoverflow.servicestack.net/questions) and [Site Stats](http://redisstackoverflow.servicestack.net/stats)
+  - RestFiles:  [Root Directory](http://restfiles.servicestack.net/files)
 
-[![HTML5 Report Format](http://mono.servicestack.net/img/HTML5Format.png)](http://mono.servicestack.net/ServiceStack.Northwind/customers/ALFKI)
+[![HTML5 Report Format](http://mono.servicestack.net/img/HTML5Format.png)](http://northwind.servicestack.net/customers/ALFKI)
 
 To see it in action, **view the source** in your browser. Webkit and Firefox users can simply go to the url below:
 
@@ -19,11 +16,22 @@ To see it in action, **view the source** in your browser. Webkit and Firefox use
 
 Note: To view the web services in a different format simply append **?format=[json|xml|html|csv|jsv]** to the query string.
 
+### [The Magic AutoGrid Partial](https://github.com/ServiceStackApps/HttpBenchmarks#the-magic-autogrid-partial)
+
+[![Search Test Results](https://raw.githubusercontent.com/ServiceStack/HttpBenchmarks/master/src/BenchmarksAnalyzer/Content/img/search-filter.png)](https://github.com/ServiceStack/HttpBenchmarks/blob/master/src/BenchmarksAnalyzer/Views/SearchTestResults.cshtml)
+
+A bootstrap themed version of HTML Format is also encapsulated within an [AutoGrid.cshtml](https://github.com/ServiceStack/HttpBenchmarks/blob/master/src/BenchmarksAnalyzer/Views/Shared/AutoGrid.cshtml)
+partial which does the heavy lifting of converting any C# enumerable into a human optimized dynamic sortable datagrid with just 1 Line of Code:
+
+```csharp
+@Html.Partial("AutoGrid", Model.Results)
+```
+
+### Human Friendly output
 
 The primary focus for the HTML Format is to provide a readable and semantic HTML layout letting you visualize all the data returned by your web service with a single glance.
 Features include:
 
-### Human Friendly output
 Based on convention, it generates a recursive and cascading view of your data using a combination of different sized definition lists and tables where appropriate.
 After it's rendered convenience behaviour is applied allowing you to sort your tabular data, view the embedded JSON contents as well as providing links back to the original web service that generated the report including links to the other formats supported.
 
