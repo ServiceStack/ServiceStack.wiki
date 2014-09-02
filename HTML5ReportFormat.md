@@ -12,7 +12,7 @@ These examples are simply links to existing ServiceStack web services, which bas
 
 To see it in action, **view the source** in your browser. Webkit and Firefox users can simply go to the url below:
 
-    view-source:http://mono.servicestack.net/ServiceStack.Northwind/customers/ALFKI
+    view-source:http://northwind.servicestack.net/customers/ALFKI
 
 Note: To view the web services in a different format simply append **?format=[json|xml|html|csv|jsv]** to the query string.
 
