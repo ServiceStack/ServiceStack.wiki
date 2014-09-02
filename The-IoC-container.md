@@ -77,9 +77,12 @@ container.RegisterAutoWiredType(typeof(MyType), typeof(IMyType), ReuseScope.None
 ## Use another IoC container
 
 ```csharp
-public interface IContainerAdapter {
-    T Resolve<T>();
+public interface IResolver {
     T TryResolve<T>();
+}
+
+public interface IContainerAdapter : IResolver {
+    T Resolve<T>();
 }
 ```
 
