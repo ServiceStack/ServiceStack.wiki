@@ -7,9 +7,16 @@ ServiceStack's pluggable `IAppSettings` is a cleaner alternative for storing you
 ```csharp
 public interface IAppSettings
 {
+    bool Exists(string key);
+
+    void Set<T>(string key, T value);
+    
     string GetString(string name);
+
     IList<string> GetList(string key);
+
     IDictionary<string, string> GetDictionary(string key);
+
     T Get<T>(string name, T defaultValue);
 }
 ``` 
