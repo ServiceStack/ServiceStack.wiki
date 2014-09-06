@@ -121,7 +121,7 @@ _This is the documentation about the core web service framework. The documentati
 
 9. Server Events
     1. [Overview](https://github.com/ServiceStack/ServiceStack/wiki/Server-Events)
-    2. [[JavaScript Server Events Client]]
+    2. [[JavaScript Client]]
     3. [[C# Server Events Client]]
     4. [[Redis Server Events]]
 10. Plugins
