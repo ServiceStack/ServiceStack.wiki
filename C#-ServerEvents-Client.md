@@ -1,4 +1,4 @@
-## C# ServerEvents Client
+## C# Server Events Client
 
 Like ServiceStack's other [C# Service Clients](https://github.com/ServiceStack/ServiceStack/wiki/C%23-client), the new `ServerEventsClient` is a [portable library](https://github.com/ServiceStackApps/HelloMobile) contained in the `ServiceStack.Client` NuGet package:
 
@@ -74,7 +74,7 @@ Task<ServerEventMessage> msgTask = client1.WaitForNextMessage();
 // Send a Web Service Request using the built-in JsonServiceClient
 client.ServiceClient.Post(new PostChatToChannel {
     Channel = client.Channel,     // The channel we're listening on
-    From = client.SubscriptionId, // SubscriptionId Populated after Connect() 
+    From = client.SubscriptionId, // Populated after Connect() 
     Message = "Hello, World!",
 });
 
@@ -100,7 +100,8 @@ The `Handlers` dictionary is akin to the JavaScript Client's [Global Event Handl
 
 ```csharp
 client.Handlers["chat"] = (client, msg) => {
-    var chatMsg = msg.Json.FromJson<ChatMessage>(); //Deserialize JSON string to typed DTO
+    //Deserialize JSON string to typed DTO
+    var chatMsg = msg.Json.FromJson<ChatMessage>(); 
     "Received '{0}' from '{1}'".Print(chatMsg.Message, chatMsg.FromName);
 };
 ```
@@ -163,7 +164,7 @@ public class TestNamedReceiver : ServerEventReceiver
     public override void NoSuchMethod(string selector, object message)
     {
         var msg = (ServerEventMessage)message;
-        var nonExistentMethodCustomType = msg.Json.FromJson<CustomType>();
+        var nonExistentMethodType = msg.Json.FromJson<CustomType>();
     }
 }
 ```
@@ -227,11 +228,13 @@ This can be changed to re-use the same instance by assigning a [SingletonInstanc
 ```csharp
 public class SingletonInstanceResolver : IResolver
 {
-    ConcurrentDictionary<Type, object> Cache = new ConcurrentDictionary<Type, object>();
+    ConcurrentDictionary<Type, object> Cache = 
+        new ConcurrentDictionary<Type, object>();
 
     public T TryResolve<T>()
     {
-        return (T)Cache.GetOrAdd(typeof(T), type => type.CreateInstance<T>());
+        return (T)Cache.GetOrAdd(typeof(T), 
+            type => type.CreateInstance<T>());
     }
 }
 
