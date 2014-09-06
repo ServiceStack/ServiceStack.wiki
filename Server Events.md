@@ -6,12 +6,14 @@
   - **Interoperable** - As it's just plain-old HTTP, it's introspectable with your favorite HTTP Tools and even works through HTTP proxies (with buffering and checked-encoding turned off).
   - **Well Supported** - As a Web Standard it's supported in all major browsers except for IE which [can be enabled with polyfills](http://html5doctor.com/server-sent-events/#yaffle).
 
-## Server Event Clients
+We've chosen to adopt Server Sent Events for Server Notifications as it's a beautifully simple and elegant [Web Standard](http://dev.w3.org/html5/eventsource/) with better HTTP fidelity than **WebSockets**, that's perfect fit for Server Push Communications that works in both ServiceStack' ASP.NET and SelfHosts without requiring any extra .NET dependencies or [require the host Windows Server have WebSockets support](http://stackoverflow.com/a/12073593/85785) to use. 
+
+### Server Event Clients
 
   - [JavaScript Client](https://github.com/ServiceStack/ServiceStack/wiki/JavaScript-Server-Events-Client)
   - [C# Client](https://github.com/ServiceStack/ServiceStack/wiki/C%23-Server-Events-Client)
 
-## Server Event Providers
+### Server Event Providers
 
   - Memory Server Events (default)
   - [Redis Server Events](https://github.com/ServiceStack/ServiceStack/wiki/Redis-Server-Events)
