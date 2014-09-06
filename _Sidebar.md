@@ -88,36 +88,43 @@
     16. [[Modularizing Services]]
     17. [[MVC Integration]]
     18. [Embedded Desktop Apps](https://github.com/ServiceStack/ServiceStack.Gap)
-9. Plugins
+
+9. Server Events
+    1. [Overview](https://github.com/ServiceStack/ServiceStack/wiki/Server-Events)
+    2. [[JavaScript Server Events Client]]
+    3. [[C# Server Events Client]]
+    4. [[Redis Server Events]]
+
+10. Plugins
     1. [[Auto Query]]
     2. [Server Sent Events](https://github.com/ServiceStackApps/Chat#server-sent-events)
     3. [[Swagger API]]
     4. [[Postman]]
     5. [[Request logger]]
-10. Tests
+11. Tests
     1. [[Testing]] 
     2. [HowTo write unit/integration tests](https://github.com/ServiceStack/ServiceStack/wiki/HowTo-write-unit-integration-tests)
-11. Other Languages
+12. Other Languages
     1. [[FSharp]]
     2. [[VB.NET]]
-12. Deployment
+13. Deployment
     1. [[Deploy Multiple Sites to single AWS Instance]]
     2. [[Advanced Deployments with OctopusDeploy]]
-13. Install 3rd Party Products
+14. Install 3rd Party Products
     1. [Redis on Windows](https://github.com/mythz/redis-windows)
     2. [RabbitMQ on Windows](https://github.com/mythz/rabbitmq-windows)
-14. Use Cases
+15. Use Cases
     1. [[Single Page Apps]] 
     2. [[Azure]]
     3. [[Logging]] 
     4. [[Bundling and Minification]]
     5. [[NHibernate]] 
-15. Performance
+16. Performance
     1. [[Real world performance]] 
-16. How To
+17. How To
     1. [Sending stream to ServiceStack](http://www.codeproject.com/Articles/501608/SendingplusstreamplustoplusServiceStack)
     2. [Setting UserAgent in ServiceStack JsonServiceClient](http://www.serverside-developer.com/2012/09/setting-useragent-in-servicestack.html)
     3. [ServiceStack adding to allowed file extensions](http://jaspreetchahal.org/servicestack-adding-to-allowed-file-extensions/)
     4. [Default web service page how to](http://jaspreetchahal.org/servicestack-default-web-index-page/)
-17. Future
+18. Future
     1. [[Roadmap]]
