@@ -1,4 +1,4 @@
-## Client Bindings - ss-utils.js
+## JavaScript Client Bindings - ss-utils.js
 
 Like ServiceStack's other JavaScript interop libraries, the client bindings for ServiceStack's Server Events is in `ServiceStack.dll` and is available on any page with:
 
@@ -9,7 +9,8 @@ Like ServiceStack's other JavaScript interop libraries, the client bindings for 
 To configure Server Sent Events on the client create a [native EventSource object](http://www.html5rocks.com/en/tutorials/eventsource/basics/) with:
 
 ```javascript
-var source = new EventSource('/event-stream?channel=channel&t=' + new Date().getTime());
+var source = new EventSource(
+    '/event-stream?channel=channel&t=' + new Date().getTime());
 ```
 
 > The default url `/event-stream` can be modified with `ServerEventsFeature.StreamPath`
@@ -28,21 +29,21 @@ The ServiceStack binding itself is just a thin jQuery plugin that extends `Event
 $(source).handleServerEvents({
     handlers: {
         onConnect: function (subscription) {
-            activeSub = subscription;
-            console.log("This is you joining, welcome " + u.displayName + ", img: " + u.profileUrl);
+            console.log("You've connected! welcome " + u.displayName);
         },
         onJoin: function (user) {
             console.log("Welcome, " + user.displayName);
         },
         onLeave: function (user) {
-            console.log(user.displayName + " #" + user.userId + ": has left the building");
+            console.log(user.displayName + " has left the building");
         },
         //... Register custom handlers
     },
     receivers { 
         //... Register any receivers
     },
-    success: function (selector, msg, json) { // fired after every message
+    // fired after every message
+    success: function (selector, msg, json) {
         console.log(selector, msg, json);
     },
 });
@@ -78,7 +79,9 @@ $(document).bindHandlers({
 ```
 
 ```html
-<button id="btnPaint" data-click="paintGreen" data-focusout="paintRed">Paint Town</button>
+<button id="btnPaint" data-click="paintGreen" data-focusout="paintRed">
+    Paint Town
+</button>
 ```
 
 The selector to invoke a global event handler is:
@@ -88,7 +91,7 @@ The selector to invoke a global event handler is:
 Where `{handler}` is the name of the handler you want to invoke, e.g `cmd.paintGreen`. When invoked from a server event the message (deserialized from JSON) is the first argument, the Server Sent DOM Event is the 2nd argument and `this` by default is assigned to `document.body`.
 
 ```javascript
-function paintGreen(msg /* JSON object msg */, e /*SSE DOM Event*/){
+function paintGreen(msg /* JSON object msg */, e /*SSE Event*/){
     this // HTML Element or document.body
     $(this).css("background","green");
 },
@@ -194,22 +197,22 @@ The alternative way to register a receiver is at registration with:
 
 ```javascript
 $(source).handleServerEvents({
-    ...
-    receivers: {
-        tv: {
-            watch: function (id) {
-                if (id.indexOf('youtu.be') >= 0) {
-                    var v = $.ss.splitOnLast(id, '/')[1];
-                    $("#tv").html(templates.youtube.replace("{id}", v)).show();
-                } else {
-                    $("#tv").html(templates.generic.replace("{id}", id)).show();
-                }
-            },
-            off: function () {
-                $("#tv").hide().html("");
-            }
+  ...
+  receivers: {
+    tv: {
+      watch: function (id) {
+        if (id.indexOf('youtu.be') >= 0) {
+            var v = $.ss.splitOnLast(id, '/')[1];
+            $("#tv").html(templates.youtube.replace("{id}", v)).show();
+        } else {
+            $("#tv").html(templates.generic.replace("{id}", id)).show();
         }
-    }
+      },
+      off: function () {
+        $("#tv").hide().html("");
+      }
+   }
+}
 });
 ```
 
@@ -224,7 +227,7 @@ This registers a custom `tv` receiver that can now be called with:
 As receivers are maintained in a simple map, they can be disabled at anytime with:
 
 ```javascript
-$.ss.eventReceivers["window"] = null; //or delete $.ss.eventReceivers["window"]
+$.ss.eventReceivers["window"] = null; 
 ```
 
 and re-enabled with:
