@@ -127,10 +127,10 @@ When no jQuery selector is specified it falls back to `document.body` by default
 
 Some other examples include:
 
-    /css.background$#top #673ab7     // $('#top').css('background','#673ab7')
-    /css.font$li bold 12px verdana   // $('li').css('font','bold 12px verdana')
-    /css.visibility$a,img hidden     // $('a,img').css('visibility','#673ab7')
-    /css.visibility$a%20img hidden   // $('a img').css('visibility','hidden')
+    /css.background$#top #673ab7   // $('#top').css('background','#673ab7')
+    /css.font$li bold 12px verdana // $('li').css('font','bold 12px verdana')
+    /css.visibility$a,img hidden   // $('a,img').css('visibility','#673ab7')
+    /css.visibility$a%20img hidden // $('a img').css('visibility','hidden')
 
 ### jQuery Events
 
