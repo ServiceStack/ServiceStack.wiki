@@ -1,4 +1,4 @@
-## JavaScript Client Bindings - ss-utils.js
+## ss-utils.js
 
 Like ServiceStack's other JavaScript interop libraries, the client bindings for ServiceStack's Server Events is in `ServiceStack.dll` and is available on any page with:
 
