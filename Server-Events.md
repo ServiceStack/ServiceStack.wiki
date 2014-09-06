@@ -6,6 +6,16 @@
   - **Interoperable** - As it's just plain-old HTTP, it's introspectable with your favorite HTTP Tools and even works through HTTP proxies (with buffering and checked-encoding turned off).
   - **Well Supported** - As a Web Standard it's supported in all major browsers except for IE which [can be enabled with polyfills](http://html5doctor.com/server-sent-events/#yaffle).
 
+## Server Event Clients
+
+  - [JavaScript Client](https://github.com/ServiceStack/ServiceStack/wiki/JavaScript-Server-Events-Client)
+  - [C# Client](https://github.com/ServiceStack/ServiceStack/wiki/C%23-Server-Events-Client)
+
+## Server Event Providers
+
+  - Memory Server Events (default)
+  - [Redis Server Events](https://github.com/ServiceStack/ServiceStack/wiki/Redis-Server-Events)
+
 ### Registering
 
 List most other [modular functionality](https://github.com/ServiceStack/ServiceStack/wiki/Plugins) in ServiceStack, Server Sent Events is encapsulated in a single Plugin that can be registered in your AppHost with:
