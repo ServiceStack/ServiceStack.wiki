@@ -54,9 +54,9 @@ Chat.exe /port=1337 /redis=localhost
 Also included in `Chat.zip` are [test-fanout-redis-events.bat](https://github.com/ServiceStack/ServiceStack.Gap/blob/master/src/Chat/build/test-fanout-redis-events.bat) and equivalent [test-fanout-redis-events.sh](https://github.com/ServiceStack/ServiceStack.Gap/blob/master/src/Chat/build/test-fanout-redis-events.sh) helper scripts for **spawning multiple versions of Chat.exe** on different ports (and backgrounds) for **Windows or OSX**, showing how multiple clients are able to send messages to each other via Redis whilst being subscribed to different HTTP Servers:
 
 ```
-START Chat.exe /port=1337 /redis=localhost
-START Chat.exe /port=2337 /redis=localhost /background=http://bit.ly/1oQqhtm
-START Chat.exe /port=3337 /redis=localhost /background=http://bit.ly/1yIJOBH
+START Chat.exe /port=1337 /redis=localhost /background=/port-1337.jpg
+START Chat.exe /port=2337 /redis=localhost /background=/port-2337.jpg
+START Chat.exe /port=3337 /redis=localhost /background=/port-3337.jpg
 ```
 
 This script was used to create the animated gif above to launch **3 self-hosting instances of Chat.exe** running on **different ports**, all connected to each other via Redis. This enables some interesting peer-to-peer scenarios where users are able to run a network of (CPU/resource isolated) decentralized stand-alone HTTP Servers on their local machines, but can still communicate with each other via redis.
