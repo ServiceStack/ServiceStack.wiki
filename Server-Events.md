@@ -18,7 +18,7 @@ We've chosen to adopt Server Sent Events for Server Notifications as it's a beau
   - Memory Server Events (default)
   - [Redis Server Events](https://github.com/ServiceStack/ServiceStack/wiki/Redis-Server-Events)
 
-### Registering
+## Registering
 
 List most other [modular functionality](https://github.com/ServiceStack/ServiceStack/wiki/Plugins) in ServiceStack, Server Sent Events is encapsulated in a single Plugin that can be registered in your AppHost with:
 
@@ -58,7 +58,7 @@ class ServerEventsFeature
 }
 ```
 
-### Sending Server Events
+## Sending Server Events
 
 The way your Services send notifications is via the `IServerEvents` API which currently only has an in-memory `MemoryServerEvents` implementation which keeps a record of all subscriptions and connections in memory:
 
@@ -125,7 +125,7 @@ IEventSubscription GetSubscription(string id);
 List<IEventSubscription> GetSubscriptionsByUserId(string userId);
 ```
 
-### Event Subscription
+## Event Subscription
 
 An Event Subscription allows you to inspect different metadata contained on each subscription as well as being able to `Publish()` messages directly to it, manually send a Heartbeat `Pulse()` (to keep the connection active) as well as `Unsubscribe()` to revoke the subscription and terminate the HTTP Connection.
 
