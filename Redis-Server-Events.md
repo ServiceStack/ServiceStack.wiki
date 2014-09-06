@@ -12,7 +12,8 @@ As a drop-in replacement it can easily be configured with just a few lines of co
 var redisHost = AppSettings.GetString("RedisHost");
 if (redisHost != null)
 {
-    container.Register<IRedisClientsManager>(new PooledRedisClientManager(redisHost));
+    container.Register<IRedisClientsManager>(
+        new PooledRedisClientManager(redisHost));
 
     container.Register<IServerEvents>(c => 
         new RedisServerEvents(c.Resolve<IRedisClientsManager>()));
