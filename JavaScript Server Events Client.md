@@ -95,6 +95,37 @@ function paintGreen(msg /* JSON object msg */, e /*SSE Event*/){
 },
 ```
 
+
+#### Handling Messages with the Default Selector
+
+All `IServerEvents` Notify API's includes [overloads for sending messages without a selector](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/ServerEventsFeature.cs#L743-L771) that by convention will take the format `cmd.{TypeName}`. 
+
+As they're prefixed with `cmd.*` these events can be handled with a handler **based on Message type name**, e.g:
+
+```javascript
+$(source).handleServerEvents({
+    handlers: {
+        CustomType: function (msg, e) { ... },
+        SetterType: function (msg, e) { ... }
+    },
+});
+```
+
+Which will be called when messages are sent without a selector, e.g:
+
+```csharp
+public class MyServices : Service
+{
+    public IServerEvents ServerEvents { get; set; }
+
+    public void Any(Request request)
+    {
+        ServerEvents.NotifyChannel("home", new CustomType { ... });
+        ServerEvents.NotifyChannel("home", new SetterType { ... });
+    }
+}
+```
+
 ### Postfix jQuery selector 
 
 All server event handler options also support a postfix jQuery selector for specifying what each handler should be bound to with a `$` followed by the jQuery selector, e.g:
@@ -233,3 +264,5 @@ and re-enabled with:
 ```javascript
 $.ss.eventReceivers["window"] = window;
 ```
+
+Whilst Named Receivers are used to handle messages sent to a specific namespaced selector, the client also supports registering a **Global Receiver** for handling messages sent with the special `cmd.*` selector.
