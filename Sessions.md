@@ -9,7 +9,7 @@ public override void Configure(Container container)
 
 When the `SessionFeature` is enabled, a [Global RequestFilter](https://github.com/ServiceStack/ServiceStack/wiki/Request-and-response-filters) is added to ServiceStack to ensure that all requests have a Temporary `ss-id` and a Permanent `ss-pid` session cookies set. These Session Cookies contain a unique Random Base64-encoded Id. The `ss-opt` cookie stores the users preference on whether they want their current session to be temporary or permanent (i.e. to **RememberMe** or not - Default is Temporary). 
 
-### ServiceStack's Permanent and Temporary Session Ids
+### Permanent and Temporary Session Ids
 
 The Permanent session cookie `ss-pid` is always created even if `ss-opt` is Temporary - this allows you to link and track subsequent requests together which can be helpful for user request analyzing. In contrast the temporary Session Id `ss-id` uses a temporary cookie that does not persist across a users browser sessions.
 
