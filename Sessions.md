@@ -6,7 +6,12 @@ public override void Configure(Container container)
     Plugins.Add(new SessionFeature());
 }
 ```
-When the SessionFeature is enabled, a [Global RequestFilter](https://github.com/ServiceStack/ServiceStack/wiki/Request-and-response-filters) is added to ServiceStack to ensure that all requests have a Temporary `ss-id` and a Permanent `ss-pid` session cookies set. These Cookies just contain a unique Base64-encoded Guid. The `ss-opt` cookie just stores the users preference on whether they want their current session to be temporary or permanent (i.e. to **Remember Me** or not - Default is Temporary). Permanent session cookie `ss-pid` will be created even if `ss-opt` is Temporary - that helps you to link subsequent requests together and can be used for user request analyzing. 
+
+When the `SessionFeature` is enabled, a [Global RequestFilter](https://github.com/ServiceStack/ServiceStack/wiki/Request-and-response-filters) is added to ServiceStack to ensure that all requests have a Temporary `ss-id` and a Permanent `ss-pid` session cookies set. These Session Cookies contain a unique Random Base64-encoded Id. The `ss-opt` cookie stores the users preference on whether they want their current session to be temporary or permanent (i.e. to **RememberMe** or not - Default is Temporary). 
+
+### ServiceStack's Permanent and Temporary Session Ids
+
+The Permanent session cookie `ss-pid` is always created even if `ss-opt` is Temporary - this allows you to link and track subsequent requests together which can be helpful for user request analyzing. In contrast the temporary Session Id `ss-id` uses a temporary cookie that does not persist across a users browser sessions.
 
 If you're interested in the implementation, all the source code for ServiceStack's Sessions are kept in the [ISession](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/Caching/ISession.cs), [SessionFeature](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/SessionFeature.cs), [SessionFactory](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/SessionFactory.cs), [SessionExtensions](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/SessionExtensions.cs) and [ServiceExtensions](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/ServiceExtensions.cs) classes.
 
