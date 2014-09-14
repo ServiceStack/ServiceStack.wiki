@@ -14,3 +14,5 @@ After registering the MyGet feed it will show up under NuGet package sources whe
 ![NuGet Package Manager](http://i.imgur.com/ZvEFaJy.png)
 
 Which will allow you to search and install pre-release packages from the selected MyGet feed.
+
+> Note: If you've already have the same version from MyGet installed you will need to manually delete the NuGet `/packages` folder for NuGet to pull down the latest packages.
