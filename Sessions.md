@@ -48,6 +48,8 @@ public class CustomUserSession : AuthUserSession
 
 By inheriting [AuthUserSession](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/AuthUserSession.cs) you're able to keep all the users session together in 1 POCO, which allows you to access everything in 1 cache read or write.
 
+> When inheriting from `AuthUserSession` you will need to annotate your properties with `[DataMember]` as AuthUserSession is a DataContract class.
+
 ### Session events
 
 Inheriting from the AuthUserSession also lets you add custom logic for different events in the User Session life-cycle:
