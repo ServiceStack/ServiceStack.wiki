@@ -48,18 +48,19 @@ var searchUrl = appSettings.Get("SearchUrl", "http://www.google.com");
 
 The last default value provides a convenient way to maintain workable default options in code (allowing re-use in Unit/Integration tests) whilst still being overridable in the **Web.config** when you need to.
 
-## OrmLiteAppSettings
+## OrmLite AppSettings
 
-OrmLiteAppSettings provides an alternative read/write API that lets you maintain your applications configuration in any [RDBMS back-end OrmLite supports](https://github.com/ServiceStack/ServiceStack.OrmLite/#download). It works like a mini Key/Value database in which can store any serializable value against any key which is maintained into the simple Id/Value `ConfigSettings` table.
+`OrmLiteAppSettings` provides an alternative read/write API that lets you maintain your applications configuration in any [RDBMS back-end OrmLite supports](https://github.com/ServiceStack/ServiceStack.OrmLite/#download). It works like a mini Key/Value database in which can store any serializable value against any key which is maintained into the simple Id/Value `ConfigSettings` table.
 
 ### Usage
 
 Registration just uses an OrmLite DB Factory, e.g:
 
 ```csharp
-container.Register(c => new OrmLiteAppSettings(c.Resolve<IDbConnectionFactory>()));
-var appSettings = container.Resolve<OrmLiteAppSettings>();
-appSettings.InitSchema(); //Create the ConfigSettings table if it doesn't exist
+container.Register(c => 
+    new OrmLiteAppSettings(c.Resolve<IDbConnectionFactory>()));
+//Create the ConfigSettings table if it doesn't exist
+container.Resolve<OrmLiteAppSettings>().InitSchema(); 
 ```
 
 It then can be accessed like any [AppSetting APIs](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.Common.Tests/Configuration/AppSettingsTests.cs). The example below reads the `MyConfig` POCO stored at `config` otherwise use default value if it doesn't exist: 
