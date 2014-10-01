@@ -134,7 +134,7 @@ public override void Configure(Container container)
 {
     //Handle Exceptions occurring in Services:
 
-    this.ServiceExceptionHandler.Add((httpReq, request, exception) => {
+    this.ServiceExceptionHandlers.Add((httpReq, request, exception) => {
         //log your exceptions here
         ...
         //call default exception handler or prepare your own custom response
