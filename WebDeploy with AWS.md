@@ -6,7 +6,7 @@ There's an even simpler option for deploying multiple ASP.NET Websites to a sing
 
 ## Setting up the instance
 
-For a concrete example, we're going to be using a [AWS EC2 instance](http://aws.amazon.com/ec2/) running Windows Server 2012 with IIS installed. To enable Web Deploy, a package needs to be installed on the server so you will need a few things to get started.
+For a concrete example, we're going to be using an [AWS EC2 instance](http://aws.amazon.com/ec2/) running Windows Server 2012 with IIS installed. To enable Web Deploy, a package needs to be installed on the server so you will need a few things to get started.
 
 -   Remote access to the instance
 -   [Web platform installer](http://www.microsoft.com/web/downloads/platform.aspx)
@@ -20,7 +20,7 @@ This can be done by locating your instance in AWS, and clicking on the currently
 
 ![View security group](https://github.com/ServiceStack/Assets/raw/master/img/wikis/web-deploy/aws-security-group.png)
 
-While here, you will also need to add a new security rule for Web Deploy to work. It uses port **8172** be default. 
+While here, you will also need to add a new security rule for Web Deploy to work. It uses port **8172** by default. 
 
 ![WebDeploy and HTTP/S ports](https://github.com/ServiceStack/Assets/raw/master/img/wikis/web-deploy/open-aws-ports-2.png)
 
@@ -70,7 +70,7 @@ The first deployment might take some time due to having to copy all files requir
 
 ## Deploy using Grunt
 
-Although the Publish wizard is a great tool, by default, it doesn't work well with single page applications like AngularJS where the client side of the application is as sophisticated as the backend. Another way to publish still using Web Deploy (msdeploy) is by using a Grunt task. Thankfully, there is an NPM package that is a Grunt wrapper ([written by Jack Davis](https://www.npmjs.org/~mrjackdavis)) for msdeploy which makes this quite simple. If we create a new project using the **AngularJS App (beta)** template from ServiceStackVS, we can modify what is already there very quickly to get our application to deploy to our AWS instance.
+Although the Publish wizard is a great tool, by default, it doesn't work well with single page applications like AngularJS where the client side of the application that requires pre/post processing of client side scripts and assets. Another way to publish still using Web Deploy (msdeploy) is by using a Grunt task. Thankfully, there is an NPM package that is a Grunt wrapper ([written by Jack Davis](https://www.npmjs.org/~mrjackdavis)) for msdeploy which makes this quite simple. If we create a new project using the **AngularJS App (beta)** template from ServiceStackVS, we can modify what is already there very quickly to get our application to deploy to our AWS instance.
  
 Once the prject is created, we will fill out the same details given to the Publish wizard, but in a configuration file located at `/wwwroot_build/publish/config.json`. By default, it has placeholder values shown below:
 
