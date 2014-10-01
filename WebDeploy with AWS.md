@@ -66,19 +66,23 @@ The first deployment might take some time due to having to copy all files requir
 Although the Publish wizard is a great tool, by default, it doesn't work well with single page applications like AngularJS where the client side of the application is as sophisticated as the backend. Another way to publish still using Web Deploy (msdeploy) is by using a Grunt task. Thankfully, there is an NPM package that is a Grunt wrapper ([written by Jack Davis](https://www.npmjs.org/~mrjackdavis)) for msdeploy which makes this quite simple. If we create a new project using the ‘AngularJS App (beta)’ template from ServiceStackVS, we can modify what is already there very quickly to get our application to deploy to our AWS instance.
  
 Once the prject is created, we will fill out the same details given to the Publish wizard, but in a configuration file located at ‘wwwroot_build/publish/config.json’. By default, it has placeholder values shown below.
-{
-	"iisApp": "ExampleAngularJSApp1",
-	"serverAddress": "deploy-server.example.com",
-	"userName": "{WebDeployUserName}",
-	"password" : "{WebDeployPassword}"
-}
+
+    {
+    	"iisApp": "ExampleAngularJSApp1",
+    	"serverAddress": "deploy-server.example.com",
+    	"userName": "{WebDeployUserName}",
+    	"password" : "{WebDeployPassword}"
+    }
+
 Where the ‘iisApp’ value is the name of your project. Below is the filled in example details as shown in the publish wizard.
-{
-	"iisApp": "ExampleApplication",
-	"serverAddress": "ec2-XXX-XXX-XXX-XXX.ap-southeast-2.compute.amazonaws.com",
-	"userName": "Administrator",
-	"password" : “MyPassword123”
-}
+
+    {
+    	"iisApp": "ExampleApplication",
+    	"serverAddress": "ec2-XXX-XXX-XXX-XXX.ap-southeast-2.compute.amazonaws.com",
+    	"userName": "Administrator",
+    	"password" : “MyPassword123”
+    }
+
 Once filled in, we can run the provided tasks 2 and 3 to package our application and task 4 to deploy it. If you are running Visual Studio 2013 and have the Task Runner Explorer extension installed, these Grunt tasks can be very simply from the extension’s UI.
 
 ![](https://github.com/ServiceStack/Assets/raw/master/img/wikis/web-deploy/webdeploy_angular_app.gif)
@@ -86,4 +90,3 @@ Once filled in, we can run the provided tasks 2 and 3 to package our application
 This template is also taking care of optimizations like CSS and JS minification in the packaging steps. Package of the server files and client files separately enable us to update and deploy an optimized client side version of our application quickly as only our client side resources will have to be updated. 
 
 ![](https://github.com/ServiceStack/Assets/raw/master/img/wikis/web-deploy/webdeploy_angular_app1.gif)
-
