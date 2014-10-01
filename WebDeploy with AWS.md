@@ -4,7 +4,7 @@ Depending on the project or even the stage of a project, different deployment st
 For a concrete example, we are going to be using AWS EC2 instance running Windows Server 2012 with IIS installed. To enable Web Deploy, a package needs to be installed on the server so you will need a few things to get started.
 
 -	Remote access to the instance
--	Web platform installer
+-	[Web platform installer](http://www.microsoft.com/web/downloads/platform.aspx)
 -	An IIS application to deploy too
 
 By default, you should have remote access to your EC2 instance, however, if you don’t, you will need to add an inbound network rule to the security group your instance is running under.
