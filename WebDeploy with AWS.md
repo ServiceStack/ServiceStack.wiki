@@ -1,21 +1,21 @@
-Depending on the project or even the stage of a project, different deployment strategies can suit can suit different situations. Sometimes spending the time upfront to setup a continuous integration environment is a cost that isn’t needed. In this article we are going to walk through the steps to setup the use of web deploy with an AWS instance and look at two different methods of publishing directory from Visual Studio to a Web Deploy.
+Depending on the project or even the stage of a project, different deployment strategies can suit different situations. Sometimes spending time upfront to setup a continuous integration environment is a cost that isn’t needed. In this article we are going to walk through the steps to setup the use of web deploy with an AWS instance and look at two different methods of publishing directly from Visual Studio to a Web Deploy.
 
 ## Setting up the instance ##
-For a concrete example, we are going to be using AWS EC2 instance running Windows Server 2012 with IIS installed. To enable Web Deploy, a package needs to be installed on the server so you will need a few things to get started.
+For a concrete example, we are going to be using a AWS EC2 instance running Windows Server 2012 with IIS installed. To enable Web Deploy, a package needs to be installed on the server so you will need a few things to get started.
 
 -	Remote access to the instance
 -	[Web platform installer](http://www.microsoft.com/web/downloads/platform.aspx)
 -	An IIS application to deploy too
 
-By default, you should have remote access to your EC2 instance, however, if you don’t, you will need to add an inbound network rule to the security group your instance is running under.
+By default, you should have remote access to your EC2 instance, however, if you don’t, you will need to add an inbound network rule to the security group that your instance is running under.
 
 ![RDP port](https://github.com/ServiceStack/Assets/raw/master/img/wikis/web-deploy/open-aws-ports-1.png)
 
-This can be done by locating your instance in AWS, and clicking on the security group that is currently assigned.
+This can be done by locating your instance in AWS, and clicking on the currently assigned security group.
 
 ![View security group](https://github.com/ServiceStack/Assets/raw/master/img/wikis/web-deploy/aws-security-group.png)
 
-While you are here, you will also need to add a security rule for Web Deploy to be able to work. It uses port 8172 be default. 
+While here, you will also need to add a new security rule for Web Deploy to work. It uses port 8172 be default. 
 
 ![WebDeploy and HTTP/S ports](https://github.com/ServiceStack/Assets/raw/master/img/wikis/web-deploy/open-aws-ports-2.png)
 
@@ -29,14 +29,14 @@ Once connected, you’ll want to copy across the Web Platform Installer to enabl
 
 Click ‘Add’ and then ‘Install’ at the bottom right.
 
-Once installed, we now have to create an IIS web site to deploy too.
+Once installed, we now have to create an IIS web site as our deployment target.
 
 ![Create IIS application](https://github.com/ServiceStack/Assets/raw/master/img/wikis/web-deploy/create-iis-application.png)
 
-Open the IIS Manager, right click on ‘Sites’, select ‘Add Website…’ and provide the appropriate information for your web site like domain name etc. Record the name of your website as we will need this later.
+Open the IIS Manager, right click on ‘Sites’, select ‘Add Website…’ and provide the appropriate information for your web site such as the domain name. Record the name of your website as we will need this later.
  
 ## Deploy using Publish from Visual Studio ##
-With the remote server setup to accept Web Deployed applications, we can create an application to deploy. For this example, we are going to use the ‘ServiceStack ASP.NET with Bootstrap’ template from ServiceStackVS. This will create us a simple HelloWorld application that we can test our deployment with.
+With the remote server setup to accept Web Deployed applications, we can create an application to deploy. For this example, we are going to use the ‘ServiceStack ASP.NET with Bootstrap’ template from ServiceStackVS. This will create a simple HelloWorld application that we can use to test our deployment.
 
 ![Bootstrap template selection](https://github.com/ServiceStack/Assets/raw/master/img/wikis/web-deploy/bootstrap-app-template-select.png)
  
@@ -48,7 +48,7 @@ At the first screen, select a ‘Custom’ publish target and give your profile 
 
 ![Name publish profile](https://github.com/ServiceStack/Assets/raw/master/img/wikis/web-deploy/publish-name-profile.png)
  
-The next screen will require your EC2 ‘Public DNS’ name that can be obtained via the AWS management portal for your instance. Also, the site name we created earlier, these need to match. You will also require a username and password of an account that has sufficient permissions to publish an application. 
+The next screen will require your EC2 ‘Public DNS’ name that can be obtained via the AWS management portal for your instance. Also, the site name we created earlier needs to match. You will also be required to provide a username and password of an account that has sufficient permissions to publish your application. 
 
 > An administration account has sufficient permissions, alternatively, there is an article on “[Installing and Configuring Web Deploy on IIS 8](http://www.iis.net/learn/install/installing-publishing-technologies/installing-and-configuring-web-deploy-on-iis-80-or-later)” that explains this in the section titled “Configuring a Site for Delegated Non-Administrator Deployment”.
 
