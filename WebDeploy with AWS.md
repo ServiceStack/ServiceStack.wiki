@@ -70,7 +70,7 @@ The first deployment might take some time due to having to copy all files requir
 
 ## Deploy using Grunt
 
-Although the Publish wizard is a great tool, by default, it doesn't work well with single page applications like AngularJS where the client side of the application that requires pre/post processing of client side scripts and assets. Another way to publish still using Web Deploy (msdeploy) is by using a Grunt task. Thankfully, there is an NPM package that is a Grunt wrapper ([written by Jack Davis](https://www.npmjs.org/~mrjackdavis)) for msdeploy which makes this quite simple. If we create a new project using the **AngularJS App (beta)** template from ServiceStackVS, we can modify what is already there very quickly to get our application to deploy to our AWS instance.
+Although the Publish wizard is a great tool, by default, it doesn't work well with single page applications like AngularJS where the client side of the application that requires pre/post processing of client side scripts and assets. Another way to publish still using Web Deploy (msdeploy) is by using a Grunt task. The Grunt task simply wraps msdeploy ([base on grunt-msdeploy written by Jack Davis](https://www.npmjs.org/~mrjackdavis)). If we create a new project using the **AngularJS App (beta)** template from ServiceStackVS, we can modify what is already there very quickly to get our application to deploy to our AWS instance.
  
 Once the prject is created, we will fill out the same details given to the Publish wizard, but in a configuration file located at `/wwwroot_build/publish/config.json`. By default, it has placeholder values shown below:
 
