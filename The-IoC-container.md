@@ -74,7 +74,7 @@ container.RegisterAutoWiredType(typeof(MyType), typeof(IMyType), ReuseScope.None
 
 > **Info:** Funq also supports child containers when `ReuseScope.Hierarchy` is specified, the dependency will also be available in child containers. However, most users will not require this advanced feature. 
 
-## Advanced
+## Advanced Usages
 
 ### Autowiring Generic Type Definitions
 
