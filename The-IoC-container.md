@@ -74,6 +74,18 @@ container.RegisterAutoWiredType(typeof(MyType), typeof(IMyType), ReuseScope.None
 
 > **Info:** Funq also supports child containers when `ReuseScope.Hierarchy` is specified, the dependency will also be available in child containers. However, most users will not require this advanced feature. 
 
+## Advanced
+
+### Autowiring Generic Type Definitions
+
+Whilst ServiceStack's IOC doesn't have a native support for registering types based on a generic type definition, it's easy to use the Runtime Type APIs and register them yourself. E.g the example below will register and autowire all types that implement `ICommand<T>` in the current assembly:
+
+```csharp
+GetType().Assembly.GetTypes()
+    .Where(x => x.IsOrHasGenericInterfaceTypeOf(typeof(ICommand<>)))
+    .Each(x => container.RegisterAutoWiredType(x));
+```
+
 ## Use another IoC container
 
 ```csharp
