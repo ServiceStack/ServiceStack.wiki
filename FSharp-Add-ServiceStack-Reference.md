@@ -43,8 +43,8 @@ Since there's no support for T4 templates in F# Projects, clicking **Add Service
 The above defaults are also overridable on the ServiceStack Server by modifying the default config on the `NativeTypesFeature` Plugin, e.g:
 
 ```csharp
-var nativeTypesConfig = this.GetPlugin<NativeTypesFeature>().MetadataTypesConfig;
-nativeTypesConfig.AddDataContractAttributes = false;
+var typesConfig = this.GetPlugin<NativeTypesFeature>().MetadataTypesConfig;
+typesConfig.AddDataContractAttributes = false;
 ...
 ```
 
@@ -53,15 +53,16 @@ nativeTypesConfig.AddDataContractAttributes = false;
 As the ordering contraint in F# conflicted with the ordering of types by C# namespaces, the cleanest approach was to add all DTO's under a single namespace. By default the namespace used will be the base **ServiceModel** namespace which is overridable with the `GlobalNamespace` Config:
 
 ```csharp
-nativeTypesConfig.GlobalNamespace = "Client.Namespace";
+typesConfig.GlobalNamespace = "Client.Namespace";
 ```
 
 This does mean that each type name needs to be unique which is a best-practice that's now a requirement in order to make use of F# native types. Another semantic difference is that any C# partial classes become top-level classes when translated to F#.  
 
 ### FSharp Configuration
 
-The header in the generated DTO's show the different options and their defaults that F# native types support:
+The header in the generated DTO's show the different options F# native types support with their defaults:
 
+```fsharp
 (* Options:
 Version: 1
 BaseUrl: http://stackapis.servicestack.net
@@ -76,7 +77,9 @@ AddResponseStatus: False
 AddImplicitVersion: 
 InitializeCollections: True
 *)
+```
 
+We'll go through and cover each of the above options to see how they affect the generated DTO's:
 
 ### MakeDataContractsExtensible
 
@@ -118,7 +121,7 @@ type GetAnswers() =
 
 ### AddDataContractAttributes
 
-Decorates all DTO types with `[DataContract]` and properties with `[DataMember]` as well as adding default XML namespaces for all C# namespaces used:
+Decorates all DTO types with `[DataContract]` and properties with `[DataMember]`:
 
 ```fsharp
 [<DataContract>]
