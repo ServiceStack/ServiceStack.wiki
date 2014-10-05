@@ -96,86 +96,8 @@ Once filled in, we can run the provided tasks 2 and 3 to package our application
 
 ![](https://github.com/ServiceStack/Assets/raw/master/img/wikis/web-deploy/webdeploy_angular_app.gif)
 
-Even though by using Github's default Visual Studio .gitignore the config will not turn up in source control, it is a good idea to not store passwords in clear text. An easy way to store them encrypted and still use the same workflow would be to use grunt to create the encrypted password initially. To do this, we will need a couple of things.
+> Even though by using Github's default Visual Studio .gitignore the config will not turn up in source control, the password is still **stored in plain text**. This should be taken into account when deciding if this method of deployment is suitable for your development/deployment environment.
 
-1. [grunt-prompt](https://github.com/dylang/grunt-prompt) - To handle collecting the password from the command prompt
-2. encrypt/decrypt functions
-3. Update the msdeploy config to resolve the password from a function
-
-An example grunt-prompt config to collect the password would be.
-
-    prompt: {
-            msdeployPassword: {
-                options: {
-                    questions: [
-                        {
-                            config: 'temp.msdeployPassword', // arbitray name or config for any other grunt task
-                            type: 'password',
-                            message: 'Enter msdeploy password'
-                        }
-                    ]
-                }
-            }
-        }
-
-We would also need encryption/decryption functions and need to save the collected password to our publish/config.json.
-
-    //From https://gist.github.com/csanz/1181250
-    function encrypt(text) {
-        var cipher = crypto.createCipher('aes-256-cbc', 'yourKey');
-        var crypted = cipher.update(text, 'utf8', 'hex');
-        crypted += cipher.final('hex');
-        return crypted;
-    }
- 
-    function decrypt(text) {
-        var decipher = crypto.createDecipher('aes-256-cbc', 'yourKey');
-        var dec = decipher.update(text, 'hex', 'utf8');
-        dec += decipher.final('utf8');
-        return dec;
-    }
-
-> The functions above use the key 'yourKey', this should be changed and even resolved from an external file for better security.
-
-The following code could be used to save the grunt-prompt collected password to the existing settings.
-
-    grunt.registerTask('encrypt-password', function () {
-        var outputFileName = './wwwroot_build/publish/config.json';
-        var readConfig = require(outputFileName);
-        readConfig.password = encrypt(grunt.config('temp.msdeployPassword'));
-        console.log(JSON.stringify(readConfig));
-        fs.writeFileSync(outputFileName, JSON.stringify(readConfig,null,4), 'utf8', function (err) {
-            if (err) {
-                console.log(err);
-            } else {
-                console.log("JSON saved to " + outputFileName);
-            }
-        });
-    });
-
-The prompt and encrypt could be used together to collect and stored the password by registering the following task.
-
-    grunt.registerTask('create-msdeploy-password', ['prompt:msdeployPassword', 'encrypt-password']);
-
-The 'push' task of the msdeploy config now needs to be updated to decrypt the password when the task is above to run.
-
-    push: {
-        options: {
-            verb: 'sync',
-            allowUntrusted: 'true',
-            source: {
-                'package': path.resolve('./webdeploy.zip')
-            },
-            dest: {
-                iisApp: config.iisApp,
-                wmsvc: config.serverAddress,
-                UserName: config.userName,
-                Password: function () {
-                        return decrypt(config.password);
-                }
-            }
-        }
-    }
 ### Bundling ###
 This template is also taking care of optimizations like CSS and JS minification in the packaging steps. Package of the server files and client files separately enable us to update and deploy an optimized client side version of our application quickly as only our client side resources will have to be updated: 
 
