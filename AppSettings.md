@@ -50,7 +50,7 @@ The last default value provides a convenient way to maintain workable default op
 
 ## Multi AppSettings
 
-new `MultiAppSettings` AppSettings provider enables reading configuration from multiple configuration sources.
+The `MultiAppSettings` AppSettings provider enables reading configuration from multiple configuration sources.
 
 ### Example Usage 
 
