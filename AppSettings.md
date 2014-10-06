@@ -97,7 +97,7 @@ var latestStats = appSettings.GetOrCreate("stats",
 The new `EnvironmentVariableSettings` AppSettings provider to source configuration from Environment variables:
 
 ```csharp
-var appSettings = new EnvironmentVariableSettings("~/app.settings".MapHostAbsolutePath());
+var appSettings = new EnvironmentVariableSettings();
 ```
 
 ## TextFileSettings
