@@ -27,7 +27,7 @@ Just like with C#, F# Native Types can be used in ServiceStack's [Generic Servic
 ```fsharp
 let client = new JsonServiceClient("http://stackapis.servicestack.net")
 let response = client.Get(new SearchQuestions(
-    Tags = new List<string>([| "redis"; "ormlite"; |])))        
+    Tags = new List<string>([ "redis"; "ormlite" ])))        
 
 TypeSerializer.PrintDump(response)
 ```
