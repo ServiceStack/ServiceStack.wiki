@@ -48,6 +48,21 @@ var searchUrl = appSettings.Get("SearchUrl", "http://www.google.com");
 
 The last default value provides a convenient way to maintain workable default options in code (allowing re-use in Unit/Integration tests) whilst still being overridable in the **Web.config** when you need to.
 
+## Multi AppSettings
+
+new `MultiAppSettings` AppSettings provider enables reading configuration from multiple configuration sources.
+
+### Example Usage 
+
+The example below creates a cascading configuration that first checks Environment variables, then looks in a local `~/appsettings.txt` plain-text file before falling back to `Web.config`: 
+
+```csharp
+AppSettings = new MultiAppSettings(
+    new EnvironmentVariableSettings(),
+    new TextFileSettings("~/appsettings.txt".MapHostAbsolutePath()),
+    new AppSettings());
+```
+
 ## OrmLite AppSettings
 
 `OrmLiteAppSettings` provides an alternative read/write API that lets you maintain your applications configuration in any [RDBMS back-end OrmLite supports](https://github.com/ServiceStack/ServiceStack.OrmLite/#download). It works like a mini Key/Value database in which can store any serializable value against any key which is maintained into the simple Id/Value `ConfigSettings` table.
@@ -75,6 +90,14 @@ In addition to the AppSettings read-only API's, it also supports writing config 
 ```csharp
 var latestStats = appSettings.GetOrCreate("stats", 
     () => statsProvider.GetLatest());
+```
+
+## EnvironmentVariableSettings
+
+The new `EnvironmentVariableSettings` AppSettings provider to source configuration from Environment variables:
+
+```csharp
+var appSettings = new EnvironmentVariableSettings("~/app.settings".MapHostAbsolutePath());
 ```
 
 ## TextFileSettings
