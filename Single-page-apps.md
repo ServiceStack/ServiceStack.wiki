@@ -2,6 +2,7 @@ ServiceStack with its strong foundations as a remote services framework and it's
 
 # Community Resources
 
+  - [Hosting an ember-cli app inside a ServiceStack (or any) MVC app](http://iwayneo.blogspot.co.uk/2014/10/hosting-ember-cli-app-inside.html) by [@wayne_douglas](https://twitter.com/wayne_douglas)
   - [ServiceStack + AngularDart - Getting Started](http://www.layoric.org/2014/01/servicestack-angulardart-getting-started.html) by [@layoric](https://twitter.com/layoric)
   - [License manager for Portable.Licensing using AngularJS and ServiceStack](https://github.com/dnauck/License.Manager) by [@dnauck](https://github.com/dnauck)
   - [StarBucks-like real-time ordering fulfillment Single Page App built with ServiceStack, AngularJS, SignalR and Redis](https://github.com/paaschpa/ordersDemo) by [@paaschpa](https://twitter.com/paaschpa) 
