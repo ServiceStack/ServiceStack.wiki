@@ -144,7 +144,7 @@ _This is the documentation about the core web service framework. The documentati
     2. [[VB.NET]]
 14. Deployment
     1. [[Deploy Multiple Sites to single AWS Instance]]
-        1. [Simple deployments to AWS with WebDeploy](https://github.com/ServiceStack/ServiceStack/wiki/WebDeploy-with-AWS)
+        1. [[Simple Deployments to AWS with WebDeploy]]
     2. [[Advanced Deployments with OctopusDeploy]]
 15. Install 3rd Party Products
     1. [Redis on Windows](https://github.com/ServiceStack/redis-windows)
