@@ -43,6 +43,7 @@ _This is the documentation about the core web service framework. The documentati
     5. [Designing a REST-ful service with ServiceStack](http://stackoverflow.com/a/15235822/85785)
     6. [How to design a Message-Based API](http://stackoverflow.com/a/15941229/85785)
     7. [Example Projects Overview](http://stackoverflow.com/a/15869816/85785)    
+
 2. Reference
     1. [[Order of Operations]]
     2. [[The IoC container]]
@@ -60,6 +61,7 @@ _This is the documentation about the core web service framework. The documentati
     14. [[Debugging]]
     15. [JavaScript Client Library](https://github.com/ServiceStack/ServiceStack/wiki/ss-utils.js-JavaScript-Client-Library)
     16. [[Add ServiceStack Reference]]
+
 3. Clients
     1. [Overview](https://github.com/ServiceStack/ServiceStack/wiki/Clients-overview)
     2. [[C# client]]
@@ -67,6 +69,7 @@ _This is the documentation about the core web service framework. The documentati
     4. [[JavaScript client]]
     5. [[Dart Client]]
     6. [MQ Clients](https://github.com/ServiceStack/ServiceStack/wiki/Messaging)
+
 4. Formats
     1. [Overview](https://github.com/ServiceStack/ServiceStack/wiki/Formats)
     2. [[JSON/JSV and XML]]
@@ -74,6 +77,7 @@ _This is the documentation about the core web service framework. The documentati
     4. [ServiceStack's new CSV Format](https://github.com/ServiceStack/ServiceStack/wiki/ServiceStack-CSV-Format)
     5. [[MessagePack Format]]
     6. [[ProtoBuf Format]]
+
 5. View Engines
     4. [Razor & Markdown Razor](http://razor.servicestack.net/)
       - [[Razor Notes]]
@@ -83,6 +87,7 @@ _This is the documentation about the core web service framework. The documentati
       - [Self-Hosted Razor Views](http://www.ienablemuch.com/2012/12/self-hosting-servicestack-serving.html) 
       - [Theming Razor Views](http://www.mattjcowan.com/funcoding/2013/06/24/theming-servicestack-razor-views/)
     5. [[Markdown Razor]]
+
 6. Hosts
     1. [[IIS]]
     2. [[Self-hosting]]
@@ -93,11 +98,13 @@ _This is the documentation about the core web service framework. The documentati
         - [[Run ServiceStack as a daemon on Linux]]
         - [[Run ServiceStack in Fastcgi hosted on nginx]]
         - [[Linux-Hosting-Options]]
+
 7. Security
     1. [Authentication/authorization](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization)
        - [Open Id 2.0 Support](https://github.com/ServiceStack/ServiceStack/wiki/OpenId)
     2. [[Sessions]]
     3. [[Restricting Services]]
+
 8. Advanced
     1. [Configuration options](https://github.com/ServiceStack/ServiceStack/wiki/Configuration-options)
         - [[Run ServiceStack side-by-side with another web framework]]
@@ -124,6 +131,7 @@ _This is the documentation about the core web service framework. The documentati
     2. [JavaScript Client](https://github.com/ServiceStack/ServiceStack/wiki/JavaScript-Server-Events-Client)
     3. [[C# Server Events Client]]
     4. [[Redis Server Events]]
+
 10. Plugins
     1. [[Auto Query]]
     3. [[Swagger API]]
@@ -135,31 +143,39 @@ _This is the documentation about the core web service framework. The documentati
     2. [HowTo write unit/integration tests](https://github.com/ServiceStack/ServiceStack/wiki/HowTo-write-unit-integration-tests)
 
 12. ServiceStackVS
-    1. [[Add ServiceStack Reference]]
-    2. [AngularJS App Template](https://github.com/ServiceStack/ServiceStackVS/blob/master/angular-spa.md)
+    1. [[Install ServiceStackVS]]
+    2. [[Add ServiceStack Reference]]
+    3. [AngularJS App Template](https://github.com/ServiceStack/ServiceStackVS/blob/master/angular-spa.md)
+
 13. Other Languages
     1. [[FSharp]]
         1. [Add ServiceStack Reference](https://github.com/ServiceStack/ServiceStackVS/blob/master/fsharp.md)
     2. [[VB.NET]]
+
 14. Deployment
     1. [[Deploy Multiple Sites to single AWS Instance]]
         1. [[Simple Deployments to AWS with WebDeploy]]
     2. [[Advanced Deployments with OctopusDeploy]]
+
 15. Install 3rd Party Products
     1. [Redis on Windows](https://github.com/ServiceStack/redis-windows)
     2. [RabbitMQ on Windows](https://github.com/ServiceStack/rabbitmq-windows)
+
 16. Use Cases
     1. [[Single Page Apps]] 
     2. [[Azure]]
     3. [[Logging]] 
     4. [[Bundling and Minification]]
     5. [[NHibernate]] 
+
 17. Performance
     1. [[Real world performance]] 
+
 18. How To
     1. [Sending stream to ServiceStack](http://www.codeproject.com/Articles/501608/SendingplusstreamplustoplusServiceStack)
     2. [Setting UserAgent in ServiceStack JsonServiceClient](http://www.serverside-developer.com/2012/09/setting-useragent-in-servicestack.html)
     3. [ServiceStack adding to allowed file extensions](http://jaspreetchahal.org/servicestack-adding-to-allowed-file-extensions/)
     4. [Default web service page how to](http://jaspreetchahal.org/servicestack-default-web-index-page/)
+
 19. Future
     1. [[Roadmap]]
