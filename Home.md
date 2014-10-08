@@ -133,27 +133,34 @@ _This is the documentation about the core web service framework. The documentati
 11. Tests
     1. [[Testing]] 
     2. [HowTo write unit/integration tests](https://github.com/ServiceStack/ServiceStack/wiki/HowTo-write-unit-integration-tests)
-12. Other Languages
+
+12. ServiceStack VS
+    1. [Creating your first Project](https://github.com/ServiceStack/ServiceStack/wiki/Creating-your-first-project)
+    2. [[Add ServiceStack Reference]]
+    3. [AngularJS App Template](https://github.com/ServiceStack/ServiceStackVS/blob/master/angular-spa.md)
+13. Other Languages
     1. [[FSharp]]
+        1. [Add ServiceStack Reference](https://github.com/ServiceStack/ServiceStackVS/blob/master/fsharp.md)
     2. [[VB.NET]]
-13. Deployment
+14. Deployment
     1. [[Deploy Multiple Sites to single AWS Instance]]
+        1. [Simple deployments to AWS with WebDeploy](https://github.com/ServiceStack/ServiceStack/wiki/WebDeploy-with-AWS)
     2. [[Advanced Deployments with OctopusDeploy]]
-14. Install 3rd Party Products
+15. Install 3rd Party Products
     1. [Redis on Windows](https://github.com/ServiceStack/redis-windows)
     2. [RabbitMQ on Windows](https://github.com/ServiceStack/rabbitmq-windows)
-15. Use Cases
+16. Use Cases
     1. [[Single Page Apps]] 
     2. [[Azure]]
     3. [[Logging]] 
     4. [[Bundling and Minification]]
     5. [[NHibernate]] 
-16. Performance
+17. Performance
     1. [[Real world performance]] 
-17. How To
+18. How To
     1. [Sending stream to ServiceStack](http://www.codeproject.com/Articles/501608/SendingplusstreamplustoplusServiceStack)
     2. [Setting UserAgent in ServiceStack JsonServiceClient](http://www.serverside-developer.com/2012/09/setting-useragent-in-servicestack.html)
     3. [ServiceStack adding to allowed file extensions](http://jaspreetchahal.org/servicestack-adding-to-allowed-file-extensions/)
     4. [Default web service page how to](http://jaspreetchahal.org/servicestack-default-web-index-page/)
-18. Future
+19. Future
     1. [[Roadmap]]
