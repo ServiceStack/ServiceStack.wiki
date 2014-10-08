@@ -134,10 +134,9 @@ _This is the documentation about the core web service framework. The documentati
     1. [[Testing]] 
     2. [HowTo write unit/integration tests](https://github.com/ServiceStack/ServiceStack/wiki/HowTo-write-unit-integration-tests)
 
-12. ServiceStack VS
-    1. [Creating your first Project](https://github.com/ServiceStack/ServiceStack/wiki/Creating-your-first-project)
-    2. [[Add ServiceStack Reference]]
-    3. [AngularJS App Template](https://github.com/ServiceStack/ServiceStackVS/blob/master/angular-spa.md)
+12. ServiceStackVS
+    1. [[Add ServiceStack Reference]]
+    2. [AngularJS App Template](https://github.com/ServiceStack/ServiceStackVS/blob/master/angular-spa.md)
 13. Other Languages
     1. [[FSharp]]
         1. [Add ServiceStack Reference](https://github.com/ServiceStack/ServiceStackVS/blob/master/fsharp.md)
