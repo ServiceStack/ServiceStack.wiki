@@ -155,6 +155,10 @@ base.SessionBag["cart"] = new Cart { ... };
 var cart = base.SessionBag.Get<Cart>("cart");
 ```
 
+## Use HTTP Headers to Send Session Cookies
+
+You can now make a Session-enabled request with HTTP Headers instead of Cookies. The Session HTTP Headers have a `X-` prefix before the Session Id, i.e: `X-ss-id`, `X-ss-pid` and `X-ss-opts`.
+
 # Community Resources
 
   - [Sliding session expirations in ServiceStack](http://teadriven.me.uk/2013/02/14/sliding-sessions-in-service-stack/) by [@teadriven](https://twitter.com/teadriven)
