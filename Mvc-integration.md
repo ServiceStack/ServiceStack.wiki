@@ -170,6 +170,10 @@ The Urls for metadata page and included Services:
   * [/api/todos](http://bootstrapapi.servicestack.net/api/todos) - Simple REST Service see: http://todos.servicestack.net
   * [/default.htm](http://todos.servicestack.net/) - Backbone.js TODO application talking to the TODO REST service at /api/todos
 
+## [Accessing ServiceStack from MVC](https://github.com/ServiceStack/ServiceStack/wiki/ServiceStack-Integration)
+
+Once you have MVC + ServiceStack up and running checkout [[ServiceStack Integration]] docs to explore different ways of accessing ServiceStack from MVC.
+
   [1]: https://github.com/ServiceStack/ServiceStack/blob/master/NuGet/ServiceStack.Host.Mvc/content/README.txt
   [2]: https://nuget.org/packages/ServiceStack.Host.Mvc/
   [3]: https://github.com/ServiceStack/ServiceStack/blob/master/NuGet/ServiceStack.Host.Mvc/content/README.txt#L10
