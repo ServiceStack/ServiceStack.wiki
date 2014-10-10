@@ -324,3 +324,30 @@ client.RegisterNamedReceiver<JavaScriptReceiver>("css");
 ```
 
 As seen above the **target** names are **case-insensitive** and `-` are collapsed to cater for JavaScript/CSS naming conventions.
+
+## Add Authentication support to .NET ServerEvents Client
+
+The explicit `Authenticate` and `AuthenticateAsync` API's can be used to authenticate the ServerEvents ServiceClient which **shares cookies** with the WebRequest that connects to the `/event-stream` so authenticating with the Server Events ServiceClient will also authenticate the `/event-stream` HTTP Connection:
+
+```csharp
+client.Authenticate(new Authenticate {
+    provider = CredentialsAuthProvider.Name,
+    UserName = "user",
+    Password = "pass",
+    RememberMe = true,
+});
+
+client.Start();
+```
+
+This is equivalent to:
+
+```csharp
+client.ServiceClient.Post(new Authenticate {
+    provider = CredentialsAuthProvider.Name,
+    UserName = "user",
+    Password = "pass",
+    RememberMe = true,
+});
+```
+
