@@ -1,5 +1,6 @@
 ### Blog posts
 
+  - [How to upload and download binary files from Azure](http://alistefano.wordpress.com/2014/10/10/servicestack-tutorial-how-to-upload-and-download-binary-files-from-azure/) by [Alessandro Distefano](http://alistefano.wordpress.com/about/)
   - [Hosting an ember-cli app inside a ServiceStack (or any) MVC app](http://iwayneo.blogspot.co.uk/2014/10/hosting-ember-cli-app-inside.html) by [@wayne_douglas](https://twitter.com/wayne_douglas)
   - [Distributed Caching using Redis Server with .NET/C# Client](http://www.codeproject.com/Articles/636730/Distributed-Caching-using-Redis) by [Sem.Shekhovtsov](http://www.codeproject.com/script/Membership/View.aspx?mid=6495187)
   - [Create web services in .NET in a snap with ServiceStack](http://www.techrepublic.com/article/create-web-services-in-net-in-a-snap-with-servicestack/) by [@techrepublic](https://twitter.com/techrepublic)
