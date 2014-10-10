@@ -36,6 +36,7 @@ class ServerEventsFeature
     UnRegisterPath = "/event-unregister";    // Where to unregister your subscription
     SubscribersPath = "/event-subscribers";  // Where to view public info of channel subscribers 
 
+    LimitToAuthenticatedUsers = false;       // Return `401 Unauthorized` to non-authenticated clients
     Timeout = TimeSpan.FromSeconds(30);      // How long to wait for heartbeat before unsubscribing
     HeartbeatInterval = TimeSpan.FromSeconds(10); // Client Interval for sending heartbeat messages
 
