@@ -1,5 +1,9 @@
 ServiceStack with its strong foundations as a remote services framework and it's [easy and versatile HTML support](http://razor.servicestack.net/) makes it the ideal services framework to create Single Page Apps.
 
+## [AngularJS App Template](https://github.com/ServiceStack/ServiceStackVS/blob/master/angular-spa.md)
+
+AngularJS App is a new template in [ServiceStackVS](https://github.com/ServiceStack/ServiceStack/wiki/Creating-your-first-project) that provides a modern opinionated web technology stack for developing rich Single Page Apps with [AngularJS](https://angularjs.org) and ServiceStack.
+
 # Community Resources
 
   - [Hosting an ember-cli app inside a ServiceStack (or any) MVC app](http://iwayneo.blogspot.co.uk/2014/10/hosting-ember-cli-app-inside.html) by [@wayne_douglas](https://twitter.com/wayne_douglas)
