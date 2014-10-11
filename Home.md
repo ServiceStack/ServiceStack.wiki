@@ -150,7 +150,7 @@ _This is the documentation about the core web service framework. The documentati
 
 13. Other Languages
     1. [[FSharp]]
-        1. [Add ServiceStack Reference](https://github.com/ServiceStack/ServiceStackVS/blob/master/fsharp.md)
+        1. [Add ServiceStack Reference](https://github.com/ServiceStack/ServiceStack/wiki/FSharp-Add-ServiceStack-Reference)
     2. [[VB.NET]]
 
 14. Deployment
