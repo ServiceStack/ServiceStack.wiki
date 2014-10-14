@@ -36,11 +36,13 @@
 
 3. Clients
     1. [Overview](https://github.com/ServiceStack/ServiceStack/wiki/Clients-overview)
-    2. [[C# client]]
-    3. [Silverlight client](https://github.com/ServiceStack/ServiceStack/wiki/SilverlightServiceClient)
-    4. [[JavaScript client]]
-    5. [[Dart Client]]
-    6. [MQ Clients](https://github.com/ServiceStack/ServiceStack/wiki/Messaging)
+    2. [C#/.NET client](https://github.com/ServiceStack/ServiceStack/wiki/C%23-client)
+        1. [C# Add Reference](https://github.com/ServiceStack/ServiceStack/wiki/Add-ServiceStack-Reference)
+        2. [F# Add Reference](https://github.com/ServiceStack/ServiceStack/wiki/FSharp-Add-ServiceStack-Reference)
+    4. [Silverlight client](https://github.com/ServiceStack/ServiceStack/wiki/SilverlightServiceClient)
+    5. [[JavaScript client]]
+    6. [[Dart Client]]
+    7. [MQ Clients](https://github.com/ServiceStack/ServiceStack/wiki/Messaging)
 
 4. Formats
     1. [Overview](https://github.com/ServiceStack/ServiceStack/wiki/Formats)
