@@ -65,7 +65,7 @@ A list of all of the plugins available on ServiceStack and how to add them:
 These plugins below **are already added by default**, you can remove or customize them using the methods described above.
 
 ### Metadata Feature
-Provides ServiceStack's [auto-generated metadata pages](http://www.servicestack.net/RedisAdminUI/metadata).  
+Provides ServiceStack's [auto-generated metadata pages](https://github.com/ServiceStack/ServiceStack/wiki/Metadata-page).  
 
 ```csharp
 var feature = Plugins.FirstOrDefault(x => x is MetadataFeature); 
@@ -73,7 +73,7 @@ Plugins.RemoveAll(x => x is MetadataFeature);
 ```
 
 ### Predefined Routes
-Provides ServiceStack's [pre-defined routes](http://www.servicestack.net/ServiceStack.Hello/#predefinedroutes) used in the built-in [C# Service Clients](https://github.com/ServiceStack/ServiceStack/wiki/C%23-client).  
+Provides ServiceStack's [pre-defined routes](https://github.com/ServiceStack/ServiceStack/wiki/Routing#pre-defined-routes) used in the built-in [C# Service Clients](https://github.com/ServiceStack/ServiceStack/wiki/C%23-client).  
 
 ```csharp
 var feature = Plugins.FirstOrDefault(x => x is PredefinedRoutesFeature); 
@@ -114,11 +114,11 @@ var feature = Plugins.FirstOrDefault(x => x is MarkdownFormat);
 Plugins.RemoveAll(x => x is MarkdownFormat); 
 ```
 
-The entire [www.servicestack.net/docs](http://www.servicestack.net/docs) website is rendered using static Markdown. More information of Razor Markdown features can be found in:
+The entire [docs.servicestack.net](http://docs.servicestack.net/docs) website is rendered using static Markdown. More information of Razor Markdown features can be found in:
 
   - [Introduction to Markdown Razor](https://github.com/ServiceStack/ServiceStack/wiki/Markdown-Razor)
-  - [Mardown Razor Features](http://www.servicestack.net/docs/markdown/markdown-features)
-  - [How Docs is built with Markdown](http://www.servicestack.net/docs/markdown/about)
+  - [Markdown Razor Features](https://github.com/ServiceStack/ServiceStack/wiki/Markdown-Razor)
+  - [How Docs is built with Markdown](http://docs.servicestack.net/markdown/about)
 
 ## Available Plugins
 
@@ -259,11 +259,11 @@ Plugins.Add(new RequestLogsFeature());
 
 The `IRequestLogger` is a great way to introspect and analyze your service requests in real-time. Here's a screenshot from the [http://bootstrapapi.apphb.com](http://bootstrapapi.apphb.com) website:
 
-![Live Screenshot](http://www.servicestack.net/img/request-logs-01.png)
+![Live Screenshot](http://mono.servicestack.net/img/request-logs-01.png)
 
 It supports multiple queryString filters and switches so you filter out related requests for better analysis and debuggability:
 
-![Request Logs Usage](http://www.servicestack.net/img/request-logs-02.png)
+![Request Logs Usage](http://mono.servicestack.net/img/request-logs-02.png)
 
 The [RequestLogsService](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/Admin/RequestLogsService.cs) is just a simple C# service under-the-hood but is a good example of how a little bit of code can provide a lot of value in ServiceStack's by leveraging its generic, built-in features.
 
