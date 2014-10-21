@@ -12,7 +12,7 @@ After clicking OK, the servers DTO's and [ServiceStack.Client](https://www.nuget
 
 [![Calling ServiceStack Service with FSharp](https://raw.githubusercontent.com/ServiceStack/Assets/master/img/release-notes/fsharp-add-servicestack-reference.png)](https://raw.githubusercontent.com/ServiceStack/Assets/master/img/release-notes/fsharp-add-servicestack-reference.png)
 
-### Updating a ServiceStack Reference
+### Update a ServiceStack Reference
 
 Updating a ServiceStack reference works intuitively where you just have to click on the DTO's you want to update and click **Update ServiceStack Reference** on the context menu:
 
