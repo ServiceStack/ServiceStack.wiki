@@ -32,7 +32,7 @@
     13. [[Security]]
     14. [[Debugging]]
     15. [JavaScript Client Library](https://github.com/ServiceStack/ServiceStack/wiki/ss-utils.js-JavaScript-Client-Library)
-    16. [[Add ServiceStack Reference]]
+    16. [[Add ServiceStack Reference](https://github.com/ServiceStack/ServiceStack/wiki/Add-Update-ServiceStack-Reference)]
 
 3. Clients
     1. [Overview](https://github.com/ServiceStack/ServiceStack/wiki/Clients-overview)
@@ -116,7 +116,7 @@
 
 12. ServiceStackVS
     1. [[Install ServiceStackVS]]
-    2. [[Add ServiceStack Reference]]
+    2. [[Add ServiceStack Reference](https://github.com/ServiceStack/ServiceStack/wiki/Add-Update-ServiceStack-Reference)]
     3. [AngularJS App Template](https://github.com/ServiceStack/ServiceStackVS/blob/master/angular-spa.md)
 
 13. Other Languages
