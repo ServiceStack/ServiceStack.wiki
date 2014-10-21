@@ -60,22 +60,22 @@ This does mean that each type name needs to be unique which is a best-practice t
 
 ### FSharp Configuration
 
-The header in the generated DTO's show the different options F# native types support with their defaults:
+The header in the generated DTO's show the different options F# native types support with their defaults. Default values are shown with the comment prefix of `//`. To override a value, remove the `//` and specify the value to the right of the `:`. Any value uncommented will be sent to the server to override any server defaults.
 
 ```fsharp
 (* Options:
+Date: 2014-10-21 00:45:38
 Version: 1
 BaseUrl: http://stackapis.servicestack.net
 
-ServerVersion: 1
-MakeDataContractsExtensible: False
-AddReturnMarker: True
-AddDescriptionAsComments: True
-AddDataContractAttributes: False
-AddIndexesToDataMembers: False
-AddResponseStatus: False
-AddImplicitVersion: 
-InitializeCollections: True
+//MakeDataContractsExtensible: False
+//AddReturnMarker: True
+//AddDescriptionAsComments: True
+//AddDataContractAttributes: False
+//AddIndexesToDataMembers: False
+//AddResponseStatus: False
+//AddImplicitVersion: 
+//InitializeCollections: True
 *)
 ```
 
