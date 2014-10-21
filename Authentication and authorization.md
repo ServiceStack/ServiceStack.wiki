@@ -395,6 +395,38 @@ Different customization and extension points and strategies to extend the UserAu
 
 ## Customizing AuthProviders
 
+### Customizing User Roles and Permissions
+
+The default implementation of User Roles and Permissions on [AuthUserSession](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/AuthUserSession.cs) shows how ServiceStack's `[RequiredRole]` and `[RequiredPermission]` [Roles and Permission attributes](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization#the-requiredrole-and-requiredpermission-attributes) are validated:
+ 
+```csharp
+public virtual bool HasPermission(string permission)
+{
+    var managesRoles = HostContext.TryResolve<IAuthRepository>() as IManageRoles;
+    if (managesRoles != null)
+    {
+        return managesRoles.HasPermission(this.UserAuthId, permission);
+    }
+
+    return this.Permissions != null && this.Permissions.Contains(permission);
+}
+
+public virtual bool HasRole(string role)
+{
+    var managesRoles = HostContext.TryResolve<IAuthRepository>() as IManageRoles;
+    if (managesRoles != null)
+    {
+        return managesRoles.HasRole(this.UserAuthId, role);
+    }
+
+    return this.Roles != null && this.Roles.Contains(role);
+}
+```
+
+These APIs are `virtual` so they can be overridden in both your Custom `AuthUserSession`. They default to looking at the `Roles` and `Permissions` collections stored on the Session. These collections are normally sourced from the `AuthUserRepository` when persisting the [UserAuth and UserAuthDetails POCO's](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/Auth/UserAuth.cs) and are used to populate the `UserAuthSession` on successful Authentication. These collections can be further customized by AuthProviders which is what `AspNetWindowsAuthProvider` does to add [Authenticated WindowsAuth Roles](https://github.com/ServiceStack/ServiceStack/blob/9773b7fccc31ac4d715a02221f396b46cd14d7db/src/ServiceStack/Auth/AspNetWindowsAuthProvider.cs#L126).
+
+As seen above Roles/Permissions can instead be managed by AuthProviders that implement `IManageRoles` API which is what OrmLiteAuthProvider uses to look at distinct RDBMS tables to validate Roles/Permissions:
+
 ### IManageRoles API
 
 The [IManageRoles API](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/Auth/IAuthRepository.cs#L26) 
