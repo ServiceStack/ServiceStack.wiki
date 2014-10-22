@@ -26,7 +26,7 @@ Once the instance is ready, we can grab the **password** generated for us from t
 ## Configuring our AppHost
 We have all the require information and our Redis Cache instance is running, we can now configure our AppHost to use it! 
 
-To make it simple to use the IRedisClient from our web service methods, we can register an `IRedisClientsManager` to handle the clients for us. This way, we can use the `Redis` property from the base class of our services to perform actions on the Redis instance. 
+To make it simple to use the [IRedisClient](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/Redis/IRedisClient.cs) from our web service methods, we can register an `IRedisClientsManager` to handle the clients for us. This way, we can use the `Redis` property from the base class of our services to perform actions on the Redis instance. 
 
 ```
 public override void Configure(Container container)
