@@ -11,7 +11,7 @@ ServiceStackVS offers the generation and updating of these clients through the s
 Options for the generated DTOs can be changed by updating the commented section in the header of the file. Each language will have different options based on what is applicable to that language. For details on these options, please see the specific language wiki page.
 
 * [C# Options](https://github.com/ServiceStack/ServiceStack/wiki/Add-ServiceStack-Reference#change-default-server-configuration)
-* [F# Options](https://github.com/ServiceStack/ServiceStack/wiki/FSharp-Add-ServiceStack-Reference)
+* [F# Options](https://github.com/ServiceStack/ServiceStack/wiki/FSharp-Add-ServiceStack-Reference#change-default-server-configuration)
 * VB.Net Options
 
 ## Advantages over WCF
