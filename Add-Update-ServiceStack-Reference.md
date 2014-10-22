@@ -12,7 +12,7 @@ Options for the generated DTOs can be changed by updating the commented section 
 
 * [C# Options](https://github.com/ServiceStack/ServiceStack/wiki/Add-ServiceStack-Reference#change-default-server-configuration)
 * [F# Options](https://github.com/ServiceStack/ServiceStack/wiki/FSharp-Add-ServiceStack-Reference#change-default-server-configuration)
-* VB.Net Options
+* [VB.Net Options](https://github.com/ServiceStack/ServiceStack/wiki/VB.Net-Add-ServiceStack-Reference)
 
 ## Advantages over WCF
 
