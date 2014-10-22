@@ -39,7 +39,6 @@
     2. [C#/.NET client](https://github.com/ServiceStack/ServiceStack/wiki/C%23-client)
         1. [C# Add Reference](https://github.com/ServiceStack/ServiceStack/wiki/CSharp-Add-ServiceStack-Reference)
         2. [F# Add Reference](https://github.com/ServiceStack/ServiceStack/wiki/FSharp-Add-ServiceStack-Reference)
-        3. [VB.Net Add Reference](https://github.com/ServiceStack/ServiceStack/wiki/VB.Net-Add-ServiceStack-Reference)
     4. [Silverlight client](https://github.com/ServiceStack/ServiceStack/wiki/SilverlightServiceClient)
     5. [[JavaScript client]]
     6. [[Dart Client]]
