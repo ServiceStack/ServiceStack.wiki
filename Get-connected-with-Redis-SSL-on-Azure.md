@@ -94,7 +94,7 @@ public class Todo
 }
 ```
 
-Another property that is automatically wired up by registering our PooledRedisClientManager is the `Cache` property which gives us an easy way to handle caching using `Request.ToOptimizedResultUsingCache`. The snippet below is from the [Northwind example](https://github.com/ServiceStackApps/Northwind).
+Another property that is automatically wired up by registering our PooledRedisClientManager is the `Cache` property which gives us an easy way to handle caching using `[Request.ToOptimizedResultUsingCache](https://github.com/ServiceStack/ServiceStack/wiki/Caching#cache-a-response-of-a-service)`. The snippet below is from the [Northwind example](https://github.com/ServiceStackApps/Northwind).
 
 ```
 public object Get(CachedCustomers request)
