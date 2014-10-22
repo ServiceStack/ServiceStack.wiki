@@ -122,7 +122,7 @@ Public Partial Class GetAnswers
 
 ### AddDescriptionAsComments
 
-Converts any textual Description in `[Description]` attributes as VB.Net class Doc comments which allows your API to add intellisense in client projects:
+Converts any textual Description in `<Description>` attributes as VB.Net class Doc comments which allows your API to add intellisense in client projects:
 
 ```VB.Net
 '''<Summary>
@@ -133,7 +133,7 @@ Public Class GetAnswers
 
 ### AddDataContractAttributes
 
-Decorates all DTO types with `[DataContract]` and properties with `[DataMember]` as well as adding default XML namespaces for all VB.Net namespaces used:
+Decorates all DTO types with `<DataContract>` and properties with `<DataMember>` as well as adding default XML namespaces for all VB.Net namespaces used:
 
 ```VB.Net
 <Assembly: ContractNamespace("http://schemas.servicestack.net/types", ClrNamespace:="StackApis.ServiceModel.Types")>
