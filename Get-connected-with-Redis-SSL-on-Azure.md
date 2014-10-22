@@ -1,19 +1,22 @@
-In ServiceStack 4.0.33 there has been support added for Redis SSL connections. Even though Redis is a back-end system not usually exposed to the wider internet, using SSL where it's available is good practice. Azure Redis offers SSL connects as standard and Redis instance can be created and connected with [ServiceStack.Redis](https://github.com/ServiceStack/ServiceStack.Redis) very quickly.
+With the release of **v4.0.33+**, the [ServiceStack.Redis](https://github.com/ServiceStack/ServiceStack.Redis) client has added support for SSL making it suitable for accessing remote Redis server instances over a secure SSL connection.
 
-## Getting ready
-First we are going to need a Redis instance to connect to, for this example we will be using Azure, so you will need an active account which you can create at the [Azure home page](https://azure.microsoft.com/).
+Redis is normally used as a back-end datastore whose access is typically limited to Internal networks or authorized networks protected via firewalls. The new SSL Support in the Redis Client also enables secure access to a redis-server instance over the Internet and public networks as well, a scenario that's been recently popularized by Cloud hosting environments like [Azure Redis Cache](http://azure.microsoft.com/en-us/services/cache/).
 
-Once you have access to the [Azure portal](https://portal.azure.com/), we can create a new Redis instance by very simply in 3 steps.
+## Getting Started
 
-1.Click `New` at the bottom left of the portal.
+First we'll need a Redis instance to connect to, for this example we will be using Azure, so you will need an active account which you can create at the [Azure home page](https://azure.microsoft.com/).
+
+Once you have access to the [Azure portal](https://portal.azure.com/), we can create a new Redis instance with 3 easy steps:
+
+1. Click `New` at the bottom left of the portal
 
 ![New](https://github.com/ServiceStack/Assets/raw/master/img/wikis/redis/azure-new-button.png)
 
-2.Select Redis Cache from the list.
+2. Select Redis Cache from the list
 
 ![Redis instance menu item](https://github.com/ServiceStack/Assets/raw/master/img/wikis/redis/azure-create-redis.png)
 
-3.Specify a DNS name, size, resource group and location.
+3. Specify a DNS name, size, resource group and location
 
 ![Create instance](https://github.com/ServiceStack/Assets/raw/master/img/wikis/redis/azure-create-redis-demo.png)
 
@@ -24,26 +27,30 @@ Once the instance is ready, we can grab the **password** generated for us from t
 ![Created Redis Instance and Keys menu](https://github.com/ServiceStack/Assets/raw/master/img/wikis/redis/azure-redis-instance.png)
 
 ## Configuring our AppHost
+
 We have all the require information and our Redis Cache instance is running, we can now configure our AppHost to use it! 
 
-To make it simple to use the [IRedisClient](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/Redis/IRedisClient.cs) from our web service methods, we can register an `IRedisClientsManager` to handle the clients for us. This way, we can use the `Redis` property from the base class of our services to perform actions on the Redis instance. 
+To make it simple to use the [IRedisClient](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/Redis/IRedisClient.cs) from our web service methods, we can register an `IRedisClientsManager` to handle the clients for us. This way, we can use the `base.Redis` property from our services to access the Redis server instance. 
 
 ```
 public override void Configure(Container container)
 {
-    var connectionString = AppSettings.GetString("AzureRedisConnectionString");
-    var pool = new PooledRedisClientManager(connectionString);
-    container.Register<IRedisClientsManager>(pool);
+    var connString = AppSettings.GetString("RedisConnectionString");
+    container.Register<IRedisClientsManager>(c => 
+        new RedisManagerPool(connectionString));
 }
 ```
 
-We are getting our Redis connection string from our AppSettings. The Redis connection string is made up of the domain name of the instance parsing query string parameters to specify other configuration options. For example, `{AzureRedisKey}@servicestackdemo.redis.cache.windows.net?ssl=true` is the value of the connection string in this example.
+We are getting our Redis connection string from our Web.Config `<appSettings/>`. The Redis connection string is made up of the domain name of the instance parsing query string parameters to specify other configuration options. In our example the format of the connection string looks like:
 
-## Accessing Redis from a web service
-Let's look at a simple example that can show our instance is working. We have a "Todo" service that persists items to our Redis instance.
+    {AzureRedisKey}@servicestackdemo.redis.cache.windows.net?ssl=true 
+
+## Accessing Redis from a Web Service
+
+We can now try a simple example to test that our instance is working. Here's an example of a simple "Todo" service that persists items to our Redis instance:
 
 ```
-// Create your ServiceStack rest-ful web service implementation. 
+// Create your ServiceStack Web Service
 public class TodoService : Service
 {
     public object Get(Todo todo)
@@ -59,21 +66,21 @@ public class TodoService : Service
     // Handles creating and updating the Todo items.
     public Todo Post(Todo todo)
     {
-        var redis = Redis.As<Todo>();
+        var todos = Redis.As<Todo>();
 
         //Get next id for new todo
-        if (todo.Id == default(long))
-            todo.Id = redis.GetNextSequence();
+        todo.Id = todos.GetNextSequence();
 
-        redis.Store(todo);
+        todos.Store(todo);
 
         return todo;
     }
 
-    // Handles creating and updating the Todo items.
+    // Handles updating the Todo items.
     public Todo Put(Todo todo)
     {
-        return Post(todo);
+        Redis.As<Todo>().Store(todo);
+        return todo;
     }
 
     // Handles Deleting the Todo item
@@ -94,7 +101,9 @@ public class Todo
 }
 ```
 
-Another property that is automatically wired up by registering our PooledRedisClientManager is the `Cache` property which gives us an easy way to handle caching using [`Request.ToOptimizedResultUsingCache`](https://github.com/ServiceStack/ServiceStack/wiki/Caching#cache-a-response-of-a-service). The snippet below is from the [Northwind example](https://github.com/ServiceStackApps/Northwind).
+You can try a redis-powered TODO's web app like this in our [todos.servicestack.net](http://todos.servicestack.net) Live Demo.
+
+Another property automatically injected when registering our `RedisManagerPool` is `base.Cache` which provides a substitutable [Caching abstraction](https://github.com/ServiceStack/ServiceStack/wiki/Caching) our Services can use to cache results. E.g. we can make use of ServiceStack's high-level Caching API in [Request.ToOptimizedResultUsingCache](https://github.com/ServiceStack/ServiceStack/wiki/Caching#cache-a-response-of-a-service) to enable maximum performance of your Services:
 
 ```
 public object Get(CachedCustomers request)
@@ -105,4 +114,7 @@ public object Get(CachedCustomers request)
             .Get(new Customers()));
 }
 ```
+
+This snippet is from the [Northwind example](https://github.com/ServiceStackApps/Northwind).
+
 
