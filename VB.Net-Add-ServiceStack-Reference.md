@@ -111,7 +111,7 @@ End Class
 
 ### AddReturnMarker
 
-AddReturnMarker annotates Request DTO's with an `IReturn<TResponse>` marker referencing the Response type ServiceStack infers your Service to return:
+AddReturnMarker annotates Request DTO's with an `IReturn(Of T)` marker referencing the Response type ServiceStack infers your Service to return:
 
 ```VB.Net
 Public Partial Class GetAnswers
