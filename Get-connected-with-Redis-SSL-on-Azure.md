@@ -1,4 +1,4 @@
-In ServiceStack 4.0.33 there has been support added for Redis SSL connections. Even though Redis is a backend system not usually exposed to the wirer internet, using SSL where it's available is good practise. Azure Redis offers SSL connects as standard and Redis instance can be created and connected with ServiceStack.Redis very quickly.
+In ServiceStack 4.0.33 there has been support added for Redis SSL connections. Even though Redis is a back-end system not usually exposed to the wider internet, using SSL where it's available is good practice. Azure Redis offers SSL connects as standard and Redis instance can be created and connected with ServiceStack.Redis very quickly.
 
 ## Getting ready
 First we are going to need a Redis instance to connect to, for this example we will be using Azure, so you will need an active account which you can create at the [Azure home page](https://azure.microsoft.com/).
