@@ -8,6 +8,8 @@ Our goal with Native Types is to provide an alternative for sharing DTO dlls, th
 
 ServiceStackVS offers the generation and updating of these clients through the same context for C#, F# and VB.Net. This gives developers a consistent way of creating and updating your DTOs regardless of your language of choice.
 
+![CSharp server with VB.Net client example](https://github.com/ServiceStack/Assets/raw/master/img/servicestackvs/servicestack%20reference/csharp-server-vb-client.gif)
+
 Options for the generated DTOs can be changed by updating the commented section in the header of the file. Each language will have different options based on what is applicable to that language. For details on these options, please see the specific language wiki page.
 
 * [C# Options](https://github.com/ServiceStack/ServiceStack/wiki/Add-ServiceStack-Reference#change-default-server-configuration)
