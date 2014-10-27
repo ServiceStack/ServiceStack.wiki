@@ -50,7 +50,7 @@ By inheriting [AuthUserSession](https://github.com/ServiceStack/ServiceStack/blo
 
 > When inheriting from `AuthUserSession` you will need to annotate your properties with `[DataMember]` as AuthUserSession is a DataContract class.
 
-### Session events
+## Session events
 
 Inheriting from the AuthUserSession also lets you add custom logic for different events in the User Session life-cycle:
 
@@ -61,6 +61,59 @@ virtual void OnAuthenticated(IServiceBase authService, IAuthSession session,
     IAuthTokens tokens, Dictionary<string, string> authInfo) {}
 virtual void OnLogout(IServiceBase authService) {}
 ```
+
+### Auth Events
+
+The same authentication hooks that are available in the Custom UserSession above are also available in `IAuthEvents` API: 
+
+```csharp
+public interface IAuthEvents
+{
+    void OnRegistered(IRequest req, IAuthSession session, IServiceBase registerService);
+    void OnAuthenticated(IRequest req, IAuthSession session, IServiceBase authService, 
+        IAuthTokens tokens, Dictionary<string, string> authInfo);
+    void OnLogout(IRequest req, IAuthSession session, IServiceBase authService);
+    void OnCreated(IRequest req, IAuthSession session);
+}
+```
+
+The new AuthEvents API provide a loose-typed way where plugins can tap into the same hooks by registering it with `AuthFeature.AuthEvents`, e.g:
+
+```csharp
+public class WebSudoFeature : IPlugin, IAuthEvents
+{
+    public void Register(IAppHost appHost)
+    {
+        ...
+        var authFeature = appHost.GetPlugin<AuthFeature>();
+        authFeature.AuthEvents.Add(this);
+    }
+
+    // Add implementations of all `IAuthEvents` handlers
+    public void OnCreated(IRequest httpReq, IAuthSession session) { ... }
+}
+```
+
+An alternative way for accessing `IAuthEvents` is to register it like a normal dependency, e.g:
+
+```csharp
+container.RegisterAs<LogAuthEvents,IAuthEvents>();
+```
+
+To simplify custom implementations you can inherit from the empty concrete [AuthEvents](https://github.com/ServiceStack/ServiceStack/blob/7eb3a34a2e545a54c2591665328c16c5d398d37a/src/ServiceStack/Auth/AuthEvents.cs#L18-L25) and choose to only implement the callbacks you're interested in, e.g:
+
+```csharp
+public class LogAuthEvents : AuthEvents
+{
+    public static ILog Log = LogManager.GetLogger(typeof(LogAuthEvents));
+
+    public override void OnLogout(IRequest httpReq, IAuthSession session, IServiceBase authService) 
+    {
+        Log.DebugFormat("User #{0} {1} has logged out", session.UserAuthId, session.UserName);
+    }
+}
+```
+
 ### Accessing Typed Session
 
 You can access your custom UserAuth session inside your service using the `SesssionAs<T>()` extension method, e.g:
