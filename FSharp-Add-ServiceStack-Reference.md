@@ -53,7 +53,7 @@ As the ordering contraint in F# conflicted with the ordering of types by C# name
 typesConfig.GlobalNamespace = "Client.Namespace";
 ```
 
-This does mean that each type name needs to be unique which is a best-practice that's now a requirement in order to make use of F# native types. Another semantic difference is that any C# partial classes become top-level classes when translated to F#.  
+This does mean that each type name needs to be unique which is a best-practice that's now a requirement in order to make use of F# native types. Another semantic difference is that any C# nested classes become top-level classes when translated to F#.  
 
 ### FSharp Configuration
 
