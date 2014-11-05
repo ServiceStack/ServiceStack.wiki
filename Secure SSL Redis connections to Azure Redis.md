@@ -117,4 +117,13 @@ public object Get(CachedCustomers request)
 
 This snippet is from the [Northwind example](https://github.com/ServiceStackApps/Northwind).
 
+## Troubleshooting
 
+### Add Required SSL Certificates to work in Mono
+
+Connecting to Azure Redis Cache via SSL requires Microsoft SSL Certificates. The required certificates can be imported and registered with Mono by running the commands below:
+
+    $ sudo mozroots --import --machine --sync
+    $ sudo certmgr -ssl -m https://go.microsoft.com
+    $ sudo certmgr -ssl -m https://nugetgallery.blob.core.windows.net
+    $ sudo certmgr -ssl -m https://nuget.org
