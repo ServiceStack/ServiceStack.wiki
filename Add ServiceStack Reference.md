@@ -14,6 +14,12 @@ ServiceStackVS offers the generation and updating of these clients through the s
 
 ## Example Usage
 
+> C# Android PCL Client example
+
+![C# Android PCL Client example](https://raw.githubusercontent.com/ServiceStack/ServiceStackVS/master/Images/android-add-ref-demo.gif)
+
+> VB.NET client talking with C# Server example
+
 ![CSharp server with VB.Net client example](https://github.com/ServiceStack/Assets/raw/master/img/servicestackvs/servicestack%20reference/csharp-server-vb-client.gif)
 
 Options for the generated DTOs can be changed by updating the commented section in the header of the file. Each language will have different options based on what is applicable to that language. For details on these options, please see the specific language wiki page.
