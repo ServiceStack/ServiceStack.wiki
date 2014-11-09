@@ -166,6 +166,7 @@ _This is the documentation about the core web service framework. The documentati
 16. Use Cases
     1. [[Single Page Apps]] 
     2. [[Azure]]
+      1. [Connecting to Azure Redis via SSL](https://github.com/ServiceStack/ServiceStack/wiki/Secure-SSL-Redis-connections-to-Azure-Redis)
     3. [[Logging]] 
     4. [[Bundling and Minification]]
     5. [[NHibernate]] 
