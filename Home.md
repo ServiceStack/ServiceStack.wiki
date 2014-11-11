@@ -66,6 +66,7 @@ _This is the documentation about the core web service framework. The documentati
     2. [C#/.NET client](https://github.com/ServiceStack/ServiceStack/wiki/C%23-client)
         1. [C# Add ServiceStack Reference](https://github.com/ServiceStack/ServiceStack/wiki/Add-ServiceStack-Reference)
         2. [F# Add ServiceStack Reference](https://github.com/ServiceStack/ServiceStack/wiki/FSharp-Add-ServiceStack-Reference)
+        3. [VB.NET Add ServiceStack Reference](https://github.com/ServiceStack/ServiceStack/wiki/VB.Net-Add-ServiceStack-Reference)
     4. [Silverlight client](https://github.com/ServiceStack/ServiceStack/wiki/SilverlightServiceClient)
     5. [[JavaScript client]]
     6. [[Dart Client]]
@@ -153,6 +154,7 @@ _This is the documentation about the core web service framework. The documentati
     1. [[FSharp]]
         1. [Add ServiceStack Reference](https://github.com/ServiceStack/ServiceStack/wiki/FSharp-Add-ServiceStack-Reference)
     2. [[VB.NET]]
+        1. [Add ServiceStack Reference](https://github.com/ServiceStack/ServiceStack/wiki/VB.Net-Add-ServiceStack-Reference)
 
 14. Deployment
     1. [[Deploy Multiple Sites to single AWS Instance]]
