@@ -59,11 +59,11 @@ _This is the documentation about the core web service framework. The documentati
     13. [[Security]]
     14. [[Debugging]]
     15. [JavaScript Client Library](https://github.com/ServiceStack/ServiceStack/wiki/ss-utils.js-JavaScript-Client-Library)
-    16. [[Add ServiceStack Reference]]
 
 3. Clients
     1. [Overview](https://github.com/ServiceStack/ServiceStack/wiki/Clients-overview)
     2. [C#/.NET client](https://github.com/ServiceStack/ServiceStack/wiki/C%23-client)
+    3. [[Add ServiceStack Reference]]
         1. [C# Add ServiceStack Reference](https://github.com/ServiceStack/ServiceStack/wiki/CSharp-Add-ServiceStack-Reference)
         2. [F# Add ServiceStack Reference](https://github.com/ServiceStack/ServiceStack/wiki/FSharp-Add-ServiceStack-Reference)
         3. [VB.NET Add ServiceStack Reference](https://github.com/ServiceStack/ServiceStack/wiki/VB.Net-Add-ServiceStack-Reference)
