@@ -13,7 +13,7 @@ var redisHost = AppSettings.GetString("RedisHost");
 if (redisHost != null)
 {
     container.Register<IRedisClientsManager>(
-        new PooledRedisClientManager(redisHost));
+        new RedisManagerPool(redisHost));
 
     container.Register<IServerEvents>(c => 
         new RedisServerEvents(c.Resolve<IRedisClientsManager>()));
@@ -27,6 +27,8 @@ The above configuration will use Redis ServerEvents if there's a `RedisHost` **a
 ```xml
 <add key="RedisHost" value="localhost:6379" />
 ```
+
+> RedisServerEvents is in the [ServiceStack.Server](http://www.nuget.org/packages/ServiceStack.Server) NuGet Package.
 
 ### Cross-platform Memory and Redis ServerEvent Enabled Chat.exe
 
