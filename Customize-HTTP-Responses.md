@@ -3,7 +3,7 @@ ServiceStack provides multiple ways to customize your services HTTP response. Ea
   1. Decorating it inside a `HttpResult` object
   2. Throwing or returning a `HttpError` 
   3. Using a Request or Response [Filter Attribute](https://github.com/ServiceStack/ServiceStack/wiki/Filter-attributes) like the built-in `[AddHeader]` (or your own) or using a [Global Request or Response Filter](https://github.com/ServiceStack/ServiceStack/wiki/Request-and-response-filters).
-  4. Modifying output by accessing your services `base.Response` [IHttpResponse API](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/ServiceHost/IHttpResponse.cs)
+  4. Modifying output by accessing your services `base.Response` [IHttpResponse API](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/Web/IHttpResponse.cs)
 
 Here are some code examples below using these different approaches:
 
@@ -39,7 +39,7 @@ public class HelloService : Service
 
 ### Using a [Request or Response Filter Attribute](https://github.com/ServiceStack/ServiceStack/wiki/Filter-attributes)
 
-Example 4). uses the in-built [AddHeaderAttribute](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/AddHeaderAttribute.cs) to modify the HTTP Response using a [Request Filter attribute](https://github.com/ServiceStack/ServiceStack/wiki/Filter-attributes). You can also modify all HTTP Service Responses by using a [Global Request or Response Filter](https://github.com/ServiceStack/ServiceStack/wiki/Request-and-response-filters): 
+Example 4). uses the in-built [AddHeaderAttribute](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/AddHeaderAttribute.cs) to modify the HTTP Response using a [Request Filter attribute](https://github.com/ServiceStack/ServiceStack/wiki/Filter-attributes). You can also modify all HTTP Service Responses by using a [Global Request or Response Filter](https://github.com/ServiceStack/ServiceStack/wiki/Request-and-response-filters): 
 
 ```csharp
 public class AddHeaderAttribute : RequestFilterAttribute
@@ -77,7 +77,7 @@ public class AddHeaderAttribute : RequestFilterAttribute
 
 The ability to extend ServiceStack's service execution pipeline with Custom Hooks is an advanced customization feature that for most times is not needed as the preferred way to add composable functionality to your services is to use [Request / Response Filter attributes](https://github.com/ServiceStack/ServiceStack/wiki/Filter-attributes) or apply them globally with [Global Request/Response Filters](https://github.com/ServiceStack/ServiceStack/wiki/Request-and-response-filters).
 
-To be able to add custom hooks without needing to subclass any service, we've introduced a [IServiceRunner](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/ServiceHost/IServiceRunner.cs) that decouples the execution of your service from the implementation of it.
+To be able to add custom hooks without needing to subclass any service, we've introduced a [IServiceRunner](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/Web/IServiceRunner.cs) that decouples the execution of your service from the implementation of it.
 
 To add your own Service Hooks you just need to override the default Service Runner in your AppHost from its default implementation:
 
