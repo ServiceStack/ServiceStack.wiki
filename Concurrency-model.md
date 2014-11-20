@@ -6,11 +6,7 @@ For ASP.NET web hosts, ServiceStack **doesn't create any new threads** itself, t
 
 ### HttpListener Self-Host (AppSelfHostBase) 
 
-The default Self-Host HttpListener option for ServiceStack that executes requests on the [SmartThreadPool](http://www.codeproject.com/Articles/7933/Smart-Thread-Pool) managed ThreadPool. By default it executes on `Environment.ProcessorCount * 2` or maximum of 16 worker threads.
-
-### HttpListener Pool Self-Host (AppSelfHostBase)
-
-This is the recommended Self-Host hosting option for ServiceStack that executes HttpListener requests on a managed SmartThreadPool Thread. See this chart for the [performance of the different ServiceStack Hosts](https://github.com/ServiceStack/ServiceStack/blob/master/release-notes.md#new-much-faster-self-host).
+The default Self-Host HttpListener option for ServiceStack that executes requests on the [SmartThreadPool](http://www.codeproject.com/Articles/7933/Smart-Thread-Pool) managed ThreadPool. By default it executes on `Environment.ProcessorCount * 2` or maximum of 16 worker threads. See this chart for the [performance of the different ServiceStack Hosts](https://github.com/ServiceStack/ServiceStack/blob/master/release-notes.md#new-much-faster-self-host).
 
 ### HttpListener Pool Self-Host (AppHostHttpListenerPoolBase)
 
