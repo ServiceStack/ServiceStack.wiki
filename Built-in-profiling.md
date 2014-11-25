@@ -33,6 +33,8 @@ That's it! Now everytime you view a web service or a razor page in your browser 
 
 By default you get to see how long it took ServiceStack to de-serialize your request, run any Request / Response Filters and more importantly how long it took to **Execute** your service.
 
+## SQL Profiling
+
 The profiler includes special support for SQL Profiling that can easily be enabled for OrmLite and Dapper by getting it to use a Profiled Connection using a ConnectionFilter:
 
 ```csharp
