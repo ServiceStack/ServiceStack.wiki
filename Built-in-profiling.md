@@ -85,6 +85,8 @@ public class MiniProfilerService : Service
 }
 ```
 
+## View executed SQL
+
 Calling the above service normally provides the following Profiler output:
 
 ![Simple DB Example](http://mono.servicestack.net/files/miniprofiler-simpledb.png)
