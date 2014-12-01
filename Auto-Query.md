@@ -269,10 +269,19 @@ public class CustomRockstar
 
 ### Joining multiple tables
 
-Use the appropriate `Join<,>` generic interface to specify JOINs across multiple tables. AutoQuery supports joining up to 5 tables, e.g:
+Use the appropriate `Join<,>` generic interface to specify JOINs across multiple tables. AutoQuery supports joining up to 5 tables with 1 `Join<>` interface, e.g:
 
 ```csharp
 IJoin<T1, T2, T3, T4, T5>
+```
+
+Or alternatively any number of tables can be joined together by annotating the Request DTO with multiple `IJoin<>` interfaces, e.g:
+
+```csharp
+IJoin<T1,T2>,
+IJoin<T2,T3>,
+IJoin<T3,T4>,
+//...
 ```
 
 ### Support for LEFT JOINS
