@@ -353,3 +353,17 @@ public class ServerEventsServices : Service
     }
 }
 ```
+
+## Troubleshooting
+
+### Response Buffering delaying events
+
+If your web server is configured to automatically buffer the response it will delay when the [Server Events get sent to the client](http://stackoverflow.com/a/25983774/85785). In IIS Express you can disable buffering by disabling compression for dynamic requests by adding this to your **Web.config**:
+
+```xml
+<system.webServer>
+   <urlCompression doStaticCompression="true" doDynamicCompression="false" />
+</system.webServer>
+```
+
+Alternatively you can switch to use Visual Studio Development Server which doesn't buffer by default.
