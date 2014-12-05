@@ -31,8 +31,7 @@
     12. [[Error Handling]]
     13. [[Security]]
     14. [[Debugging]]
-    15. [JavaScript Client Library](https://github.com/ServiceStack/ServiceStack/wiki/ss-utils.js-JavaScript-Client-Library)
-Reference)
+    15. [JavaScript Client Library (ss-utils.js)](https://github.com/ServiceStack/ServiceStack/wiki/ss-utils.js-JavaScript-Client-Library)
 
 3. Clients
     1. [Overview](https://github.com/ServiceStack/ServiceStack/wiki/Clients-overview)
