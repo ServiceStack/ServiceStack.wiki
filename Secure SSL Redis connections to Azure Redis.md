@@ -8,15 +8,15 @@ First we'll need a Redis instance to connect to, for this example we will be usi
 
 Once you have access to the [Azure portal](https://portal.azure.com/), we can create a new Redis instance with 3 easy steps:
 
-1. Click `New` at the bottom left of the portal
+1 . Click `New` at the bottom left of the portal
 
 ![New](https://github.com/ServiceStack/Assets/raw/master/img/wikis/redis/azure-new-button.png)
 
-2. Select Redis Cache from the list
+2 . Select Redis Cache from the list
 
 ![Redis instance menu item](https://github.com/ServiceStack/Assets/raw/master/img/wikis/redis/azure-create-redis.png)
 
-3. Specify a DNS name, size, resource group and location
+3 . Specify a DNS name, size, resource group and location
 
 ![Create instance](https://github.com/ServiceStack/Assets/raw/master/img/wikis/redis/azure-create-redis-demo.png)
 
