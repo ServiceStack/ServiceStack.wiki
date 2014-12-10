@@ -11,6 +11,7 @@ ServiceStackVS offers the generation and updating of these clients through the s
 * [C# Add ServiceStack Reference](https://github.com/ServiceStack/ServiceStack/wiki/CSharp-Add-ServiceStack-Reference)
 * [F# Add ServiceStack Reference](https://github.com/ServiceStack/ServiceStack/wiki/FSharp-Add-ServiceStack-Reference)
 * [VB.NET Add ServiceStack Reference](https://github.com/ServiceStack/ServiceStack/wiki/VB.Net-Add-ServiceStack-Reference)
+* [TypeScript Add ServiceStack Reference](https://github.com/ServiceStack/ServiceStack/wiki/TypeScript-Add-ServiceStack-Reference)
 
 ## Example Usage
 
@@ -27,6 +28,7 @@ Options for the generated DTOs can be changed by updating the commented section 
 * [C# Options](https://github.com/ServiceStack/ServiceStack/wiki/CSharp-Add-ServiceStack-Reference#change-default-server-configuration)
 * [F# Options](https://github.com/ServiceStack/ServiceStack/wiki/FSharp-Add-ServiceStack-Reference#change-default-server-configuration)
 * [VB.Net Options](https://github.com/ServiceStack/ServiceStack/wiki/VB.Net-Add-ServiceStack-Reference)
+* [TypeScript Options](https://github.com/ServiceStack/ServiceStack/wiki/TypeScript-Add-ServiceStack-Reference#change-default-server-configuration)
 
 ## Advantages over WCF
 
