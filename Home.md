@@ -69,6 +69,7 @@ _This is the documentation about the core web service framework. The documentati
         3. [VB.NET Add ServiceStack Reference](https://github.com/ServiceStack/ServiceStack/wiki/VB.Net-Add-ServiceStack-Reference)
     4. [Silverlight client](https://github.com/ServiceStack/ServiceStack/wiki/SilverlightServiceClient)
     5. [[JavaScript client]]
+        1. [Add TypeScript Reference](https://github.com/ServiceStack/ServiceStack/wiki/TypeScript-Add-ServiceStack-Reference)
     6. [[Dart Client]]
     7. [MQ Clients](https://github.com/ServiceStack/ServiceStack/wiki/Messaging)
 
