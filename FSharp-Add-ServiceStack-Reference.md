@@ -57,7 +57,7 @@ This does mean that each type name needs to be unique which is a best-practice t
 
 ### FSharp Configuration
 
-The header in the generated DTO's show the different options F# native types support with their defaults. Default values are shown with the comment prefix of `//`. To override a value, remove the `//` and specify the value to the right of the `:`. Any value uncommented will be sent to the server to override any server defaults.
+The header comments in the generated DTO's allows for further customization of how they're generated where ServiceStackVS automatically watches for any file changes and updates the generated DTO's with any custom Options provided. Options that are preceded by a F# single line comment `//` are defaults from the server that can be overridden, e.g:
 
 ```fsharp
 (* Options:
@@ -75,6 +75,8 @@ BaseUrl: http://stackapis.servicestack.net
 //InitializeCollections: True
 *)
 ```
+
+To override a value, remove the `//` and specify the value to the right of the `:`. Any value uncommented will be sent to the server to override any server defaults.
 
 We'll go through and cover each of the above options to see how they affect the generated DTO's:
 
