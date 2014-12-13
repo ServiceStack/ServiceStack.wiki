@@ -29,7 +29,7 @@ Thanks to [ServiceStack.Client](https://www.nuget.org/packages/ServiceStack.Clie
 
 ## DTO Customization Options 
 
-The DTO comments allows for customizations for how DTOs are generated using the typed `CodegenOptions` class. The options that were used to generate the DTO's are repeated in the header comments of the generated DTOs, options that are preceded by a CSharp single line comment `//` are defaults from the server that can be overridden. See an example of the default options below.
+The header comments in the generated DTO's allows for further customization of how they're generated where ServiceStackVS automatically watches for any file changes and updates the generated DTO's with any custom Options provided. Options that are preceded by a CSharp single line comment `//` are defaults from the server that can be overridden, e.g:
 
 ```csharp
 /* Options:
@@ -50,7 +50,7 @@ BaseUrl: http://stackapis.servicestack.net
 //AddDefaultXmlNamespace: http://schemas.servicestack.net/types
 */
 ```
-To override these options on the client, the `//` has to be removed. For example, if we did not want our classes to be partial by default for the C# client, our options would look like below.
+To override these options on the client, the `//` has to be removed. For example, if we did not want our classes to be partial by default for the C# client, our options would look like below:
 
 ```csharp
 /* Options:
