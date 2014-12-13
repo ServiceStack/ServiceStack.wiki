@@ -22,7 +22,7 @@ If your server has been updated and you want to update to client DTOs, simply ri
 
 ## DTO Customization Options 
 
-The header comments in the generated DTO's allows for further customization of how are generated. Options that are preceded by a VB.Net Class comment `'''` are defaults from the server that can be overridden, e.g:
+The header comments in the generated DTO's allows for further customization of how they're generated where ServiceStackVS automatically watches for any file changes and updates the generated DTO's with any custom Options provided. Options that are preceded by a VB.Net Class comment `'''` are defaults from the server that can be overridden, e.g:
 
 ```VB.Net
 ' Options:
