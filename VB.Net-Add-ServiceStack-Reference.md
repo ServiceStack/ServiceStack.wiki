@@ -22,7 +22,7 @@ If your server has been updated and you want to update to client DTOs, simply ri
 
 ## DTO Customization Options 
 
-The DTO comments allows for customizations for how DTOs are generated using the typed `CodegenOptions` class. The options that were used to generate the DTO's are repeated in the header comments of the generated DTOs, options that are preceded by a VB.Net Class comment `'''` are defaults from the server that can be overridden. See an example of the default options below.
+The header comments in the generated DTO's allows for further customization of how are generated. Options that are preceded by a VB.Net Class comment `'''` are defaults from the server that can be overridden, e.g:
 
 ```VB.Net
 ' Options:
@@ -42,7 +42,7 @@ The DTO comments allows for customizations for how DTOs are generated using the 
 '''InitializeCollections: True
 '''AddDefaultXmlNamespace: http://schemas.servicestack.net/types
 ```
-To override these options on the client, the comment has to be changed to start with `'` instead of `'''`. This convention is due to VB.Net not having block quotes. For example, if we did't want our classes to be partial by default for the VB.Net client, our options would look like below.
+To override these options on the client, the comment has to be changed to start with a single `'` instead of triple `'''`. This convention is due to VB.Net not having block quotes. For example, if we did't want our classes to be partial by default for the VB.Net client, our options would look like below.
 
 ```VB.Net
 ' Options:
