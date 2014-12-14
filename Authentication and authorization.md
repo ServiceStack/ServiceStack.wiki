@@ -148,6 +148,20 @@ public class SecuredService : Service
 
 ServiceStack's Authentication, Caching and Session providers are completely new, clean, dependency-free testable APIs that doesn't rely on and is devoid of ASP.NET's existing membership, caching or session provider models. 
 
+## [Live Demos](https://github.com/ServiceStackApps/LiveDemos)
+
+To illustrate Authentication integration with ServiceStack, see the authentication-enabled live demos below:
+
+  - [HttpBenchmarks Application](https://github.com/ServiceStackApps/HttpBenchmarks)
+    - [Step-by-Step Authentication Guide](https://github.com/ServiceStackApps/HttpBenchmarks#authentication)
+    - Twitter, Facebook, Google, LinkedIn and Credentials Auth
+  - [MVC and WebForms Example](https://github.com/ServiceStack/ServiceStack/wiki/ServiceStack-Integration) 
+    - Twitter, Facebook, GitHub, Google, Yahoo, LinkedIn, VK, Credentials and Windows Auth
+  - [Chat](https://github.com/ServiceStackApps/LiveDemos#chat)
+    - Twitter, Facebook and GitHub OAuth
+  - [SocialBootstrap Api](https://github.com/ServiceStackApps/LiveDemos#social-bootstrap-api)
+    - Twitter, Facebook, Yahoo and Credentials Auth
+
 ## Custom authentication and authorization
 
 The classes in ServiceStack have been designed to provide default behavior out the box (convention over configuration). They are also highly customizable. Both the default [BasicAuthProvider](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/Auth/BasicAuthProvider.cs) and [CredentialsAuthProvider](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/Auth/CredentialsAuthProvider.cs) (which it extends) can be extended, and their behavior overwritten. An example is below:
