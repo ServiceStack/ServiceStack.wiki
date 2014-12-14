@@ -99,6 +99,7 @@
     16. [[Modularizing Services]]
     18. [[ServiceStack Integration]]
     19. [Embedded Native Desktop Apps](https://github.com/ServiceStack/ServiceStack.Gap)
+    20. [[Auto Batched Requests]]
 
 9. Server Events
     1. [Overview](https://github.com/ServiceStack/ServiceStack/wiki/Server-Events)
