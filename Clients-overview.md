@@ -1,6 +1,6 @@
 As ServiceStack is just a pure HTTP web service it can be accessed with any HTTP-capable client. 
 
-Although in addition to this the [ServiceStack.Client](http://nuget.org/packages/ServiceStack.Common) library and NuGet package also include multiple service clients which are optimized for ServiceStack in aspects like exception handling etc. 
+Although in addition to this the [ServiceStack.Client](http://nuget.org/packages/ServiceStack.Client) library and NuGet package also include multiple service clients on [Xamarin iOS, Android, Windows Store, Silverlight 5, WPF, etc](https://github.com/ServiceStackApps/HelloMobile) which are optimized for consuming ServiceStack Services including built-in [Error handling](https://github.com/ServiceStack/ServiceStack/wiki/Error-Handling), [Predefined Routes](https://github.com/ServiceStack/ServiceStack/wiki/Routing), [Auto Batched Requests](https://github.com/ServiceStack/ServiceStack/wiki/Auto-Batched-Requests), etc. 
 
 ### ServiceStack Clients
 
@@ -19,7 +19,7 @@ You can also use [ServiceStackVS](https://github.com/ServiceStack/ServiceStack/w
 * [C# Add ServiceStack Reference](https://github.com/ServiceStack/ServiceStack/wiki/CSharp-Add-ServiceStack-Reference)
 * [F# Add ServiceStack Reference](https://github.com/ServiceStack/ServiceStack/wiki/FSharp-Add-ServiceStack-Reference)
 * [VB.NET Add ServiceStack Reference](https://github.com/ServiceStack/ServiceStack/wiki/VB.Net-Add-ServiceStack-Reference)
-
+* [TypeScript Add ServiceStack Reference](https://github.com/ServiceStack/ServiceStack/wiki/TypeScript-Add-ServiceStack-Reference)
 ***
 
 ### .NET Clients
