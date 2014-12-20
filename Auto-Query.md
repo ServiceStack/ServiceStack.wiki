@@ -150,9 +150,9 @@ public class MyQueryServices : Service
     public IAutoQuery AutoQuery { get; set; }
 
     //Override with custom implementation
-    public object Any(FindMovies dto)
+    public object Any(FindMovies request)
     {
-        var q = AutoQuery.CreateQuery(dto, Request.GetRequestParams());
+        var q = AutoQuery.CreateQuery(request, Request.GetRequestParams());
         return AutoQuery.Execute(request, q);
     }
 }
