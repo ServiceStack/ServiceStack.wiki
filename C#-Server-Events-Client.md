@@ -319,7 +319,7 @@ public class JavaScriptReceiver : ServerEventReceiver
     public void BackgroundImage(string cssRule) { ... }
 }
 
-client.RegisterNamedReceiver<JavaScriptReceiver>();
+client.RegisterReceiver<JavaScriptReceiver>();
 client.RegisterNamedReceiver<JavaScriptReceiver>("css");
 ```
 
