@@ -180,6 +180,22 @@ Along with being able to send a message to everyone on a channel, each API also 
 void NotifyUserId(string userId, string selector, object message, string channel = null);
 ```
 
+## Order of Events
+
+The following Server and Client callbacks are fired when a client first makes a Server Events Connection:
+
+ 1. `ServerEventsFeature.OnInit()` - Fired when the server receives the initial HTTP connection. This callback can be used to customize any HTTP Headers that are sent back to the client
+ 2. `ServerEventsFeature.OnCreated()` - Fired when the server `IEventSubscription` is created but before it becomes Connected.
+ 3. `ServerEventsFeature.OnConnect()` - Fired when the `IEventSubscription` is about to be connected. This callback can be used to modify the connection info arguments the client receives
+ 4. **(Client)**  - The Client is then sent an `cmd.onConnect` message with the connection info arguments about the connection. 
+ 5. `ServerEventsFeature.OnSubscribe()` - Fired after the subscription is registered. This callback can be used to send any custom messages to the client
+ 6. **(Client)** - If `ServerEventsFeature.NotifyChannelOfSubscriptions = true` every client in the same channel receives a `cmd.onJoin` message to notify them that a new subscription has joined the channel as well as a `cmd.onLeave` message when subscription leaves the channel
+
+> The `cmd.onConnect`, `cmd.onJoin` and `cmd.onLeave` messages can be handled with the [Global Event Handlers](https://github.com/ServiceStack/ServiceStack/wiki/JavaScript-Server-Events-Client#global-event-handlers) on the JavaScript Client and the [Message Event Handlers](https://github.com/ServiceStack/ServiceStack/wiki/C%23-Server-Events-Client#message-event-handlers) or the [Global Receiver](https://github.com/ServiceStack/ServiceStack/wiki/C%23-Server-Events-Client#the-global-receiver) .NET ServerEventClient.
+
+### Heartbeats
+
+Periodically whilst the client maintains a ServerEvents subscription with the server it will send periodic Heartbeats to the Server. This will fire the `ServerEventsFeature.OnHeartbeatInit()` server event which if the client is still connected will be sent a `cmd.onHeartbeat` message. If the subscription no longer exists, heartbeats will return a `404 - Subscription {id} does not exist` HTTP Response.
 
 ## Chat Features
 
