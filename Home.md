@@ -24,7 +24,7 @@
 - [Contributing Guide](https://github.com/ServiceStack/ServiceStack/wiki/Contributing) 
 
 # Documentation
-_This is the documentation about the core web service framework. The documentation for the Redis client, ORMLite etc can be found [here](http://mono.servicestack.net/docs/)._
+_This is the documentation about the core web service framework. Please see the individual projects for documentation on the [Redis client](https://github.com/ServiceStack/ServiceStack.Redis), [OrmLite](https://github.com/ServiceStack/ServiceStack.OrmLite) or [Text Serializers](https://github.com/ServiceStack/ServiceStack.Text)._
 
 > [[Prerequisites]] - Before you start reading, you should know the basics about HTTP (HTTP methods/verbs, status codes etc) and REST/SOAP
 
