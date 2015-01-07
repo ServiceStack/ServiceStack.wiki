@@ -31,7 +31,7 @@ All built-in Plugins are Registered and available via **base.Plugins** before yo
 
 ```csharp
 SetConfig(new HostConfig { 
-    EnableFeatures = Features.All.Remove(Features.Csv)
+    EnableFeatures = Feature.All.Remove(Feature.Csv)
 });
 ```
 
