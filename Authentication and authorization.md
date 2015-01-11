@@ -244,21 +244,20 @@ e.g. to Authenticate with your CustomCredentialsAuthProvider (which inherits fro
         "RememberMe": true
     }
 
-When the client now tries to authenticate with the request above and the auth succeeded, the client will retrieve some cookies with a session id which identify the client on each webservice call.
+When the client now tries to authenticate with the request above and the auth succeeded, the client will retrieve some cookies with a session id which identify the client on each Web Service call.
 
-ServiceStack uses the CacheClient which was registered in the IoC container:
+ServiceStack uses the [Cache Provider](https://github.com/ServiceStack/ServiceStack/wiki/Caching) which was registered in the IoC container:
 
 ```csharp
-//Register a external dependency-free 
-container.Register<ICacheClient>(new MemoryCacheClient() { 
-    FlushOnDispose = false });
+//Register to use an In Memory Cache Provider (default)
+container.Register<ICacheClient>(new MemoryCacheClient());
 
-//Configure an alt. distributed persisted cache that survives AppDomain restarts. e.g Redis
+//Configure an alt. distributed persisted cache, E.g Redis:
 //container.Register<IRedisClientsManager>(c => 
-//    new PooledRedisClientManager("localhost:6379"));
+//    new RedisManagerPool("localhost:6379"));
 ```
 
-> **Tip:** If you've got multiple servers which run the same ServiceStack service, you can use Redis to share the sessions between these servers.
+> Tip: If you've got multiple servers which run the same ServiceStack service, you can use Redis to share the sessions between these servers.
 
 ***
 
