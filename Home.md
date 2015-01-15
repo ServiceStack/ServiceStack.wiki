@@ -7,7 +7,7 @@
 - **[Live Demos!](https://github.com/ServiceStackApps/LiveDemos)**
 
 ## Resources
-- [Release Notes](https://github.com/ServiceStack/ServiceStack/blob/master/release-notes.md)
+- [Release Notes](https://servicestack.net/release-notes)
 - [[Architecture Overview]]
 - [Official ServiceStack website](http://www.servicestack.net/)
 - [Feature Requests](http://servicestack.uservoice.com/forums/176786-feature-requests)
