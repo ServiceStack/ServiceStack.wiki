@@ -9,11 +9,11 @@ In its most basic usage you can populate a single Sitemap with urls of your Webs
 Plugins.Add(new SitemapFeature
 {
     UrlSet = db.Select<TechnologyStack>()
-        .ConvertAll(x => new SitemapUrl {
-            Location = new ClientTechnologyStack { Slug = x.Slug }.ToAbsoluteUri(),
-            LastModified = x.LastModified,
-            ChangeFrequency = SitemapFrequency.Weekly,
-        })
+    .ConvertAll(x => new SitemapUrl {
+        Location = new ClientTechnologyStack { Slug = x.Slug }.ToAbsoluteUri(),
+        LastModified = x.LastModified,
+        ChangeFrequency = SitemapFrequency.Weekly,
+    })
 });
 ```
 
@@ -40,45 +40,40 @@ Which you can checkout in this [live Sitemap example](http://techstacks.io/sitem
 For larger websites, Sitemaps also support multiple [Sitemap indexes](https://support.google.com/webmasters/answer/75712?hl=en) which lets you split sitemap urls across multiple files. To take advantage of this in `SitemapFeature` you would instead populate the `SitemapIndex` collection with multiple `Sitemap` entries. An example of this is in the full [Sitemap used by techstacks.io](https://github.com/ServiceStackApps/TechStacks/blob/a114348e905b4334e93a5408c2fb76c5fb589501/src/TechStacks/TechStacks/AppHost.cs#L90-L128):
 
 ```csharp
-Plugins.Add(new SitemapFeature
-{
-    SitemapIndex = {
-        new Sitemap {
-            AtPath = "/sitemap-techstacks.xml",
-            LastModified = DateTime.UtcNow,
-            UrlSet = db.Select<TechnologyStack>(q => q.OrderByDescending(x => x.LastModified))
-                .Map(x => new SitemapUrl
-                {
-                    Location = new ClientTechnologyStack { Slug = x.Slug }.ToAbsoluteUri(),
-                    LastModified = x.LastModified,
-                    ChangeFrequency = SitemapFrequency.Weekly,
-                }),
-        },
-        new Sitemap {
-            AtPath = "/sitemap-technologies.xml",
-            LastModified = DateTime.UtcNow,
-            UrlSet = db.Select<Technology>(q => q.OrderByDescending(x => x.LastModified))
-                .Map(x => new SitemapUrl
-                {
-                    Location = new ClientTechnology { Slug = x.Slug }.ToAbsoluteUri(),
-                    LastModified = x.LastModified,
-                    ChangeFrequency = SitemapFrequency.Weekly,
-                })
-        },
-        new Sitemap
-        {
-            AtPath = "/sitemap-users.xml",
-            LastModified = DateTime.UtcNow,
-            UrlSet = db.Select<CustomUserAuth>(q => q.OrderByDescending(x => x.ModifiedDate))
-                .Map(x => new SitemapUrl
-                {
-                    Location = new ClientUser { UserName = x.UserName }.ToAbsoluteUri(),
-                    LastModified = x.ModifiedDate,
-                    ChangeFrequency = SitemapFrequency.Weekly,
-                })
-        }
+Plugins.Add(new SitemapFeature {
+SitemapIndex = {
+    new Sitemap {
+        AtPath = "/sitemap-techstacks.xml",
+        LastModified = DateTime.UtcNow,
+        UrlSet = db.Select<TechnologyStack>()
+        .Map(x => new SitemapUrl {
+            Location = new ClientTechnologyStack { Slug = x.Slug }.ToAbsoluteUri(),
+            LastModified = x.LastModified,
+            ChangeFrequency = SitemapFrequency.Weekly,
+        }),
+    },
+    new Sitemap {
+        AtPath = "/sitemap-technologies.xml",
+        LastModified = DateTime.UtcNow,
+        UrlSet = db.Select<Technology>()
+        .Map(x => new SitemapUrl {
+            Location = new ClientTechnology { Slug = x.Slug }.ToAbsoluteUri(),
+            LastModified = x.LastModified,
+            ChangeFrequency = SitemapFrequency.Weekly,
+        })
+    },
+    new Sitemap
+    {
+        AtPath = "/sitemap-users.xml",
+        LastModified = DateTime.UtcNow,
+        UrlSet = db.Select<CustomUserAuth>()
+        .Map(x => new SitemapUrl {
+            Location = new ClientUser { UserName = x.UserName }.ToAbsoluteUri(),
+            LastModified = x.ModifiedDate,
+            ChangeFrequency = SitemapFrequency.Weekly,
+        })
     }
-});
+}});
 ```
 
 Which now generates the following `<sitemapindex/>` at [/sitemap.xml](http://techstacks.io/sitemap.xml):
