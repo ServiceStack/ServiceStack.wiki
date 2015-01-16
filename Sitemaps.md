@@ -47,7 +47,7 @@ SitemapIndex = {
         LastModified = DateTime.UtcNow,
         UrlSet = db.Select<TechnologyStack>()
         .Map(x => new SitemapUrl {
-            Location = new ClientTechnologyStack { Slug = x.Slug }.ToAbsoluteUri(),
+            Location = new ClientTechnologyStack {Slug=x.Slug}.ToAbsoluteUri(),
             LastModified = x.LastModified,
             ChangeFrequency = SitemapFrequency.Weekly,
         }),
@@ -57,7 +57,7 @@ SitemapIndex = {
         LastModified = DateTime.UtcNow,
         UrlSet = db.Select<Technology>()
         .Map(x => new SitemapUrl {
-            Location = new ClientTechnology { Slug = x.Slug }.ToAbsoluteUri(),
+            Location = new ClientTechnology {Slug = x.Slug}.ToAbsoluteUri(),
             LastModified = x.LastModified,
             ChangeFrequency = SitemapFrequency.Weekly,
         })
@@ -68,7 +68,7 @@ SitemapIndex = {
         LastModified = DateTime.UtcNow,
         UrlSet = db.Select<CustomUserAuth>()
         .Map(x => new SitemapUrl {
-            Location = new ClientUser { UserName = x.UserName }.ToAbsoluteUri(),
+            Location = new ClientUser {UserName = x.UserName}.ToAbsoluteUri(),
             LastModified = x.ModifiedDate,
             ChangeFrequency = SitemapFrequency.Weekly,
         })
