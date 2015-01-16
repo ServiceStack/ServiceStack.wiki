@@ -1,1 +1,1 @@
-Moved to [https://github.com/ServiceStack/ServiceStack/blob/master/release-notes.md](https://github.com/ServiceStack/ServiceStack/blob/master/release-notes.md)
+Moved to [servicestack.net/release-notes](https://servicestack.net/release-notes)
