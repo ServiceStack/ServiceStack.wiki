@@ -141,6 +141,7 @@ _This is the documentation about the core web service framework. Please see the 
     3. [[Swagger API]]
     4. [[Postman]]
     5. [[Request logger]]
+    6. [[Sitemaps]]
 
 11. Tests
     1. [[Testing]] 
