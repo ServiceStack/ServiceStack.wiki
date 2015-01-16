@@ -113,6 +113,7 @@
     3. [[Swagger API]]
     4. [[Postman]]
     5. [[Request logger]]
+    6. [[Sitemaps]]
 11. Tests
     1. [[Testing]] 
     2. [HowTo write unit/integration tests](https://github.com/ServiceStack/ServiceStack/wiki/HowTo-write-unit-integration-tests)
