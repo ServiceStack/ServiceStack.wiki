@@ -317,7 +317,7 @@ If you want, that authentication is only required for GET and PUT requests for e
 
 Of course `Authenticate` can also be placed on top of a service instead on top of a DTO, because it's a normal [filter attribute](https://github.com/ServiceStack/ServiceStack/wiki/Filter-attributes).
 
-## The `RequiredRole` and `RequiredPermission` attributes
+## `RequiredRole` and `RequiredPermission` attributes
 
 ServiceStack also includes a built-in permission based authorization mechanism. More details about how Roles and Permissions work is in this [StackOverflow Answer](http://stackoverflow.com/a/12096813).
 
@@ -341,6 +341,18 @@ Now the client needs the permissions...
 - "CanAccess" to make a GET request
 - "CanAccess", "CanAdd" to make a PUT/POST request
 - "CanAccess", "AdminRights" and "CanDelete" to make a DELETE request
+
+If instead you want to allow access to users in **ANY** Role or Permission use: 
+
+```csharp
+[RequiresAnyRole("Admin","Member")]
+[RequiresAnyRole(ApplyTo.Post, "Admin","Owner","Member")]
+[RequiresAnyPermission(ApplyTo.Delete, "AdminRights", "CanDelete")]
+public class Secured
+{
+    public bool Test { get; set; }
+} 
+```
 
 Normally ServiceStack calls the method `bool HasPermission(string permission)` in [IAuthSession](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/Auth/IAuthSession.cs). This method checks if the list `List<string> Permissions` in [IAuthSession](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/Auth/IAuthSession.cs) contains the required permission.
 
