@@ -10,6 +10,9 @@ e.g. the pre-defined url to call a JSON 'Hello' Service is:
 
     /json/reply/hello
 
+#### [Auto Batched Requests](https://github.com/ServiceStack/ServiceStack/wiki/Auto-Batched-Requests)
+
+    /json/reply/Hello[]
 ### SOAP Web Service urls
 
     /api?/[soap11|soap12]
