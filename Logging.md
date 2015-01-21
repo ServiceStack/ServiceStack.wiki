@@ -46,11 +46,26 @@ ServiceStack.Logging also includes adapters for the following logging providers:
 
 Once on your App Startup, either In your AppHost.cs or Global.asax file inject the concrete logging implementation that your app should use, e.g.
 
+## Built-in Loggers
+
+```csharp
+LogManager.LogFactory = new ConsoleLogFactory(debugEnabled:true); //Console.WriteLine
+LogManager.LogFactory = new DebugLogFactory(debugEnabled:true);   //Debug.WriteLine
+LogManager.LogFactory = new NullLogFactory();   //No Logging (default)
+LogManager.LogFactory = new StringBuilderLogFactory(); //Capture logs in StringBuilder
+```
+
+## NLog
+
+```csharp
+LogManager.LogFactory = new NLogFactory(); 
+```
+
 ## Log4Net
 
 ```csharp
 //Also runs log4net.Config.XmlConfigurator.Configure()
-LogManager.LogFactory = new Log4NetFactory(true); 
+LogManager.LogFactory = new Log4NetFactory(configureLog4Net:true); 
 ```
 
 ## Event Log
