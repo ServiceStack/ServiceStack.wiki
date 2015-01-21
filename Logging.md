@@ -49,10 +49,14 @@ Once on your App Startup, either In your AppHost.cs or Global.asax file inject t
 ## Built-in Loggers
 
 ```csharp
-LogManager.LogFactory = new ConsoleLogFactory(debugEnabled:true); //Console.WriteLine
-LogManager.LogFactory = new DebugLogFactory(debugEnabled:true);   //Debug.WriteLine
-LogManager.LogFactory = new NullLogFactory();   //No Logging (default)
-LogManager.LogFactory = new StringBuilderLogFactory(); //Capture logs in StringBuilder
+//Console.WriteLine
+LogManager.LogFactory = new ConsoleLogFactory(debugEnabled:true); 
+//Debug.WriteLine
+LogManager.LogFactory = new DebugLogFactory(debugEnabled:true);   
+//Capture logs in StringBuilder
+LogManager.LogFactory = new StringBuilderLogFactory(); 
+//No Logging (default)
+LogManager.LogFactory = new NullLogFactory();   
 ```
 
 ## NLog
