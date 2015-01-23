@@ -43,6 +43,32 @@ More connection strings examples are available on [Rabbit MQ's URI Specification
 
 > Run-able examples of these code-samples are available in the [RabbitMqServerIntroTests](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.Server.Tests/Messaging/MqServerIntroTests.cs#L13).
 
+#### Message Filters
+
+There are optional `PublishMessageFilter` and `GetMessageFilter` callbacks which can be used to intercept outgoing and incoming messages. The Type name of the message body that was published is available in `IBasicProperties.Type`, e.g:
+
+```csharp
+var mqServer = new RabbitMqServer("localhost") 
+{
+    PublishMessageFilter = (queueName, properties, msg) => {
+        properties.AppId = "app:{0}".Fmt(queueName);
+    },
+    GetMessageFilter = (queueName, basicMsg) => {
+        var props = basicMsg.BasicProperties;
+        receivedMsgType = props.Type; //automatically added by RabbitMqProducer
+        receivedMsgApp = props.AppId;
+    }
+};
+
+using (var mqClient = mqServer.CreateMessageQueueClient())
+{
+    mqClient.Publish(new Hello { Name = "Bugs Bunny" });
+}
+
+receivedMsgApp.Print();   // app:mq:Hello.In
+receivedMsgType.Print();  // Hello
+```
+
 ### POCO Messages
 
 Just like the rest of ServiceStack, you can use any POCO for your messages (aka Request DTOs) which are serialized with ServiceStack's JSON Serializer and embedded as the body payload, a simple example is just: 
