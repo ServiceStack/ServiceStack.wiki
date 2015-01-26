@@ -94,4 +94,4 @@ The second major limitation is that it doesn't yet include a CSV Deserializer (c
 
 # Features
 
-Unlike most CSV serializers that can only serialize rows of primitive values, the CsvSerializer uses the [JSV Format](https://github.com/ServiceStack/ServiceStack.Text/wiki/JSV-Format) under the hood so even [complex types](https://spreadsheets.google.com/pub?key=0AjnFdBrbn8_fdG83eWdGM1lnVW9PMlplcmVDYWtXeVE&hl=en_GB&output=html) will be serialized in fields in a easy to read format - no matter how deep its heirachy.
+Unlike most CSV serializers that can only serialize rows of primitive values, the CsvSerializer uses the [JSV Format](https://github.com/ServiceStack/ServiceStack.Text/wiki/JSV-Format) under the hood so even [complex types](https://spreadsheets.google.com/pub?key=0AjnFdBrbn8_fdG83eWdGM1lnVW9PMlplcmVDYWtXeVE&hl=en_GB&output=html) will be serialized in fields in a easy to read format - no matter how deep its hierarchy.
