@@ -15,6 +15,7 @@
     3. [ServiceStack's new API Design](https://github.com/ServiceStack/ServiceStack/wiki/New-API)
     4. [Designing a REST-ful service with ServiceStack](http://stackoverflow.com/a/15235822/85785)
     5. [Example Projects Overview](http://stackoverflow.com/a/15869816/85785)
+    6. [Learning Resources](https://github.com/ServiceStack/ServiceStack/wiki/Learning-ServiceStack)
 
 2. Reference
     1. [[Order of Operations]]
