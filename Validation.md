@@ -101,9 +101,17 @@ public object Get(User request) {
 
 the above is a short-hand for `new HttpError(HttpStatusCode.NotFound, string.Format("User {0} does not exist", request.Name))` which returns a **404** NotFound StatusCode on the wire.
 
-## FluentValidation for request dtos
+## Validation Feature
 
 For more complex validation and to be able to return multiple validation errors ServiceStack includes the excellent [Fluent Validation](http://fluentvalidation.codeplex.com/) library by [@JeremySkinner](http://twitter.com/JeremySkinner) - a very clean and DSL-like way to validate request DTOs. Even contextual validation for each HTTP method (GET, POST, ...) is supported.
+
+ServiceStack's Fluent Validation feature is encapsulated in the `ValidationFeature` plugin which can be registered in your AppHost with:
+
+```csharp
+Plugins.Add(new ValidationFeature());
+```
+
+### FluentValidation for request dtos
 
 The example below uses this request dto for validation:
 
@@ -119,7 +127,7 @@ public class User
 }
 ```
 
-The validation rules for this request dto are made with FluentValidation (http://fluentvalidation.codeplex.com/documentation). ServiceStack makes heavy use of rule sets (http://fluentvalidation.codeplex.com/wikipage?title=CreatingAValidator&referringTitle=Documentation&ANCHOR#RuleSets) to provide different validation rules for each HTTP method (GET, POST, PUT...).
+The validation rules for this request dto are made with [FluentValidation](http://fluentvalidation.codeplex.com/documentation). ServiceStack makes heavy use of [rule sets] (http://fluentvalidation.codeplex.com/wikipage?title=CreatingAValidator&referringTitle=Documentation&ANCHOR#RuleSets) to provide different validation rules for each HTTP method (GET, POST, PUT...).
 
 > Tip: First read the [documentation about FluentValidation](http://fluentvalidation.codeplex.com/documentation) before you continue reading
 
@@ -151,16 +159,14 @@ public class UserValidator : AbstractValidator<User>
         RuleFor(x => x.Address).Must(x => AddressValidator.ValidAddress(x));
 
         //Validation rules for GET request
-        RuleSet(ApplyTo.Get, () =>
-            {
-                RuleFor(r => r.Count).GreaterThan(10);
-            });
+        RuleSet(ApplyTo.Get, () => {
+            RuleFor(r => r.Count).GreaterThan(10);
+        });
 
         //Validation rules for POST and PUT request
-        RuleSet(ApplyTo.Post | ApplyTo.Put, () =>
-            {
-                RuleFor(r => r.Company).NotEmpty();
-            });
+        RuleSet(ApplyTo.Post | ApplyTo.Put, () => {
+            RuleFor(r => r.Company).NotEmpty();
+        });
     }
 }
 ```
@@ -175,16 +181,10 @@ Like services registered in the IoC container, validators are also auto-wired, s
 
 > **Tip:** You can access the http request in a validator by implementing `IRequiresHttpRequest`. Attention, it's lazily loaded and so only available in the validation delegates.
 
-All validators have to be registered in the IoC container. So add this code to the app host:
 
-First, enable the validation plugin:
+### Register Validatores
 
-```csharp
-//Enable the validation feature
-Plugins.Add(new ValidationFeature());
-```
-
-If you want to register all validators which exist in one assembly, you can do this:
+All validators have to be registered in the IoC container, a convenient way to register all validators which exist in one assembly is to use `RegisterValidators()`, e.g:
 
 ```csharp
 //This method scans the assembly for validators
