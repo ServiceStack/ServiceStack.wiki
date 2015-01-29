@@ -80,9 +80,9 @@ appHost.GlobalMessageRequestFilters.Add(ValidationFilters.RequestFilter);
 
 ## Authenticated Requests via MQ
 
-As MQ Requests aren't executed within the Context of a HTTP Request they don't have access to any HTTP Info like HTTP Cookies, Headers, FormData, etc. This also means the Users Session isn't typically available as it's based on the [Sessions ss-id/ss-pid Cookies](https://github.com/ServiceStack/ServiceStack/wiki/Sessions).
+As MQ Requests aren't executed within the Context of a HTTP Request they don't have access to any HTTP Info like HTTP Cookies, Headers, FormData, etc. This also means the Users Session isn't typically available as it's based on the [ss-id Session Ids in Cookies](https://github.com/ServiceStack/ServiceStack/wiki/Sessions).
 
-As ServiceStack also lets you specify a Users Session ids using Headers (with `X-` prefix), we can instead pass the Session Cookie Ids in the HTTP Headers. To do this we can create a custom Request Context that the MQ Service is executed within and set the SessionId in the Headers:
+As ServiceStack also lets you specify a Users Session ids using HTTP Headers (with `X-` prefix), we can instead specify Session Ids using Request Headers. To do this we can create a custom Request Context that the MQ Service is executed within and set the SessionId in the Headers:
 
 ```csharp
 var req = new BasicRequest { Verb = HttpMethods.Post };
@@ -92,14 +92,16 @@ req.Headers["X-ss-id"] = sessionId;
 Alternatively we can inject the Session itself. As a Users Session is just a `AuthUserSession` POCO persisted against the SessionId, we can access the Users Session from the CacheClient directly ourselves, e.g:
 
 ```csharp
-var sessionKey = SessionFeature.GetSessionKey(sessionId); //i.e. urn:iauthsession:{sessionId}
-var usersSession  = HostContext.TryResolve<ICacheClient>().Get<IAuthUserSession>(sessionKey);
+//i.e. urn:iauthsession:{sessionId}
+var sessionKey = SessionFeature.GetSessionKey(sessionId); 
+var usersSession  = HostContext.TryResolve<ICacheClient>()
+    .Get<IAuthUserSession>(sessionKey);
 ```
 
 And inject to use this Session with:
 
 ```csharp
-req.Items[ServiceExtensions.RequestItemsSessionKey] = usersSession;
+req.Items["__session"] = usersSession;
 ```
 
 We can then Execute the MQ Service with this custom Request Context with:
@@ -110,9 +112,9 @@ return this.ServiceController.ExecuteMessage(m, req);
 
 > See the [Session docs](https://github.com/ServiceStack/ServiceStack/wiki/Sessions﻿) for more info about Sessions in ServiceStack
 
-A complete example using this approach to make authenticated Requests and access the Users Session working in both MQ and HTTP Services can be [seen in this commit](https://github.com/ServiceStack/ServiceStack/commit/514a2de12d7aad9706f4074b167e3e3241a58166):
+We'll walk-through a minimal example using this approach to make authenticated Requests and access the Users Session in a Service that's accessible via both HTTP and MQ transports.
 
-Configuring a ServiceStack MQ and HTTP Self-Host application:
+To start we'll configure an Authentication-enabled ServiceStack MQ and HTTP Self-Hosted Application:
 
 ```csharp
 public class AppHost : AppSelfHostBase
@@ -156,7 +158,7 @@ public class AppHost : AppSelfHostBase
 }
 ```
 
-and the ServiceStack Service Implementation:
+and now add the Service Implementation:
 
 ```csharp
 public class AuthOnly : IReturn<AuthOnlyResponse>
@@ -175,7 +177,7 @@ public class AuthOnlyService : Service
     [Authenticate] //Only allow Authenticated Requests
     public object Any(AuthOnly request)
     {
-        var session = base.SessionAs<AuthUserSession>(); // Get the Users Session for this Request
+        var session = base.SessionAs<AuthUserSession>(); // Get the User Session for this Request
 
         return new AuthOnlyResponse {
             Result = "Hello, {0}! Your UserName is {1}"
@@ -185,13 +187,13 @@ public class AuthOnlyService : Service
 }
 ```
 
-With the ServiceStack Host and Service configured, we can start listening to both HTTP and Rabbit MQ Requests by starting the AppHost:
+With the ServiceStack Host and Service implemented, we can start listening to both HTTP and Rabbit MQ Requests by starting the AppHost:
 
 ```csharp
 new AppHost().Start("http://localhost:1337/");
 ```
 
-Then on the Client we can create an authenticated request with UserName/Password credentials using the HTTP [Service Client](https://github.com/ServiceStack/ServiceStack/wiki/C%23-client), e.g:
+Then on the Client we can authenticate using UserName/Password credentials using the HTTP [Service Client](https://github.com/ServiceStack/ServiceStack/wiki/C%23-client), e.g:
 
 ```csharp
 var client = new JsonServiceClient("http://localhost:1337/");
@@ -205,9 +207,9 @@ var response = client.Post(new Authenticate {
 var sessionId = response.SessionId;
 ```
 
-The above Request establishes an authenticated Session on the ServiceClient where its Cookies are populated with the Users SessionIds - allowing it to make subsequent authenticated requests as that User. 
+The above Request establishes an authenticated Session with the `JsonServiceClient` instance which has its Cookies populated with the Users SessionIds - allowing it to make subsequent authenticated requests as that User. 
 
-To make Authenticated Requests via MQ we can pass the returned `sessionId` into the MQ Request like:
+To make Authenticated Requests via MQ we can pass the returned `sessionId` into the MQ Request:
 
 ```csharp
 var mqFactory = RabbitMqMessageFactory();
@@ -226,7 +228,7 @@ using (var mqClient = mqFactory.CreateMessageQueueClient())
 }
 ```
 
-This works since we're extracting the SessionId and injecting into a Custom Request:
+This works since we're extracting the SessionId and injecting into a Custom Request Context used by the MQ Service:
 
 ```csharp
 mqServer.RegisterHandler<AuthOnly>(m => {
@@ -239,10 +241,10 @@ mqServer.RegisterHandler<AuthOnly>(m => {
 
 ### Global Filters vs Action Filters
 
-One important difference worth re-iterating is that Filter Attribute declared on the Service class are top-level filters executed within the Global Request filters for that request so only validates external HTTP Requests:
+One important difference worth re-iterating is that Filter Attribute declared on the Service class are top-level filters executed during Global Request filters which are only executed for HTTP Requests:
 
 ```csharp
-[Authenticate] //Only executed for HTTP Requests
+[Authenticate] //Top-level Filter Attribute - only executed for HTTP Requests
 public class MqAuthOnlyService : Service 
 {
     public object Any(AuthOnly request)
@@ -258,7 +260,7 @@ public class MqAuthOnlyService : Service
 
 This will allow you to separate behavior for external HTTP Requests from internal MQ Requests.
 
-To validate both HTTP and MQ Requests place the `[Authenticate]` attribute on the method itself, e.g:
+To validate both HTTP and MQ Requests, place the `[Authenticate]` attribute on the method itself, e.g:
 
 ```csharp
 public class AuthOnlyService : Service 
