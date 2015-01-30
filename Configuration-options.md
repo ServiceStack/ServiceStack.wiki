@@ -8,7 +8,7 @@ ServiceStack.Text.JsConfig.EmitCamelCaseNames = true;
 ```csharp
 //Change the default ServiceStack configuration
 Feature disableFeatures = Feature.Jsv | Feature.Soap;
-SetConfig(new EndpointHostConfig {
+SetConfig(new HostConfig {
     EnableFeatures = Feature.All.Remove(disableFeatures), //all formats except of JSV and SOAP
     DebugMode = true, //Show StackTraces in service responses during development
     WriteErrorsToResponse = false, //Disable exception handling
