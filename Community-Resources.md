@@ -1,5 +1,6 @@
 ### Blog posts
 
+  - [HTTP Request Compression in ServiceStack/ASP.NET](http://mmertsock.github.io/2015/01/30/request-compression/) by [@mmertsock](https://twitter.com/mmertsock)
   - [API Throttling with ServiceStack](http://www.corytaylor.ca/api-throttling-with-servicestack/) by [@cctaylor](https://twitter.com/cctaylor)
   - [Introducing ServiceStack](http://www.dotnetcurry.com/showarticle.aspx?ID=1056) by [@dotnetcurry](https://twitter.com/DotNetCurry)
   - [How to upload and download binary files from Azure](http://alistefano.wordpress.com/2014/10/10/servicestack-tutorial-how-to-upload-and-download-binary-files-from-azure/) by [Alessandro Distefano](http://alistefano.wordpress.com/about/)
