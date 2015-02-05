@@ -2,6 +2,7 @@
 
   - [HTTP Request Compression in ServiceStack/ASP.NET](http://mmertsock.github.io/2015/01/30/request-compression/) by [@mmertsock](https://twitter.com/mmertsock)
   - [API Throttling with ServiceStack](http://www.corytaylor.ca/api-throttling-with-servicestack/) by [@cctaylor](https://twitter.com/cctaylor)
+  - [Shine Up Those Older Web Forms Applications with ServiceStack](http://visualstudiomagazine.com/articles/2015/01/01/older-web-forms-applications-with-servicestack.aspx) by [@vsmdev](https://twitter.com/VSMdev)
   - [Introducing ServiceStack](http://www.dotnetcurry.com/showarticle.aspx?ID=1056) by [@dotnetcurry](https://twitter.com/DotNetCurry)
   - [How to upload and download binary files from Azure](http://alistefano.wordpress.com/2014/10/10/servicestack-tutorial-how-to-upload-and-download-binary-files-from-azure/) by [Alessandro Distefano](http://alistefano.wordpress.com/about/)
   - [Hosting an ember-cli app inside a ServiceStack (or any) MVC app](http://iwayneo.blogspot.co.uk/2014/10/hosting-ember-cli-app-inside.html) by [@wayne_douglas](https://twitter.com/wayne_douglas)
