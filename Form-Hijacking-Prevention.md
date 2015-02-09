@@ -25,17 +25,14 @@ next, configure the module with where your API lives - defaults to `/api`, so in
 ```csharp
 public override void Configure(Funq.Container container)
 {
-    var appSettings = new AppSettings();
-    var appConfig = new AppConfig(appSettings);
+    var appConfig = new AppConfig(AppSettings);
     container.Register(appConfig);  
 
-    var config = new HostConfig {
-        ServiceStackHandlerFactoryPath = "/yourapipath",
-    };
-
-    SetConfig(config);
+    SetConfig(new HostConfig {
+        HandlerFactoryPath = "/yourapipath",
+    });
 
     //this is the configuration for Hijacking prevention
-    SuppressFormsAuthenticationRedirectModule.PathToSupress = config.ServiceStackHandlerFactoryPath;
+    SuppressFormsAuthenticationRedirectModule.PathToSupress = config.HandlerFactoryPath;
 }
 ```
