@@ -1,5 +1,6 @@
 ### Blog posts
 
+  - [Exploring ServiceStack: Security, Bundling, Markdown views and Self-Hosting](http://www.dotnetcurry.com/showarticle.aspx?ID=1086) by [@dotnetcurry](https://twitter.com/DotNetCurry)
   - [Unit of Work using ServiceStack](http://www.codeproject.com/Tips/872828/Unit-of-Work-using-ServiceStack) by [@santillaneso](https://twitter.com/santillaneso)
   - [HTTP Request Compression in ServiceStack/ASP.NET](http://mmertsock.github.io/2015/01/30/request-compression/) by [@mmertsock](https://twitter.com/mmertsock)
   - [API Throttling with ServiceStack](http://www.corytaylor.ca/api-throttling-with-servicestack/) by [@cctaylor](https://twitter.com/cctaylor)
