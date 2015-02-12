@@ -25,9 +25,6 @@ next, configure the module with where your API lives - defaults to `/api`, so in
 ```csharp
 public override void Configure(Funq.Container container)
 {
-    var appConfig = new AppConfig(AppSettings);
-    container.Register(appConfig);  
-
     SetConfig(new HostConfig {
         HandlerFactoryPath = "/yourapipath",
     });
