@@ -59,7 +59,7 @@ appHost.GetPlugin<MetadataFeature>()
 Use the `IndexPageFilter` and `DetailPageFilter` on the `MetadataFeature` plugin to customize the Master and detail metadata pages before they're rendered. E.g. you can reverse the order of operation names with:
 
 ```csharp
-var metadata = appHost.GetPlugins<MetadataFeature>();
+var metadata = appHost.GetPlugin<MetadataFeature>();
 metadata.IndexPageFilter = page => {
     page.OperationNames.Sort((x,y) => y.CompareTo(x));
 };
