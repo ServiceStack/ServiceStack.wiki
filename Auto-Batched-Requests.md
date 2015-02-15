@@ -96,7 +96,7 @@ public class MyServices : Service
 
 Just like with normal Batched Requests, Custom Batched implementations are still executed one at a time through all request/response filters, taking advantage of any existing logic/validation. 
 
-## Defining a single Request DTO that accepts a collection of Types
+### Defining a single Request DTO that accepts a collection of Types
 
 If you instead only wanted multiple Requests to be treated as a single Request through the entire pipeline you can create a new Request DTO that inherits from `List<TRequest>` which then gets treated as a normal Request DTO e, g:
 
