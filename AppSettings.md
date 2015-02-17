@@ -138,6 +138,8 @@ Dictionary<string, string> configMap =
     configText.ParseKeyValueText(delimiter:" ");
 ```
 
+## DictionarySettings
+
 When combined with the existing `DictionarySettings`, enables a rich, simple and clean alternative to .NET's App.config config section for reading structured configuration into clean data structures, e.g:
 
 ```csharp
