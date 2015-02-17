@@ -18,13 +18,18 @@ To configure which cache should be used, the particular client has to be registe
 container.Register<ICacheClient>(new MemoryCacheClient());
 ```
 
+##### NuGet Package: [ServiceStack](http://www.nuget.org/packages/ServiceStack)
+
 #### Redis
+
 ```csharp 
 container.Register<IRedisClientsManager>(c => 
     new PooledRedisClientManager("localhost:6379"));
 
 container.Register(c => c.Resolve<IRedisClientsManager>().GetCacheClient());
 ```
+
+##### NuGet Package: [ServiceStack.Redis](http://www.nuget.org/packages/ServiceStack.Redis)
 
 #### OrmLite
 
@@ -39,17 +44,23 @@ container.RegisterAs<OrmLiteCacheClient, ICacheClient>();
 container.Resolve<ICacheClient>().InitSchema(); 
 ``` 
 
+##### NuGet Package: [ServiceStack.Server](http://www.nuget.org/packages/ServiceStack.Server)
+
 #### Memcached:
 ```csharp 
 container.Register<ICacheClient>(
     new MemcachedClientCache("127.0.0.0[:11211]"); //Add Memcached hosts
 ```
 
+##### NuGet Package: [ServiceStack.Caching.Memcached](http://www.nuget.org/packages/ServiceStack.Caching.Memcached)
+
 #### Azure:
 ```csharp 
 container.Register<ICacheClient>(
     new AzureCacheClient("MyAppCache")); //Add your Azure CacheName if any
 ```
+
+##### NuGet Package: [ServiceStack.Caching.Azure](http://www.nuget.org/packages/ServiceStack.Caching.Azure)
 
 ## Cache a response of a service
 
