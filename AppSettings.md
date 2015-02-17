@@ -155,3 +155,86 @@ Dictionary<string,string> valuesMap = settings.GetDictionary("key");
 
 MyConfig config = settings.Get("key", new MyConfig { Key = "default"});
 ```
+
+## First class AppSettings
+
+After proving its value over the years we've decided to make it a first-class property on `IAppHost.AppSettings` which defaults to looking at .NET's App/Web.config's. 
+
+The new [Chat.zip](https://github.com/ServiceStack/ServiceStack.Gap/raw/master/deploy/Chat.zip) App explores different ways AppSettings can be used: 
+
+If there's an existing `appsettings.txt` file where the **.exe** is run it will use that, otherwise it falls back to **Web.config** appSettings:
+
+```csharp
+public AppHost() : base("Chat", typeof (ServerEventsServices).Assembly)
+{
+    var customSettings = new FileInfo("appsettings.txt");
+    AppSettings = customSettings.Exists
+        ? (IAppSettings)new TextFileSettings(customSettings.FullName)
+        : new AppSettings();
+}
+```
+
+As a normal property in your AppHost, AppSettings can be accessed directly in `AppHost.Configure()`:
+
+```csharp
+public void Configure(Container container)
+{
+    ...
+    var redisHost = AppSettings.GetString("RedisHost");
+    if (redisHost != null)
+    {
+        container.Register<IServerEvents>(c => 
+            new RedisServerEvents(new PooledRedisClientManager(redisHost)));
+        
+        container.Resolve<IServerEvents>().Start();
+    }
+}
+```
+
+Inside your services or IOC dependencies, like any other auto-wired dependency:
+
+```csharp
+public class ServerEventsServices : Service
+{
+    public IAppSettings AppSettings { get; set; }
+
+    public void Any(PostRawToChannel request)
+    {
+        if (!IsAuthenticated && AppSettings.Get("LimitRemoteControlToAuthenticatedUsers", false))
+            throw new HttpError(HttpStatusCode.Forbidden, "You must be authenticated to use remote control.");
+        ...
+    }   
+}
+```
+
+Directly within Razor views:
+
+```html
+<style>
+    body {
+        background-image: url(@AppSettings.Get("background","/img/bg.jpg")) 
+    }
+</style>
+```
+
+As well as outside ServiceStack, via the `HostContext` static class:
+
+```csharp
+var redisHost = HostContext.AppSettings.GetString("redis");
+```
+
+## AppSettings are Writable
+
+A new `Set()` API was added to [IAppSettings](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/Configuration/IAppSettings.cs) letting you save any serializable property that works for all providers:
+
+```csharp
+public interface IAppSettings
+{
+    void Set<T>(string key, T value);
+    ...
+}
+
+AppSettings.Set("Poco", new MyConfig { Foo = "Baz" });
+```
+
+In providers that support writable configuration natively like `OrmLiteAppSettings` and `DictionarySettings`, the settings get written through to the underlying provider. For read-only providers like Web.config's `AppSettings` or `TextFileSettings` a **shadowed** cache is kept that works similar to prototypal shadowing in JavaScript where if a property doesn't exist, setting a property will be stored on the top-level object instance which also takes precedence on subsequent property access.
