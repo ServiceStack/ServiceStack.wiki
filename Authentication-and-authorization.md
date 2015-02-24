@@ -158,7 +158,7 @@ To illustrate Authentication integration with ServiceStack, see the authenticati
   - [MVC and WebForms Example](https://github.com/ServiceStack/ServiceStack/wiki/ServiceStack-Integration) 
     - Twitter, Facebook, GitHub, Google, Yahoo, LinkedIn, VK, Credentials and Windows Auth
   - [Chat](https://github.com/ServiceStackApps/LiveDemos#chat)
-    - Twitter, Facebook and GitHub OAuth
+    - Twitter and GitHub OAuth
   - [SocialBootstrap Api](https://github.com/ServiceStackApps/LiveDemos#social-bootstrap-api)
     - Twitter, Facebook, Yahoo and Credentials Auth
 
