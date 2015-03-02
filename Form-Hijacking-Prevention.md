@@ -6,17 +6,17 @@ To use this, first register the httpmodule:
 
 ```xml
 <system.web>
-    <modules>
+    <httpModules>
       <add name="FormsAuthenticationDisposition" type="ServiceStack.SuppressFormsAuthenticationRedirectModule, ServiceStack" />
-    </modules>
+    </httpModules>
 </system.web>
 
 <!-- Required for IIS 7.0 (and above?) -->
 <system.webServer>
   <validation validateIntegratedModeConfiguration="false" />
-    <modules>
+    <httpModules>
       <add name="FormsAuthenticationDisposition" type="ServiceStack.SuppressFormsAuthenticationRedirectModule, ServiceStack" />
-    </modules>
+    </httpModules>
 </system.webServer>
 ```
 
