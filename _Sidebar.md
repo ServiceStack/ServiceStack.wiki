@@ -145,8 +145,7 @@
 
 16. Use Cases
     1. [[Single Page Apps]] 
-      1. [HTML, CSS and JS Minifiers](      1. [[HTML, CSS and JavaScript Minification]]
-)
+      1. [HTML, CSS and JS Minifiers](https://github.com/ServiceStack/ServiceStack/wiki/HTML%2C-CSS-and-JavaScript-Minification)
     2. [[Azure]]
       1. [Connecting to Azure Redis via SSL](https://github.com/ServiceStack/ServiceStack/wiki/Secure-SSL-Redis-connections-to-Azure-Redis)
     3. [[Logging]] 
