@@ -30,6 +30,7 @@ Options for the generated DTOs can be changed by updating the commented section 
 * [F# Options](https://github.com/ServiceStack/ServiceStack/wiki/FSharp-Add-ServiceStack-Reference#change-default-server-configuration)
 * [VB.Net Options](https://github.com/ServiceStack/ServiceStack/wiki/VB.Net-Add-ServiceStack-Reference)
 * [TypeScript Options](https://github.com/ServiceStack/ServiceStack/wiki/TypeScript-Add-ServiceStack-Reference#change-default-server-configuration)
+* [Swift Options](https://github.com/ServiceStack/ServiceStack/wiki/Swift-Add-ServiceStack-Reference#swift-configuration)
 
 ## Advantages over WCF
 
