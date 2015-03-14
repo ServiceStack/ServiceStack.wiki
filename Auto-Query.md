@@ -1,3 +1,7 @@
+### New! Browse [AutoQuery Services from an iPad!](https://github.com/ServiceStackApps/AutoQueryViewer)
+
+-----
+
 The new AutoQuery support in ServiceStack adds Auto Querying functionality akin to OData's querying support for Web Api, although we've disregarded their approach which we've long considered [promotes web service anti-patterns](http://stackoverflow.com/a/9579090/85785). To explain the design goals behind AutoQuery it's important to identify and avoid the parts of OData we consider make it a poor fit for services:
 
 ## Why not OData
