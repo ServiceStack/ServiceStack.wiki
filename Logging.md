@@ -42,9 +42,9 @@ ServiceStack.Logging also includes adapters for the following logging providers:
 * Debug Log
 * Null / Empty Log
 
-# Usage Examples
+# Registration Examples
 
-Once on your App Startup, either In your AppHost.cs or Global.asax file inject the concrete logging implementation that your app should use, e.g.
+Once on your App Startup, either In your `AppHost.cs` or `Global.asax` file inject the concrete logging implementation that your app should use, e.g.
 
 ## Built-in Loggers
 
@@ -133,6 +133,22 @@ Elmah also requires its handlers and modules to be registered in the **Web.confi
 
 For a working example see the [Logging.Elmah UseCase](https://github.com/ServiceStack/ServiceStack.UseCases/tree/master/Logging.Elmah) which has ServiceStack and Elmah configured together.
 
+# Usage Example
+
+Using a logger in your Service is similar to other .NET Logging providers, e.g. you can initialize a static property for the class and use it in your services, e.g:
+
+```csharp
+public class MyService : Service
+{
+    public static ILog Log = LogManager.GetLogger(typeof(MyService));
+
+    public object Any(Request request)
+    {
+        if (Log.IsDebugEnabled)
+            Log.Debug("In Request Service");
+    }
+}
+```
 # Community Resources
 
   - [Elmah, Emails, and ServiceStack](http://rossipedia.com/blog/2013/03/elmah-emails-and-servicestack/) by [@rossipedia](https://twitter.com/rossipedia)
