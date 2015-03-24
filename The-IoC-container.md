@@ -108,25 +108,25 @@ Here are some example how to use some popular IoC containers side-by-side with F
 
 ### Use Ninject
 ```csharp
-    public class NinjectIocAdapter : IContainerAdapter
+public class NinjectIocAdapter : IContainerAdapter
+{
+    private readonly IKernel kernel;
+
+    public NinjectIocAdapter(IKernel kernel)
     {
-        private readonly IKernel kernel;
-
-        public NinjectIocAdapter(IKernel kernel)
-        {
-            this.kernel = kernel;
-        }
-
-        public T Resolve<T>()
-        {
-            return this.kernel.Get<T>();
-        }
-
-        public T TryResolve<T>()
-        {
-            return this.kernel.CanResolve<T>() ? this.kernel.Get<T>() : default(T);
-        }
+        this.kernel = kernel;
     }
+
+    public T Resolve<T>()
+    {
+        return this.kernel.Get<T>();
+    }
+
+    public T TryResolve<T>()
+    {
+        return this.kernel.CanResolve<T>() ? this.kernel.Get<T>() : default(T);
+    }
+}
 ```
 
 Then in the `AppHost` `Configure(Container container)` method you need to enable this adapter:
@@ -185,19 +185,19 @@ public class ApplicationAssemblyFilter : AssemblyFilter
 ```csharp
 public class WindsorContainerAdapter : IContainerAdapter, IDisposable 
 { 
-    private readonly IWindsorContainer _container; 
+    private readonly IWindsorContainer container; 
 
     public WindsorContainerAdapter() 
     { 
-        _container = new WindsorContainer().Install(FromAssembly.InThisApplication(), 
+        container = new WindsorContainer().Install(FromAssembly.InThisApplication(), 
              FromAssembly.InDirectory(new ApplicationAssemblyFilter())); 
     } 
 
     public T TryResolve<T>() 
     { 
-       if (_container.Kernel.HasComponent(typeof(T)))
+       if (container.Kernel.HasComponent(typeof(T)))
        {
-          return (T)_container.Resolve(typeof(T));
+          return (T)container.Resolve(typeof(T));
        }
 
        return default(T); 
@@ -205,36 +205,38 @@ public class WindsorContainerAdapter : IContainerAdapter, IDisposable
 
     public T Resolve<T>() 
     { 
-        return _container.Resolve<T>(); 
+        return container.Resolve<T>(); 
     } 
 
     public void Dispose() 
     { 
-        _container.Dispose(); 
+        container.Dispose(); 
     } 
 } 
 ```
+
 ### Use Autofac
+
 ```csharp
 public class AutofacIocAdapter : IContainerAdapter
 {
-    private readonly IContainer _container;
+    private readonly IContainer container;
 
     public AutofacIocAdapter(IContainer container)
     {
-        _container = container;
+        container = container;
     }
 
     public T Resolve<T>()
     {
-        return _container.Resolve<T>();
+        return container.Resolve<T>();
     }
 
     public T TryResolve<T>()
     {
         T result;
 
-        if (_container.TryResolve<T>(out result))
+        if (container.TryResolve<T>(out result))
         {
             return result;
         }
