@@ -72,8 +72,6 @@ container.RegisterAutoWiredType(typeof(MyType), typeof(IMyType), ReuseScope.None
 - `ReuseScope.Request`: Request scope (a instance is used per request lifetime)
 - `ReuseScope.None`: Transient scope (a new instance is created every time)
 
-> **Info:** Funq also supports child containers when `ReuseScope.Hierarchy` is specified, the dependency will also be available in child containers. However, most users will not require this advanced feature. 
-
 ## Advanced Usages
 
 ### Autowiring Generic Type Definitions
@@ -107,10 +105,6 @@ container.Adapter = new NinjectIocAdapter(kernel);
 Adding a custom ContainerAdapter allows your services to resolve its dependencies from an alternative IOC, in this way they act like a **dependency repository** where the services are still registered in Funq but all their dependencies are resolved by the ContainerAdapter specified. Dependencies in constructors are resolved by calling `IContainerAdapter.Resolve<T>()` whilst public property dependencies are resolved with `IContainerAdapter.TryResolve<T>()`, the idea is you can have missing constructor dependencies throw an exception whilst you can be more lax about property dependencies, where your service can continue to execute without them (should you wish).
 
 Here are some example how to use some popular IoC containers side-by-side with Funq. Of course you're not only limited to the these IoC containers here:
-
-### Available on NuGet
-
-  - [ServiceStack.ContainerAdapter.Ninject](https://nuget.org/packages/ServiceStack.ContainerAdapter.Ninject)
 
 ### Use Ninject
 ```csharp
