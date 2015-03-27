@@ -146,7 +146,11 @@ public interface IQuery
 }
 ```
 
-The `IQuery` interface includes shared features that all Queries support and acts as a interface marker telling ServiceStack to create query services for each Request DTO. The behavior of queries can be completely customized by simply providing your own Service implementation instead, e.g:
+The `IQuery` interface includes shared features that all Queries support and acts as a interface marker telling ServiceStack to create query services for each Request DTO. 
+
+### Custom AutoQuery Implementations
+
+The behavior of queries can be completely customized by simply providing your own Service implementation instead, e.g:
 
 ```csharp
 public class MyQueryServices : Service
