@@ -1,5 +1,6 @@
 ### Blog posts
 
+  - Autofac and ServiceStack - Managing Life Cycle[](http://alexeyzimarev.blogspot.com.au/2015/04/autofac-and-servicestack-managing-life.html?spref=tw) by [@zimareff](https://twitter.com/Zimareff)
   - [Exploring ServiceStack: Security, Bundling, Markdown views and Self-Hosting](http://www.dotnetcurry.com/showarticle.aspx?ID=1086) by [@dotnetcurry](https://twitter.com/DotNetCurry)
   - [Unit of Work using ServiceStack](http://www.codeproject.com/Tips/872828/Unit-of-Work-using-ServiceStack) by [@santillaneso](https://twitter.com/santillaneso)
   - [HTTP Request Compression in ServiceStack/ASP.NET](http://mmertsock.github.io/2015/01/30/request-compression/) by [@mmertsock](https://twitter.com/mmertsock)
