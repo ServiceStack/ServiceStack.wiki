@@ -8,7 +8,7 @@ And like the Service Clients it requires the `BaseUri` of your ServiceStack inst
 
 ```csharp
 var client = new ServerEventsClient(
-    "http://chat.servicestack.net", channel:"home");
+    "http://chat.servicestack.net", channels:"home");
 ```
 
 ### Managed Connection
