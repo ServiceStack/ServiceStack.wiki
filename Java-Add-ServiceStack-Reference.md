@@ -626,7 +626,7 @@ import com.google.gson.annotations.*;
 import com.google.gson.reflect.*;
 ```
 
-## Introducing [TechStacks Android App](https://github.com/ServiceStackApps/TechStacksAndroidApp)
+## Example [TechStacks Android App](https://github.com/ServiceStackApps/TechStacksAndroidApp)
 To demonstrate Java Native Types in action we've ported the Swift [TechStacks iOS App](https://github.com/ServiceStackApps/TechStacksApp) to a native Java Android App to showcase the responsiveness and easy-of-use of leveraging Java Add ServiceStack Reference in Android Projects. 
 
 [![](https://raw.githubusercontent.com/ServiceStack/Assets/master/img/release-notes/techstacks-android-app.jpg)](https://github.com/ServiceStackApps/TechStacksAndroidApp)
