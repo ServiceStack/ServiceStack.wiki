@@ -38,7 +38,7 @@ Clicking **OK** will add the `dto.java` file to your project and modifies the cu
 
 > As the Module's **build.gradle** file was modified you'll need to click on the **Sync Now** link in the top yellow banner to sync the **build.gradle** changes which will install or remove any modified dependencies.
 
-### Java Update ServiceStack Reference
+### Update ServiceStack Reference
 
 Like other Native Type languages, the generated DTO's can be further customized by modifying any of the options available in the header comments:
 
@@ -66,7 +66,7 @@ For example the package name can be changed by uncommenting the **Package:** opt
 
 ![](https://github.com/ServiceStack/Assets/raw/master/img/servicestackidea/android-update-example.gif)
 
-### Java JsonServiceClient API
+### JsonServiceClient API
 The goal of Native Types is to provide a productive end-to-end typed API to facilitate  consuming remote services with minimal effort, friction and cognitive overhead. One way we achieve this is by promoting a consistent, forwards and backwards-compatible message-based API that's works conceptually similar on every platform where each language consumes remote services by sending  **Typed DTO's** using a reusable **Generic Service Client** and a consistent client library API.
 
 To maximize knowledge sharing between different platforms, the Java ServiceClient API is modelled after the [.NET Service Clients API](https://github.com/ServiceStack/ServiceStack/wiki/C%23-client) closely, as allowed within Java's language and idiomatic-style constraints. 
@@ -107,7 +107,7 @@ public interface ServiceClient {
 
 The primary concession is due to Java's generic type erasure which forces the addition overloads that include a `Class` parameter for specifying the response type to deserialize into as well as a `Type` parameter overload which does the same for generic types. These overloads aren't required for API's that accept a Request DTO annotated with `IReturn<T>` interface marker as we're able to encode the Response Type in code-generated Request DTO classes.
 
-### Java JsonServiceClient Usage
+### JsonServiceClient Usage
 To get started you'll just need an instance of `JsonServiceClient` initialized with the **BaseUrl** of the remote ServiceStack instance you want to access, e.g:
 
 ```java
@@ -365,8 +365,6 @@ client.ExceptionFilter = new ExceptionFilter() {
     }
 };
 ```
-
-
 
 ## Java generated DTO Types
 
