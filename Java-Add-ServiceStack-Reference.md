@@ -67,7 +67,7 @@ For example the package name can be changed by uncommenting the **Package:** opt
 ![](https://github.com/ServiceStack/Assets/raw/master/img/servicestackidea/android-update-example.gif)
 
 ### Java JsonServiceClient API
-The goal of Native Types is to provide a productive end-to-end typed API to fascilitate consuming remote services with minimal effort, friction and cognitive overhead. One way we achieve this is by promoting a consistent, forwards and backwards-compatible message-based API that's works conceptually similar on every platform where each language consumes remote services by sending  **Typed DTO's** using a reusable **Generic Service Client** and a consistent client library API.
+The goal of Native Types is to provide a productive end-to-end typed API to facilitate  consuming remote services with minimal effort, friction and cognitive overhead. One way we achieve this is by promoting a consistent, forwards and backwards-compatible message-based API that's works conceptually similar on every platform where each language consumes remote services by sending  **Typed DTO's** using a reusable **Generic Service Client** and a consistent client library API.
 
 To maximize knowledge sharing between different platforms, the Java ServiceClient API is modelled after the [.NET Service Clients API](https://github.com/ServiceStack/ServiceStack/wiki/C%23-client) closely, as allowed within Java's language and idiomatic-style constraints. 
 
@@ -280,7 +280,7 @@ client.getAsync("https://servicestack.net/img/logo.png", new AsyncResult<byte[]>
 ```
 
 ### Typed Error Handling
-Thanks to Java also using typed Exceptions for error control flow, error handling in Java will be intantly familiar to C# devs which also throws a typed `WebServiceException` containing the remote servers structured error data:
+Thanks to Java also using typed Exceptions for error control flow, error handling in Java will be instantly familiar to C# devs which also throws a typed `WebServiceException` containing the remote servers structured error data:
 
 ```java
 ThrowType request = new ThrowType()
@@ -297,7 +297,7 @@ catch (WebServiceException webEx) {
 }
 ```
 
-Likewise structured Validation Field Errors are also accessible from the familar `ResponseStatus` DTO, e.g:
+Likewise structured Validation Field Errors are also accessible from the familiar `ResponseStatus` DTO, e.g:
 ```java
 ThrowValidation request = new ThrowValidation()
     .setEmail("invalidemail");
@@ -398,7 +398,7 @@ public static class HelloAllTypes implements IReturn<HelloAllTypesResponse>
 ```
 
 ### Getters and Setters generated for each property
-Another noticable feature is the Java getters and setters property convention are generated for each public field with setters returning itself allowing for multiple setters to be chained within a single expression. 
+Another noticeable feature is the Java getters and setters property convention are generated for each public field with setters returning itself allowing for multiple setters to be chained within a single expression. 
 
 To comply with Gson JSON Serialization rules, the public DTO fields are emitted in the same JSON naming convention as the remote ServiceStack server which for the [test.servicestack.net](http://test.servicestack.net) Web Services, follows its **camelCase** naming convention that is configured in its AppHost with: 
 ```csharp
@@ -407,7 +407,7 @@ JsConfig.EmitCamelCaseNames = true;
 
 Whilst the public fields match the remote server JSON naming convention, the getters and setters are always emitted in Java's **camelCase** convention to maintain a consistent API irrespective of the remote server configuration. To minimize API breakage they should be the preferred method to access DTO fields.
 
-### Java Type Converions
+### Java Type Conversions
 By inspecting the `AllTypes` DTO fields we can see what Java Type each built-in .NET Type gets translated into. In each case it selects the most suitable concrete Java datatype available, inc. generic collections. We also see only reference types are used (i.e. instead of their primitive types equivalents) since DTO properties are optional and need to be nullable. 
 ```java
 public static class AllTypes
@@ -449,7 +449,7 @@ JavaGenerator.AddGsonImport = true;
 ```
 
 ### Java Enums
-.NET enums are also translated into typed Java enums where basic enums end up as a straight forward transaltion, e.g:
+.NET enums are also translated into typed Java enums where basic enums end up as a straightforward translation, e.g:
 ```java
 public static enum BasicEnum
 {
@@ -509,7 +509,7 @@ package net.servicestack.techstacks;
 ```
 
 ### GlobalNamespace
-Change the name of the top-level Java class containar that all static POJO classes are generated in, e.g changing the `GlobalNamespace` to:
+Change the name of the top-level Java class container that all static POJO classes are generated in, e.g changing the `GlobalNamespace` to:
 ```
 GlobalNamespace: techstacksdto
 ```
