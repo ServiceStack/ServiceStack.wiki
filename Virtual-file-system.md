@@ -8,8 +8,8 @@ To enable ServiceStack to serve embedded resources in your Website's compiled `.
 
 ```csharp
 SetConfig(new HostConfig {
-  EmbeddedResourceSources = {typeof(TypeInAssemblyWithEmbeddedResources).Assembly},
-  EmbeddedResourceBaseTypes = {typeof(TypeInAssemblyWithEmbeddedResources)} 
+   EmbeddedResourceSources = { typeof(TypeInDllWithEmbeddedResources).Assembly },
+   EmbeddedResourceBaseTypes = { typeof(TypeInDllWithEmbeddedResources) } 
 });
 ```
 
