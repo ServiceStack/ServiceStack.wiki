@@ -5,7 +5,7 @@ _([IRequest](https://github.com/ServiceStack/ServiceStack/blob/master/src/Servic
     
 ```csharp
 //Add a request filter to check if the user has a session initialized
-this.RequestFilters.Add((req, res, requestDto) => {
+this.GlobalRequestFilters.Add((req, res, requestDto) => {
     var sessionId = req.GetCookieValue("user-session");
     if (sessionId == null)
     {
@@ -19,7 +19,7 @@ _([IRequest](https://github.com/ServiceStack/ServiceStack/blob/master/src/Servic
 
 ```csharp
 //Add a response filter to add a 'Content-Disposition' header so browsers treat it as a native .csv file
-this.ResponseFilters.Add((req, res, dto) => {
+this.GlobalResponseFilters.Add((req, res, dto) => {
     if (req.ResponseContentType == ContentType.Csv)
     {
         res.AddHeader(HttpHeaders.ContentDisposition,
