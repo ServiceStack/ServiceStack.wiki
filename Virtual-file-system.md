@@ -56,7 +56,8 @@ public override List<IVirtualPathProvider> GetVirtualPathProviders()
         catch (Exception ex)
         {
             //Report any errors in StartUpErrors collection on ?debug=requestinfo
-            base.OnStartupException(new Exception("JSMin Error in {0}: {1}".Fmt(file.VirtualPath, ex.Message)));
+            base.OnStartupException(new Exception(
+                "JSMin Error in {0}: {1}".Fmt(file.VirtualPath, ex.Message)));
         }
     }
 
