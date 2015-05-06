@@ -2,9 +2,73 @@ In order to access physical files in view engines from multiple sources, Service
 
 The virtual file system (VFS) is what allows ServiceStack to support view engines in a standard ASP.NET websites (e.g. serving directories from the root directory) as well in self-hosting stand-alone HttpListener websites and Windows Services serving from the output `/bin` directory as well as embedded resources inside .dlls, any combination of both and in future from remote datastores.
 
+## Embedded Resources
+
+To enable ServiceStack to serve embedded resources in your Website's compiled `.dll` Assembly you'll need to register either an `Assembly` or a `Type` in an Assembly that contains embedded resources, e.g:
+
+```csharp
+SetConfig(new HostConfig {
+    EmbeddedResourceSources = { typeof(TypeInAssemblyWithEmbeddedResources).Assembly },
+    EmbeddedResourceBaseTypes = { typeof(TypeInAssemblyWithEmbeddedResources) } 
+});
+```
+
+By default ServiceStack automatically includes the Assembly where your `AppHost` is defined which since it's typically the same top-level assembly where all your Website assets are maintained, no configuration is required to serve any embedded resources which are accessible from the same path as it's defined in your VS.NET project. E.g. if you have an embedded resource in your project at `/dir/file.js` it would be available from the same path where ServiceStack is mounted, e.g `http://localhost:1337/dir/file.js`.
+
+### Registering additional Virtual Path Providers
+
+An easy way to register additional VirtualPath Providers in ServiceStack is to override the `GetVirtualPathProviders()` method in your AppHost where you can add, remove, or re-order existing providers to change their priority. E.g. we can use this to provide an elegant solution for minifying static `.html`, `.css` and `.js` resources by simply pre-loading a new **InMemory Virtual FileSystem** with minified versions of existing files and giving the Memory FS a higher precedence so any matching requests serve up the minified version first with:
+
+```csharp
+public override List<IVirtualPathProvider> GetVirtualPathProviders()
+{
+    var existingProviders = base.GetVirtualPathProviders();
+    var memFs = new InMemoryVirtualPathProvider(this);
+
+    //Get FileSystem Provider
+    var fs = existingProviders.First(x => x is FileSystemVirtualPathProvider);
+
+    //Process all .html files:
+    foreach (var file in fs.GetAllMatchingFiles("*.html"))
+    {
+        var contents = Minifiers.HtmlAdvanced.Compress(file.ReadAllText());
+        memFs.AddFile(file.VirtualPath, contents);
+    }
+
+    //Process all .css files:
+    foreach (var file in fs.GetAllMatchingFiles("*.css")
+        .Where(file => !file.VirtualPath.EndsWith(".min.css")))
+    {
+        var contents = Minifiers.Css.Compress(file.ReadAllText());
+        memFs.AddFile(file.VirtualPath, contents);
+    }
+
+    //Process all .js files
+    foreach (var file in fs.GetAllMatchingFiles("*.js")
+        .Where(file => !file.VirtualPath.EndsWith(".min.js")))
+    {
+        try
+        {
+            var js = file.ReadAllText();
+            var contents = Minifiers.JavaScript.Compress(js);
+            memFs.AddFile(file.VirtualPath, contents);
+        }
+        catch (Exception ex)
+        {
+            //Report any errors in StartUpErrors collection on ?debug=requestinfo
+            base.OnStartupException(new Exception("JSMin Error in {0}: {1}".Fmt(file.VirtualPath, ex.Message)));
+        }
+    }
+
+    //Give new Memory FS highest priority
+    existingProviders.Insert(0, memFs);
+    return existingProviders;
+}
+```
+
 ### Using a different Virtual Path Provider
 
-You can globally specify the VFS used by setting it in your AppHost, e.g. If you want to use an InMemory File System:
+You can also globally replace the VFS used by setting it in your AppHost, e.g. If you only want to use an InMemory File System:
 
 ```csharp
 base.VirtualPathProvider = new InMemoryVirtualPathProvider(this);
