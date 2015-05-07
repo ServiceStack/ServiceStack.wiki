@@ -54,7 +54,7 @@ public object Post(MyFileUpload request)
 {
     if (this.Request.Files.Length > 0)
     {
-        var uploadedFile = this.Request.Files[0];
+        var uploadedFile = base.Request.Files[0];
         uploadedFile.SaveTo(MyUploadsDirPath.CombineWith(file.FileName));
     }
     return HttpResult.Redirect("/");
@@ -66,7 +66,7 @@ ServiceStack's [imgur.servicestack.net](http://imgur.servicestack.net) example s
 ```csharp
 public object Post(Upload request)
 {
-    foreach (var uploadedFile in RequestContext.Files
+    foreach (var uploadedFile in base.Request.Files
        .Where(uploadedFile => uploadedFile.ContentLength > 0))
     {
         using (var ms = new MemoryStream())
