@@ -185,8 +185,13 @@ public class CustomCredentialsAuthProvider : CredentialsAuthProvider
         //Fill IAuthSession with data you want to retrieve in the app eg:
         session.FirstName = "some_firstname_from_db";
         //...
-            
-        return null;
+
+        //Call base method to Save Session and fire Auth/Session callbacks:
+        return base.OnAuthenticated(authService, session, tokens, authInfo);
+
+        //Alternatively you can avoid built-in behavior and save the session explicitly with
+        //authService.SaveSession(session, SessionExpiry);
+        //return null;
     }
 }
 ```
