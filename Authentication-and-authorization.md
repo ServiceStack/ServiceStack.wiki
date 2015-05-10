@@ -180,7 +180,8 @@ public class CustomCredentialsAuthProvider : CredentialsAuthProvider
     }
 
     public override IHttpResult OnAuthenticated(IServiceBase authService, 
-        IAuthSession session, IAuthTokens tokens, Dictionary<string, string> authInfo)
+        IAuthSession session, IAuthTokens tokens, 
+        Dictionary<string, string> authInfo)
     {
         //Fill IAuthSession with data you want to retrieve in the app eg:
         session.FirstName = "some_firstname_from_db";
@@ -189,7 +190,7 @@ public class CustomCredentialsAuthProvider : CredentialsAuthProvider
         //Call base method to Save Session and fire Auth/Session callbacks:
         return base.OnAuthenticated(authService, session, tokens, authInfo);
 
-        //Alternatively you can avoid built-in behavior and save the session explicitly with
+        //Alternatively avoid built-in behavior and explicitly save session with
         //authService.SaveSession(session, SessionExpiry);
         //return null;
     }
