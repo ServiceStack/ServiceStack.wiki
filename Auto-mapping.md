@@ -26,6 +26,8 @@ There is also the inverse for mapping all properties that don't include a specif
     var safeUpdate = db.SingleById<MyTable>(id)
         .PopulateFromPropertiesWithoutAttribute(dto, typeof(ReadOnlyAttribute));
 
+### Advanced mapping using custom extension methods
+
 When mapping logic becomes more complicated we like to use extension methods to keep code DRY and maintain the mapping in one place that's easily consumable from within your application, e.g:
 
     public static class ConvertExtensions
