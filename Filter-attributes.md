@@ -26,6 +26,8 @@ public interface IHasResponseFilter
 }
 ```
 
+> Note: Method-level filter attributes are always executed just before/after the Service, i.e. the Priority is only scoped and sorted between other method-level attributes.
+
 ***
 
 It's recommended that you create separate attributes for each interface, but of course you can implement both interfaces in one attribute, too.
