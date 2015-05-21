@@ -30,9 +30,9 @@ Like other ServiceStack [[Plugins]] the `RequestLogsFeature` has a number of con
     <td>Turn On/Off Logging of Raw Request Body, default is Off</td>
 </tr>
 <tr>
-    <td>Turn On/Off Tracking of Responses</td>
-    <td>bool</td>
     <td>EnableResponseTracking</td>
+    <td>bool</td>
+    <td>Turn On/Off Tracking of Responses</td>
 </tr>
 <tr>
     <td>EnableErrorTracking</td>
