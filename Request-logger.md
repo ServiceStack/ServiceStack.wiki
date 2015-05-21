@@ -51,7 +51,8 @@ Like other ServiceStack [[Plugins]] the `RequestLogsFeature` has a number of con
 </tr>
 <tr>
     <td>RequestLogger</td>
-    <td>IRequestLogger</td>
+    <td>IRequest
+        Logger</td>
     <td>Change the RequestLogger provider. Default is InMemoryRollingRequestLogger</td>
 </tr>
 <tr>
@@ -60,7 +61,8 @@ Like other ServiceStack [[Plugins]] the `RequestLogsFeature` has a number of con
     <td>Don't log requests of these types. By default RequestLog's are excluded</td>
 </tr>
 <tr>
-    <td>HideRequestBodyForRequestDtoTypes</td>
+    <td>HideRequestBody
+        ForRequestDtoTypes</td>
     <td>Type[]</td>
     <td>Don't log request bodys for services with sensitive information. By default Auth and Registration requests are hidden.</td>
 </tr>
