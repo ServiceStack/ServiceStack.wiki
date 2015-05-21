@@ -2,6 +2,72 @@ Add an In-Memory `IRequestLogger` and service with the default route at `/reques
 
     Plugins.Add(new RequestLogsFeature());
 
+### Configuration
+
+Like other ServiceStack [[Plugins]] the `RequestLogsFeature` has a number of configuration options that can be specified at registration to customize Request Logging:
+
+<table>
+<thead>
+<tr>
+    <th>Name</th>
+    <th>Type</th>
+    <th>Description</th>
+</tr>
+</thead>
+<tr>
+    <td>AtRestPath</td>
+    <td>string</td>
+    <td>RequestLogs service Route, default is `/requestlogs`</td>
+</tr>
+<tr>
+    <td>EnableSessionTracking</td>
+    <td>bool</td>
+    <td>Turn On/Off Session Tracking</td>
+</tr>
+<tr>
+    <td>EnableRequestBodyTracking</td>
+    <td>bool</td>
+    <td>Turn On/Off Logging of Raw Request Body, default is Off</td>
+</tr>
+<tr>
+    <td>Turn On/Off Tracking of Responses</td>
+    <td>bool</td>
+    <td>EnableResponseTracking</td>
+</tr>
+<tr>
+    <td>EnableErrorTracking</td>
+    <td>bool</td>
+    <td>Turn On/Off Tracking of Exceptions</td>
+</tr>
+<tr>
+    <td>Capacity</td>
+    <td>int?</td>
+    <td>Size of InMemoryRollingRequestLogger circular buffer</td>
+</tr>
+<tr>
+    <td>RequiredRoles</td>
+    <td>string[]</td>
+    <td>Limit access to /requestlogs service to these roles</td>
+</tr>
+<tr>
+    <td>RequestLogger</td>
+    <td>IRequestLogger</td>
+    <td>Change the RequestLogger provider. Default is InMemoryRollingRequestLogger</td>
+</tr>
+<tr>
+    <td>ExcludeRequestDtoTypes</td>
+    <td>Type[]</td>
+    <td>Don't log requests of these types. By default RequestLog's are excluded</td>
+</tr>
+<tr>
+    <td>HideRequestBodyForRequestDtoTypes</td>
+    <td>Type[]</td>
+    <td>Don't log request bodys for services with sensitive information. By default Auth and Registration requests are hidden.</td>
+</tr>
+</table>
+
+### Usage
+
 The `IRequestLogger` is a great way to introspect and analyze your service requests in real-time. Here's a screenshot from the [bootstrapapi.servicestack.net](http://bootstrapapi.servicestack.net) website:
 
 ![Live Screenshot](http://mono.servicestack.net/img/request-logs-01.png)
