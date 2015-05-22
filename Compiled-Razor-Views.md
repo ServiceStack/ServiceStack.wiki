@@ -21,3 +21,19 @@ Plugins.Add(new RazorFormat {
 ### Retains optimal development workflow
 
 The Compiled Views support continues to retain a great development experience in [DebugMode](https://github.com/ServiceStack/ServiceStack/wiki/Debugging#debugmode) as all Razor Views are initially loaded from the Assembly but also continues to monitor the file system for modified views, automatically compiling and loading them on the fly so AppDomain reloads aren't required to see changes.
+
+## Example Projects
+
+### [Razor Rockstars](https://github.com/ServiceStackApps/RazorRockstars)
+
+The [RazorRockstars.CompiledViews](https://github.com/ServiceStackApps/RazorRockstars/tree/master/src/RazorRockstars.CompiledViews) VS.NET project shows an example of [Razor Rockstars](http://razor.servicestack.net/) which uses shared compiled Razor Views in a `.dll` in a number of different projects:
+
+  - [WPF Host](https://github.com/ServiceStackApps/RazorRockstars/tree/master/src/RazorRockstars.CompiledViews.WpfHost)
+  - [HttpListener SelfHost](https://github.com/ServiceStackApps/RazorRockstars/tree/master/src/RazorRockstars.CompiledViews.SelfHost)
+  - [ASP.NET WebHost](https://github.com/ServiceStackApps/RazorRockstars/tree/master/src/RazorRockstars.CompiledViews.WebHost)
+
+### [ServiceStack.Gap](https://github.com/ServiceStack/ServiceStack.Gap)
+
+The [ServiceStack.Gap](https://github.com/ServiceStack/ServiceStack.Gap) project shows how to extend Compiled Razor Views and use them to create embedded ServiceStack solutions that can be ILMerged down to a single `.exe`. 
+
+
