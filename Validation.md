@@ -103,7 +103,7 @@ the above is a short-hand for `new HttpError(HttpStatusCode.NotFound, string.For
 
 ## Validation Feature
 
-For more complex validation and to be able to return multiple validation errors ServiceStack includes the excellent [Fluent Validation](http://fluentvalidation.codeplex.com/) library by [@JeremySkinner](http://twitter.com/JeremySkinner) - a very clean and DSL-like way to validate request DTOs. Even contextual validation for each HTTP method (GET, POST, ...) is supported.
+For more complex validation and to be able to return multiple validation errors ServiceStack includes the excellent [Fluent Validation](https://github.com/JeremySkinner/FluentValidation) library by [@JeremySkinner](http://twitter.com/JeremySkinner) - a very clean and DSL-like way to validate request DTOs. Even contextual validation for each HTTP method (GET, POST, ...) is supported.
 
 ServiceStack's Fluent Validation feature is encapsulated in the `ValidationFeature` plugin which can be registered in your AppHost with:
 
@@ -127,9 +127,9 @@ public class User
 }
 ```
 
-The validation rules for this request dto are made with [FluentValidation](http://fluentvalidation.codeplex.com/documentation). ServiceStack makes heavy use of [rule sets] (http://fluentvalidation.codeplex.com/wikipage?title=CreatingAValidator&referringTitle=Documentation&ANCHOR#RuleSets) to provide different validation rules for each HTTP method (GET, POST, PUT...).
+The validation rules for this request dto are made with [FluentValidation](https://github.com/JeremySkinner/FluentValidation/wiki). ServiceStack makes heavy use of [rule sets] (https://github.com/JeremySkinner/FluentValidation/wiki/b.-Creating-a-Validator#rulesets) to provide different validation rules for each HTTP method (GET, POST, PUT...).
 
-> Tip: First read the [documentation about FluentValidation](http://fluentvalidation.codeplex.com/documentation) before you continue reading
+> Tip: First read the [documentation about FluentValidation](https://github.com/JeremySkinner/FluentValidation/wiki) before you continue reading
 
 ```csharp
 public interface IAddressValidator
@@ -267,7 +267,7 @@ public class TestClassValidator : AbstractValidator<TestClass>
 }
 ```
 
-> Info: If FluentValidation isn't used for request DTOs, it behaves the same as documented in the [Fluent Validation documentation](http://fluentvalidation.codeplex.com/documentation).
+> Info: If FluentValidation isn't used for request DTOs, it behaves the same as documented in the [Fluent Validation documentation](https://github.com/JeremySkinner/FluentValidation/wiki).
 
 Inside some service code you can validate an instance of this class:
 
