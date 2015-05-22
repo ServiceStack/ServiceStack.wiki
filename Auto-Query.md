@@ -740,6 +740,13 @@ Same request via Service Client:
 client.Get(new QueryRockstars { OrderBy = "Id,Age,FirstName" });
 ```
 
+#### Sort specific fields in reverse order
+
+When specifying multiple order by's you can sort specific fields in reverse order by prepending a `-` before the field name, e.g:
+
+    ?orderBy=Id,-Age,FirstName
+    ?orderByDesc=-Id,Age,-FirstName
+
 ## Service Clients Support
 
 One of the major benefits of using Typed DTO's to define your Service Contract is that it allows usage of ServiceStack's [.NET Service Clients](https://github.com/ServiceStack/ServiceStack/wiki/C%23-client) which enables an end-to-end API without code-gen for [most .NET and PCL client platforms](https://github.com/ServiceStack/Hello). 
