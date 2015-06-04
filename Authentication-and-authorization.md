@@ -61,6 +61,7 @@ The [ServiceStack.Authentication.OAuth2](https://nuget.org/packages/ServiceStack
   * **Instagram OAuth2** - Allow users to Register and Authenticate with Instagram OAuth2
   * **Google OAuth2** - Allow users to Register and Authenticate with Google OAuth2
   * **LinkedIn OAuth2** - Allow users to Register and Authenticate with LinkedIn OAuth2
+  * **Microsoft Live OAuth2** - Allow users to Register and Authenticate with Microsoft Live OAuth2
 
 ### OAuth Configuration
 
