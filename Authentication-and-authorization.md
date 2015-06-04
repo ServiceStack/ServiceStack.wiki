@@ -58,6 +58,7 @@ Find more info about [OpenId 2.0 providers on the wiki](https://github.com/Servi
 
 The [ServiceStack.Authentication.OAuth2](https://nuget.org/packages/ServiceStack.Authentication.OAuth2) NuGet package provides OAuth2 Providers support to ServiceStack that includes:
 
+  * **Instagram OAuth2** - Allow users to Register and Authenticate with Instagram OAuth2
   * **Google OAuth2** - Allow users to Register and Authenticate with Google OAuth2
   * **LinkedIn OAuth2** - Allow users to Register and Authenticate with LinkedIn OAuth2
 
@@ -67,8 +68,10 @@ The OAuth providers below require you to register your application with them in 
 
   - **Twitter** [dev.twitter.com/apps](https://dev.twitter.com/apps)
   - **Facebook** [developers.facebook.com/apps](https://developers.facebook.com/apps)
+  - **Instagram** [instagram.com/developer/authentication](http://instagram.com/developer/authentication/)
   - **Google OAuth2** [code.google.com/apis/console/](https://code.google.com/apis/console/)
   - **LinkedIn OAuth2** [www.linkedin.com/secure/developer](https://www.linkedin.com/secure/developer)
+  - **Microsoft Live OAuth2** [account.live.com/developers/applications](https://account.live.com/developers/applications)
   - **Yammer** [www.yammer.com/client_applications](http://www.yammer.com/client_applications)
   - **GitHub** [github.com/settings/applications/new](https://github.com/settings/applications/new)
   - **Yandex** [oauth.yandex.ru/client/new](https://oauth.yandex.ru/client/new)
@@ -227,7 +230,9 @@ The `AuthService` is registered at paths `/auth` and `/auth/{provider}` where th
   * `/auth/basic` - BasicAuthProvider
   * `/auth/twitter` - TwitterAuthProvider
   * `/auth/facebook` - FacebookAuthProvider
+  * `/auth/instagram` - InstagramOAuth2Provider
   * `/auth/github` - GithubAuthProvider
+  * `/auth/microsoftlive` - MicrosoftLiveOAuth2Provider
   * `/auth/yammer` - YammerAuthProvider
   * `/auth/googleopenid` - GoogleOpenIdOAuthProvider
   * `/auth/yahooopenid` - YahooOpenIdOAuthProvider
