@@ -1,5 +1,6 @@
 ### Blog posts
 
+  - [Partial Updates with HTTP PATCH using ServiceStack and the JSON PATCH format (RFC 6902)](http://enehana.nohea.com/general/partial-updates-with-http-patch-using-servicestack-net-and-the-json-patch-format-rfc-6902/) by [@rngoodness](https://twitter.com/rngoodness)
   - [Autofac and ServiceStack - Managing Life Cycle](http://alexeyzimarev.blogspot.com.au/2015/04/autofac-and-servicestack-managing-life.html?spref=tw) by [@zimareff](https://twitter.com/Zimareff)
   - [Exploring ServiceStack: Security, Bundling, Markdown views and Self-Hosting](http://www.dotnetcurry.com/showarticle.aspx?ID=1086) by [@dotnetcurry](https://twitter.com/DotNetCurry)
   - [Unit of Work using ServiceStack](http://www.codeproject.com/Tips/872828/Unit-of-Work-using-ServiceStack) by [@santillaneso](https://twitter.com/santillaneso)
