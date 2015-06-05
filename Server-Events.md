@@ -20,7 +20,7 @@ We've chosen to adopt Server Sent Events for Server Notifications as it's a beau
 
 ## Registering
 
-List most other [modular functionality](https://github.com/ServiceStack/ServiceStack/wiki/Plugins) in ServiceStack, Server Sent Events is encapsulated in a single Plugin that can be registered in your AppHost with:
+Lke most other [modular functionality](https://github.com/ServiceStack/ServiceStack/wiki/Plugins) in ServiceStack, Server Sent Events is encapsulated in a single Plugin that can be registered in your AppHost with:
 
 ```csharp
 Plugins.Add(new ServerEventsFeature());
