@@ -117,6 +117,8 @@ That's all the code needed! Which we can now call using the ideal route:
 
     /movies?ratings=G,PG-13
 
+### Clients continue to benefit from a typed API
+
 and because it's a just regular Request DTO, we also get an end-to-end typed API for free with:
 
 ```csharp
