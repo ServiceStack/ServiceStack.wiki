@@ -50,6 +50,12 @@ By inheriting [AuthUserSession](https://github.com/ServiceStack/ServiceStack/blo
 
 > When inheriting from `AuthUserSession` you will need to annotate your properties with `[DataMember]` as AuthUserSession is a DataContract class.
 
+To tell ServiceStack to use your Custom Typed Session instead, register it in the `AuthFeature` plugin:
+
+```csharp
+Plugins.Add(new AuthFeature(() => new CustomUserSession(), ...));
+```
+
 ## Session events
 
 Inheriting from the AuthUserSession also lets you add custom logic for different events in the User Session life-cycle:
