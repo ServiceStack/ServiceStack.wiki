@@ -61,7 +61,7 @@ class ServerEventsFeature
 
 ## Sending Server Events
 
-The way your Services send notifications is via the `IServerEvents` API which currently only has an in-memory `MemoryServerEvents` implementation which keeps a record of all subscriptions and connections in memory:
+The way your Services send notifications is via the `IServerEvents` API which defaults to an in-memory `MemoryServerEvents` implementation (but can also be configured to use a [distributed Redis backend](https://github.com/ServiceStack/ServiceStack/wiki/Redis-Server-Events)) which keeps a record of all subscriptions and connections in memory:
 
 > Based on feedback we'll also consider adding a distributed Redis implementation so events can be sent across load-balanced app servers.
 
