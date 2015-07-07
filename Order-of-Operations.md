@@ -17,7 +17,7 @@ This list shows the order in which any user-defined custom hooks are executed:
   11. Followed by [Response Filter Attributes][3] with **Priority < 0** 
   12. Then [Global Response Filters][1] 
   13. Followed by [Response Filter Attributes][3] with **Priority >= 0** 
-  14. Finally at the end of the Request `IAppHost.OnEndRequest` is fired
+  14. Finally at the end of the Request `IAppHost.OnEndRequest` and any `IAppHost.OnEndRequestCallbacks` are fired
 
 Any time you close the Response in any of your filters, i.e. `httpRes.EndRequest()` the processing of the response is short-circuited and no further processing is done on that request.
 
