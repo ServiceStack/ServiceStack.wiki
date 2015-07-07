@@ -15,7 +15,11 @@ Plugins.Add(new EncryptedMessagesFeature {
 });
 ```
 
-Where `PrivateKeyXml` is the Servers RSA Private Key Serialized as XML. If you don't have an existing one, a new one can be generated with:
+Where `PrivateKeyXml` is the Servers RSA Private Key Serialized as XML. 
+
+### Generate a new Private Key
+
+If you don't have an existing one, a new one can be generated with:
 
 ```csharp
 var rsaKeyPair = RsaUtils.CreatePublicAndPrivateKeyPair();
