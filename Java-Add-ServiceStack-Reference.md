@@ -35,6 +35,8 @@ After downloading the plugin above, install it in Android Studio by:
 
 ### [Installing ServiceStackEclipse Plugin on Eclipse](https://github.com/ServiceStack/ServiceStack.Java/tree/master/src/ServiceStackEclipse)
 
+![](https://raw.githubusercontent.com/ServiceStack/Assets/master/img/wikis/eclipse-header.png)
+
 See the [ServiceStack Eclipse Home Page](https://github.com/ServiceStack/ServiceStack.Java/tree/master/src/ServiceStackEclipse) for instructions on installing the **ServiceStackEclipse Plugin** from the Eclipse MarketPlace and how to Add and Update ServiceStack References directly from within the Eclipse IDE.
 
 ### [Add ServiceStack Reference](https://github.com/ServiceStack/ServiceStack/wiki/Add-ServiceStack-Reference)
