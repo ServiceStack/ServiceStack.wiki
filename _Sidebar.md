@@ -138,6 +138,11 @@
         1. [Add ServiceStack Reference](https://github.com/ServiceStack/ServiceStack/wiki/VB.Net-Add-ServiceStack-Reference)
     3. [[Swift]]
       1. [Swift Add Reference](https://github.com/ServiceStack/ServiceStack/wiki/Swift-Add-ServiceStack-Reference)
+    4. [Java](https://github.com/ServiceStack/ServiceStack.Java)
+        1. [Add ServiceStack Reference](https://github.com/ServiceStack/ServiceStack/wiki/Java-Add-ServiceStack-Reference)
+        2. [Android Studio & IntelliJ](https://github.com/ServiceStack/ServiceStack/wiki/Java-Add-ServiceStack-Reference#servicestack-idea-android-studio-plugin)
+        3. [Eclipse](https://github.com/ServiceStack/ServiceStack.Java/tree/master/src/ServiceStackEclipse)
+
 
 15. Deployment
     1. [[Deploy Multiple Sites to single AWS Instance]]
