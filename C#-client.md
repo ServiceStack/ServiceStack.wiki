@@ -4,7 +4,11 @@ Using DTOs to define your web service interface makes it possible to provide str
 
     PM> Install-Package ServiceStack.Client
 
-This also contains PCL versions of the Service Clients available with support for [Xamarin.iOS, Xamarin.Android, Windows Store, WPF and Silverlight 5](https://github.com/ServiceStackApps/HelloMobile) platforms.
+Alternatively can can use the [HttpClient-based JsonHttpClient](https://github.com/ServiceStack/ServiceStack/wiki/C%23-client#jsonhttpclient) in:
+
+    PM> Install-Package ServiceStack.HttpClient
+
+These packages also contain PCL versions of the Service Clients available with support for [Xamarin.iOS, Xamarin.Android, Windows Store, WPF and Silverlight 5](https://github.com/ServiceStackApps/HelloMobile) platforms.
 
 ## REST API
 
@@ -348,16 +352,15 @@ All REST and ServiceClients share the same interfaces (`IServiceClient`, `IRestC
 
 ### JsonHttpClient
 
-The new `JsonHttpClient` is an alternative to the existing generic typed `JsonServiceClient` for consuming ServiceStack Services which instead of `HttpWebRequest` is based on Microsoft's latest async `HttpClient` (from [Microsoft.Net.Http](https://www.nuget.org/packages/Microsoft.Net.Http) on NuGet). 
+The new `JsonHttpClient` is an alternative to the existing generic typed `JsonServiceClient` for consuming ServiceStack Services which instead of using **HttpWebRequest** is based on Microsoft's latest async [HttpClient](https://www.nuget.org/packages/Microsoft.Net.Http). 
 
-`JsonHttpClient` implements the full [IServiceClient API](https://gist.github.com/mythz/4683438240820b522d39) making it an easy drop-in replacement for your existing `JsonServiceClient` 
-where in most cases it can simply be renamed to `JsonHttpClient`, e.g:
+JsonHttpClient implements the full [IServiceClient API](https://gist.github.com/mythz/4683438240820b522d39) making it an easy drop-in replacement for your existing JsonServiceClient where in most cases it can simply be renamed to JsonHttpClient, e.g:
 
 ```csharp
 //IServiceClient client = new JsonServiceClient("http://techstacks.io");
 IServiceClient client = new JsonHttpClient("http://techstacks.io");
 
-var response = await client.GetAsync(new GetTechnology { Slug = "servicestack" });
+var response = await client.GetAsync(new GetTechnology { Slug = "servicestack" })
 ```
 
 #### Install
