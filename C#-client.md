@@ -378,7 +378,7 @@ To enable, install [ModernHttpClient](https://www.nuget.org/packages/ModernHttpC
 Global HttpMessageHandler Factory to configure all `JsonHttpClient` instances to use ModernHttpClient's `NativeMessageHandler`: 
 
 ```csharp
-JsonHttpClient.GlobalHttpMessageHandlerFactory = () => new NativeMessageHandler();
+JsonHttpClient.GlobalHttpMessageHandlerFactory = () => new NativeMessageHandler()
 ```
 
 Alternatively, you can configure a single client instance to use ModernHttpClient with:
