@@ -4,7 +4,22 @@
 
 Like the existing IDE integrations before it, the ServiceStack IDEA plugin provides Add ServiceStack Reference functionality to [Android Studio - the official Android IDE](https://developer.android.com/sdk/index.html). 
 
-### Download and Install Plugin
+### ServiceStack IDEA IntelliJ Plugin 
+
+The **ServiceStackIDEA** plugin has added support for IntelliJ Maven projects giving Java devs a productive and familiar development experience whether they're creating Android Apps or pure cross-platform Java clients.
+
+#### Install ServiceStack IDEA from the Plugin repository
+
+The ServiceStack IDEA is now available to install directly from within IntelliJ or Android Studio IDE Plugins Repository, to Install Go to: 
+
+ 1. `File -> Settings...` Main Menu Item
+ 2. Select **Plugins** on left menu then click **Browse repositories...** at bottom
+ 3. Search for **ServiceStack** and click **Install plugin**
+ 4. Restart to load the installed ServiceStack IDEA plugin
+
+![](https://raw.githubusercontent.com/ServiceStack/Assets/master/img/servicestackidea/android-plugin-download.gif)
+
+### Download and Install ServiceStack IDEA Manually
 
 The [ServiceStack AndroidStudio Plugin](https://plugins.jetbrains.com/plugin/7749?pr=androidstudio) can be downloaded from the JetBrains plugins website at:
 
