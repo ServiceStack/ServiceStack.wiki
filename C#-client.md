@@ -20,7 +20,9 @@ Or if hosted on the `/api` custom path:
 
     var client = new JsonServiceClient("http://host/api/");
 
-In addition, the service clients also provide HTTP verbs (Get, Post & PostFile, Put, Delete) letting you call your custom user-defined routes REST-fully e.g:
+In addition, the Service Clients provide HTTP verbs (Get, Post & PostFile, Put, Delete, Patch, etc) enabling a productive typed API for consuming ServiceStack Services with their best matching Custom Routes as seen in the examples below:
+
+> See [IServiceClient](https://github.com/ServiceStack/ServiceStack/blob/master/docs/pages/IServiceClient.md) for the full API available
 
 ### Using the [[New Api]]
 
@@ -386,6 +388,12 @@ Alternatively, you can configure a single client instance to use ModernHttpClien
 ```csharp
 client.HttpMessageHandler = new NativeMessageHandler();
 ```
+
+### Differences with JsonServiceClient
+
+Whilst the goal is to retain the same behavior in both clients, there are some differences resulting from using HttpClient where the Global and Instance Request and Response Filters are instead passed HttpClients `HttpRequestMessage` and `HttpResponseMessage`. 
+
+Also, all API's are **Async** under-the-hood where any Sync API's that doesn't return a `Task<T>` just blocks on the Async `Task.Result` response. As this can dead-lock in certain environments we recommend sticking with the Async API's unless safe to do otherwise. 
 
 ### HttpWebRequest Service Clients
 
