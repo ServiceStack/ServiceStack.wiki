@@ -4,9 +4,7 @@
 
 Like the existing IDE integrations before it, the ServiceStack IDEA plugin provides Add ServiceStack Reference functionality to [Android Studio - the official Android IDE](https://developer.android.com/sdk/index.html). 
 
-### ServiceStack IDEA IntelliJ Plugin 
-
-The **ServiceStackIDEA** plugin has added support for IntelliJ Maven projects giving Java devs a productive and familiar development experience whether they're creating Android Apps or pure cross-platform Java clients.
+The **ServiceStackIDEA** plugin also includes support for **IntelliJ Maven projects** giving Java devs a productive and familiar development experience whether they're creating Android Apps or pure cross-platform Java clients.
 
 #### Install ServiceStack IDEA from the Plugin repository
 
@@ -21,7 +19,7 @@ The ServiceStack IDEA is now available to install directly from within IntelliJ 
 
 ### Download and Install ServiceStack IDEA Manually
 
-The [ServiceStack AndroidStudio Plugin](https://plugins.jetbrains.com/plugin/7749?pr=androidstudio) can be downloaded from the JetBrains plugins website at:
+The [ServiceStack AndroidStudio Plugin](https://plugins.jetbrains.com/plugin/7749?pr=androidstudio) can also be downloaded directly from the JetBrains plugins website at:
 
 ### [ServiceStackIDEA.zip](https://plugins.jetbrains.com/plugin/download?pr=androidstudio&updateId=19465)
 
@@ -34,6 +32,10 @@ After downloading the plugin above, install it in Android Studio by:
 5. Click **OK** then Restart Android Studio
 
 [![](https://github.com/ServiceStack/Assets/raw/34925d1b1b1b1856c451b0373139c939801d96ec/img/servicestackidea/android-plugin-install.gif)](https://plugins.jetbrains.com/plugin/7749?pr=androidstudio)
+
+### [Integration with Eclipse](https://github.com/ServiceStack/ServiceStack.Java/tree/master/src/ServiceStackEclipse)
+
+See the [ServiceStack Eclipse Home Page](https://github.com/ServiceStack/ServiceStack.Java/tree/master/src/ServiceStackEclipse) for instructions on installing the **ServiceStackEclipse Plugin** and how to Add and Update ServiceStack References from within the Eclipse IDE.
 
 ### [Add ServiceStack Reference](https://github.com/ServiceStack/ServiceStack/wiki/Add-ServiceStack-Reference)
 
