@@ -6,12 +6,14 @@ This list shows the order in which any user-defined custom hooks are executed:
   2. If the Request doesn't match any existing Routes it will search `IAppHost.CatchAllHandlers` for a match
   3. The `IAppHost.PreRequestFilters` gets executed before the Request DTO is deserialized
   4. Default Request DTO Binding or [Custom Request Binding][4] _(if registered)_
+  5. Any [Request Converters](https://github.com/ServiceStack/ServiceStack/wiki/Customize-HTTP-Responses#request-converters) are executed
   5. [Request Filter Attributes][3] with **Priority < 0** gets executed
   6. Then any [Global Request Filters][1] get executed
   7. Followed by [Request Filter Attributes][3] with **Priority >= 0**
   8. Action Request Filters
   9. Then your **Service is executed** with the configured [IServiceRunner<T>](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/Web/IServiceRunner.cs) and its **OnBeforeExecute**, **OnAfterExecute** and **HandleException** custom hooks are fired
   10. Action Response Filters
+  11. Any [Response Converters](https://github.com/ServiceStack/ServiceStack/wiki/Customize-HTTP-Responses#response-converters) are executed
   11. Followed by [Response Filter Attributes][3] with **Priority < 0** 
   12. Then [Global Response Filters][1] 
   13. Followed by [Response Filter Attributes][3] with **Priority >= 0** 
