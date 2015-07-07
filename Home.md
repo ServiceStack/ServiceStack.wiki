@@ -140,24 +140,28 @@ _This is the documentation about the core web service framework. Please see the 
     3. [[C# Server Events Client]]
     4. [[Redis Server Events]]
 
-10. Plugins
+10. Encrypted Messaging
+    1. [Overview](https://github.com/ServiceStack/ServiceStack/wiki/Encrypted-Messaging)
+    2. [Encrypted Client](https://github.com/ServiceStack/ServiceStack/wiki/Encrypted-Messaging#encrypted-service-client)
+  
+11. Plugins
     1. [[Auto Query]]
     3. [[Swagger API]]
     4. [[Postman]]
     5. [[Request logger]]
     6. [[Sitemaps]]
 
-11. Tests
+12. Tests
     1. [[Testing]] 
     2. [HowTo write unit/integration tests](https://github.com/ServiceStack/ServiceStack/wiki/HowTo-write-unit-integration-tests)
 
-12. ServiceStackVS
+13. ServiceStackVS
     1. [[Install ServiceStackVS]]
     2. [[Add ServiceStack Reference]]
     3. [AngularJS App Template](https://github.com/ServiceStack/ServiceStackVS/blob/master/angular-spa.md)
     4. [ReactJS App Template](https://github.com/ServiceStackApps/Chat-React)
 
-13. Other Languages
+14. Other Languages
     1. [[FSharp]]
         1. [Add ServiceStack Reference](https://github.com/ServiceStack/ServiceStack/wiki/FSharp-Add-ServiceStack-Reference)
     2. [[VB.NET]]
@@ -167,16 +171,16 @@ _This is the documentation about the core web service framework. Please see the 
     4. [[Java]]
         1. [Add ServiceStack Reference](https://github.com/ServiceStack/ServiceStack/wiki/Java-Add-ServiceStack-Reference)
 
-14. Deployment
+15. Deployment
     1. [[Deploy Multiple Sites to single AWS Instance]]
         1. [[Simple Deployments to AWS with WebDeploy]]
     2. [[Advanced Deployments with OctopusDeploy]]
 
-15. Install 3rd Party Products
+16. Install 3rd Party Products
     1. [Redis on Windows](https://github.com/ServiceStack/redis-windows)
     2. [RabbitMQ on Windows](https://github.com/ServiceStack/rabbitmq-windows)
 
-16. Use Cases
+17. Use Cases
     1. [[Single Page Apps]] 
       1. [[HTML, CSS and JavaScript Minification]]
     2. [[Azure]]
@@ -185,14 +189,14 @@ _This is the documentation about the core web service framework. Please see the 
     4. [[Bundling and Minification]]
     5. [[NHibernate]] 
 
-17. Performance
+18. Performance
     1. [[Real world performance]] 
 
-18. How To
+19. How To
     1. [Sending stream to ServiceStack](http://www.codeproject.com/Articles/501608/SendingplusstreamplustoplusServiceStack)
     2. [Setting UserAgent in ServiceStack JsonServiceClient](http://www.serverside-developer.com/2012/09/setting-useragent-in-servicestack.html)
     3. [ServiceStack adding to allowed file extensions](http://jaspreetchahal.org/servicestack-adding-to-allowed-file-extensions/)
     4. [Default web service page how to](http://jaspreetchahal.org/servicestack-default-web-index-page/)
 
-19. Future
+20. Future
     1. [[Roadmap]]
