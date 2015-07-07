@@ -369,6 +369,24 @@ JsonHttpClient can be downloaded from NuGet at:
 
     > Install-Package ServiceStack.HttpClient
 
+### [ModernHttpClient](https://github.com/paulcbetts/ModernHttpClient)
+
+One of the primary benefits of being based on `HttpClient` is being able to make use of 
+[ModernHttpClient](https://github.com/paulcbetts/ModernHttpClient) which provides a thin wrapper around iOS's native `NSURLSession` or `OkHttp` client on Android, offering improved stability for 3G mobile connectivity.
+
+To enable, install [ModernHttpClient](https://www.nuget.org/packages/ModernHttpClient) then set the 
+Global HttpMessageHandler Factory to configure all `JsonHttpClient` instances to use ModernHttpClient's `NativeMessageHandler`: 
+
+```csharp
+JsonHttpClient.GlobalHttpMessageHandlerFactory = () => new NativeMessageHandler();
+```
+
+Alternatively, you can configure a single client instance to use ModernHttpClient with:
+
+```csharp
+client.HttpMessageHandler = new NativeMessageHandler();
+```
+
 ### HttpWebRequest Service Clients
 
 Whilst the list below contain the built-in clients based on .NET's built-in `HttpWebRequest`:
