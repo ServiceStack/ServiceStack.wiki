@@ -1,6 +1,6 @@
 The complete `IServiceClient` API with methods of all Interfaces combined below:
 
-``csharp
+```csharp
 public interface IServiceClient : 
     IServiceClientAsync, IOneWayClient, IRestClient, IReplyClient, IHasSessionId, IHasVersion
 {
