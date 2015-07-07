@@ -73,6 +73,30 @@ public class AddHeaderAttribute : RequestFilterAttribute
 }
 ```
 
+## Request and Response Converters
+
+The [Encrypted Messaging Feature](https://github.com/ServiceStack/ServiceStack/wiki/Encrypted-Messaging) takes advantage of Request and Response Converters that let you change the Request DTO and Response DTO's that get used in ServiceStack's Request Pipeline where:
+
+### Request Converters
+
+Request Converters are executed directly after any [Custom Request Binders](https://github.com/ServiceStack/ServiceStack/wiki/Serialization-deserialization#create-a-custom-request-dto-binder):
+
+```csharp
+appHost.RequestConverters.Add((req, requestDto) => {
+    //Return alternative Request DTO or null to retain existing DTO
+});
+```
+
+### Response Converters
+
+Response Converters are executed directly after the Service:
+
+```csharp
+appHost.ResponseConverters.Add((req, response) =>
+    //Return alternative Response or null to retain existing Service response
+});
+```
+
 ### Using a Custom ServiceRunner
 
 The ability to extend ServiceStack's service execution pipeline with Custom Hooks is an advanced customization feature that for most times is not needed as the preferred way to add composable functionality to your services is to use [Request / Response Filter attributes](https://github.com/ServiceStack/ServiceStack/wiki/Filter-attributes) or apply them globally with [Global Request/Response Filters](https://github.com/ServiceStack/ServiceStack/wiki/Request-and-response-filters).
