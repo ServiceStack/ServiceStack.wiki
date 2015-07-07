@@ -346,7 +346,29 @@ client.PostFileWithRequest<UploadResponse>(url,
 
 All REST and ServiceClients share the same interfaces (`IServiceClient`, `IRestClient` and `IRestClientAsync`) so they can easily be replaced (for increased perf/debuggability/etc) with a single line of code.
 
-Here's a list of all built-in clients:
+### JsonHttpClient
+
+The new `JsonHttpClient` is an alternative to the existing generic typed `JsonServiceClient` for consuming ServiceStack Services which instead of `HttpWebRequest` is based on Microsoft's latest async `HttpClient` (from [Microsoft.Net.Http](https://www.nuget.org/packages/Microsoft.Net.Http) on NuGet). 
+
+`JsonHttpClient` implements the full [IServiceClient API](https://gist.github.com/mythz/4683438240820b522d39) making it an easy drop-in replacement for your existing `JsonServiceClient` 
+where in most cases it can simply be renamed to `JsonHttpClient`, e.g:
+
+```csharp
+//IServiceClient client = new JsonServiceClient("http://techstacks.io");
+IServiceClient client = new JsonHttpClient("http://techstacks.io");
+
+var response = await client.GetAsync(new GetTechnology { Slug = "servicestack" });
+```
+
+#### Install
+
+JsonHttpClient can be downloaded from NuGet at:
+
+    > Install-Package ServiceStack.HttpClient
+
+### HttpWebRequest Service Clients
+
+Whilst the list below contain the built-in clients based on .NET's built-in `HttpWebRequest`:
 
 - implements both `IRestClient` and `IServiceClient`:
     - [JsonServiceClient](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Client/JsonServiceClient.cs)
@@ -364,6 +386,11 @@ Here's a list of all built-in clients:
     - [Soap12ServiceClient](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Client/Soap12ServiceClient.cs)
     (uses **SOAP 12** endpoint)
 
+#### Install
+
+The HttpWebRequest clients above are available in:
+
+    > Install-Package ServiceStack.Client
 
 # Community Resources
 
