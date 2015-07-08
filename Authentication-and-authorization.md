@@ -497,6 +497,38 @@ new FacebookAuthProvider(appSettings) {
 }
 ```
 
+Or could be used to redirect a network or users to a "Not Available in your Area" page with:
+
+```csharp
+Plugins.Add(new AuthFeature(..., 
+    new IAuthProvider[] {
+        new CredentialsAuthProvider {
+            CustomValidationFilter = authCtx => 
+                authCtx.Request.UserHostAddress.StartsWith("175.45.17")
+                    ? HttpResult.Redirect("http://host.com/are-not-available")
+                    : null
+        }   
+    }));
+```
+
+#### UserName Validation
+
+The UserName validation for all Auth Repositories are configurable at:
+
+```csharp
+Plugins.Add(new AuthFeature(...){
+    ValidUserNameRegEx = new Regex(@"^(?=.{3,20}$)([A-Za-z0-9][._-]?)*$", RegexOptions.Compiled),
+})
+```
+
+Instead of RegEx you can choose to validate using a Custom Predicate. The example below ensures UserNames don't include specific chars:
+
+```csharp
+Plugins.Add(new AuthFeature(...){
+    IsValidUsernameFn = userName => userName.IndexOfAny(new[] { '@', '.', ' ' }) == -1
+})
+```
+
 #### Saving Extended OAuth Metadata
 
 The new `SaveExtendedUserInfo` property (enabled by default) on all OAuth providers let you control whether to save the extended OAuth metadata available (into `UserAuthDetails.Items`) when logging in via OAuth.
@@ -546,43 +578,41 @@ public void LoadUserAuthInfo(AuthUserSession userSession,
 }
 ```
 
-### CustomValidationFilter Filter
+### In Process Authenticated Requests
 
-The `CustomValidationFilter` is available on each `AuthProvider` and can be used to add custom validation logic where returning any non-null response will short-circuit the Auth Process and return the response to the client. 
-
-The Validation Filter receives the full [AuthContext](https://github.com/ServiceStack/ServiceStack/blob/dd938c284ea509c4cdfab0e416c489aae7877981/src/ServiceStack/Auth/AuthProvider.cs#L415-L424) captured about the Authentication Request. 
-
-So this could be used for instance to redirect a network or users to a "Not Available in your Area" page:
+You can enable the `CredentialsAuthProvider` to allow **In Process** requests to Authenticate without a Password with:
 
 ```csharp
-Plugins.Add(new AuthFeature(..., 
-    new IAuthProvider[] {
-        new CredentialsAuthProvider {
-            CustomValidationFilter = authCtx => 
-                authCtx.Request.UserHostAddress.StartsWith("175.45.17")
-                    ? HttpResult.Redirect("http://host.com/are-not-available")
-                    : null
-        }   
-    }));
+new CredentialsAuthProvider {
+    SkipPasswordVerificationForInProcessRequests = true,
+}
 ```
 
-### UserName Validation
+When enabled this lets **In Process** Service Requests to login as a specified user without needing to provide their password. 
 
-The UserName validation for all Auth Repositories are configurable at:
+For example this could be used to create an [Intranet Restricted](https://github.com/ServiceStack/ServiceStack/wiki/Restricting-Services) **Admin-Only** Service that lets you login as another user so you can debug their account without knowing their password with:
 
 ```csharp
-Plugins.Add(new AuthFeature(...){
-    ValidUserNameRegEx = new Regex(@"^(?=.{3,20}$)([A-Za-z0-9][._-]?)*$", RegexOptions.Compiled),
-})
+[RequiredRole("Admin")]
+[Restrict(InternalOnly=true)]
+public class ImpersonateUser 
+{
+    public string UserName { get; set; }
+}
+
+public object Any(ImpersonateUser request)
+{
+    using (var service = base.ResolveService<AuthenticateService>()) //In Process
+    {
+        return service.Post(new Authenticate {
+            provider = AuthenticateService.CredentialsProvider,
+            UserName = request.UserName,
+        });
+    }
+}
 ```
 
-Instead of RegEx you can choose to validate using a Custom Predicate. The example below ensures UserNames don't include specific chars:
-
-```csharp
-Plugins.Add(new AuthFeature(...){
-    IsValidUsernameFn = userName => userName.IndexOfAny(new[] { '@', '.', ' ' }) == -1
-})
-```
+> Your Services can use the new `Request.IsInProcessRequest()` to identify Services that were executed in-process.
 
 ### Custom Hash Provider
 
