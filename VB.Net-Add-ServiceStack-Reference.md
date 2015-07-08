@@ -39,6 +39,7 @@ The header comments in the generated DTO's allows for further customization of h
 '''AddDescriptionAsComments: True
 '''AddDataContractAttributes: False
 '''AddIndexesToDataMembers: False
+'''AddGeneratedCodeAttributes: False
 '''AddResponseStatus: False
 '''AddImplicitVersion: 
 '''InitializeCollections: True
@@ -59,6 +60,7 @@ To override these options on the client, the comment has to be changed to start 
 '''AddDescriptionAsComments: True
 '''AddDataContractAttributes: False
 '''AddIndexesToDataMembers: False
+'''AddGeneratedCodeAttributes: False
 '''AddResponseStatus: False
 '''AddImplicitVersion: 
 '''InitializeCollections: True
@@ -163,6 +165,15 @@ End Class
 ```
 
 > Requires **AddDataContractAttributes=true**
+
+### AddGeneratedCodeAttributes
+
+Emit `<GeneratedCode>` attribute on all generated Types:
+
+```VB.Net
+<GeneratedCode>
+Public Partial Class GetAnswers ...
+```
 
 ### AddResponseStatus
 
