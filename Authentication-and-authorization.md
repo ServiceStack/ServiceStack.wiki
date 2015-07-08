@@ -546,6 +546,53 @@ public void LoadUserAuthInfo(AuthUserSession userSession,
 }
 ```
 
+### CustomValidationFilter Filter
+
+The `CustomValidationFilter` is available on each `AuthProvider` and can be used to add custom validation logic where returning any non-null response will short-circuit the Auth Process and return the response to the client. 
+
+The Validation Filter receives the full [AuthContext](https://github.com/ServiceStack/ServiceStack/blob/dd938c284ea509c4cdfab0e416c489aae7877981/src/ServiceStack/Auth/AuthProvider.cs#L415-L424) captured about the Authentication Request. 
+
+So this could be used for instance to redirect a network or users to a "Not Available in your Area" page:
+
+```csharp
+Plugins.Add(new AuthFeature(..., 
+    new IAuthProvider[] {
+        new CredentialsAuthProvider {
+            CustomValidationFilter = authCtx => 
+                authCtx.Request.UserHostAddress.StartsWith("175.45.17")
+                    ? HttpResult.Redirect("http://host.com/are-not-available")
+                    : null
+        }   
+    }));
+```
+
+### UserName Validation
+
+The UserName validation for all Auth Repositories are configurable at:
+
+```csharp
+Plugins.Add(new AuthFeature(...){
+    ValidUserNameRegEx = new Regex(@"^(?=.{3,20}$)([A-Za-z0-9][._-]?)*$", RegexOptions.Compiled),
+})
+```
+
+Instead of RegEx you can choose to validate using a Custom Predicate. The example below ensures UserNames don't include specific chars:
+
+```csharp
+Plugins.Add(new AuthFeature(...){
+    IsValidUsernameFn = userName => userName.IndexOfAny(new[] { '@', '.', ' ' }) == -1
+})
+```
+
+### Custom Hash Provider
+
+The `IHashProvider` used to generate and verify password hashes and salts in each UserAuth Repository can be overridden with:
+
+```csharp
+container.Register<IHashProvider>(c => 
+    new SaltedHash(HashAlgorithm:new SHA256Managed(), theSaltLength:4));
+```
+
 
 <a name="community"></a>
 # Community Resources
