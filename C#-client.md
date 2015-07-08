@@ -346,6 +346,54 @@ client.PostFileWithRequest<UploadResponse>(url,
     new FileInfo(path), new Upload { CreatedBy = "Me" });
 ```
 
+### Custom Client Caching Strategy
+
+The `ResultsFilter` and `ResultsFilterResponse` delegates on Service Clients can be used to enable a custom caching strategy. 
+
+Here's a basic example implementing a cache for all **GET** Requests:
+
+```csharp
+var cache = new Dictionary<string, object>();
+
+client.ResultsFilter = (type, method, uri, request) => {
+    if (method != HttpMethods.Get) return null;
+    object cachedResponse;
+    cache.TryGetValue(uri, out cachedResponse);
+    return cachedResponse;
+};
+client.ResultsFilterResponse = (webRes, response, method, uri, request) => {
+    if (method != HttpMethods.Get) return;
+    cache[uri] = response;
+};
+
+//Subsequent requests returns cached result
+var response1 = client.Get(new GetCustomer { CustomerId = 5 });
+var response2 = client.Get(new GetCustomer { CustomerId = 5 }); //cached response
+```
+
+The `ResultsFilter` delegate is executed with the context of the request before the request is made. Returning a value of type `TResponse` short-circuits the request and returns that response. Otherwise the request continues and its response passed into the `ResultsFilterResponse` delegate where it can be cached. 
+
+### Implicitly populate SessionId and Version Number
+
+Service Clients can be used to auto-populate Request DTO's implementing `IHasSessionId` or `IHasVersion` by assigning the `Version` and `SessionId` properties on the Service Client, e.g:
+
+```csharp
+client.Version = 1;
+client.SessionId = authResponse.SessionId;
+```
+
+Which populates the SessionId and Version number on each Request DTO's that implementing the specific interfaces, e.g:
+
+```csharp
+public class Hello : IReturn<HelloResponse>, IHasSessionId, IHasVersion {
+    public int Version { get; set; }
+    public string SessionId { get; set; }
+    public string Name { get; set; }
+}
+
+client.Get(new Hello { Name = "World" }); //Auto populates Version and SessionId
+```
+
 *** 
 
 ## Built-in Clients
