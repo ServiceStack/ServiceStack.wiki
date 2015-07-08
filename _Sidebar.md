@@ -103,6 +103,7 @@
     18. [[ServiceStack Integration]]
     19. [Embedded Native Desktop Apps](https://github.com/ServiceStack/ServiceStack.Gap)
     20. [[Auto Batched Requests]]
+    21. [[Versioning]]
 
 9. Server Events
     1. [Overview](https://github.com/ServiceStack/ServiceStack/wiki/Server-Events)
@@ -121,6 +122,8 @@
     4. [[Postman]]
     5. [[Request logger]]
     6. [[Sitemaps]]
+    7. [[Cancellable Requests]]
+
 12. Tests
     1. [[Testing]] 
     2. [HowTo write unit/integration tests](https://github.com/ServiceStack/ServiceStack/wiki/HowTo-write-unit-integration-tests)
