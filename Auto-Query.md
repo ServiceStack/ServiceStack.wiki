@@ -782,6 +782,195 @@ ServiceStack provides a number of ways to [request your preferred content-type](
     /rockstars.csv
     /movies.csv?ratings=G,PG-13
 
+## Include Aggregates in AutoQuery
+
+AutoQuery supports running additional Aggregate queries on the queried result-set. To include aggregates in your Query's response specify them in the `Include` property of your AutoQuery Request DTO, e.g:
+
+    var response = client.Get(new Query Rockstars { Include = "COUNT(*)" })
+
+Or in the `Include` QueryString param if you're calling AutoQuery Services from a browser, e.g:
+
+    /rockstars?include=COUNT(*)
+
+The result is then published in the `QueryResponse<T>.Meta` String Dictionary and is accessible with:
+
+    response.Meta["COUNT(*)"] //= 7
+
+By default any of the functions in the SQL Aggregate whitelist can be referenced: 
+
+    AVG, COUNT, FIRST, LAST, MAX, MIN, SUM
+
+Which can be added to or removed from by modifying `SqlAggregateFunctions` collection, e.g, you can allow usage of a `CustomAggregate` SQL Function with:
+
+    Plugins.Add(new AutoQueryFeature { 
+        SqlAggregateFunctions = { "CustomAggregate" }
+    })
+
+### Aggregate Query Usage
+
+The syntax for aggregate functions is modelled after their usage in SQL so they're instantly familiar. At its most basic usage you can just specify the name of the aggregate function which will use `*` as a default argument so you can also query `COUNT(*)` with: 
+
+    ?include=COUNT
+
+It also supports SQL aliases:
+
+    COUNT(*) Total
+    COUNT(*) as Total
+
+Which is used to change what key the result is saved into:
+
+    response.Meta["Total"]
+
+Columns can be referenced by name:
+
+    COUNT(LivingStatus)
+
+If an argument matches a column in the primary table the literal reference is used as-is, if it matches a column in a joined table it's replaced with its fully-qualified reference and when it doesn't match any column, Numbers are passed as-is otherwise its automatically escaped and quoted and passed in as a string literal.
+
+The `DISTINCT` modifier can also be used, so a complex example looks like:
+
+    COUNT(DISTINCT LivingStatus) as UniqueStatus
+
+Which saves the result of the above function in:
+
+    response.Meta["UniqueStatus"]
+
+Any number of aggregate functions can be combined in a comma-delimited list:
+
+    Count(*) Total, Min(Age), AVG(Age) AverageAge
+
+Which returns results in:
+
+    response.Meta["Total"]
+    response.Meta["Min(Age)"]
+    response.Meta["AverageAge"]
+
+#### Aggregate Query Performance
+
+Surprisingly AutoQuery is able to execute any number of Aggregate functions without performing any additional queries as previously to support paging, a `Total` needed to be executed for each AutoQuery. Now the `Total` query is combined with all other aggregate functions and executed in a single query.
+
+### AutoQuery Response Filters
+
+The Aggregate functions feature is built on the new `ResponseFilters` support in AutoQuery which provides a new extensibility option enabling customization and additional metadata to be attached to AutoQuery Responses. As the Aggregate Functions support is itself a Response Filter in can disabled by clearing them:
+
+```csharp
+Plugins.Add(new AutoQueryFeature {
+    ResponseFilters = new List<Action<QueryFilterContext>>()
+})
+```
+
+The Response Filters are executed after each AutoQuery and gets passed the full context of the executed query, i.e:
+
+```csharp
+class QueryFilterContext
+{
+    IDbConnection Db             // The ADO.NET DB Connection
+    List<Command> Commands       // Tokenized list of commands
+    IQuery Request               // The AutoQuery Request DTO
+    ISqlExpression SqlExpression // The AutoQuery SqlExpression
+    IQueryResponse Response      // The AutoQuery Response DTO
+}
+```
+
+Where the `Commands` property contains the parsed list of commands from the `Include` property, tokenized into the structure below:
+
+```csharp
+class Command 
+{
+    string Name
+    List<string> Args
+    string Suffix
+}
+```
+
+With this we could add basic calculator functionality to AutoQuery with the custom Response Filter below:
+
+```csharp
+Plugins.Add(new AutoQueryFeature {
+    ResponseFilters = {
+        ctx => {
+            var supportedFns = new Dictionary<string, Func<int, int, int>>(StringComparer.OrdinalIgnoreCase)
+            {
+                {"ADD",      (a,b) => a + b },
+                {"MULTIPLY", (a,b) => a * b },
+                {"DIVIDE",   (a,b) => a / b },
+                {"SUBTRACT", (a,b) => a - b },
+            };
+            var executedCmds = new List<Command>();
+            foreach (var cmd in ctx.Commands)
+            {
+                Func<int, int, int> fn;
+                if (!supportedFns.TryGetValue(cmd.Name, out fn)) continue;
+                var label = !string.IsNullOrWhiteSpace(cmd.Suffix) ? cmd.Suffix.Trim() : cmd.ToString();
+                ctx.Response.Meta[label] = fn(int.Parse(cmd.Args[0]), int.Parse(cmd.Args[1])).ToString();
+                executedCmds.Add(cmd);
+            }
+            ctx.Commands.RemoveAll(executedCmds.Contains);
+        }        
+    }
+})
+```
+
+Which now lets users perform multiple basic arithmetic operations with any AutoQuery request!
+
+```csharp
+var response = client.Get(new QueryRockstars {
+    Include = "ADD(6,2), Multiply(6,2) SixTimesTwo, Subtract(6,2), divide(6,2) TheDivide"
+});
+
+response.Meta["ADD(6,2)"]      //= 8
+response.Meta["SixTimesTwo"]   //= 12
+response.Meta["Subtract(6,2)"] //= 4
+response.Meta["TheDivide"]     //= 3
+```
+
+### Untyped SqlExpression
+
+If you need to introspect or modify the executed `ISqlExpression`, it’s useful to access it as a `IUntypedSqlExpression` so its non-generic API's are still accessible without having to convert it back into its concrete generic `SqlExpression<T>` Type, e.g:
+
+```csharp
+IUntypedSqlExpression q = ctx.SqlExpression.GetUntypedSqlExpression()
+    .Clone();
+```
+
+> Cloning the SqlExpression allows you to modify a copy that won't affect any other Response Filter.
+
+### AutoQuery Property Mapping
+
+AutoQuery can map `[DataMember]` property aliases on Request DTO's to the queried table, e.g:
+
+```csharp
+public class QueryPerson : QueryBase<Person>
+{
+    [DataMember("first_name")]
+    public string FirstName { get; set; }
+}
+
+public class Person
+{
+    public int Id { get; set; }
+    public string FirstName { get; set; }
+    public string LastName { get; set; }
+}
+```
+
+Which can be queried with:
+
+    ?first_name=Jimi
+
+or by setting the global `JsConfig.EmitLowercaseUnderscoreNames=true` convention:
+
+```csharp
+public class QueryPerson : QueryBase<Person>
+{
+    public string LastName { get; set; }
+}
+```
+
+Where it's also queryable with:
+
+    ?last_name=Hendrix
+
 ## Extensibility with QueryFilters
 
 We've already covered some of extensibility options with Customizable **QueryFields** and **Implicit Conventions**, the most customizable would be to override the default implementation with a custom one, e.g:
