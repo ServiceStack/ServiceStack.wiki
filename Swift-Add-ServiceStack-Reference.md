@@ -58,6 +58,7 @@ BaseUrl: http://techstacks.io
 //AddServiceStackTypes: True
 //IncludeTypes: 
 //ExcludeTypes: 
+//ExcludeGenericBaseTypes: True
 //AddResponseStatus: False
 //AddImplicitVersion: 
 //InitializeCollections: True
@@ -116,6 +117,20 @@ Is used as a Blacklist where you can specify which types you would like to exclu
 ExcludeTypes: GetTechnology,GetTechnologyResponse
 ```
 Will exclude `GetTechnology` and `GetTechnologyResponse` DTO's from being generated.
+
+### ExcludeGenericBaseTypes
+
+Work around a [regression added in Swift 1.2](https://github.com/ServiceStack/ServiceStack/blob/master/docs/2015/release-notes.md#swift-native-types-upgraded-to-swift-12) where the Swift compiler segfaults trying to compile Extensions to Types with a Generic Base Class. You can omit the problematic Generic Base Types from being generated with:
+
+```swift
+ExcludeGenericBaseTypes: True
+```
+
+Any types that were omitted from the generated DTO's will be emitted in comments, using the format:
+
+```swift
+//Excluded: {TypeName}
+```
 
 ### AddResponseStatus
 Automatically add a `ResponseStatus` property on all Response DTO's, regardless if it wasn't already defined:
