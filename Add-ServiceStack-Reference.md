@@ -71,11 +71,11 @@ Updating a ServiceStack Reference is even easier we just specify the path to the
 
 ### Running on Windows
 
-![](https://raw.githubusercontent.com/ServiceStack/Assets/master/img/servicestackvs/ssutil-demo.gif)
+[![](https://raw.githubusercontent.com/ServiceStack/Assets/master/img/servicestackvs/ssutil-demo.gif)](https://raw.githubusercontent.com/ServiceStack/Assets/master/img/servicestackvs/ssutil-demo.gif)
 
 ### Running on OSX
 
-![](https://raw.githubusercontent.com/ServiceStack/Assets/master/img/servicestackvs/ssutil-demo-osx.gif)
+[![](https://raw.githubusercontent.com/ServiceStack/Assets/master/img/servicestackvs/ssutil-demo-osx.gif)](https://raw.githubusercontent.com/ServiceStack/Assets/master/img/servicestackvs/ssutil-demo-osx.gif)
 
 ## Advantages over WCF
 
