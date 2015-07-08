@@ -197,6 +197,33 @@ ServiceExceptionHandlers.Add((req, request, ex) => {
 });
 ```
 
+## Customize WSDL's and XSD's
+
+There's finer-grain control available over which **Operations** and **Types** are exported in SOAP WSDL's and XSD's by overriding the new `ExportSoapOperationTypes()` and `ExportSoapType()` methods in your AppHost.
+
+You can exclude specific Request DTO's from being emitted in WSDL's and XSD's with:
+
+```csharp
+[Exclude(Feature.Soap)]
+public class HiddenFromSoap { .. } 
+```
+
+### Customize SOAP Response
+
+You can override and customize how the SOAP Message Responses are written, here's a basic example:
+
+```csharp
+public override WriteSoapMessage(Message message, Stream outputStream)
+{
+    using (var writer = XmlWriter.Create(outputStream, Config.XmlWriterSettings))
+    {
+        message.WriteMessage(writer);
+    }
+}
+```
+
+> The default [WriteSoapMessage](https://github.com/ServiceStack/ServiceStack/blob/fb08f5cb408ece66f203f677a4ec14ee9aad78ae/src/ServiceStack/ServiceStackHost.Runtime.cs#L484) implementation also raises a ServiceException and writes any returned response to a buffered Response Stream (if configured).
+
 ### Visual Studios Add Service Reference
 
 Since VS.NET's `Add Service Reference` is optimized for consuming **.asmx** or **WCF** RPC method calls it doesn't properly support multiple return values (e.g. when you also want a ResponseStatus property) where it will generate an ugly proxy API complete with **out** parameters.
