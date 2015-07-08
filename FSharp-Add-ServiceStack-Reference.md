@@ -72,6 +72,7 @@ BaseUrl: http://stackapis.servicestack.net
 //AddDescriptionAsComments: True
 //AddDataContractAttributes: False
 //AddIndexesToDataMembers: False
+//AddGeneratedCodeAttributes: False
 //AddResponseStatus: False
 //AddImplicitVersion: 
 //InitializeCollections: True
@@ -146,6 +147,15 @@ type GetAnswers() =
 ```
 
 > Requires AddDataContractAttributes=true
+
+### AddGeneratedCodeAttributes
+
+Emit `[<GeneratedCode>]` attribute on all generated Types:
+
+```fsharp
+[<GeneratedCode>]
+type GetAnswers() = ...
+```
 
 ### AddResponseStatus
 
