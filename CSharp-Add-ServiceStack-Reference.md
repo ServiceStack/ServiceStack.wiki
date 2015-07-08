@@ -46,6 +46,7 @@ BaseUrl: http://stackapis.servicestack.net
 //AddDescriptionAsComments: True
 //AddDataContractAttributes: False
 //AddIndexesToDataMembers: False
+//AddGeneratedCodeAttributes: False
 //AddResponseStatus: False
 //AddImplicitVersion: 
 //InitializeCollections: True
@@ -67,6 +68,7 @@ MakePartial: False
 //AddDescriptionAsComments: True
 //AddDataContractAttributes: False
 //AddIndexesToDataMembers: False
+//AddGeneratedCodeAttributes: False
 //AddResponseStatus: False
 //AddImplicitVersion: 
 //InitializeCollections: True
@@ -174,6 +176,15 @@ public partial class GetAnswers
 ```
 
 > Requires AddDataContractAttributes=true
+
+### AddGeneratedCodeAttributes
+
+Emit `[GeneratedCode]` attribute on all generated Types:
+
+```csharp
+[GeneratedCode]
+public partial class GetAnswers { ... }
+```
 
 ### AddResponseStatus
 
