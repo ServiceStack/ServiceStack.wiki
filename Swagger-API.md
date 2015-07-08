@@ -88,17 +88,32 @@ public class MyRequestDto
     [ApiAllowableValues("Name", typeof(Color))] //Enum
     public string Name { get; set; }
 }
-
 ```
 
-The complete list of available types could be find in [Swagger documentation](https://github.com/wordnik/swagger-core/wiki/Datatypes).
+You can Exclude **properties** from being listed in Swagger with:
 
+```csharp
+[IgnoreDataMember]
+```
 
+Exclude **properties** from being listed in Swagger Schema Body with:
 
-Virtual File System
+```csharp
+[ApiMember(ExcludeInSchema=true)]
+```
+
+Or exclude entire Services from showing up in Swagger or any other Metadata Services (i.e. Metadata Pages, Postman, NativeTypes, etc) by annotating **Request DTO's** with:
+
+```csharp
+[Exclude(Feature.Metadata)]
+public class MyRequestDto { ... }
+```
+
+## Virtual File System
+
 The docs on the Virtual File System shows how to override embedded resources:
 
-## Overriding Swaggers Embedded Resources
+### Overriding Swaggers Embedded Resources
 
 ServiceStack's [[Virtual File System]] supports multiple file source locations where you can override Swagger's embedded files by including your own custom files in the same location as the existing embedded files. This lets you replace built-in ServiceStack embedded resources with your own by simply copying the [/swagger-ui](https://github.com/ServiceStack/ServiceStack/tree/master/src/ServiceStack.Api.Swagger/swagger-ui) or [/swagger-ui-bootstrap](https://github.com/ServiceStack/ServiceStack/tree/master/src/ServiceStack.Api.Swagger/swagger-ui-bootstrap) files you want to customize and placing them in your Website Directory at:
 
