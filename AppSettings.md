@@ -2,7 +2,7 @@
 
 Instead of building verbose nested XML configSection classes our preference is to instead store structured configuration in Web.config's `<appSetting/>` which can still express rich config graphs but in a much more human-friendly and manageable way.
 
-ServiceStack's pluggable `IAppSettings` is a cleaner alternative for storing your Application structured configuration, providing a high-level API to read your Web.config's `<appSetting/>` values into a `List`, `Dictionary` or your own clean Custom POCO Types using the human friendly [JSV format](https://github.com/ServiceStack/ServiceStack.Text/wiki/JSV-Format). 
+ServiceStack's pluggable `IAppSettings` API is a cleaner alternative for storing your Application structured configuration, providing a high-level API to read your Web.config's `<appSetting/>` values into a `List`, `Dictionary` or your own clean Custom POCO Types using the human friendly [JSV format](https://github.com/ServiceStack/ServiceStack.Text/wiki/JSV-Format). 
 
 ```csharp
 public interface IAppSettings
@@ -21,7 +21,7 @@ public interface IAppSettings
 }
 ``` 
 
-Benefits over existing Configuration API include the ability to store rich data structures in appSettings values, more succinct access to typed data and since its an interface it's decoupled from .NET Configuration classes smf can easily be swapped to source your configuration from an different sources without a rewrite, e.g. from a text file or central DB.
+Benefits over existing Configuration API include the ability to store rich data structures in appSettings values, more succinct access to typed data and since its an interface it's decoupled from .NET Configuration classes and can easily be swapped to source your configuration from an different sources without a rewrite, e.g. from a text file or central DB.
 
 ### Example Usage
 
