@@ -152,6 +152,7 @@ _This is the documentation about the core web service framework. Please see the 
     5. [[Request logger]]
     6. [[Sitemaps]]
     7. [[Cancellable Requests]]
+    8. [[CorsFeature]]
 
 12. Tests
     1. [[Testing]] 
