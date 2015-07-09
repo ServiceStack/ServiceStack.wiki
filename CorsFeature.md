@@ -47,9 +47,9 @@ public override void Configure(Container container)
     SetConfig(new HostConfig 
     {
         GlobalResponseHeaders = {
-            { "Access-Control-Allow-Origin", "*" },
-            { "Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS" },
-            { "Access-Control-Allow-Headers", "Content-Type" },
+          { "Access-Control-Allow-Origin", "*" },
+          { "Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS" },
+          { "Access-Control-Allow-Headers", "Content-Type" },
         },
     });
 }
