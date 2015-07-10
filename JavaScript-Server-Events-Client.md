@@ -266,3 +266,18 @@ $.ss.eventReceivers["window"] = window;
 ```
 
 Whilst Named Receivers are used to handle messages sent to a specific namespaced selector, the client also supports registering a **Global Receiver** for handling messages sent with the special `cmd.*` selector.
+
+## ServerEvent JavaScript Examples
+
+## [Chat](https://github.com/ServiceStackApps/Chat)
+
+> Feature-rich Single Page Chat App, showcasing Server Events support in 170 lines of JavaScript!
+
+[![](https://raw.githubusercontent.com/ServiceStack/Assets/master/img/livedemos/chat.png)](http://chat.servicestack.net)
+
+## [React Chat](https://github.com/ServiceStackApps/Chat-React)
+
+> React.js port of ServerEvents Chat using React, Reflux and new **ReactJS App** VS.NET Template
+
+[![React Chat](https://raw.githubusercontent.com/ServiceStack/Assets/master/img/livedemos/chat-react-multichannels.png)](http://react-chat.servicestack.net?channels=home,work,play)
+
