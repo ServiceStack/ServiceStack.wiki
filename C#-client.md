@@ -4,7 +4,7 @@ Using DTOs to define your web service interface makes it possible to provide str
 
     PM> Install-Package ServiceStack.Client
 
-Alternatively can can use the [HttpClient-based JsonHttpClient](https://github.com/ServiceStack/ServiceStack/wiki/C%23-client#jsonhttpclient) in:
+Alternatively you can use the [HttpClient-based JsonHttpClient](https://github.com/ServiceStack/ServiceStack/wiki/C%23-client#jsonhttpclient) in:
 
     PM> Install-Package ServiceStack.HttpClient
 
