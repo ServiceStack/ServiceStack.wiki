@@ -245,6 +245,16 @@ The `AuthService` is registered at paths `/auth` and `/auth/{provider}` where th
   * `/auth/vkcom` - VkAuthProvider
   * `/auth/odnoklassniki` - OdnoklassnikiAuthProvider
 
+### Logout
+
+You can do a GET or POST to `/auth/logout` to logout the authenticated user or if you're using C# client you can logout with:
+
+```csharp
+client.Post(new Authenticate { provider = "logout" });
+```
+
+> Logging out will remove the Users Session from the Server and Session Cookies from the Client and redirect to the url in Authenticate.Continue, session.ReferrerUrl, 'Referer' HTTP Header or AuthProvider.CallbackUrl.
+
 ***
 e.g. to Authenticate with your CustomCredentialsAuthProvider (which inherits from CredentialsAuthProvider) you would POST:
 
