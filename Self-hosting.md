@@ -88,6 +88,23 @@ When either of those are running you can call your hello service at `http://loca
 
 The PhysicalPath for self-hosted HttpListener hosts is at the same directory where the `.exe` is run (e.g. in `/bin`). To serve any static files or execute any Razor Views you need to set the **Copy Output Directory** of all static assets you want available to `Copy if newer`. The [ServiceStack.Gap](https://github.com/ServiceStack/ServiceStack.Gap) feature provides an alternative packaging approach that can embed static resources and pre-compile razor views into a single `.exe` for the most optimal deployment.
 
+### Serve Static Files from a Different Path
+
+An alternative way for the Self-Hosted Console Application to find your Static files and Razor Views is to change the physical path so it points at your project directory. This enables an optimal **Live Reloading** development experience since its serving the original source Views you edit directly in your Project and not any copies that are copied to your `/bin`. 
+
+You can change the Physical Path from the location where the **.exe** is run in `\bin\Debug` to your Project folder in `DEBUG` builds with: 
+
+```csharp
+SetConfig(new HostConfig {
+#if DEBUG
+    DebugMode = true,
+    WebHostPhysicalPath = "~/../..".MapServerPath(),
+#endif
+});
+```
+
+> You will still need to "Copy to Output Directory" in RELEASE builds if you're not using [Embedded Resources](https://github.com/ServiceStack/ServiceStack/wiki/Virtual-file-system#embedded-resources) so the Console App can locate the Razor Views and Static files at runtime.
+
 ### Host as a Windows or Linux Console Host, Windows Service or Linux Daemon
 
 This will run in as a Console Host in any Operating System with .NET 3.5 or Mono installed. In addition this can also be wrapped-up and run inside a [Windows Service](https://github.com/ServiceStack/ServiceStack.Examples/tree/master/src/StarterTemplates/WinServiceAppHost) or run as a [Linux Daemon](https://github.com/ServiceStack/ServiceStack/wiki/Run-ServiceStack-as-a-daemon-on-Linux) which you can optionally elect to serve behind [Apache or Nginx reverse proxies](https://github.com/ServiceStack/ServiceStack/wiki/Run-ServiceStack-as-a-daemon-on-Linux).
