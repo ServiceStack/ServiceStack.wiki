@@ -256,7 +256,44 @@ client.Post(new Authenticate { provider = "logout" });
 > Logging out will remove the Users Session from the Server and Session Cookies from the Client and redirect to the url in Authenticate.Continue, session.ReferrerUrl, 'Referer' HTTP Header or AuthProvider.CallbackUrl.
 
 ***
-e.g. to Authenticate with your CustomCredentialsAuthProvider (which inherits from CredentialsAuthProvider) you would POST:
+
+### Authenticating with .NET Service Clients
+
+On the client you can use the [C#/.NET Service Clients](https://github.com/ServiceStack/ServiceStack/wiki/C%23-client) to easily consume your authenticated Services.
+
+To authenticate using your `CustomCredentialsAuthProvider` by POST'ing a `Authenticate` Request, e.g:
+
+    var client = new JsonServiceClient(BaseUrl);
+
+    var authResponse = client.Post(new Authenticate {
+        provider = CredentialsAuthProvider.Name, //= credentials
+        UserName = "test@gmail.com",
+        Password = "p@55w0rd",
+        RememberMe = true,
+    });
+
+If authentication was successful the Service Client `client` instance will be populated with authenticated session cookies which then allows calling Authenticated services, e.g:
+
+    var response = client.Get(new GetActiveUserId());
+
+If you've also registered the `BasicAuthProvider` it will enable your Services to accept [HTTP Basic Authentication](https://en.wikipedia.org/wiki/Basic_access_authentication) which is built-in the Service Clients that you can populate on the Service Client with:
+
+    client.UserName = "test@gmail.com";
+    client.Password = "p@55w0rd";
+
+Which will also let you access protected Services, e.g:
+
+    var response = client.Get(new GetActiveUserId());
+
+Although behind-the-scenes it ends up making 2 requests, 1st request sends a normal request which will get rejected with a `401 Unauthorized` and if the Server indicates it has the `BasicAuthProvider` enabled it will resend the request with the HTTP Basic Auth credentials. 
+
+You could instead save the latency of the additional auth challenge request by specifying the client should always send the Basic Auth with every request:
+
+    client.AlwaysSendBasicAuthHeader = true;
+
+### Authenticating with HTTP
+
+To Authenticate with your `CustomCredentialsAuthProvider` (which inherits from CredentialsAuthProvider) you would POST:
 
 `POST` localhost:60339/auth/credentials?format=json
 
@@ -267,6 +304,8 @@ e.g. to Authenticate with your CustomCredentialsAuthProvider (which inherits fro
     }
 
 When the client now tries to authenticate with the request above and the auth succeeded, the client will retrieve some cookies with a session id which identify the client on each Web Service call.
+
+### User Sessions Cache
 
 ServiceStack uses the [Cache Provider](https://github.com/ServiceStack/ServiceStack/wiki/Caching) which was registered in the IoC container:
 
