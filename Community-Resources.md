@@ -1,5 +1,7 @@
 ### Blog posts
 
+  - [Simple URL shortening service using .NET, Azure and ServiceStack](https://github.com/Durwella/UrlShortening) by [@82unpluggd](https://twitter.com/82unpluggd)
+  - [Working with the ServiceStack open source, cross platform Web service framework](http://www.infoworld.com/article/2951397/application-architecture/working-with-servicestack-an-open-source-cross-platform-web-service-framework.html) by [Joydip-Kanjilal](http://www.infoworld.com/author/Joydip-Kanjilal/)
   - [C# microservices code examples using ServiceStack](http://olliecastle.com/2015/06/degrees-of-separation-csharp-code-examples/) by [@olliecastle](https://twitter.com/olliecastle)
   - [Partial Updates with HTTP PATCH using ServiceStack and the JSON PATCH format (RFC 6902)](http://enehana.nohea.com/general/partial-updates-with-http-patch-using-servicestack-net-and-the-json-patch-format-rfc-6902/) by [@rngoodness](https://twitter.com/rngoodness)
   - [Autofac and ServiceStack - Managing Life Cycle](http://alexeyzimarev.blogspot.com.au/2015/04/autofac-and-servicestack-managing-life.html?spref=tw) by [@zimareff](https://twitter.com/Zimareff)
