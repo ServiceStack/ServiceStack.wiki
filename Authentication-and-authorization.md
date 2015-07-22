@@ -7,7 +7,7 @@ public override void Configure(Container container)
 {
     Plugins.Add(new AuthFeature(() => new AuthUserSession(),
       new IAuthProvider[] { 
-        new BasicAuthProvider(), //Sign-in with Basic Auth
+        new BasicAuthProvider(), //Sign-in with HTTP Basic Auth
         new CredentialsAuthProvider(), //HTML Form post of UserName/Password credentials
       }));
 
@@ -32,16 +32,25 @@ From the overview we can see the built-in AuthProviders that are included:
 
   * **Credentials** - For authenticating with username/password credentials by posting to the `/auth/credentials` service
   * **AspNetWindowsAuthProvider** - Allowing users to authenticate with Windows Authentication
-  * **Basic Auth** - Allowing users to authenticate with Basic Authentication
+  * **Basic Auth** - Allowing users to authenticate with HTTP Basic Auth
   * **Digest Auth** - Allowing users to authenticate with HTTP Digest Authentication 
   * **Custom Credentials** - By inheriting CredentialsAuthProvider and providing your own Username/Password `TryAuthenticate` implementation
-  * **Twitter OAuth** ([open standard for authorization](http://en.wikipedia.org/wiki/OAuth)) - Allow users to Register and Authenticate with Twitter
+  * **Twitter OAuth** - Allow users to Register and Authenticate with Twitter
   * **Facebook OAuth** - Allow users to Register and Authenticate with Facebook 
   * **GitHub OAuth** - Allow users to Register and Authenticate with GitHub 
   * **Yammer OAuth** - Allow users to Register and Authenticate with Yammer
   * **Yandex OAuth** - Allow users to Register and Authenticate with Yandex
   * **VK OAuth** - Allow users to Register and Authenticate with VK
   * **Odnoklassni OAuth** - Allow users to Register and Authenticate with Odnoklassni
+
+### OAuth2 Providers
+
+The [ServiceStack.Authentication.OAuth2](https://nuget.org/packages/ServiceStack.Authentication.OAuth2) NuGet package provides OAuth2 Providers support to ServiceStack that includes:
+
+  * **Instagram OAuth2** - Allow users to Register and Authenticate with Instagram OAuth2
+  * **Google OAuth2** - Allow users to Register and Authenticate with Google OAuth2
+  * **LinkedIn OAuth2** - Allow users to Register and Authenticate with LinkedIn OAuth2
+  * **Microsoft Live OAuth2** - Allow users to Register and Authenticate with Microsoft Live OAuth2
 
 ### [OpenId Auth Providers](https://github.com/ServiceStack/ServiceStack/wiki/OpenId)
 
@@ -53,15 +62,6 @@ The [ServiceStack.Authentication.OpenId](https://nuget.org/packages/ServiceStack
   * **OpenId** - Allow users to Register and Authenticate with **any** custom OpenId provider
 
 Find more info about [OpenId 2.0 providers on the wiki](https://github.com/ServiceStack/ServiceStack/wiki/OpenId).
-
-### OAuth2 Providers
-
-The [ServiceStack.Authentication.OAuth2](https://nuget.org/packages/ServiceStack.Authentication.OAuth2) NuGet package provides OAuth2 Providers support to ServiceStack that includes:
-
-  * **Instagram OAuth2** - Allow users to Register and Authenticate with Instagram OAuth2
-  * **Google OAuth2** - Allow users to Register and Authenticate with Google OAuth2
-  * **LinkedIn OAuth2** - Allow users to Register and Authenticate with LinkedIn OAuth2
-  * **Microsoft Live OAuth2** - Allow users to Register and Authenticate with Microsoft Live OAuth2
 
 ### OAuth Configuration
 
@@ -90,8 +90,10 @@ Once you have the `ConsumerKey` and `ConsumerSecret` you need to configure it wi
 
 > Note: Each OAuth Config option fallbacks to the configuration without the provider name. This is useful for reducing repetitive configuration that's shared by all OAuth providers like the `RedirectUrl` or `CallbackUrl`, e.g:
 
-    <add key="oauth.RedirectUrl"    value="http://yourhostname.com/"/>
-    <add key="oauth.CallbackUrl"    value="http://yourhostname.com/auth/{0}"/>    
+```xml
+<add key="oauth.RedirectUrl"    value="http://yourhostname.com/"/>
+<add key="oauth.CallbackUrl"    value="http://yourhostname.com/auth/{0}"/>    
+```
 
 Or via configuration in code when you register the `AuthFeature` in your AppHost, e.g:
 
