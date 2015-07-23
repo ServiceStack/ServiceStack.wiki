@@ -267,6 +267,46 @@ It supports multiple queryString filters and switches so you filter out related 
 
 The [RequestLogsService](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/Admin/RequestLogsService.cs) is just a simple C# service under-the-hood but is a good example of how a little bit of code can provide a lot of value in ServiceStack's by leveraging its generic, built-in features.
 
+### Web Sudo
+
+A common UX in some websites is to add an extra layer of protection for **super protected** functionality by getting users to re-confirm their password verifying it's still them using the website, common in places like confirming a financial transaction. 
+
+**WebSudo** is a new feature similar in spirit requiring users to re-authenticate when accessing Services annotated with the `[WebSudoRequired]` attribute. To make use of WebSudo, first register the plugin:
+
+```csharp
+Plugins.Add(new WebSudoFeature());
+```
+
+You can then apply WebSudo behavior to existing services by annotating them with `[WebSudoRequired]`:
+
+```csharp
+[WebSudoRequired]
+public class RequiresWebSudoService : Service
+{
+    public object Any(RequiresWebSudo request)
+    {
+        return request;
+    }
+}
+```
+
+Once enabled this will throw a **402 Web Sudo Required** HTTP Error the first time the service is called:
+
+```csharp
+var requiresWebSudo = new RequiresWebSudo { Name = "test" };
+try
+{
+    client.Send<RequiresWebSudoResponse>(requiresWebSudo); //throws
+}
+catch (WebServiceException)
+{
+    client.Send(authRequest); //re-authenticate
+    var response = client.Send(requiresWebSudo); //success!
+}
+```
+
+Re-authenticating afterwards will allow access to the WebSudo service.
+
 # Community Resources
 
   - [Extending ServiceStack](http://morganskinner.blogspot.com/2013/04/extending-servicestack.html) by [morganskinner](http://morganskinner.blogspot.com/)
