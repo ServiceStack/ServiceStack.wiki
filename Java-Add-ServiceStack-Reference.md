@@ -39,7 +39,7 @@ After downloading the plugin above, install it in Android Studio by:
 
 See the [ServiceStack Eclipse Home Page](https://github.com/ServiceStack/ServiceStack.Java/tree/master/src/ServiceStackEclipse) for instructions on installing the **ServiceStackEclipse Plugin** from the Eclipse MarketPlace and how to Add and Update ServiceStack References directly from within the Eclipse IDE.
 
-### Manually adding a Gradle dependency in Android Studio
+### Manually adding a dependency in Android Studio
 
 Whilst the ServiceStack IDEA Plugin will automatically add the Gradle reference to your projects **build.gradle**, you can also manually add the reference by adding the **net.servicestack:android** dependency as seen below:
 
