@@ -178,7 +178,7 @@ Not only do all ServiceStack services accept a Request DTO populated with any co
 
 Support is included for registering raw custom IHttpHandler's, [Request / Response Filters](https://github.com/ServiceStack/ServiceStack/wiki/Request-and-response-filters) and HttpResult/HttpError results - giving you a multitude of options to maintain full control over the entire HTTP Output - should you need to meet any extraneous external requirements. 
 
-### Text serailizers are fast, resilient and idiomatic
+### Text serializers are fast, resilient and idiomatic
 
 ServiceStack's JSON & JSV serializers are **case-insensitive** (i.e. supports both camelCase and PascalCase properties) and the 1-line below (already included in most Example templates) emits idiomatic camelCase JSON output:
 
