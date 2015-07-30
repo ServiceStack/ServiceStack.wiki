@@ -942,7 +942,7 @@ AutoQuery can map `[DataMember]` property aliases on Request DTO's to the querie
 ```csharp
 public class QueryPerson : QueryBase<Person>
 {
-    [DataMember("first_name")]
+    [DataMember(Name = "first_name")]
     public string FirstName { get; set; }
 }
 
