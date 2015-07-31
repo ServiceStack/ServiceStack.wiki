@@ -167,7 +167,7 @@ this.PreRequestFilters.Add((req,res) =>
 });
 ```
 
-> To end the Request in a  Custom HttpHandler use `IResponse.EndHttpHandlerRequest()`.
+> To end the Request in a  Custom HttpHandler use `res.EndHttpHandlerRequest()`
 
 ### Decorating Error responses
 
