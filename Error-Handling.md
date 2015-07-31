@@ -157,7 +157,9 @@ In Any Request or Response Filter you can short-circuit the [Request Pipeline](h
 ```csharp
 this.PreRequestFilters.Add((req,res) => 
 {
-    if (req.PathInfo.StartsWith("/admin" && !req.GetSession().HasRole("Admin")) {
+    if (req.PathInfo.StartsWith("/admin") && 
+        !req.GetSession().HasRole("Admin")) 
+    {
         res.StatusCode = (int)HttpStatusCode.Forbidden;
         res.StatusDescription = "Requires Admin Role";
         res.EndRequest();
