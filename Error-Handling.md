@@ -150,6 +150,23 @@ public override void Configure(Container container)
 }
 ```
 
+### Custom HTTP Errors
+
+In Any Request or Response Filter you can short-circuit the [Request Pipeline](https://github.com/ServiceStack/ServiceStack/wiki/Order-of-Operations) by emitting a Custom HTTP Response and Ending the request, e.g:
+
+```csharp
+this.PreRequestFilters.Add((req,res) => 
+{
+    if (req.PathInfo.StartsWith("/admin" && !req.GetSession().HasRole("Admin")) {
+        res.StatusCode = (int)HttpStatusCode.Forbidden;
+        res.StatusDescription = "Requires Admin Role";
+        res.EndRequest();
+    }
+});
+```
+
+> To end the Request in a  Custom HttpHandler use `IResponse.EndHttpHandlerRequest()`.
+
 ### Decorating Error responses
 
 You can also catch and decorate the ResponseStatus returned by overriding `OnExceptionTypeFilter` in your AppHost, e.g. [ServiceStack uses this](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/ServiceStackHost.Runtime.cs#L310) to customize the returned ResponseStatus to create a field error for ArgumentExceptions, e.g:
