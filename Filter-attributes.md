@@ -1,17 +1,15 @@
-ServiceStack also contains interfaces for attributes which can be executed before and after a request like request/response filters. The filter attributes make a great job when the services get bloated more and more, because you can put the new functionality probably into a filter attribute and as result the services stay clean. You can also reuse your custom filter attributes, which is another great advantage, because there would be no duplicate code in the service implementations. 
+ServiceStack also contains interfaces for attributes which can be executed before and after a request like request/response filters. The filter attributes are great for composing re-usable functionality as you can wrap common functionality in a Filter Attribute and selectively annotate which Services they should apply to. 
 
-For example, ServiceStack internally uses filter attributes for `Authenticate` and `RequiredPermission` to mark that the specific service needs authentication or a specific permission (see [Authentication and authorization](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization)).
-
-There are two interfaces which you have to implement in your custom attribute: 
+For example, ServiceStack uses `[Authenticate]` and `[RequiredPermission]` filter attributes to decorate which Services should be protected with authentication or specific permissions (see [Authentication and authorization](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization)).
 
 ### Request Filter Attributes
 
-If you implement this interface, the method `RequestFilter` will be executed before the service gets called.
+You can create a Filter Attribute by implementing one of the Request or Response Filter interfaces below:
 
 ```csharp
 public interface IHasRequestFilter 
 {
-    void RequestFilter(IHttpRequest req, IHttpResponse res, object requestDto);
+    void RequestFilter(IRequest req, IResponse res, object requestDto);
     int Priority { get; }      // <0 Run before global filters. >=0 Run after
     IHasRequestFilter Copy();  // Optimization: fast creation of new instances
 }
@@ -24,7 +22,7 @@ If you implement this interface, the method `ResponseFilter` will be executed af
 ```csharp
 public interface IHasResponseFilter 
 {
-    void ResponseFilter(IHttpRequest req, IHttpResponse res, object responseDto);
+    void ResponseFilter(IRequest req, IResponse res, object responseDto);
     int Priority { get; }      // <0 Run before global filters. >=0 Run after
     IHasResponseFilter Copy();  // Optimization: fast creation of new instances
 }
@@ -39,7 +37,7 @@ It's recommended that you create separate attributes for each interface, but of 
 ```csharp
 public class CustomRequestFilterAttribute : RequestFilterAttribute 
 {
-    public void RequestFilter(IHttpRequest req, IHttpResponse res, object requestDto)
+    public void RequestFilter(IRequest req, IResponse res, object requestDto)
     {
         //This code is executed before the service
         string userAgent = req.UserAgent;
@@ -51,7 +49,7 @@ public class CustomRequestFilterAttribute : RequestFilterAttribute
 ```csharp
 public class CustomResponseFilterAttribute : ResponseFilterAttribute 
 {
-    public void ResponseFilter(IHttpRequest req, IHttpResponse res, object responseDto)
+    public void ResponseFilter(IRequest req, IResponse res, object responseDto)
     {
         //This code is executed after the service
         res.AddHeader("Cache-Control", "max-age=3600");
@@ -113,7 +111,7 @@ public class CustomRequestFilterAttribute : RequestFilterAttribute
     //This property will be resolved by the IoC container
     public ICacheClient Cache { get; set; }
     
-    public void RequestFilter(IHttpRequest req, IHttpResponse res, object requestDto)
+    public void RequestFilter(IRequest req, IResponse res, object requestDto)
     {
         //Access the property 'Cache' here
         
@@ -141,7 +139,7 @@ public class StatisticFilterAttribute : RequestFilterAttribute
     public StatisticFilterAttribute(ApplyTo applyTo)
         : base(applyTo) {}
 
-    public override void Execute(IHttpRequest req, IHttpResponse res, object requestDto)
+    public override void Execute(IRequest req, IResponse res, object requestDto)
     {
         //This code is executed before the service
         string userAgent = req.UserAgent;
