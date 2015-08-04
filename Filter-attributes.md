@@ -4,6 +4,8 @@ For example, ServiceStack internally uses filter attributes for `Authenticate` a
 
 There are two interfaces which you have to implement in your custom attribute: 
 
+### Request Filter Attributes
+
 If you implement this interface, the method `RequestFilter` will be executed before the service gets called.
 
 ```csharp
@@ -14,6 +16,8 @@ public interface IHasRequestFilter
     IHasRequestFilter Copy();  // Optimization: fast creation of new instances
 }
 ```
+
+### Response Filter Attributes
 
 If you implement this interface, the method `ResponseFilter` will be executed after the service was called.
 
@@ -28,7 +32,7 @@ public interface IHasResponseFilter
 
 > Note: Method-level filter attributes are always executed just before/after the Service, i.e. the Priority is only scoped and sorted between other method-level attributes.
 
-***
+## Filter Attributes Example
 
 It's recommended that you create separate attributes for each interface, but of course you can implement both interfaces in one attribute, too.
 
@@ -57,7 +61,7 @@ public class CustomResponseFilterAttribute : ResponseFilterAttribute
 
 As you can see, you can access the `IHttpRequest`, `IHttpResponse` and the request/response DTO. So you can change the DTO, the http response (eg status code) or look for a specific header in the http request.  You can also attach any data to this request via the IHttpRequest.Items dictionary that all subsequent filters and services can access.
 
-***
+## Example Usage
 
 These two attributes have to be added to a request/response DTO or to the service implementation to enable them.
 
@@ -99,9 +103,9 @@ public class AspectService : Service
 
 That's all, now ServiceStack recognizes the attributes and executes them on every call! 
 
-***
+### Dependencies are auto-wired
 
-For filter attributes auto-wiring is also supported (like in services and validators):
+Just like in Services and Validators, the filter attributes are also auto-wired, e.g:
 
 ```csharp
 public class CustomRequestFilterAttribute : RequestFilterAttribute
@@ -122,7 +126,7 @@ public class CustomRequestFilterAttribute : RequestFilterAttribute
 
 In this case the property `Cache` will be tried to be resolved by the IoC container.
 
-***
+### RequestFilterAttribute and ResponseFilterAttribute base classes
 
 ServiceStack also has two base classes, which implement the above interfaces, which make it easier to create contextual filters. Contextual filters are only executed on specific HTTP verbs (GET, POST...).
 
