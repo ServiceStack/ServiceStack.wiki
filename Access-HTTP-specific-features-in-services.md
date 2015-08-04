@@ -19,7 +19,7 @@ this.RequestFilters.Add((httpReq, httpResponse, requestDto) =>
     httpReq.Items["requestData"] = "Share data between Filters and Services";
 
      //Access underlying Request in ASP.NET hosts
-    var aspNetRequest = httpResponse.OriginalRequest as HttpRequest;
+    var aspNetRequest = httpResponse.OriginalRequest as HttpRequestBase;
      //Access underlying Request in HttpListener hosts
     var listenerRequest = httpResponse.OriginalRequest as HttpListenerRequest;
 });
@@ -62,7 +62,7 @@ this.ResponseFilters.Add((req, res, responseDto) =>
     }
 
     //Access underlying Response in ASP.NET hosts
-    var aspNetResponse = httpResponse.OriginalResponse as HttpResponse;
+    var aspNetResponse = httpResponse.OriginalResponse as HttpResponseBase;
     //Access underlying Response in HttpListener hosts
     var listenerResponse = httpResponse.OriginalResponse as HttpListenerResponse;
 });
