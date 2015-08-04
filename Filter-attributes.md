@@ -150,6 +150,8 @@ public class StatisticFilterAttribute : RequestFilterAttribute
 }
 ```
 
+> The `ResponseFilterAttribute` base class can be used for Response Filter Attributes which works the same as `RequestFilterAttribute` above.
+
 ### Conditionally Apply Filter Attributes
 
 The base class `RequestFilterAttribute` has an empty constructor and a constructor which takes the `ApplyTo` flag. If the empty constructor is called, the method `Execute` will be called on every HTTP verb (`ApplyTo.All`), with the other constructor it will be called only on the configured HTTP verbs (eg `ApplyTo.Get | ApplyTo.Post`).
@@ -164,5 +166,3 @@ So you can use the attribute on your request DTO/service like that:
 [StatisticFilter(ApplyTo.Get | ApplyTo.Post)]
 ...
 ```
-
-For response filters, there's the base class `ResponseFilterAttribute` which works the same as `RequestFilterAttribute`.
