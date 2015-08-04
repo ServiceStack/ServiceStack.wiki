@@ -126,7 +126,7 @@ public class CustomRequestFilterAttribute : RequestFilterAttribute
 
 In this case the property `Cache` will be tried to be resolved by the IoC container.
 
-### RequestFilterAttribute and ResponseFilterAttribute base classes
+### RequestFilterAttribute base class
 
 ServiceStack also has two base classes, which implement the above interfaces, which make it easier to create contextual filters. Contextual filters are only executed on specific HTTP verbs (GET, POST...).
 
@@ -149,6 +149,8 @@ public class StatisticFilterAttribute : RequestFilterAttribute
     }
 }
 ```
+
+### Conditionally Apply Filter Attributes
 
 The base class `RequestFilterAttribute` has an empty constructor and a constructor which takes the `ApplyTo` flag. If the empty constructor is called, the method `Execute` will be called on every HTTP verb (`ApplyTo.All`), with the other constructor it will be called only on the configured HTTP verbs (eg `ApplyTo.Get | ApplyTo.Post`).
 
