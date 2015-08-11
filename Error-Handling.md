@@ -67,7 +67,24 @@ A generic `ErrorResponse` gets returned with a populated **ResponseStatus** prop
 
 The [Service Clients](https://github.com/ServiceStack/ServiceStack/wiki/Clients-overview) transparently handles the different Error Response types, and for schema-less formats like JSON/JSV/etc there's no actual visible difference between returning a **ResponseStatus** in a custom or generic `ErrorResponse` - as they both output the same response on the wire.
 
-## Customized Error Messages
+## Custom Exceptions
+
+There are a number of different ways to customize how Exceptions are returned including:
+
+### Custom mapping of C# Exceptions to HTTP Error Status
+
+You can change what HTTP Error Status is returned for different Exception Types by configuring them with:
+
+```csharp 
+SetConfig(new HostConfig { 
+    MapExceptionToStatusCode = {
+        { typeof(CustomInvalidRoleException), 403 },
+        { typeof(CustomerNotFoundException), 404 },
+    }
+});
+```
+
+### Returning a HttpError
 
 If you want even finer grained control of your HTTP errors you can either **throw** or **return** an **HttpError** letting you customize the **Http Headers** and **Status Code** and HTTP Response **body** to get exactly what you want on the wire:
 
@@ -85,24 +102,113 @@ new HttpError(HttpStatusCode.NotFound,
     "User {0} does not exist".Fmt(request.Name)); 
 ```
 
-### Fine-grained control over serialization of custom C# Exceptions
+### HttpError with Custom Response
+
+The `HttpError` can also be used to return a more structured Error Response with:
+
+```csharp
+var responseDto = new ErrorResponse { 
+    ResponseStatus = new ResponseStatus {
+        ErrorCode = typeof(ArgumentException).Name,
+        Message = "Invalid Request",
+        Errors = new List<ResponseError> {
+            new ResponseError {
+                ErrorCode = "NotEmpty",
+                FieldName = "Company",
+                Message = "'Company' should not be empty."
+            }
+        }
+    }
+};
+
+throw new HttpError(HttpStatusCode.BadRequest, "ArgumentException") {
+    Response = responseDto,
+}; 
+```
+
+
+## ServiceStack Error Responses
 
 In the end all Web Service Exceptions are simply serialized into a [ResponseStatus](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/ResponseStatus.cs) DTO which by default, is serialized by convention. 
 
-In addition to the above options, you can override the serialization of ad-hoc exceptions by implementing the `IResponseStatusConvertible.ToResponseStatus()` method and have it return your own populated ResponseStatus instance instead.
+## Implementing [IResponseStatusConvertible](https://github.com/ServiceStack/ServiceStack/blob/773aac107fc2e0fe6a823acef0c3bad20f686da0/src/ServiceStack.Interfaces/Model/IResponseStatusConvertible.cs#L9)
 
-### Customize handling of C# Exceptions
+You can override the serialization of Custom Exceptions by implementing the `IResponseStatusConvertible` interface to return your own populated ResponseStatus instead. This is how `ValidationException` allows customizing the Response DTO is by [having ValidationException implement][1] the [IResponseStatusConvertible][2] interface. 
 
-Use `Config.MapExceptionToStatusCode` to change what error codes are returned for different exceptions, e.g.:
+E.g. Here's a custom Exception example that throws a populated Field Error in the Response DTO:  
 
-```csharp 
-SetConfig(new HostConfig { 
-    MapExceptionToStatusCode = {
-        { typeof(CustomInvalidRoleException), 403 },
-        { typeof(CustomerNotFoundException), 404 },
+```csharp
+public class CustomFieldException : Exception, IResponseStatusConvertible
+{
+  ...
+    public string FieldErrorCode { get; set; }
+    public string FieldName { get; set; }
+    public string FieldMessage { get; set; }
+
+    public ResponseStatus ToResponseStatus()
+    {
+        return new ResponseStatus {
+            ErrorCode = GetType().Name,
+            Message = Message,
+            Errors = new List<ResponseError> {
+                new ResponseError {
+                    ErrorCode = FieldErrorCode,
+                    FieldName = FieldName,
+                    Message = FieldMessage
+                }
+            }
+        }
+    }    
+}
+```
+
+## Overriding OnExceptionTypeFilter in your AppHost
+
+You can also catch and modify the returned `ResponseStatus` returned by overriding `OnExceptionTypeFilter` in your AppHost, e.g. [ServiceStack uses this](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/ServiceStackHost.Runtime.cs#L310) to customize the returned ResponseStatus to automatically add a custom field error for `ArgumentExceptions` with the specified `ParamName`, e.g:
+
+```csharp
+public virtual void OnExceptionTypeFilter(
+    Exception ex, ResponseStatus responseStatus)
+{
+    var argEx = ex as ArgumentException;
+    var isValidationSummaryEx = argEx is ValidationException;
+    if (argEx != null && !isValidationSummaryEx && argEx.ParamName != null)
+    {
+        var paramMsgIndex = argEx.Message.LastIndexOf("Parameter name:");
+        var errorMsg = paramMsgIndex > 0
+            ? argEx.Message.Substring(0, paramMsgIndex)
+            : argEx.Message;
+
+        responseStatus.Errors.Add(new ResponseError
+        {
+            ErrorCode = ex.GetType().Name,
+            FieldName = argEx.ParamName,
+            Message = errorMsg,
+        });
+    }
+}
+```
+
+### Custom HTTP Errors
+
+In Any Request or Response Filter you can short-circuit the [Request Pipeline](https://github.com/ServiceStack/ServiceStack/wiki/Order-of-Operations) by emitting a Custom HTTP Response and Ending the request, e.g:
+
+```csharp
+this.PreRequestFilters.Add((req,res) => 
+{
+    if (req.PathInfo.StartsWith("/admin") && 
+        !req.GetSession().HasRole("Admin")) 
+    {
+        res.StatusCode = (int)HttpStatusCode.Forbidden;
+        res.StatusDescription = "Requires Admin Role";
+        res.EndRequest();
     }
 });
 ```
+
+> To end the Request in a  Custom HttpHandler use `res.EndHttpHandlerRequest()`
+
+### Fallback Error Pages
 
 Use `IAppHost.GlobalHtmlErrorHttpHandler` for specifying a **fallback HttpHandler** for all error status codes, e.g.:
 
@@ -125,7 +231,7 @@ public override void Configure(Container container)
 }
 ```
 
-## Customized Error handling
+## Register handlers for handling Service and non-Service Exceptions
 
 ServiceStack and its [[new API]] provides a flexible way to intercept exceptions. If you need a single entry point for all service exceptions, you can add a handler to `AppHost.ServiceExceptionHandler` in `Configure`. To handle exceptions occurring outside of services you can set the global `AppHost.UncaughtExceptionHandlers` handler, e.g.:
 
@@ -150,50 +256,7 @@ public override void Configure(Container container)
 }
 ```
 
-### Custom HTTP Errors
-
-In Any Request or Response Filter you can short-circuit the [Request Pipeline](https://github.com/ServiceStack/ServiceStack/wiki/Order-of-Operations) by emitting a Custom HTTP Response and Ending the request, e.g:
-
-```csharp
-this.PreRequestFilters.Add((req,res) => 
-{
-    if (req.PathInfo.StartsWith("/admin") && 
-        !req.GetSession().HasRole("Admin")) 
-    {
-        res.StatusCode = (int)HttpStatusCode.Forbidden;
-        res.StatusDescription = "Requires Admin Role";
-        res.EndRequest();
-    }
-});
-```
-
-> To end the Request in a  Custom HttpHandler use `res.EndHttpHandlerRequest()`
-
-### Decorating Error responses
-
-You can also catch and decorate the ResponseStatus returned by overriding `OnExceptionTypeFilter` in your AppHost, e.g. [ServiceStack uses this](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/ServiceStackHost.Runtime.cs#L310) to customize the returned ResponseStatus to create a field error for ArgumentExceptions, e.g:
-
-```csharp
-public virtual void OnExceptionTypeFilter(Exception ex, ResponseStatus responseStatus)
-{ 
-    var argEx = ex as ArgumentException;
-    var isValidationSummaryEx = argEx is ValidationException;
-    if (argEx != null && !isValidationSummaryEx && argEx.ParamName != null)
-    {
-        var paramMsgIndex = argEx.Message.LastIndexOf("Parameter name:");
-        var errorMsg = paramMsgIndex > 0
-            ? argEx.Message.Substring(0, paramMsgIndex)
-            : argEx.Message;
-
-        responseStatus.Errors.Add(new ResponseError {
-            ErrorCode = ex.GetType().Name,
-            FieldName = argEx.ParamName,
-            Message = errorMsg,
-        });
-    }
-}
-```
-### Fine grain error handling using the New API's ServiceRunner
+### Error handling using a custom ServiceRunner
 
 If you want to provide different error handlers for different actions and services you can just tell ServiceStack to run your services in your own custom [IServiceRunner](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/Web/IServiceRunner.cs) and implement the **HandleExcepion** event hook in your AppHost:
 
