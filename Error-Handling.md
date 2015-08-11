@@ -102,7 +102,7 @@ new HttpError(HttpStatusCode.NotFound,
     "User {0} does not exist".Fmt(request.Name)); 
 ```
 
-### HttpError with Custom Response
+### HttpError with a Custom Response DTO
 
 The `HttpError` can also be used to return a more structured Error Response with:
 
@@ -126,11 +126,11 @@ throw new HttpError(HttpStatusCode.BadRequest, "ArgumentException") {
 }; 
 ```
 
-## Implementing [IResponseStatusConvertible](https://github.com/ServiceStack/ServiceStack/blob/773aac107fc2e0fe6a823acef0c3bad20f686da0/src/ServiceStack.Interfaces/Model/IResponseStatusConvertible.cs#L9)
+### Implementing [IResponseStatusConvertible](https://github.com/ServiceStack/ServiceStack/blob/773aac107fc2e0fe6a823acef0c3bad20f686da0/src/ServiceStack.Interfaces/Model/IResponseStatusConvertible.cs#L9)
 
-You can override the serialization of Custom Exceptions by implementing the `IResponseStatusConvertible` interface to return your own populated ResponseStatus instead. This is how `ValidationException` allows customizing the Response DTO is by [having ValidationException implement][1] the [IResponseStatusConvertible][2] interface. 
+You can also override the serialization of Custom Exceptions by implementing the `IResponseStatusConvertible` interface to return your own populated ResponseStatus instead. This is how `ValidationException` allows customizing the Response DTO is by [having ValidationException implement][1] the [IResponseStatusConvertible][2] interface. 
 
-E.g. Here's a custom Exception example that throws a populated Field Error in the Response DTO:  
+E.g. Here's a custom Exception example that returns a populated Field Error:  
 
 ```csharp
 public class CustomFieldException : Exception, IResponseStatusConvertible
@@ -157,7 +157,7 @@ public class CustomFieldException : Exception, IResponseStatusConvertible
 }
 ```
 
-## Overriding OnExceptionTypeFilter in your AppHost
+### Overriding OnExceptionTypeFilter in your AppHost
 
 You can also catch and modify the returned `ResponseStatus` returned by overriding `OnExceptionTypeFilter` in your AppHost, e.g. [ServiceStack uses this](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/ServiceStackHost.Runtime.cs#L310) to customize the returned ResponseStatus to automatically add a custom field error for `ArgumentExceptions` with the specified `ParamName`, e.g:
 
