@@ -95,3 +95,54 @@ SetConfig(new HostConfig {
      EnableFeatures = Feature.All.Remove(Feature.Metadata | Feature.Soap11 | Feature.Soap12)
 });
 ```
+
+## Matching Requests with their Response DTOs
+
+There are a number of different ways to match Requests with their Response DTO's for use in metadata services:
+
+### IReturn Marker Interface
+
+The recommended way to associate Request with their Response DTO's is to annotate the Request DTO with an `IReturn<T>` marker, e.g:
+
+```csharp
+public class Hello : IReturn<GreetingResponse> { ... }
+
+public class GreetingResponse { ... }
+```
+
+This also has the primary benefit of enabling a strong-typed generic client since the Response type is captured in the Request DTO:
+
+```csharp
+GreetingResponse = client.Get(new Hello { ... });
+```
+
+Without the `IReturn<T>` marker the Response DTO would need to be specified on all call-sites, e.g:
+
+```csharp
+GreetingResponse = client.Get<GreetingResponse>(new Hello { ... });
+```
+
+## Response Type Naming Convention
+
+An alternative way to specify the Response Type is to use the built-in naming convention:
+
+    {Request DTO Name} + Response
+
+Where the Response DTO adds a `Response` suffix to the Request DTO, e.g:
+
+```csharp
+public class Hello { ... }
+
+public class HelloResponse { ... }
+```
+
+### Service Response Type
+
+You can also specify the Response Type by specifying it on the Services method signature, e.g:
+
+```csharp
+public class MyServices : Service
+{
+    public GreetingResponse Get(Hello request} { ... }
+}
+``` 
