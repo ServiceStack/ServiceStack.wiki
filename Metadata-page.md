@@ -122,7 +122,7 @@ Without the `IReturn<T>` marker the Response DTO would need to be specified on a
 GreetingResponse = client.Get<GreetingResponse>(new Hello { ... });
 ```
 
-## Response Type Naming Convention
+### Response Type Naming Convention
 
 An alternative way to specify the Response Type is to use the built-in naming convention:
 
