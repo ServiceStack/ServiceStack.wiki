@@ -69,7 +69,7 @@ The [Service Clients](https://github.com/ServiceStack/ServiceStack/wiki/Clients-
 
 ## Custom Exceptions
 
-There are a number of different ways to customize how Exceptions are returned including:
+Ultimately all ServiceStack WebServiceExceptions are just Response DTO's with a populated [ResponseStatus](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/ResponseStatus.cs) that are returned with a HTTP Error Status. There are a number of different ways to customize how Exceptions are returned including:
 
 ### Custom mapping of C# Exceptions to HTTP Error Status
 
@@ -125,11 +125,6 @@ throw new HttpError(HttpStatusCode.BadRequest, "ArgumentException") {
     Response = responseDto,
 }; 
 ```
-
-
-## ServiceStack Error Responses
-
-In the end all Web Service Exceptions are simply serialized into a [ResponseStatus](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/ResponseStatus.cs) DTO which by default, is serialized by convention. 
 
 ## Implementing [IResponseStatusConvertible](https://github.com/ServiceStack/ServiceStack/blob/773aac107fc2e0fe6a823acef0c3bad20f686da0/src/ServiceStack.Interfaces/Model/IResponseStatusConvertible.cs#L9)
 
