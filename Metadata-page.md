@@ -110,7 +110,7 @@ public class Hello : IReturn<GreetingResponse> { ... }
 public class GreetingResponse { ... }
 ```
 
-This also has the primary benefit of enabling a strong-typed generic client since the Response type is captured in the Request DTO:
+This also has the primary benefit of enabling a terse and typed generic Client API as the Response type is captured in the Request DTO:
 
 ```csharp
 GreetingResponse = client.Get(new Hello { ... });
