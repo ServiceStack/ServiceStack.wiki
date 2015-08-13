@@ -113,7 +113,11 @@ The `default.cshtml` home page shows how easy it is to call ServiceStack Service
 ### [[Testing]]
 The project templates from the ServiceStackVS extension also include a Tests project. The project structure and addition of the Tests project is there to encourage a pattern that will scale to larger applications whilst maintaining a easy to understand and testable application.
 
-## Explore more ServiceStack features
+## [Create a WebService from scratch](https://github.com/ServiceStack/ServiceStack/wiki/Create-your-first-webservice)
+
+If you prefer, you can instead [create a ServiceStack Web Service from a blank ASP.NET Web Application](https://github.com/ServiceStack/ServiceStack/wiki/Create-your-first-webservice) another popular option is to [Add ServiceStack to an existing ASP.NET MVC Application](https://github.com/ServiceStack/ServiceStack/wiki/Mvc-integration)
+
+## [Explore more ServiceStack features](https://github.com/ServiceStackApps/EmailContacts/)
 
 The [EmailContacts solution](https://github.com/ServiceStackApps/EmailContacts/) is a new guidance available that walks through the recommended setup and physical layout structure of typical medium-sized ServiceStack projects, including complete documentation of how to create the solution from scratch, whilst explaining all the ServiceStack features it makes use of along the way.
 
