@@ -157,3 +157,7 @@ The Add ServiceStack Reference dialog just takes the URL provided and requests t
 - `/types/typescript.d` - TypeScript 
 - `/types/swift` - Swift 
 - `/types/java` - Java 
+
+## Limitations
+
+In order for Add ServiceStack Reference to work consistently across all supported languages without namespaces with .NET semantics, DTO's includes an additional restriction where each Type must be uniquely named. You can get around this restriction by sharing the ServiceModel.dll where your DTO's are defined instead.
