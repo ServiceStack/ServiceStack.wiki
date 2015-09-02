@@ -504,6 +504,19 @@ public static enum EnumFlags
 }
 ```
 
+### [Java Functional Utils](https://github.com/mythz/java-linq-examples)
+
+The Core Java Functional Utils required to run 
+[C#'s 101 LINQ Samples in Java](https://github.com/mythz/java-linq-examples) 
+are included in the **net.servicestack:client** Java package which as its compatible with Java 1.7, 
+also runs on Android:
+
+[![](https://raw.githubusercontent.com/ServiceStack/Assets/master/img/wikis/java/linq-examples-screenshot.png)](https://github.com/mythz/java-linq-examples)
+
+Whilst noticeably more verbose than most languages, it enables a functional style of programming that provides
+an alternative to imperative programming with mutating collections and eases porting efforts of functional code 
+which can be mapped to its equivalent core functional method.
+
 ## Java Configuration
 The header comments in the generated DTO's allows for further customization of how the DTO's are generated which can then be updated with any custom Options provided using the **Update ServiceStack Reference** Menu Item in Android Studio. Options that are preceded by a single line Java comment `//` are defaults from the server which can be overridden.
 
@@ -654,6 +667,20 @@ Which will add the following Gson imports:
 ```java
 import com.google.gson.annotations.*;
 import com.google.gson.reflect.*;
+```
+
+### TreatTypesAsStrings
+
+Due to the [unusual encoding of Guid bytes](http://stackoverflow.com/a/18085116/85785) it may be instead be 
+preferential to treat Guids as opaque strings so they are easier to compare back to their original C# Guids. 
+This can be enabled with the new `TreatTypesAsStrings` option:
+
+```
+/* Options:
+...
+TreatTypesAsStrings: Guid
+
+*/
 ```
 
 ## Example [TechStacks Android App](https://github.com/ServiceStackApps/TechStacksAndroidApp)
