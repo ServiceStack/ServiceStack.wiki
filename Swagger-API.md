@@ -1,4 +1,5 @@
-[Swagger](http://swagger.wordnik.com/) is a specification and complete framework implementation for describing, producing, consuming, and visualizing RESTful web services. ServiceStack implements basic API in  a separate plugin which is available under NuGet package: [ServiceStack.Api.Swagger](http://nuget.org/packages/ServiceStack.Api.Swagger/).
+[Swagger](http://swagger.wordnik.com/) is a specification and complete framework implementation for describing, producing, consuming, and visualizing RESTful web services. ServiceStack implements the 
+[Swagger 1.2 Spec](https://github.com/swagger-api/swagger-spec/blob/master/versions/1.2.md) back-end and embeds the Swagger UI front-end in a separate plugin which is available under NuGet package: [ServiceStack.Api.Swagger](http://nuget.org/packages/ServiceStack.Api.Swagger/).
 
 ## Installation
 
@@ -128,6 +129,23 @@ ServiceStack's [[Virtual File System]] supports multiple file source locations w
   index.html
   swagger-like-template.html
 ```
+
+### Basic Auth added to Swagger UI
+
+![](https://raw.githubusercontent.com/ServiceStack/Assets/master/img/release-notes/swagger-basicauth.png)
+
+Users can call protected Services using the Username and Password fields in Swagger UI. 
+Swagger sends these credentials with every API request using HTTP Basic Auth, 
+which can be enabled in your AppHost with:
+
+```csharp
+Plugins.Add(new AuthFeature(...,
+      new IAuthProvider[] { 
+        new BasicAuthProvider(), //Allow Sign-ins with HTTP Basic Auth
+      }));
+```
+
+Alternatively users can login outside of Swagger, to access protected Services in Swagger UI.
 
 ## Demo Project
 
