@@ -169,30 +169,44 @@ var response = await client.GetAsync(new HelloAuthenticated { Name = "World" });
 
 > Note: EncryptedServiceClient is unavailable in PCL Clients
 
-### [Hybrid Encryption Scheme](https://en.wikipedia.org/wiki/Hybrid_cryptosystem)
+### Encrypted Messages verified with HMAC SHA-256
 
-The Encrypted Messaging Feature follows a [Hybrid Cryptosystem](https://en.wikipedia.org/wiki/Hybrid_cryptosystem) which uses RSA Public Keys for [Asymmetric Encryption](https://en.wikipedia.org/wiki/Public-key_cryptography) combined with the performance of AES [Symmetric Encryption](https://en.wikipedia.org/wiki/Symmetric-key_algorithm) making it suitable for encrypting large message payloads. 
+The Encrypted Messaging Feature follows a [Hybrid Cryptosystem](https://en.wikipedia.org/wiki/Hybrid_cryptosystem) 
+which uses RSA Public Keys for [Asymmetric Encryption](https://en.wikipedia.org/wiki/Public-key_cryptography) 
+combined with the performance of AES [Symmetric Encryption](https://en.wikipedia.org/wiki/Symmetric-key_algorithm) 
+making it suitable for encrypting large message payloads. The authenticity of Encrypted Data are then verified 
+with HMAC SHA-256, essentially following an [Encrypt-then-MAC strategy](http://crypto.stackexchange.com/a/205/25652). 
 
 The key steps in the process are outlined below:
 
-  1. The Client creates a new `IEncryptedClient` configured with the Server **Public Key**
-  2. The Client uses the `IEncryptedClient` to send a Request DTO:
-    1. A new 256-bit Symmetric **AES Key** and [IV](https://en.wikipedia.org/wiki/Initialization_vector) is generated
-    2. The **AES Key** and **IV** bytes are merged, encrypted with the Servers **Public Key** and Base64 encoded
-    3. The Request DTO is serialized into JSON and packed with the current **Timestamp**, **Verb** and **Operation** and encrypted with the new **AES Key**
-  3. The `IEncryptedClient` uses the underlying JSON Service Client to send the `EncryptedMessage` to the remote Server
-  4. The `EncryptedMessage` is picked up and decrypted by the EncryptedMessagingFeature **Request Converter**:
-    1. The **AES Key** is decrypted with the Servers **Private Key**
-    2. The **IV** is checked against the nonce Cache, verified it's never been used before, then cached 
-    3. The unencrypted **AES Key** is used to decrypt the **EncryptedBody**
-    4. The **timestamp** is verified it's not older than `EncryptedMessagingFeature.MaxRequestAge`
-    5. Any expired nonces are removed. (The **timestamp** and **IV** are used to prevent replay attacks)
-    6. The JSON body is deserialized and resulting **Request DTO** returned from the Request Converter
-  5. The converted **Request DTO** is executed in ServiceStack's Request Pipeline as normal
-  6. The **Response DTO** is picked up by the EncryptedMessagingFeature **Response Converter**:
+  1. Client creates a new `IEncryptedClient` configured with the Server **Public Key**
+  2. Client uses the `IEncryptedClient` to create a EncryptedMessage Request DTO:
+    1. Generates a new AES 256bit/CBC/PKCS7 Crypt Key **(Kc)**, Auth Key **(Ka)** and **IV**
+    2. Encrypts Crypt Key **(Kc)**, Auth Key **(Ka)** with Servers Public Key padded with OAEP = **(Kc+Ka+P)e**
+    3. Authenticates **(Kc+Ka+P)e** with **IV** using HMAC SHA-256 = **IV+(Kc+Ka+P)e+Tag**
+    4. Serializes Request DTO to JSON packed with current `Timestamp`, `Verb` and `Operation` = **(M)**
+    5. Encrypts **(M)** with Crypt Key **(Kc)** and **IV** = **(M)e**
+    6. Authenticates **(M)e** with Auth Key **(Ka)** and **IV** = **IV+(M)e+Tag**
+    7. Creates `EncryptedMessage` DTO with Servers `KeyId`, **IV+(Kc+Ka+P)e+Tag** and **IV+(M)e+Tag**
+  3. Client uses the `IEncryptedClient` to send the populated `EncryptedMessage` to the remote Server
+
+On the Server, the `EncryptedMessagingFeature` Request Converter processes the `EncryptedMessage` DTO:
+
+  1. Uses Private Key identified by **KeyId** or the current Private Key if **KeyId** wasn't provided
+    1. Request Converter Extracts **IV+(Kc+Ka+P)e+Tag** into **IV** and **(Kc+Ka+P)e+Tag**
+    2. Decrypts **(Kc+Ka+P)e+Tag** with Private Key into **(Kc)** and **(Ka)**
+    3. The **IV** is checked against the nonce Cache, verified it's never been used before, then cached
+    4. The **IV+(Kc+Ka+P)e+Tag** is verified it hasn't been tampered with using Auth Key **(Ka)**
+    5. The **IV+(M)e+Tag** is verified it hasn't been tampered with using Auth Key **(Ka)**
+    6. The **IV+(M)e+Tag** is decrypted using Crypt Key **(Kc)** = **(M)**
+    7. The **timestamp** is verified it's not older than `EncryptedMessagingFeature.MaxRequestAge`
+    8. Any expired nonces are removed. (The **timestamp** and **IV** are used to prevent replay attacks)
+    9. The JSON body is deserialized and resulting **Request DTO** returned from the Request Converter
+  2. The converted **Request DTO** is executed in ServiceStack's Request Pipeline as normal
+  3. The **Response DTO** is picked up by the EncryptedMessagingFeature **Response Converter**:
     1. Any **Cookies** set during the Request are removed
     2. The **Response DTO** is serialized with the **AES Key** and returned in an `EncryptedMessageResponse`
-  7. The `IEncryptedClient` decrypts the `EncryptedMessageResponse` with the **AES Key**
+  4. The `IEncryptedClient` decrypts the `EncryptedMessageResponse` with the **AES Key**
     1. The **Response DTO** is extracted and returned to the caller
 
 A visual of how this all fits together in captured in the high-level diagram below:
@@ -202,7 +216,7 @@ A visual of how this all fits together in captured in the high-level diagram bel
  - Components in **Yellow** show the encapsulated Encrypted Messaging functionality where all encryption and decryption is performed
  - Components in **Blue** show Unencrypted DTO's
  - Components in **Green** show Encrypted content:
-    - The AES Key and IV in **Dark Green** is encrypted by the client using the Server's Public Key
+    - The AES Keys and IV in **Dark Green** is encrypted by the client using the Server's Public Key
     - The EncryptedRequest in **Light Green** is encrypted with a new AES Key generated by the client on each Request
  - Components in **Dark Grey** depict existing ServiceStack functionality where Requests are executed as normal through the [Service Client](https://github.com/ServiceStack/ServiceStack/wiki/C%23-client) and [Request Pipeline](https://github.com/ServiceStack/ServiceStack/wiki/Order-of-Operations)
 
@@ -227,6 +241,39 @@ The diagram also expands the `EncryptedBody` Content containing the **EncryptedR
  - **Verb** - Target HTTP Method
  - **Operation** - Request DTO Name
  - **JSON** - Request DTO serialized as JSON
+
+### Support for versioning Private Keys with Key Rotations
+
+One artifact visible in the above process was the use of a `KeyId`. This is a human readable string used 
+to identify the Servers Public Key using the first 7 characters of the Public Key Modulus 
+(visible when viewing the Private Key serialized as XML). 
+This is automatically sent by `IEncryptedClient` to tell the `EncryptedMessagingFeature` which Private Key 
+should be used to decrypt the AES Crypt and Auth Keys.
+
+By supporting multiple private keys, the Encrypted Messaging feature allows the seamless transition to a 
+new Private Key without affecting existing clients who have yet to adopt the latest Public Key. 
+
+Transitioning to a new Private Key just involves taking the existing Private Key and adding it to the 
+`FallbackPrivateKeys` collection whilst introducing a new Private Key, e.g:
+
+```csharp
+Plugins.Add(new EncryptedMessagesFeature
+{
+    PrivateKey = NewPrivateKey,
+    FallbackPrivateKeys = {
+        PreviousKey2015,
+        PreviousKey2014,
+    },
+});
+```
+
+### Why Rotate Private Keys?
+
+Since anyone who has a copy of the Private Key can decrypt encrypted messages, rotating the private key clients
+use limits the amount of exposure an adversary who has managed to get a hold of a compromised private key has. 
+i.e. if the current Private Key was somehow compromised, an attacker with access to the encrypted 
+network packets will be able to read each message sent that was encrypted with the compromised private key 
+up until the Server introduces a new Private Key which clients switches over to.
 
 ### Source Code
 
