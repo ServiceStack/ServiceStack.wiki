@@ -282,6 +282,21 @@ Which makes a great starting point if you want to stream the responses back asyn
 
 More examples can be found in the ServiceClients [Built-in native type response tests](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.WebHost.Endpoints.Tests/ServiceClientsBuiltInResponseTests.cs)
 
+## Sending Raw Data
+
+.NET Service Clients can also send raw `string`, `byte[]` or `Stream` Request bodies in their custom Sync or Async API's, e.g:
+ 
+```csharp
+string json = "{\"Key\":1}";
+client.Post<SendRawResponse>("/sendraw", json);
+
+byte[] bytes = json.ToUtf8Bytes();
+client.Put<SendRawResponse>("/sendraw", bytes);
+
+Stream stream = new MemoryStream(bytes);
+await client.PostAsync<SendRawResponse>("/sendraw", stream);
+```
+
 ## Authentication
 
 ServiceStack's [Auth Tests](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.WebHost.Endpoints.Tests/AuthTests.cs#L108) shows different ways of authenticating when using the C# Service Clients. By default BasicAuth and DigestAuth is built into the clients, e.g:
