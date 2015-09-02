@@ -96,7 +96,7 @@ public class Global : System.Web.HttpApplication
 {
     protected void Application_Start(object sender, EventArgs e)
     {
-        var degbugMessagesLog = new ConsoleLogFactory();
+        var debugMessagesLog = new ConsoleLogFactory();
         LogManager.LogFactory = new ElmahLogFactory(debugMessagesLog, this);
         new AppHost().Init();
     }
