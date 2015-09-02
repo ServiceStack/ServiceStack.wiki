@@ -92,7 +92,8 @@ This can be extended to disable as many selected features are required, e.g. to 
 
 ```csharp
 SetConfig(new HostConfig { 
-     EnableFeatures = Feature.All.Remove(Feature.Metadata | Feature.Soap11 | Feature.Soap12)
+    EnableFeatures = Feature.All.Remove(
+        Feature.Metadata | Feature.Soap11 | Feature.Soap12)
 });
 ```
 
@@ -146,3 +147,16 @@ public class MyServices : Service
     public GreetingResponse Get(Hello request} { ... }
 }
 ``` 
+
+## Auth Info in [Metadata Pages](https://github.com/ServiceStack/ServiceStack/wiki/Metadata-page)
+
+The Metadata pages also label protected Services. On the metadata index page it displays a yellow key next to
+each Service requiring Authentication:
+
+![](https://raw.githubusercontent.com/ServiceStack/Assets/master/img/release-notes/metadata-auth-summary.png)
+
+Hovering over the key will show which also permissions or roles the Service needs.
+
+This information is also shown the metadata detail pages which will list which permissions/roles are required (if any), e.g:
+
+![](https://raw.githubusercontent.com/ServiceStack/Assets/master/img/release-notes/metadata-auth.png)
