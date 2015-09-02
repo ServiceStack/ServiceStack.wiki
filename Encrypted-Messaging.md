@@ -50,8 +50,8 @@ string publicKeyXml = client.Get(new GetPublicKey());
 If the registered `EncryptedMessagesFeature.PublicKeyPath` has been changed from its default `/publickey`, it can be dowloaded with:
 
 ```csharp
-string publicKeyXml = client.Get<string>("/custom-publickey"); // or with HttpUtils:
-string publicKeyXml = BaseUrl.CombineWith("/custom-publickey").GetStringFromUrl();
+string publicKeyXml = client.Get<string>("/my-publickey"); //or with HttpUtils
+string publicKeyXml = BaseUrl.CombineWith("/my-publickey").GetStringFromUrl();
 ```
 
 > To help with verification the SHA256 Hash of the PublicKey is returned in `X-PublicKey-Hash` HTTP Header
@@ -81,7 +81,8 @@ HelloResponse response = encryptedClient.Get(new Hello { Name = "World" });
 Auto-Batched Requests Example:
 
 ```csharp
-var requests = new[] { "Foo", "Bar", "Baz" }.Map(x => new HelloSecure { Name = x });
+var requests = new[] { "Foo", "Bar", "Baz" }.Map(x => 
+    new HelloSecure { Name = x });
 var responses = encryptedClient.SendAll(requests);
 ```
 
@@ -95,7 +96,7 @@ try
 catch (WebServiceException ex)
 {
     ex.ResponseStatus.ErrorCode.Print(); //= ArgumentNullException
-    ex.ResponseStatus.Message.Print();   //= Value cannot be null. Parameter name: Name
+    ex.ResponseStatus.Message.Print();   //= Value cannot be null. 
 }
 ```
 
@@ -119,7 +120,8 @@ Without the use of clear-text Cookies or HTTP Headers there's no longer an *esta
 
 ```csharp
 [Authenticate]
-public class HelloAuthenticated : IReturn<HelloAuthenticatedResponse>, IHasSessionId
+public class HelloAuthenticated : IReturn<HelloAuthenticatedResponse>, 
+    IHasSessionId
 {
     public string SessionId { get; set; }
     public string Name { get; set; }
@@ -225,6 +227,7 @@ All Request and Response DTO's get encrypted and embedded in the `EncryptedMessa
 ```csharp
 public class EncryptedMessage : IReturn<EncryptedMessageResponse>
 {
+    public string KeyId { get; set; }
     public string EncryptedSymmetricKey { get; set; }
     public string EncryptedBody { get; set; }
 }
