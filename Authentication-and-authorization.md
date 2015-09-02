@@ -61,6 +61,10 @@ The [ServiceStack.Authentication.OpenId](https://nuget.org/packages/ServiceStack
   * **MyOpenId** - Allow users to Register and Authenticate with MyOpenId
   * **OpenId** - Allow users to Register and Authenticate with **any** custom OpenId provider
 
+### Community Auth Providers
+
+  * **[Azure Active Directory](https://github.com/jfoshee/ServiceStack.Authentication.Aad)** - Allow Custom App to login with Azure Active Directory
+
 Find more info about [OpenId 2.0 providers on the wiki](https://github.com/ServiceStack/ServiceStack/wiki/OpenId).
 
 ### OAuth Configuration
@@ -584,6 +588,16 @@ Plugins.Add(new AuthFeature(...){
 
 The new `SaveExtendedUserInfo` property (enabled by default) on all OAuth providers let you control whether to save the extended OAuth metadata available (into `UserAuthDetails.Items`) when logging in via OAuth.
 
+#### MaxLoginAttempts
+
+The `MaxLoginAttempts` feature lets you lock a User Account after multiple invalid login attempts, e.g:
+ 
+```csharp
+Plugins.Add(new AuthFeature(...) {
+    MaxLoginAttempts = 5   // Lock user after 5 Invalid attempts
+});
+```
+
 #### IAuthMetadataProvider
 
 An IAuthMetadataProvider provides a way to customize the authInfo in all AuthProviders. It also allows overriding of how extended Auth metadata like profileUrl is returned.
@@ -674,6 +688,26 @@ container.Register<IHashProvider>(c =>
     new SaltedHash(HashAlgorithm:new SHA256Managed(), theSaltLength:4));
 ```
 
+### Generate New Session Cookies on Authentication 
+
+The AuthFeature also regenerates new Session Cookies each time users login, this behavior can be disabled with:
+
+```csharp
+Plugins.Add(new AuthFeature(...) {
+    GenerateNewSessionCookiesOnAuthentication = false
+});
+```
+
+### ClientId and ClientSecret OAuth Config Aliases
+ 
+OAuth Providers can use `ClientId` and `ClientSecret` aliases instead of `ConsumerKey` and `ConsumerSecret`, e.g:
+
+```xml 
+<appSettings>
+    <add key="oauth.twitter.ClientId" value="..." />
+    <add key="oauth.twitter.ClientSecret" value="..." />
+</appSettings>
+```
 
 <a name="community"></a>
 # Community Resources
