@@ -157,6 +157,22 @@ public class CustomFieldException : Exception, IResponseStatusConvertible
 }
 ```
 
+### Implementing [IHasStatusCode](https://github.com/ServiceStack/ServiceStack/blob/42c93be28091e3023a1e9720eb5601d4c4fa01a0/src/ServiceStack.Interfaces/Model/IResponseStatusConvertible.cs#L13)
+
+In addition to customizing the HTTP Response Body of C# Exceptions with 
+[IResponseStatusConvertible](https://github.com/ServiceStack/ServiceStack/wiki/Error-Handling#implementing-iresponsestatusconvertible), 
+you can also customize the HTTP Status Code by implementing `IHasStatusCode`:
+
+```csharp
+public class Custom401Exception : Exception, IHasStatusCode
+{
+    public int StatusCode 
+    { 
+        get { return 401; } 
+    }
+}
+```
+
 ### Overriding OnExceptionTypeFilter in your AppHost
 
 You can also catch and modify the returned `ResponseStatus` returned by overriding `OnExceptionTypeFilter` in your AppHost, e.g. [ServiceStack uses this](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/ServiceStackHost.Runtime.cs#L310) to customize the returned ResponseStatus to automatically add a custom field error for `ArgumentExceptions` with the specified `ParamName`, e.g:
