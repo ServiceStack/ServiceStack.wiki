@@ -169,11 +169,10 @@
 18. Performance
     1. [[Real world performance]] 
 
-19. How To
-    1. [Sending stream to ServiceStack](http://www.codeproject.com/Articles/501608/SendingplusstreamplustoplusServiceStack)
-    2. [Setting UserAgent in ServiceStack JsonServiceClient](http://www.serverside-developer.com/2012/09/setting-useragent-in-servicestack.html)
-    3. [ServiceStack adding to allowed file extensions](http://jaspreetchahal.org/servicestack-adding-to-allowed-file-extensions/)
-    4. [Default web service page how to](http://jaspreetchahal.org/servicestack-default-web-index-page/)
+19. Other Products
+    1. [ServiceStack.Redis](https://github.com/ServiceStack/ServiceStack.Redis)
+    2. [ServiceStack.OrmLite](https://github.com/ServiceStack/ServiceStack.OrmLite)
+    3. [ServiceStack.Text](https://github.com/ServiceStack/ServiceStack.Text)
 
 20. Future
     1. [[Roadmap]]
