@@ -171,7 +171,7 @@ var response = await client.GetAsync(new HelloAuthenticated { Name = "World" });
 
 > Note: EncryptedServiceClient is unavailable in PCL Clients
 
-### Encrypted Messages verified with HMAC SHA-256
+### RSA and AES Hybrid Encryption verified with HMAC SHA-256
 
 The Encrypted Messaging Feature follows a [Hybrid Cryptosystem](https://en.wikipedia.org/wiki/Hybrid_cryptosystem) 
 which uses RSA Public Keys for [Asymmetric Encryption](https://en.wikipedia.org/wiki/Public-key_cryptography) 
