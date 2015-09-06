@@ -9,7 +9,7 @@ The location configuration (to your root Web.config file) below hosts your webse
   <location path="api">
     <system.web>
       <httpHandlers>
-        <add path="*" type="ServiceStack.HttpHandlerFactory, ServiceStack" verb="*"/>
+        <add path="*" type="ServiceStack.WebHost.Endpoints.ServiceStackHttpHandlerFactory, ServiceStack" verb="*"/>
       </httpHandlers>
     </system.web>
 
@@ -19,7 +19,7 @@ The location configuration (to your root Web.config file) below hosts your webse
       <validation validateIntegratedModeConfiguration="false" />
       <handlers>
         <add path="*" name="ServiceStack.Factory" 
-             type="ServiceStack.HttpHandlerFactory, ServiceStack" verb="*" 
+             type="ServiceStack.WebHost.Endpoints.ServiceStackHttpHandlerFactory, ServiceStack" verb="*" 
              preCondition="integratedMode" resourceType="Unspecified" allowPathInfo="true" />
       </handlers>
     </system.webServer>
