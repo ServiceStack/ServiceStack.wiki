@@ -26,7 +26,11 @@ The location configuration (to your root Web.config file) below hosts your webse
   </location>
   <!-- ... --> 
 </configuration>
+```
 
+Configuration for also running on Mono / IIS 6:
+
+```xml
 <!-- Required for MONO -->
 <configuration>
   <!-- ... --> 
