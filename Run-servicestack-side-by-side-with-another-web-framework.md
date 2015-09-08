@@ -38,7 +38,7 @@ The location configuration (to your root Web.config file) below hosts your webse
   <system.webServer>
     <validation validateIntegratedModeConfiguration="false" />
   </system.webServer>
-  . . . 
+  <!-- ... --> 
 </configuration>
 ```
 > **Note:** Due to limitations in IIS 6 - the `/custompath` must end with `.ashx`, e.g: `path="api.ashx"`
