@@ -29,7 +29,7 @@ The location configuration (to your root Web.config file) below hosts your webse
 
 <!-- Required for MONO -->
 <configuration>
-  . . . 
+  <!-- ... --> 
   <system.web>
     <httpHandlers>
       <add path="api*" type="ServiceStack.HttpHandlerFactory, ServiceStack" verb="*"/>
