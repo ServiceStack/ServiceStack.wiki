@@ -81,7 +81,6 @@ Add to `web.config` under `system.web` section.
 <authentication mode="Windows" />
 ```
 
+### Resources
 
-
-**See also:**
-* [Example config file for Asp.Net 3.5 in /api](https://github.com/ServiceStack/ServiceStack.Examples/blob/master/src/StarterTemplates/ApiPath35/Web.config#L22)
+* [Example config files for Starter Templates](https://github.com/ServiceStackApps/LiveDemos#starter-templates)
