@@ -5,7 +5,7 @@ The location configuration (to your root Web.config file) below hosts your webse
 
 ```xml
 <configuration>
-  . . . 
+  <!-- ... --> 
   <location path="api">
     <system.web>
       <httpHandlers>
@@ -24,7 +24,7 @@ The location configuration (to your root Web.config file) below hosts your webse
       </handlers>
     </system.webServer>
   </location>
-  . . . 
+  <!-- ... --> 
 </configuration>
 
 <!-- Required for MONO -->
