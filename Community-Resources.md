@@ -1,5 +1,7 @@
 ### Blog posts
 
+  - [Azure Active Directory Authentication plugin for ServiceStack](https://github.com/jfoshee/ServiceStack.Authentication.Aad) by [@82unpluggd](https://twitter.com/82unpluggd)
+  - [ServiceStack.Redis C# client demo](http://toreaurstad.blogspot.no/2015/09/servicestackredis-c-client-demo.html) by [@tore_aurstad](https://twitter.com/Tore_Aurstad)
   - [Simple URL shortening service using .NET, Azure and ServiceStack](https://github.com/Durwella/UrlShortening) by [@82unpluggd](https://twitter.com/82unpluggd)
   - [Working with the ServiceStack open source, cross platform Web service framework](http://www.infoworld.com/article/2951397/application-architecture/working-with-servicestack-an-open-source-cross-platform-web-service-framework.html) by [Joydip-Kanjilal](http://www.infoworld.com/author/Joydip-Kanjilal/)
   - [C# microservices code examples using ServiceStack](http://olliecastle.com/2015/06/degrees-of-separation-csharp-code-examples/) by [@olliecastle](https://twitter.com/olliecastle)
