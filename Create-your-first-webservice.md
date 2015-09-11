@@ -31,7 +31,7 @@ If you want to host ServiceStack at root path (`/`), you should use this configu
 <!-- For IIS 6.0/Mono -->
 <system.web>
   <httpHandlers>    
-    <add path="*" type="ServiceStack.WebHost.Endpoints.ServiceStackHttpHandlerFactory, ServiceStack" verb="*"/>
+    <add path="*" type="ServiceStack.HttpHandlerFactory, ServiceStack" verb="*"/>
   </httpHandlers>
 </system.web>
 
@@ -40,7 +40,7 @@ If you want to host ServiceStack at root path (`/`), you should use this configu
   <validation validateIntegratedModeConfiguration="false" />
   <handlers>
     <add path="*" name="ServiceStack.Factory" preCondition="integratedMode" 
-         type="ServiceStack.WebHost.Endpoints.ServiceStackHttpHandlerFactory, ServiceStack" 
+         type="ServiceStack.HttpHandlerFactory, ServiceStack" 
          verb="*" resourceType="Unspecified" allowPathInfo="true" />
   </handlers>
 </system.webServer>
