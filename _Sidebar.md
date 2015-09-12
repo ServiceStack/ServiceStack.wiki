@@ -81,6 +81,7 @@
        - [Open Id 2.0 Support](https://github.com/ServiceStack/ServiceStack/wiki/OpenId)
     2. [[Sessions]]
     3. [[Restricting Services]]
+    4. [[Encrypted Messaging]]
 
 8. Advanced
     1. [Configuration options](https://github.com/ServiceStack/ServiceStack/wiki/Configuration-options)
