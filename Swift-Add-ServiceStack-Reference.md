@@ -1,6 +1,8 @@
 ![Swift iOS, XCode and OSX Banner](https://raw.githubusercontent.com/ServiceStack/Assets/master/img/release-notes/swift-logo-banner.jpg)
 
-ServiceStack's **Add ServiceStack Reference** feature lets iOS/OSX developers generate an native typed Swift API for your ServiceStack Services directly from within XCode using the new [ServiceStack XCode Plugin](https://github.com/ServiceStack/ServiceStack.Swift/raw/master/dist/ServiceStackXcode.dmg) - providing a simpler, cleaner and more versatile alternative to WCF's Add Service Reference feature that reduces the burden and effort required for consuming ServiceStack Services whilst benefiting from Swift's strong-typing feedback: 
+ServiceStack's **Add ServiceStack Reference** feature lets iOS/OSX developers generate an native typed Swift 2.0 API for your ServiceStack Services directly from within XCode using the new [ServiceStack XCode Plugin](https://github.com/ServiceStack/ServiceStack.Swift/raw/master/dist/ServiceStackXcode.dmg) - providing a simpler, cleaner and more versatile alternative to WCF's Add Service Reference feature that reduces the burden and effort required for consuming ServiceStack Services whilst benefiting from Swift's strong-typing feedback: 
+
+## Download ServiceStack Xcode 7 Plugin
 
 [![ServiceStackXCode.dmg download](https://raw.githubusercontent.com/ServiceStack/Assets/master/img/release-notes/servicestackxcode-dmg.png)](https://github.com/ServiceStack/ServiceStack.Swift/raw/master/dist/ServiceStackXcode.dmg)
 
@@ -199,34 +201,51 @@ The same ideal, high-level API available in [.NET's ServiceClients](https://gith
 ```swift
 public protocol ServiceClient
 {
-    func get<T>(request:T, error:NSErrorPointer) -> T.Return?
-    func get<T>(request:T, query:[String:String], error:NSErrorPointer) -> T.Return?
-    func get<T>(relativeUrl:String, error:NSErrorPointer) -> T?
-    func getAsync<T>(request:T) -> Promise<T.Return>
-    func getAsync<T>(request:T, query:[String:String]) -> Promise<T.Return>
-    func getAsync<T>(relativeUrl:String) -> Promise<T>
+    func get(request:T) throws -> T.Return
+    func get(request:T) throws -> Void
+    func get(request:T, query:[String:String]) throws -> T.Return
+    func get(relativeUrl:String) throws -> T
+    func getAsync(request:T) -> Promise<T.Return>
+    func getAsync(request:T) -> Promise<Void>
+    func getAsync(request:T, query:[String:String]) -> Promise<T.Return>
+    func getAsync(relativeUrl:String) -> Promise<T>
     
-    func post<T>(request:T, error:NSErrorPointer) -> T.Return?
-    func post<Response, Request>(relativeUrl:String, request:Request?, error:NSErrorPointer) -> Response?
-    func postAsync<T>(request:T) -> Promise<T.Return>
-    func postAsync<Response, Request>(relativeUrl:String, request:Request?) -> Promise<Response>
+    func post(request:T) throws -> T.Return
+    func post(request:T) throws -> Void
+    func post(relativeUrl:String, request:Request?) throws -> Response
+    func postAsync(request:T) -> Promise<T.Return>
+    func postAsync(request:T) -> Promise<Void>
+    func postAsync(relativeUrl:String, request:Request?) -> Promise<Response>
     
-    func put<T>(request:T, error:NSErrorPointer) -> T.Return?
-    func put<Response, Request>(relativeUrl:String, request:Request?, error:NSErrorPointer) -> Response?
-    func putAsync<T>(request:T) -> Promise<T.Return>
-    func putAsync<Response, Request>(relativeUrl:String, request:Request?) -> Promise<Response>
+    func put(request:T) throws -> T.Return
+    func put(request:T) throws -> Void
+    func put(relativeUrl:String, request:Request?) throws -> Response
+    func putAsync(request:T) -> Promise<T.Return>
+    func putAsync(request:T) -> Promise<Void>
+    func putAsync(relativeUrl:String, request:Request?) -> Promise<Response>
     
-    func delete<T>(request:T, error:NSErrorPointer) -> T.Return?
-    func delete<T>(request:T, query:[String:String], error:NSErrorPointer) -> T.Return?
-    func delete<T>(relativeUrl:String, error:NSErrorPointer) -> T?
-    func deleteAsync<T>(request:T) -> Promise<T.Return>
-    func deleteAsync<T>(request:T, query:[String:String]) -> Promise<T.Return>
-    func deleteAsync<T>(relativeUrl:String) -> Promise<T>
+    func delete(request:T) throws -> T.Return
+    func delete(request:T) throws -> Void
+    func delete(request:T, query:[String:String]) throws -> T.Return
+    func delete(relativeUrl:String) throws -> T
+    func deleteAsync(request:T) -> Promise<T.Return>
+    func deleteAsync(request:T) -> Promise<Void>
+    func deleteAsync(request:T, query:[String:String]) -> Promise<T.Return>
+    func deleteAsync(relativeUrl:String) -> Promise<T>
     
-    func send<T>(intoResponse:T, request:NSMutableURLRequest, error:NSErrorPointer) -> T?
-    func sendAsync<T>(intoResponse:T, request:NSMutableURLRequest) -> Promise<T>
+    func patch(request:T) throws -> T.Return
+    func patch(request:T) throws -> Void
+    func patch(relativeUrl:String, request:Request?) throws -> Response
+    func patchAsync(request:T) -> Promise<T.Return>
+    func patchAsync(request:T) -> Promise<Void>
+    func patchAsync(relativeUrl:String, request:Request?) -> Promise<Response>
     
-    func getData(url:String, error:NSErrorPointer) -> NSData?
+    func send(request:T) throws -> T.Return
+    func send(request:T) throws -> Void
+    func send(intoResponse:T, request:NSMutableURLRequest) throws -> T
+    func sendAsync(intoResponse:T, request:NSMutableURLRequest) -> Promise<T>
+    
+    func getData(url:String) throws -> NSData
     func getDataAsync(url:String) -> Promise<NSData>
 }
 ```
@@ -256,8 +275,19 @@ Whilst the sync API's are easy to use their usage should be limited in backgroun
 
 ```swift
 client.getAsync(AppOverview())
-    .then(body:{(r:AppOverviewResponse) -> Void in 
-        ... 
+    .then { 
+        $0.topTechnologies.count //= 100
+        //... 
+    }
+```
+
+Swift 2.0 also lets you continue marking it up with explicit Type Information and optional syntax as preferred, e.g: 
+
+```swift
+client.getAsync(AppOverview())
+    .then({ (r:AppOverview) in
+        r.topTechnologies.count //= 100
+        //... 
     })
 ```
 
@@ -273,6 +303,8 @@ To illustrate exception handling we'll connect to ServiceStack's Test Services a
 
 #### Sync Error Handling
 
+Handling a Single C# Exception:
+
 ```swift
 var client = JsonServiceClient(baseUrl: "http://test.servicestack.net")
 
@@ -280,27 +312,51 @@ var request = ThrowType()
 request.type = "NotFound"
 request.message = "custom message"
 
-var error:NSError?
+do {
+    let response = client.post(request)
+} catch var error as NSError {
+    error.code //= 404
+    var status:ResponseStatus = error.convertUserInfo() //Convert into typed ResponseStatus
+    status.message //= not here
+    status.stackTrace //= Server Stack Trace
+}
+```
 
-let response = client.post(request, &error)
-response //= nil
+Handling a Validation Exception with multiple field validation errors:
 
-error!.code //= 404
-var status:ResponseStatus = error!.convertUserInfo() //Convert into typed ResponseStatus
-status.message //= not here
-status.stackTrace //= Server Stack Trace
+```swift
+let client = JsonServiceClient(baseUrl: "http://test.servicestack.net")
+
+let request = ThrowValidation()
+request.email = "invalidemail"
+
+do {
+    let response = try client.post(request)
+} catch let responseError as NSError {    
+    let status:ResponseStatus = responseError.convertUserInfo()!
+    status.errors.count //= 3
+    
+    status.errors[0].errorCode! //= InclusiveBetween
+    status.errors[0].fieldName! //= Age
+    status.errors[0].message!   //= 'Age' must be between 1 and 120. You entered 0.
+}
 ```
 
 #### Async Error Handling
 
-To handle errors in Async API's we just add a callback on `.catch()` API on the returned Promise, e.g:
+To handle errors in Async API's we just add a callback on `.error()` API on the returned Promise, e.g:
 
 ```swift
+let request = ThrowValidation()
+request.email = "invalidemail"
+
 client.postAsync(request)
-    .catch({ (error:NSError) -> Void in
-      var status:ResponseStatus = error.convertUserInfo()
+    .error { responseError in
+        let status:ResponseStatus = responseError.convertUserInfo()!
+        status.errors.count //= 3
         //...
-    })
+    }
+
 ```
 
 ### JsonServiceClient Error Handlers
@@ -310,6 +366,52 @@ Just like in .NET, we can also attach Global or instance error handlers to be ab
 ```swift
 client.onError = {(e:NSError) in ... }
 JsonServiceClient.Global.onError = {(e:NSError) in ... }
+```
+
+### Swift HTTP Marker Interfaces
+
+The new `send*` API's take advantage of the HTTP Verb Interface Markers described below to send the Request DTO using the 
+annotated HTTP Method, e.g:
+
+```swift
+public class HelloByGet : IReturn, IGet 
+{
+    public typealias Return = HelloResponse
+    public var name:String?
+}
+public class HelloByPut : IReturn, IPut 
+{
+    public typealias Return = HelloResponse
+    public var name:String?
+}
+
+let response = try client.send(HelloByGet())  //GET
+
+client.sendAsync(HelloByPut())                //PUT
+    .then { }
+```
+
+### Swift HTTP Marker Interfaces
+
+The new `send*` API's take advantage of the HTTP Verb Interface Markers described below to send the Request DTO using the 
+annotated HTTP Method, e.g:
+
+```swift
+public class HelloByGet : IReturn, IGet 
+{
+    public typealias Return = HelloResponse
+    public var name:String?
+}
+public class HelloByPut : IReturn, IPut 
+{
+    public typealias Return = HelloResponse
+    public var name:String?
+}
+
+let response = try client.send(HelloByGet())  //GET
+
+client.sendAsync(HelloByPut())                //PUT
+    .then { }
 ```
 
 ### Custom Routes
@@ -395,28 +497,28 @@ Which is all that's needed to allow properties to be observed as they'll automat
 ```swift
 func loadOverview() -> Promise<AppOverviewResponse> {
     return client.getAsync(AppOverview())
-        .then(body:{(r:AppOverviewResponse) -> AppOverviewResponse in
+        .then { r in
             self.overview = r
             self.allTiers = r.allTiers
             self.topTechnologies = r.topTechnologies
             return r
-        })
+        }
 }
 
 func loadAllTechnologies() -> Promise<GetAllTechnologiesResponse> {
     return client.getAsync(GetAllTechnologies())
-        .then(body:{(r:GetAllTechnologiesResponse) -> GetAllTechnologiesResponse in
+        .then { r in
             self.allTechnologies = r.results
             return r
-        })
+        }
 }
 
 func loadAllTechStacks() -> Promise<GetAllTechnologyStacksResponse> {
     return client.getAsync(GetAllTechnologyStacks())
-        .then(body:{(r:GetAllTechnologyStacksResponse) -> GetAllTechnologyStacksResponse in
+        .then { r in
             self.allTechnologyStacks = r.results
             return r
-        })
+        }
 }
 ```
 
@@ -481,13 +583,13 @@ public func loadImageAsync(url:String) -> Promise<UIImage?> {
     }
     
     return client.getDataAsync(url)
-        .then(body: { (data:NSData) -> UIImage? in
+        .then { (data:NSData) -> UIImage? in
             if let image = UIImage(data:data) {
                 self.imageCache[url] = image
                 return image
             }
             return nil
-        })
+        }
 }
 ```
 
@@ -532,10 +634,10 @@ func searchTechStacks(query:String, field:String? = nil, operand:String? = nil)
     
     let request = FindTechStacks<TechnologyStack>()
     return client.getAsync(request, query:queryString)
-        .then(body:{(r:QueryResponse<TechnologyStack>) -> QueryResponse<TechnologyStack> in
+        .then { (r:QueryResponse<TechnologyStack>) -> QueryResponse<TechnologyStack> in
             self.filteredTechStacks = r.results
             return r
-        })
+        }
 }
 
 func searchTechnologies(query:String, field:String? = nil, operand:String? = nil)
@@ -548,10 +650,10 @@ func searchTechnologies(query:String, field:String? = nil, operand:String? = nil
     
     let request = FindTechnologies<Technology>()
     return client.getAsync(request, query:queryString)
-        .then(body:{(r:QueryResponse<Technology>) -> QueryResponse<Technology> in
+        .then { (r:QueryResponse<Technology>) -> QueryResponse<Technology> in
             self.filteredTechnologies = r.results
             return r
-        })
+        }
 }
 
 func createAutoQueryParam(field:String, _ operand:String) -> String {
@@ -631,35 +733,17 @@ We can look at `AllCollectionTypes` to see an example of the code-gen that's gen
 ```swift
 extension AllCollectionTypes : JsonSerializable
 {
-    public class var typeName:String { return "AllCollectionTypes" }
-    public class func reflect() -> Type<AllCollectionTypes> {
-        return TypeConfig.config() ?? TypeConfig.configure(Type<AllCollectionTypes>(
-            properties: [
-                Type<AllCollectionTypes>.arrayProperty("intArray", get: { $0.intArray }, set: { $0.intArray = $1 }),
-                Type<AllCollectionTypes>.arrayProperty("intList", get: { $0.intList }, set: { $0.intList = $1 }),
-                Type<AllCollectionTypes>.arrayProperty("stringArray", get: { $0.stringArray }, set: { $0.stringArray = $1 }),
-                Type<AllCollectionTypes>.arrayProperty("stringList", get: { $0.stringList }, set: { $0.stringList = $1 }),
-                Type<AllCollectionTypes>.arrayProperty("pocoArray", get: { $0.pocoArray }, set: { $0.pocoArray = $1 }),
-                Type<AllCollectionTypes>.arrayProperty("pocoList", get: { $0.pocoList }, set: { $0.pocoList = $1 }),
-                Type<AllCollectionTypes>.objectProperty("pocoLookup", get: { $0.pocoLookup }, set: { $0.pocoLookup = $1 }),
-                Type<AllCollectionTypes>.objectProperty("pocoLookupMap", get: { $0.pocoLookupMap }, set: { $0.pocoLookupMap = $1 }),
-            ]))
-    }
-    public func toJson() -> String {
-        return AllCollectionTypes.reflect().toJson(self)
-    }
-    public class func fromJson(json:String) -> AllCollectionTypes? {
-        return AllCollectionTypes.reflect().fromJson(AllCollectionTypes(), json: json)
-    }
-    public class func fromObject(any:AnyObject) -> AllCollectionTypes? {
-        return AllCollectionTypes.reflect().fromObject(AllCollectionTypes(), any:any)
-    }
-    public func toString() -> String {
-        return AllCollectionTypes.reflect().toString(self)
-    }
-    public class func fromString(string:String) -> AllCollectionTypes? {
-        return AllCollectionTypes.reflect().fromString(AllCollectionTypes(), string: string)
-    }
+    public static var typeName:String { return "AllCollectionTypes" }
+    public static var metadata = Metadata.create([
+            Type<AllCollectionTypes>.arrayProperty("intArray", get: { $0.intArray }, set: { $0.intArray = $1 }),
+            Type<AllCollectionTypes>.arrayProperty("intList", get: { $0.intList }, set: { $0.intList = $1 }),
+            Type<AllCollectionTypes>.arrayProperty("stringArray", get: { $0.stringArray }, set: { $0.stringArray = $1 }),
+            Type<AllCollectionTypes>.arrayProperty("stringList", get: { $0.stringList }, set: { $0.stringList = $1 }),
+            Type<AllCollectionTypes>.arrayProperty("pocoArray", get: { $0.pocoArray }, set: { $0.pocoArray = $1 }),
+            Type<AllCollectionTypes>.arrayProperty("pocoList", get: { $0.pocoList }, set: { $0.pocoList = $1 }),
+            Type<AllCollectionTypes>.objectProperty("pocoLookup", get: { $0.pocoLookup }, set: { $0.pocoLookup = $1 }),
+            Type<AllCollectionTypes>.objectProperty("pocoLookupMap", get: { $0.pocoLookupMap }, set: { $0.pocoLookupMap = $1 }),
+        ])
 }
 ```
 
