@@ -37,7 +37,7 @@ class ServerEventsFeature
     SubscribersPath = "/event-subscribers";  // Where to view public info of channel subscribers 
 
     LimitToAuthenticatedUsers = false;       // Return `401 Unauthorized` to non-authenticated clients
-    Timeout = TimeSpan.FromSeconds(30);      // How long to wait for heartbeat before unsubscribing
+    IdleTimeout = TimeSpan.FromSeconds(30);      // How long to wait for heartbeat before unsubscribing
     HeartbeatInterval = TimeSpan.FromSeconds(10); // Client Interval for sending heartbeat messages
 
     NotifyChannelOfSubscriptions = true;          // Send notifications when subscribers join/leave
