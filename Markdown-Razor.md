@@ -4,7 +4,7 @@ Markdown Razor is the first HTML and Text (i.e. Markdown) view engine built into
 The pages are simply plain-text Markdown surrounded by MVC Razor-like syntax to provide 
 its enhanced dynamic functionality.
 
-## Extensible with custom base classes and Helpers
+### Extensible with custom base classes and Helpers
 Markdown Razor is extensible in much the same way as MVC Razor is with the ability to define and 
 use your own **custom base class**, **Helpers** and **HtmlHelper** extension methods. 
 This allows you to call util methods on your base class or helpers directly from your templates.
@@ -77,7 +77,7 @@ base class for an example on how to effectively use the base class to Resolve de
 inspect generated variables, generate **PagesMenu** and other dynamic variables for output 
 in the static website template.
 
-# Compared with ASP.NET MVC Razor Syntax
+## Compared with ASP.NET MVC Razor Syntax
 
 For the best way to illustrate the similarities with ASP.NET MVC Razor syntax I will show examples
 of the Razor examples in [ScottGu's](http://twitter.com/scottgu) introductory 
