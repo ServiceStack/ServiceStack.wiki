@@ -229,7 +229,7 @@ does not get converted to HTML. To tell Markdown Razor to evaulate the contents 
 
 If we didn't prefix `^` we would see `### @page.Category ...` repeating.
 
-# Layout/MasterPage Scenarios - The Basics
+## Layout/MasterPage Scenarios - The Basics
 
 Markdown Razor actually deviates a bit from MVC Razor's handling of master layout pages and 
 website templates (we believe for the better :). 
@@ -406,7 +406,7 @@ we do allow you to on a per instance basis (or globally) import helpers in custo
 You can register Global helpers and a custom base class using the **MarkdownGlobalHelpers** and
 **MarkdownBaseType** AppHost Config options as shown at the top of this article.
 
-# Summary
+## Summary
 
 Well that's it for the comparison between MVC Razor and Markdown Razor as you can see the knowledge
 is quite transferable with a lot of cases the syntax is exactly the same.
