@@ -2,19 +2,21 @@ ServiceStack provides multiple ways to select the Razor View that will be used t
 
 To illustrate this, the below service is overloaded with different ways to select a Razor View, each are assigned a priority number starting from `#1`:
 
-    [ClientCanSwapTemplates]        // #4 Allow client selection with ?view=UserSpecified4
-    [DefaultView("DevSpecified3")]  // #3 
-    public class RockstarsService : Service 
+```csharp
+[ClientCanSwapTemplates]        // #4 Allow client selection with ?view=UserSpecified4
+[DefaultView("DevSpecified3")]  // #3 
+public class RockstarsService : Service 
+{
+    [DefaultView("DevSpecified2")]        // #2 
+    public object Get(Rockstars5 request) // #5
     {
-        [DefaultView("DevSpecified2")]        // #2 
-        public object Get(Rockstars5 request) // #5
+        return new HttpResult(new RockstarsResponse6()) // #6
         {
-            return new HttpResult(new RockstarsResponse6()) // #6
-            {
-                View = "DevSpecified1"  // #1
-            }
+            View = "DevSpecified1"  // #1
         }
     }
+}
+```
 
 The above service selects views that are mapped to the below Razor views. The folder structure is inconsequential so Views can be organized and nested in any number of folders, e.g:
 
@@ -35,14 +37,16 @@ The `DevSpecified1.cshtml` would be selected first because it is last to set the
 
 E.g. this is the entire source code of the [ClientCanSwapTemplates Attribute](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.ServiceInterface/ClientCanSwapTemplatesAttribute.cs) which once enabled lets the client to specify the view via HTTP Header, QueryString, FormData or Cookies (in that order):
 
-    public class ClientCanSwapTemplatesAttribute : ResponseFilterAttribute
+```csharp
+public class ClientCanSwapTemplatesAttribute : ResponseFilterAttribute
+{
+    public override void Execute(IHttpRequest req, IHttpResponse res, object requestDto)
     {
-        public override void Execute(IHttpRequest req, IHttpResponse res, object requestDto)
-        {
-            req.Items["View"] = req.GetParam("View");
-            req.Items["Template"] = req.GetParam("Template");
-        }
+        req.Items["View"] = req.GetParam("View");
+        req.Items["Template"] = req.GetParam("Template");
     }
+}
+```
 
 The last filter to set `req.Items["View"]` wins.
 
