@@ -49,3 +49,16 @@ The last filter to set `req.Items["View"]` wins.
 ### Layout Templates
 
 Although the above example only shows how to select the View (e.g. Page Body), the exact same rules applies to select the Layout template via the **Template** field also on the HttpResult and DefaultView attribute. If a template is not specified the default `/Shared/_Layout.cshtml` is used.
+
+## Debuggable Razor Views
+
+Razor Views are now debuggable for 
+[Debug builds](https://github.com/ServiceStack/ServiceStack/wiki/Debugging#debugmode) by default, it can also be explicitly specified on:
+
+```csharp
+Plugins.Add(new RazorFormat {
+    IncludeDebugInformation = true,
+    CompileFilter = compileParams => ...
+})
+```
+
