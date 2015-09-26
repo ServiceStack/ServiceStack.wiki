@@ -3,7 +3,7 @@ ServiceStack provides multiple ways to select the Razor View that will be used t
 To illustrate this, the below service is overloaded with different ways to select a Razor View, each are assigned a priority number starting from `#1`:
 
 ```csharp
-[ClientCanSwapTemplates]        // #4 Allow client selection with ?view=UserSpecified4
+[ClientCanSwapTemplates]        // #4 Client can select with ?view=UserSpecified4
 [DefaultView("DevSpecified3")]  // #3 
 public class RockstarsService : Service 
 {
