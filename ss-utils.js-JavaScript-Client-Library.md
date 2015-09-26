@@ -276,6 +276,88 @@ return HttpResult.SoftRedirect(new ViewContact { Id = newContact.Id }.ToGetUrl()
 return HttpResult.TriggerEvent(contact, eventName:"showLoginPopup");
 ```
 
+### $.ajaxSubmit
+
+The `$.fn.ajaxSubmit` is also available for use independently to submit a HTML form via Ajax on demand. 
+This is used in the 
+[connections.jsx](https://github.com/ServiceStackApps/RedisReact/blob/15dfc5cfea49d0502ec8c090b5b180d29051ea3a/src/RedisReact/RedisReact/js/components/connections.jsx#L31)
+React Component of [Redis React's Connections Page](https://github.com/ServiceStackApps/RedisReact#connections)
+to auto submit the form via ajax to the specified `/connection` url with the populated Form INPUT values. It also disables the `#btnConnect` submit button and adds a `.loading` class to the form whilst it's in transit which is used to temporarily show the loading sprite:
+
+```js
+var Connections = React.createClass({
+    //...
+    onSubmit: function (e) {
+        e.preventDefault();
+
+        var $this = this;
+        $(e.target).ajaxSubmit({
+            onSubmitDisable: $("#btnConnect"),
+            success: function () {
+                $this.setState({ successMessage: "Connection was changed" });
+                Actions.loadConnection();
+            }
+        });
+    },
+    render: function () {
+        var conn = this.state.connection;
+        return (
+          <div id="connections-page">
+            <div className="content">
+                <form id="formConnection" className="form-inline" onSubmit={this.onSubmit} action="/connection">
+                    <h2>Redis Connection</h2>
+                    <div className="form-group">
+                        <input name="host" type="text" />
+                        <input name="port" type="text" className="form-control" />
+                        <input name="db" type="text" className="form-control" />
+                    </div>
+                    <p className="actions">
+                        <img className="loader" src="/img/ajax-loader.gif" />
+                        <button id="btnConnect" className="btn btn-default btn-primary">Change Connection</button>
+                    </p>
+                    <p className="bg-success">{this.state.successMessage}</p>
+                    <p className="bg-danger error-summary"></p>
+                </form>
+            </div>
+          </div>
+        );
+    }
+}; 
+``` 
+
+### $.ss.parseResponseStatus
+
+Lets you easily parse the raw text of a Ajax Error Response into a responseStatus JavaScript object, example used in Redis React's 
+[Console Component](https://github.com/ServiceStackApps/RedisReact/blob/15dfc5cfea49d0502ec8c090b5b180d29051ea3a/src/RedisReact/RedisReact/js/components/console.jsx#L103): 
+
+```js
+.fail(function (jq, jqStatus, statusDesc) {
+    var status = $.ss.parseResponseStatus(jq.responseText, statusDesc);
+    Actions.logEntry({
+        cmd: cmd,
+        result: status.message,
+        stackTrace: status.stackTrace,
+        type: 'err',
+    });
+});
+```
+
+### $.ss.bindAll
+
+The `bindAll` API is a simple helper for creating lightweight JavaScript objects by binding `this` for all functions of an object literal to the object instance, e.g:
+
+```js
+var Greeting = $.ss.bindAll({
+    name: "World",
+    sayHello: function() {
+        alert("Hello, " + this.name);
+    }
+});
+
+var fn = Greeting.sayHello;
+fn(); // Hello, World
+```
+
 ## API Reference
 
 ```javascript
@@ -292,12 +374,15 @@ $.fn.setFieldError(name,msg)       // Set the error for field `name` with `msg`
 $.fn.applyErrors(status,options)   // Apply errors in ResponseStatus to Element
 $.fn.clearErrors()                 // Clear all errors applied to Element
 $.ss.clearAdjacentError()          // Clear adjacent errors in help-block/inline
+$.ss.parseResponseStatus           // Parse raw JSON Error ResponseStatus
 
 $.fn.bindForm(options)             // Bind and Ajaxify the HTML Form
+$.fn.ajaxSubmit()                  // Submit a HTML Form via Ajax
 $.fn.applyValues(map)              // Databind values in `map` to HTML Element
 
 $.fn.bindHandlers(handlers)        // Register global declarative JS handlers
 $.ss.listenOn = "click ..."        // Specify DOM events for declarative events
+$.ss.bindAll                       // Bind all object literal functions to itself
 
 $.fn.setActiveLinks()              // Add `active` class to links with current url
 
