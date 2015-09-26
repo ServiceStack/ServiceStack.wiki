@@ -409,6 +409,34 @@ public class Hello : IReturn<HelloResponse>, IHasSessionId, IHasVersion {
 client.Get(new Hello { Name = "World" }); //Auto populates Version and SessionId
 ```
 
+### HTTP Verb Interface Markers
+
+You can decorate your Request DTO's using the `IGet`, `IPost`, `IPut`, `IDelete` and `IPatch` interface markers and the `Send` and  `SendAsync` API's will use it to automatically send the Request using the selected HTTP Method. E.g:
+
+```csharp
+public class HelloByGet : IReturn<HelloResponse>, IGet 
+{
+    public string Name { get; set; }
+}
+public class HelloByPut : IReturn<HelloResponse>, IPut 
+{
+    public string Name { get; set; }
+}
+
+var response = client.Send(new HelloByGet { Name = "World" }); //GET
+
+await client.SendAsync(new HelloByPut { Name = "World" }); //PUT
+```
+
+Interface markers is supported in all .NET Service Clients, they're also included in the generated 
+[Add ServiceStack Reference](https://github.com/ServiceStack/ServiceStack/wiki/Add-ServiceStack-Reference) DTO's so they're also available in the
+[Java JsonServiceClient](https://github.com/ServiceStack/ServiceStack/wiki/Java-Add-ServiceStack-Reference) and
+[Swift JsonServiceClient](https://github.com/ServiceStack/ServiceStack/wiki/Swift-Add-ServiceStack-Reference). It's also available in our 3rd Party [StripeGateway](https://github.com/ServiceStack/Stripe).
+
+Whilst a simple feature, it enables treating your remote services as a message-based API 
+[yielding its many inherent advantages](https://github.com/ServiceStack/ServiceStack/wiki/Advantages-of-message-based-web-services#advantages-of-message-based-designs) 
+where your Application API's need only pass Request DTO models around to be able to invoke remote Services, decoupling the Service Request from its implementation which can be now easily managed by a high-level adapter that takes care of proxying the Request to the underlying Service Client. The adapter could also add high-level functionality of it's own including auto retrying of failed requests, generic error handling, logging/telemetrics, event notification, throttling, offline queuing/syncing, etc.
+
 *** 
 
 ## Built-in Clients
