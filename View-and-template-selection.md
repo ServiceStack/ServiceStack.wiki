@@ -62,3 +62,5 @@ Plugins.Add(new RazorFormat {
 })
 ```
 
+The `CompileFilter` is an advanced option that lets modify the `CompilerParameters` used by the C# CodeDom provider to compile the Razor Views if needed. 
+
