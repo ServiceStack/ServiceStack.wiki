@@ -318,7 +318,8 @@ do {
     let response = client.post(request)
 } catch var error as NSError {
     error.code //= 404
-    var status:ResponseStatus = error.convertUserInfo() //Convert into typed ResponseStatus
+    //Convert into typed ResponseStatus
+    var status:ResponseStatus = error.convertUserInfo() 
     status.message //= not here
     status.stackTrace //= Server Stack Trace
 }
@@ -337,10 +338,11 @@ do {
 } catch let responseError as NSError {    
     let status:ResponseStatus = responseError.convertUserInfo()!
     status.errors.count //= 3
+    let field1 = status.errors[0]
     
-    status.errors[0].errorCode! //= InclusiveBetween
-    status.errors[0].fieldName! //= Age
-    status.errors[0].message!   //= 'Age' must be between 1 and 120. You entered 0.
+    field1.errorCode! //= InclusiveBetween
+    field1.fieldName! //= Age
+    field1.message!   //= 'Age' must be between 1 and 120. You entered 0.
 }
 ```
 
@@ -767,4 +769,3 @@ Required as there are no namespaces in Swift (Also required for F# and TypeScrip
 
 #### IReturn not added for Array Responses
 As Swift doesn't allow extending generic Arrays with public protocols, the `IReturn` marker that enables the typed ServiceClient API isn't available for Requests returning Array responses. You can workaround this limitation by wrapping the array in a Response DTO whilst we look at other solutions to support this in future.
-
