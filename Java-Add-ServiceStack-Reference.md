@@ -311,6 +311,50 @@ client.getAsync("https://servicestack.net/img/logo.png", new AsyncResult<byte[]>
 });
 ```
 
+#### Send Raw String or byte[] Requests
+
+You can easily get the raw string Response from Request DTO's that return are annotated with `IReturn<string>`, e.g:
+ 
+```java
+public static class HelloString implements IReturn<String> { ... }
+
+String response = client.get(new HelloString().setName("World"));
+```
+
+You can also specify that you want the raw UTF-8 `byte[]` or `String` response instead of a the deserialized Response DTO by specifying
+the Response class you want returned, e.g:
+
+```java
+byte[] response = client.get("/hello?Name=World", byte[].class);
+```
+
+#### Java HTTP Marker Interfaces
+
+Like the .NET and Swift Service Clients, the HTTP Interface markers are also annotated on Java DTO's and let you use the same
+`send` API to send Requests via different HTTP Verbs, e.g:  
+
+```java
+public static class HelloByGet implements IReturn<HelloResponse>, IGet { ... }
+public static class HelloByPut implements IReturn<HelloResponse>, IPut { ... }
+
+HelloResponse response = client.send(new HelloByGet().setName("World")); //GET
+
+client.sendAsync(new HelloByPut().setName("World"),                         //PUT
+    new AsyncResult<HelloResponse>() {
+        @Override
+        public void success(HelloResponse response) { }
+    });
+```
+
+#### IReturnVoid Support
+
+New Sync/Async overloads have been added for `IReturnVoid` Request DTO's:
+
+```java
+client.delete(new DeleteCustomer().setId(1));
+```
+
+
 ### Typed Error Handling
 Thanks to Java also using typed Exceptions for error control flow, error handling in Java will be instantly familiar to C# devs which also throws a typed `WebServiceException` containing the remote servers structured error data:
 
