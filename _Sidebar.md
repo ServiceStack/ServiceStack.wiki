@@ -69,7 +69,7 @@
     1. [[IIS]]
     2. [[Self-hosting]]
     3. [[Messaging]]
-        - [Redis MQ](Messaging and Redis)
+        - [Redis MQ](Messaging-and-Redis)
         - [[Rabbit MQ]]
     4. [[Mono]]
         - [[Run ServiceStack as a daemon on Linux]]
