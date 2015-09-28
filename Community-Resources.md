@@ -1,5 +1,6 @@
 ### Blog posts
 
+  - [Synchronizing Redis local caches for distributed multi-subscriber scenarios](http://toreaurstad.blogspot.no/2015/09/synchronizing-redis-local-caches-for.html) by [@Tore_Aurstad](https://twitter.com/Tore_Aurstad)
   - [Creating A Simple Service Using ServiceStack](http://shashijeevan.net/2015/09/20/creating-a-simple-service-using-servicestack/) by [Shashi Jeevan](http://shashijeevan.net/author/shashijeevan/)
   - [Azure Active Directory Authentication plugin for ServiceStack](https://github.com/jfoshee/ServiceStack.Authentication.Aad) by [@82unpluggd](https://twitter.com/82unpluggd)
   - [ServiceStack.Redis C# client demo](http://toreaurstad.blogspot.no/2015/09/servicestackredis-c-client-demo.html) by [@tore_aurstad](https://twitter.com/Tore_Aurstad)
