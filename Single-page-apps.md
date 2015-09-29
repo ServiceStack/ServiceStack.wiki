@@ -1,5 +1,12 @@
 ServiceStack with its strong foundations as a remote services framework and it's [easy and versatile HTML support](http://razor.servicestack.net/) makes it the ideal services framework to create Single Page Apps.
 
+## [React Desktop Apps](https://github.com/ServiceStackApps/ReactDesktopApps)
+
+React Desktop Apps take advantage of the adaptability, navigation and deep-linking benefits of a Web-based UI, the productivity and responsiveness of the 
+[React framework](https://facebook.github.io/react/),
+the performance, rich features and functionality contained in 
+[ServiceStack](https://github.com/ServiceStack/ServiceStack/wiki) and the .NET Framework combined with the native experience and OS Integration possible from a Native Desktop App - all within a single VS .NET template!
+
 ## [React App Template](https://github.com/ServiceStackApps/Chat-React)
 
 The ReactJS App VS.NET Template enables an optimal iterative dev experience for creating optimized Single Page React.js Apps. It shares the same approach for developing modern Single Page Apps in VS.NET as the [AngularJS App Template](https://github.com/ServiceStack/ServiceStackVS/blob/master/angular-spa.md) by leveraging the node.js ecosystem for managing all aspects of Client App development and using the best-in-class libraries.
