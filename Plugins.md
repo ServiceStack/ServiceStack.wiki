@@ -9,7 +9,7 @@ public interface IPlugin
 }
 ```
 
-### Custom Logic before Plugins are loaded
+#### Custom Logic before Plugins are loaded
 
 If your plugin also implements `IPreInitPlugin` it will get run before any plugins are registered:
 
@@ -20,7 +20,7 @@ public interface IPreInitPlugin
 }
 ```
 
-### Custom Logic after Plugins are loaded
+#### Custom Logic after Plugins are loaded
 
 If your plugin implements `IPostInitPlugin` it will get run after all plugins are registered:
 
