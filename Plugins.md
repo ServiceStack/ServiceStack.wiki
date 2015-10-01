@@ -31,6 +31,8 @@ public interface IPostInitPlugin
 }
 ```
 
+#### Disabling Plugins via Feature Enum Flags
+
 All built-in Plugins are Registered and available via **base.Plugins** before your **Configure()** script is run so you have a chance to modify the behaviour or remove un-used plugins which is exactly what the short-hand:
 
 ```csharp
