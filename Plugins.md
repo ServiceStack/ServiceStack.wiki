@@ -1,6 +1,6 @@
 ServiceStack Plugin API provides a declarative way to enable modular functionality in ServiceStack:
 
-### Plugin API
+## Plugin API
 
 ```csharp
 public interface IPlugin
@@ -8,6 +8,8 @@ public interface IPlugin
     void Register(IAppHost appHost);
 }
 ```
+
+### Custom Logic before Plugins are loaded
 
 If your plugin also implements `IPreInitPlugin` it will get run before any plugins are registered:
 
@@ -17,6 +19,8 @@ public interface IPreInitPlugin
     void Configure(IAppHost appHost);
 }
 ```
+
+### Custom Logic after Plugins are loaded
 
 If your plugin implements `IPostInitPlugin` it will get run after all plugins are registered:
 
