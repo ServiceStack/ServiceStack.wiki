@@ -51,13 +51,15 @@ if ((Feature.Csv & config.EnableFeatures) != Feature.Csv)
 
 Which you now also have an opportunity to also do in your AppHost Configure() start-up script yourself - if you want to remove or customize any pre-loaded plugins.
 
+#### Resolving Plugins
+
 You can easily use LINQ to fetch any specific plugin:
 
 ```csharp
 var htmlFormat = base.Plugins.First(x => x is HtmlFormat) as HtmlFormat;
 ```
 
-Which is also what the `GetPlugin<T>()` convenience API does:
+Which is also what the `this.GetPlugin<T>()` convenience extension method does:
 
 ```csharp
 var htmlFormat = base.GetPlugin<HtmlFormat>();
