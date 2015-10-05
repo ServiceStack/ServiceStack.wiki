@@ -49,7 +49,7 @@ container.Resolve<ICacheClient>().InitSchema();
 #### Memcached:
 ```csharp 
 container.Register<ICacheClient>(
-    new MemcachedClientCache("127.0.0.0[:11211]"); //Add Memcached hosts
+    new MemcachedClientCache(new[] { "127.0.0.0" }); //Add Memcached hosts
 ```
 
 ##### NuGet Package: [ServiceStack.Caching.Memcached](http://www.nuget.org/packages/ServiceStack.Caching.Memcached)
