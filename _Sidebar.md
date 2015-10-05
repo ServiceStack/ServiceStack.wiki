@@ -2,6 +2,7 @@
 ***  
 
  - [Why ServiceStack?](https://github.com/ServiceStack/ServiceStack/wiki/Why-Servicestack)
+  - [The important role of DTOs](http://stackoverflow.com/a/32940275/85785)
   - [[What is a message based web service?]]
   - [[Advantages of message based web services]]
   - [Why remote services should use separate DTOs](http://stackoverflow.com/a/15369736/85785)
