@@ -29,7 +29,7 @@ _This is the documentation about the core web service framework. Please see the 
 > [[Prerequisites]] - Before you start reading, you should know the basics about HTTP (HTTP methods/verbs, status codes etc) and REST/SOAP
 
   - [Why ServiceStack?](https://github.com/ServiceStack/ServiceStack/wiki/Why-Servicestack)
-  - [The Simple POCO Life and important role of DTOs](http://stackoverflow.com/a/32940275/85785)
+  - [Software complexity, goals of Services and important roles of DTOs](http://stackoverflow.com/a/32940275/85785)
   - [[What is a message based web service?]]
   - [[Advantages of message based web services]]
   - [Why remote services should use separate Data Transfer Objects](http://stackoverflow.com/a/15369736/85785)
