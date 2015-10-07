@@ -35,10 +35,11 @@ The header comments in the generated DTO's allows for further customization of h
 
 ```csharp
 /* Options:
-Date: 2014-10-21 00:44:24
-Version: 1
+Date: 2015-10-07 11:01:27
+Version: 4.046
 BaseUrl: http://stackapis.servicestack.net
 
+//GlobalNamespace: 
 //MakePartial: True
 //MakeVirtual: True
 //MakeDataContractsExtensible: False
@@ -50,6 +51,8 @@ BaseUrl: http://stackapis.servicestack.net
 //AddResponseStatus: False
 //AddImplicitVersion: 
 //InitializeCollections: True
+//IncludeTypes: 
+//ExcludeTypes: 
 //AddDefaultXmlNamespace: http://schemas.servicestack.net/types
 */
 ```
@@ -57,10 +60,11 @@ To override these options on the client, the `//` has to be removed. For example
 
 ```csharp
 /* Options:
-Date: 2014-10-21 00:44:24
-Version: 1
+Date: 2015-10-07 11:01:27
+Version: 4.046
 BaseUrl: http://stackapis.servicestack.net
 
+//GlobalNamespace: 
 MakePartial: False
 //MakeVirtual: True
 //MakeDataContractsExtensible: False
@@ -72,6 +76,8 @@ MakePartial: False
 //AddResponseStatus: False
 //AddImplicitVersion: 
 //InitializeCollections: True
+//IncludeTypes: 
+//ExcludeTypes: 
 //AddDefaultXmlNamespace: http://schemas.servicestack.net/types
 */
 ```
@@ -242,6 +248,26 @@ var response = client.Get(new SearchQuestions {
     Tags = { "redis", "ormlite" }
 });
 ```
+
+### IncludeTypes
+Is used as a Whitelist that can be used to specify only the types you would like to have code-generated:
+```
+/* Options:
+IncludeTypes: GetTechnology,GetTechnologyResponse
+```
+Will only generate `GetTechnology` and `GetTechnologyResponse` DTO's:
+```csharp
+public class GetTechnology { ... }
+public class GetTechnologyResponse { ... }
+```
+
+### ExcludeTypes
+Is used as a Blacklist where you can specify which types you would like to exclude from being generated:
+```
+/* Options:
+ExcludeTypes: GetTechnology,GetTechnologyResponse
+```
+Will exclude `GetTechnology` and `GetTechnologyResponse` DTO's from being generated.
 
 ### AddDefaultXmlNamespace
 
