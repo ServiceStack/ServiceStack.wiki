@@ -180,14 +180,30 @@ CacheClient.CacheSet(sessionKey , userSession);
 As a typed session is just a disconnected POCO, it needs to explicitly saved to be persisted - which you can do with the [base.SaveSession()](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/ServiceExtensions.cs#L68) Extension method.
 
 ### Saving outside a Service
-If your logic is in an MVC controller or a library class rather than in a servicestack service you can resolve any service to save your typed session...
+
+If your logic is outside a ServiceStack service you can save your typed session by getting access to the ServiceStack `IRequest` which you can create from ASP.NET Request objects:
 
 ```csharp
-using (var authService = HostContext.ResolveService<AuthenticateService>())
-{
-    authService.SaveSession(session);
-}
+IHttpRequest httpReq = aspCtx.ToRequest(); //HttpContext
+IHttpRequest httpReq = aspReq.ToRequest(); //MVC HttpRequestBase
+IHttpRequest httpReq = listenerCtx.ToRequest(); //HttpListenerContext
+
+//In ASP.NET hosts via the singleton
+IHttpRequest httpReq = HostContext.AppHost.TryGetCurrentRequest(); 
 ```
+
+Once you have access to the current `IRequest` you can save your typed session using the `SaveSession()` extension method:
+
+```csharp
+httpReq.SaveSession(session);
+```
+
+This API is also available in MVC Controllers that inherit `ServiceStackController` or ASP.NET Pages that inherit `ServiceStackPage`:
+
+```csharp
+base.SaveSession(session);
+```
+
 
 ### Typed Sessions in MVC
 
