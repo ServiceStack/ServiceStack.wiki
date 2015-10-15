@@ -49,6 +49,58 @@ class Program
 }
 ```
 
+### Complete VB.NET Console Host Example
+```vbnet
+Imports System
+Imports ServiceStack
+
+Public Class Program
+
+    <Route("/hello/{Name}")>
+    Public Class Hello
+        Public Property Name As String
+    End Class
+
+
+    Public Class HelloResponse
+        Public Property Result As String
+    End Class
+
+
+    Public Class HelloService
+        Inherits Service
+        Public Function Any(Request As Hello) As Object
+            Return New HelloResponse() With {.Result = "Hello" & Request.Name}
+        End Function
+    End Class
+
+    ' Define the Web Services AppHost
+    Public Class AppHost
+        Inherits AppSelfHostBase
+
+        Public Sub New()
+            MyBase.New("HttpListener Self-Host", GetType(HelloService).Assembly)
+        End Sub
+
+        Public Overrides Sub Configure(container As Funq.Container)
+        End Sub
+    End Class
+
+    ' Run it!
+    Overloads Shared Sub Main(ByVal Args() As String)        
+        Dim listeningOn As String = If(Args.Length = 0, "http://*:1337/", Args(0))
+
+        Dim AppHost As IAppHost = New AppHost().Init().Start(listeningOn)
+
+        Console.WriteLine("AppHost Created at {0}, listening on {1}",
+            DateTime.Now, listeningOn)
+
+        Console.ReadKey()
+
+    End Sub
+End Class
+```
+
 ### Complete F# Console Host Example
 
 ```fsharp
@@ -82,7 +134,7 @@ let main args =
     0
 ```
 
-When either of those are running you can call your hello service at `http://localhost:1337/hello/World!`
+When any of these are running, you can call your hello service at `http://localhost:1337/hello/World!`
 
 ### Serving Razor Views or Static Files from HttpListener
 
