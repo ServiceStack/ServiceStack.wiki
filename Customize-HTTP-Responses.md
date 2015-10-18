@@ -13,7 +13,7 @@ public class HelloService : Service
 { 
     public object Get(Hello request) 
     { 
-        //1. Returning a custom Response Status and Description with Response DTO body:
+        //1. Returning a custom Status and Description with Response DTO body:
         var responseDto = ...;
         return new HttpResult(responseDto, HttpStatusCode.Conflict) {
             StatusDescription = "Computer says no",
@@ -28,7 +28,7 @@ public class HelloService : Service
         //4. Modify the Request's IHttpResponse
         base.Response.StatusCode = (int)HttpStatusCode.Redirect;
         base.Response.AddHeader("Location", "http://path/to/new/uri");
-        base.Response.End(); //Ends the response
+        base.Response.EndRequest(); //Short-circuits Request Pipeline
     }
 
     //5. Using a Request or Response Filter 
@@ -39,8 +39,20 @@ public class HelloService : Service
     }
 }
 ```
-> **Tip:** You can also return a HttpError everywhere in your code and it will behave the same as throwing the http error:
-``
+
+### Short-circuiting the Request Pipeline
+
+At anytime you can short-circuit the Request Pipeline and end the response by calling `IResponse.EndRequest()`, e.g:
+
+```csharp
+res.EndRequest();
+```
+
+If you only have access to the `IRequest` you can access the `IResponse` via the Response property, e.g:
+
+```csharp
+req.Response.EndRequest();
+```
 
 ### Using a [Request or Response Filter Attribute](https://github.com/ServiceStack/ServiceStack/wiki/Filter-attributes)
 
