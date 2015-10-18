@@ -1,9 +1,10 @@
 ServiceStack provides multiple ways to customize your services HTTP response. Each option gives you complete control of the final HTTP Response that's returned by your service: 
 
   1. Decorating it inside a `HttpResult` object
-  2. Throwing or returning a `HttpError` 
-  3. Using a Request or Response [Filter Attribute](https://github.com/ServiceStack/ServiceStack/wiki/Filter-attributes) like the built-in `[AddHeader]` (or your own) or using a [Global Request or Response Filter](https://github.com/ServiceStack/ServiceStack/wiki/Request-and-response-filters).
-  4. Modifying output by accessing your services `base.Response` [IHttpResponse API](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/Web/IHttpResponse.cs)
+  2. Throwing a `HttpError` 
+  3. Returning a `HttpError`
+  4. Using a Request or Response [Filter Attribute](https://github.com/ServiceStack/ServiceStack/wiki/Filter-attributes) like the built-in `[AddHeader]` (or your own) or using a [Global Request or Response Filter](https://github.com/ServiceStack/ServiceStack/wiki/Request-and-response-filters).
+  5. Modifying output by accessing your services `base.Response` [IHttpResponse API](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/Web/IHttpResponse.cs)
 
 Here are some code examples below using these different approaches:
 
@@ -18,15 +19,19 @@ public class HelloService : Service
             StatusDescription = "Computer says no",
         };
 
-        //2. Throw or return a HttpError:
-        throw new HttpError(HttpStatusCode.Conflict, "SomeErrorCode");
+        //2. Throw a HttpError:
+        throw new HttpError(HttpStatusCode.Conflict, "Some Error Message");
 
-        //3. Modify the Request's IHttpResponse
+        //3. Return a HttpError:
+        return new HttpError(HttpStatusCode.Conflict, "Some Error Message");
+
+        //4. Modify the Request's IHttpResponse
         base.Response.StatusCode = (int)HttpStatusCode.Redirect;
         base.Response.AddHeader("Location", "http://path/to/new/uri");
+        base.Response.End(); //Ends the response
     }
 
-    //4. Using a Request or Response Filter 
+    //5. Using a Request or Response Filter 
     [AddHeader(ContentType = "text/plain")]
     public string Get(Hello request)
     {
@@ -35,7 +40,7 @@ public class HelloService : Service
 }
 ```
 > **Tip:** You can also return a HttpError everywhere in your code and it will behave the same as throwing the http error:
-`return new HttpError(System.Net.HttpStatusCode.Conflict, "SomeErrorCode");`
+``
 
 ### Using a [Request or Response Filter Attribute](https://github.com/ServiceStack/ServiceStack/wiki/Filter-attributes)
 
