@@ -15,11 +15,11 @@ this.GlobalRequestFilters.Add((req, res, requestDto) => {
 ```
 
 - The Response Filters are applied after your service is called and accepts:
-_([IRequest](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/Web/IRequest.cs), [IResponse](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/Web/IResponse.cs), RequestDto)_ e.g:
+_([IRequest](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/Web/IRequest.cs), [IResponse](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/Web/IResponse.cs), ResponseDto)_ e.g:
 
 ```csharp
 //Add a response filter to add a 'Content-Disposition' header so browsers treat it as a native .csv file
-this.GlobalResponseFilters.Add((req, res, dto) => {
+this.GlobalResponseFilters.Add((req, res, responseDto) => {
     if (req.ResponseContentType == ContentType.Csv)
     {
         res.AddHeader(HttpHeaders.ContentDisposition,
