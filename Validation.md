@@ -182,7 +182,7 @@ Like services registered in the IoC container, validators are also auto-wired, s
 > **Tip:** You can access the http request in a validator by implementing `IRequiresHttpRequest`. Attention, it's lazily loaded and so only available in the validation delegates.
 
 
-### Register Validatores
+### Register Validators
 
 All validators have to be registered in the IoC container, a convenient way to register all validators which exist in one assembly is to use `RegisterValidators()`, e.g:
 
