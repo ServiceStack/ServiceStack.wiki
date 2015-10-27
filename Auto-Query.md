@@ -1037,3 +1037,50 @@ Plugins.Add(new AutoQueryFeature {
 ```
 
 Which will now get AutoQuery to execute your implementations instead.
+
+
+# AutoQuery Examples
+
+## [Northwind](https://github.com/ServiceStackApps/Northwind)
+
+> Northwind database viewer, showing how to easily expose read and cached view services of an internal dataset with ServiceStack + OrmLite
+
+[![](https://raw.githubusercontent.com/ServiceStack/Assets/master/img/livedemos/northwind.png)](http://northwind.servicestack.net)
+
+#### Features
+
+ - [AutoQuery](https://github.com/ServiceStack/ServiceStack/wiki/Auto-Query)
+   - [Northwind AutoQuery DTOs](https://github.com/ServiceStackApps/Northwind/blob/master/src/Northwind/Northwind.ServiceModel/AutoQuery.cs)
+   - [OrmLite Sqlite](https://github.com/ServiceStack.OrmLite)
+
+## [StackApis](https://github.com/ServiceStackApps/StackApis)
+
+> AngularJS Single Page App leveraging AutoQuery in <50 lines of JavaScript + 1 AutoQuery DTO 
+
+[![](https://raw.githubusercontent.com/ServiceStack/Assets/master/img/livedemos/stackapis.png)](http://stackapis.servicestack.net)
+
+#### Features
+
+ - [AutoQuery](https://github.com/ServiceStack/ServiceStack/wiki/Auto-Query)
+   - [StackApis AutoQuery DTO](https://github.com/ServiceStackApps/StackApis#stackapis-autoquery-service)
+   - [OrmLite Sqlite](https://github.com/ServiceStack.OrmLite)
+
+## [AutoQuery Viewer](https://github.com/ServiceStackApps/AutoQueryViewer)
+
+AutoQuery Viewer is a native iPad App that provides an automatic UI for browsing, inspecting and querying any publicly accessible [ServiceStack AutoQuery Service](https://github.com/ServiceStack/ServiceStack/wiki/Auto-Query) from an iPad. 
+
+[![AutoQuery Viewer on AppStore](https://raw.githubusercontent.com/ServiceStack/Assets/master/img/wikis/autoquery/autoqueryviewer-appstore.png)](https://itunes.apple.com/us/app/autoquery-viewer/id968625288?ls=1&mt=8)
+
+#### Features
+
+  - [TechStacks AutoQuery DTOs](https://github.com/ServiceStackApps/AutoQueryViewer#techstacks-autoquery-reqeust-dtos)  
+  - [GitHub AutoQuery DTOs](https://github.com/ServiceStackApps/AutoQueryViewer#githubautoquery-request-dtos)  
+  - [Stack Apis AutoQuery DTO](https://github.com/ServiceStackApps/AutoQueryViewer#stakapi-autoquery-request-dto)  
+
+## [TechStacks Cocoa OSX Desktop App](https://github.com/ServiceStackApps/TechStacksDesktopApp)
+
+TechStacks OSX Desktop App is built around 2 AutoQuery Services showing how much querying functionality [AutoQuery Services](https://github.com/ServiceStack/ServiceStack/wiki/Auto-Query) provides for free and how easy they are to call with [ServiceStack's new support for Swift and XCode](https://github.com/ServiceStack/ServiceStack/wiki/Swift-Add-ServiceStack-Reference).
+
+[![TechStack Desktop Search Fields](https://raw.githubusercontent.com/ServiceStack/Assets/master/img/release-notes/techstacks-desktop-field.png)](https://github.com/ServiceStackApps/TechStacksDesktopApp)
+
+
