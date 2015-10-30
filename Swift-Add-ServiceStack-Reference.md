@@ -287,7 +287,7 @@ Swift 2.0 also lets you continue marking it up with explicit Type Information an
 
 ```swift
 client.getAsync(AppOverview())
-    .then({ (r:AppOverview) in
+    .then({ (r:AppOverviewResponse) in
         r.topTechnologies.count //= 100
         //... 
     })
@@ -370,29 +370,6 @@ Just like in .NET, we can also attach Global or instance error handlers to be ab
 ```swift
 client.onError = {(e:NSError) in ... }
 JsonServiceClient.Global.onError = {(e:NSError) in ... }
-```
-
-### Swift HTTP Marker Interfaces
-
-The new `send*` API's take advantage of the HTTP Verb Interface Markers described below to send the Request DTO using the 
-annotated HTTP Method, e.g:
-
-```swift
-public class HelloByGet : IReturn, IGet 
-{
-    public typealias Return = HelloResponse
-    public var name:String?
-}
-public class HelloByPut : IReturn, IPut 
-{
-    public typealias Return = HelloResponse
-    public var name:String?
-}
-
-let response = try client.send(HelloByGet())  //GET
-
-client.sendAsync(HelloByPut())                //PUT
-    .then { }
 ```
 
 ### Swift HTTP Marker Interfaces
