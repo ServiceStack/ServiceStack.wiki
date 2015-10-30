@@ -1051,7 +1051,7 @@ Which will now get AutoQuery to execute your implementations instead.
 
  - [AutoQuery](https://github.com/ServiceStack/ServiceStack/wiki/Auto-Query)
    - [Northwind AutoQuery DTOs](https://github.com/ServiceStackApps/Northwind/blob/master/src/Northwind/Northwind.ServiceModel/AutoQuery.cs)
-   - [OrmLite Sqlite](https://github.com/ServiceStack.OrmLite)
+   - [OrmLite Sqlite](https://github.com/ServiceStack/ServiceStack.OrmLite#download)
 
 ## [StackApis](https://github.com/ServiceStackApps/StackApis)
 
@@ -1063,7 +1063,7 @@ Which will now get AutoQuery to execute your implementations instead.
 
  - [AutoQuery](https://github.com/ServiceStack/ServiceStack/wiki/Auto-Query)
    - [StackApis AutoQuery DTO](https://github.com/ServiceStackApps/StackApis#stackapis-autoquery-service)
-   - [OrmLite Sqlite](https://github.com/ServiceStack.OrmLite)
+   - [OrmLite Sqlite](https://github.com/ServiceStack/ServiceStack.OrmLite#download)
 
 ## [AutoQuery Viewer](https://github.com/ServiceStackApps/AutoQueryViewer)
 
@@ -1082,5 +1082,4 @@ AutoQuery Viewer is a native iPad App that provides an automatic UI for browsing
 TechStacks OSX Desktop App is built around 2 AutoQuery Services showing how much querying functionality [AutoQuery Services](https://github.com/ServiceStack/ServiceStack/wiki/Auto-Query) provides for free and how easy they are to call with [ServiceStack's new support for Swift and XCode](https://github.com/ServiceStack/ServiceStack/wiki/Swift-Add-ServiceStack-Reference).
 
 [![TechStack Desktop Search Fields](https://raw.githubusercontent.com/ServiceStack/Assets/master/img/release-notes/techstacks-desktop-field.png)](https://github.com/ServiceStackApps/TechStacksDesktopApp)
-
 
