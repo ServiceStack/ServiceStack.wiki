@@ -356,6 +356,10 @@ var fn = Greeting.sayHello;
 fn(); // Hello, World
 ```
 
+## TypeScript Definition
+
+The TypeScript definitions for [ss-utils.d.ts](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/js/ss-utils.d.ts) is an embedded resource inside **ServiceStack.dll** which is available from `/js/ss-utils.d.ts`, e.g [servicestack.net/js/ss-utils.d.ts](https://servicestack.net/js/ss-utils.d.ts).
+
 ## API Reference
 
 ```javascript
