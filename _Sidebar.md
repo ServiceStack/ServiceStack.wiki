@@ -151,16 +151,22 @@
         3. [Eclipse](https://github.com/ServiceStack/ServiceStack.Java/tree/master/src/ServiceStackEclipse#eclipse-integration-with-servicestack)
 
 
-15. Deployment
+15. Amazon Web Services
+  1. [ServiceStack.Aws](https://github.com/ServiceStack/ServiceStack.Aws)
+  2. [PocoDynamo](https://github.com/ServiceStack/PocoDynamo)
+  3. [AWS Live Demos](http://awsapps.servicestack.net)
+  4. [Getting Started with AWS](https://github.com/ServiceStackApps/AwsGettingStarted)
+
+16. Deployment
     1. [[Deploy Multiple Sites to single AWS Instance]]
         1. [[Simple Deployments to AWS with WebDeploy]]
     2. [[Advanced Deployments with OctopusDeploy]]
 
-16. Install 3rd Party Products
+17. Install 3rd Party Products
     1. [Redis on Windows](https://github.com/ServiceStack/redis-windows)
     2. [RabbitMQ on Windows](https://github.com/ServiceStack/rabbitmq-windows)
 
-17. Use Cases
+18. Use Cases
     1. [[Single Page Apps]] 
       1. [HTML, CSS and JS Minifiers](https://github.com/ServiceStack/ServiceStack/wiki/HTML%2C-CSS-and-JavaScript-Minification)
     2. [[Azure]]
@@ -169,13 +175,13 @@
     4. [[Bundling and Minification]]
     5. [[NHibernate]] 
 
-18. Performance
+19. Performance
     1. [[Real world performance]] 
 
-19. Other Products
+20. Other Products
     1. [ServiceStack.Redis](https://github.com/ServiceStack/ServiceStack.Redis)
     2. [ServiceStack.OrmLite](https://github.com/ServiceStack/ServiceStack.OrmLite)
     3. [ServiceStack.Text](https://github.com/ServiceStack/ServiceStack.Text)
 
-20. Future
+21. Future
     1. [[Roadmap]]
