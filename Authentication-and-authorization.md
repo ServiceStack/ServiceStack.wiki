@@ -166,6 +166,8 @@ To illustrate Authentication integration with ServiceStack, see the authenticati
   - [HttpBenchmarks Application](https://github.com/ServiceStackApps/HttpBenchmarks)
     - [Step-by-Step Authentication Guide](https://github.com/ServiceStackApps/HttpBenchmarks#authentication)
     - Twitter, Facebook, Google, LinkedIn and Credentials Auth
+  - [AWS Auth](http://awsapps.servicestack.net/awsauth/) 
+    - Twitter, Facebook, GitHub, Google, Yahoo, LinkedIn, and Credentials Auth
   - [MVC and WebForms Example](https://github.com/ServiceStack/ServiceStack/wiki/ServiceStack-Integration) 
     - Twitter, Facebook, GitHub, Google, Yahoo, LinkedIn, VK, Credentials and Windows Auth
   - [Chat](https://github.com/ServiceStackApps/LiveDemos#chat)
