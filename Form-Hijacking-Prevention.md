@@ -30,6 +30,6 @@ public override void Configure(Funq.Container container)
     });
 
     //this is the configuration for Hijacking prevention
-    SuppressFormsAuthenticationRedirectModule.PathToSupress = config.HandlerFactoryPath;
+    SuppressFormsAuthenticationRedirectModule.PathToSupress = Config.HandlerFactoryPath;
 }
 ```
