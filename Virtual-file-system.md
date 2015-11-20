@@ -36,7 +36,7 @@ public override List<IVirtualPathProvider> GetVirtualPathProviders()
     foreach (var file in fs.GetAllMatchingFiles("*.html"))
     {
         var contents = Minifiers.HtmlAdvanced.Compress(file.ReadAllText());
-        memFs.AddFile(file.VirtualPath, contents);
+        memFs.WriteFile(file.VirtualPath, contents);
     }
 
     //Process all .css files:
@@ -44,7 +44,7 @@ public override List<IVirtualPathProvider> GetVirtualPathProviders()
         .Where(file => !file.VirtualPath.EndsWith(".min.css")))
     {
         var contents = Minifiers.Css.Compress(file.ReadAllText());
-        memFs.AddFile(file.VirtualPath, contents);
+        memFs.WriteFile(file.VirtualPath, contents);
     }
 
     //Process all .js files
@@ -55,7 +55,7 @@ public override List<IVirtualPathProvider> GetVirtualPathProviders()
         {
             var js = file.ReadAllText();
             var contents = Minifiers.JavaScript.Compress(js);
-            memFs.AddFile(file.VirtualPath, contents);
+            memFs.WriteFile(file.VirtualPath, contents);
         }
         catch (Exception ex)
         {
@@ -102,6 +102,65 @@ The VFS lets you replace built-in ServiceStack templates with your own by simply
     /Templates/OperationControl.html  // Individual operation template
 
 Which you can customize locally that ServiceStack will pick up and use instead.
+
+## Writable Virtual File System
+
+The Virtual File System extended `IVirtualFiles` interface extends the read-only `IVirtualPathProvider` interface to offer a read/write API:
+
+```csharp
+public interface IVirtualFiles : IVirtualPathProvider
+{
+    void WriteFile(string filePath, string textContents);
+    void WriteFile(string filePath, Stream stream);
+    void WriteFiles(IEnumerable<IVirtualFile> files, Func<IVirtualFile, string> toPath = null);
+    void DeleteFile(string filePath);
+    void DeleteFiles(IEnumerable<string> filePaths);
+    void DeleteFolder(string dirPath);
+}
+```
+
+> Folders are implicitly created when writing a file to folders that don't exist
+
+The new `IVirtualFiles` API is available in local FileSystem, In Memory and S3 Virtual path providers:
+
+ - FileSystemVirtualPathProvider
+ - InMemoryVirtualPathProvider
+ - S3VirtualPathProvider
+
+All `IVirtualFiles` providers share the same 
+[VirtualPathProviderTests](https://github.com/ServiceStack/ServiceStack.Aws/blob/master/tests/ServiceStack.Aws.Tests/S3/VirtualPathProviderTests.cs)
+ensuring a consistent behavior where it's now possible to swap between different file storage backends with simple
+configuration as seen in the [Imgur](#imgur) and [REST Files](#restfiles) examples.
+
+### VirtualFiles vs VirtualFileSources
+
+As typically when saving uploaded files you'd only want files written to a single explicit File Storage provider,
+ServiceStack keeps a distinction between the existing read-only Virtual File Sources it uses internally whenever a 
+static file is requested and the new `IVirtualFiles` which is maintained in a separate `VirtualFiles` property on 
+`IAppHost` and `Service` base class for easy accessibility:
+
+```csharp
+public class IAppHost
+{
+    // Read/Write Virtual FileSystem. Defaults to Local FileSystem.
+    IVirtualFiles VirtualFiles { get; set; }
+    
+    // Cascading number of file sources, inc. Embedded Resources, File System, In Memory, S3.
+    IVirtualPathProvider VirtualFileSources { get; set; }
+}
+
+public class Service : IService //ServiceStack's convenient concrete base class
+{
+    //...
+    public IVirtualPathProvider VirtualFiles { get; }
+    public IVirtualPathProvider VirtualFileSources { get; }
+}
+```
+
+Internally ServiceStack only uses `VirtualFileSources` itself to serve static file requests. 
+The new `IVirtualFiles` is a clean abstraction your Services can bind to when saving uploaded files which can be easily
+substituted when you want to change file storage backends. If not specified, `VirtualFiles` defaults to your local 
+filesystem at your host project's root directory.
 
 ## Implementing a new Virtual File System
 
