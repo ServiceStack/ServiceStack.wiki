@@ -99,8 +99,9 @@ _This is the documentation about the core web service framework. Please see the 
     1. [[IIS]]
     2. [[Self-hosting]]
     3. [[Messaging]]
-        - [Redis MQ](Messaging-and-Redis)
         - [[Rabbit MQ]]
+        - [Redis MQ](Messaging-and-Redis)
+        - [Amazon SQS](https://github.com/ServiceStack/ServiceStack.Aws#sqsmqserver)
     4. [[Mono]]
         - [[Run ServiceStack as a daemon on Linux]]
         - [[Run ServiceStack in Fastcgi hosted on nginx]]
