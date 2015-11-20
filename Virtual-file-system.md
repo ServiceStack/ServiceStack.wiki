@@ -162,6 +162,12 @@ The new `IVirtualFiles` is a clean abstraction your Services can bind to when sa
 substituted when you want to change file storage backends. If not specified, `VirtualFiles` defaults to your local 
 filesystem at your host project's root directory.
 
+### Examples
+
+ - [AWS RazorRockstars](https://github.com/ServiceStack/ServiceStack.Aws#maintain-website-content-in-s3) - Serving all Razor Views and Markdown Content from a S3 bucket
+ - [AWS Imgur and REST Files](https://github.com/ServiceStack/ServiceStack.Aws#aws-imgur) - 1 line configuration switch between saving files to local files or S3 Bucket
+
+
 ## Implementing a new Virtual File System
 
 The VFS is designed to be implementation agnostic so can be changed to use any file repository, e.g. it could easily be made to support a Redis, RDBMS, embedded Sqlite or other NoSQL back-ends.
