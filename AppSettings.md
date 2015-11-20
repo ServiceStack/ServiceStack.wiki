@@ -167,11 +167,13 @@ MyConfig config = settings.Get("key", new MyConfig { Key = "default"});
 Storing production config in DynamoDB reduces the effort for maintaining production settings decoupled from source code. 
 Here `DynamoDbAppSettings` is registered first in a `MultiAppSettings` collection it checks entries in the DynamoDB `ConfigSetting` Table first before falling back to local **Web.config** appSettings:
 
+```csharp
 #if !DEBUG
     AppSettings = new MultiAppSettings(
         new DynamoDbAppSettings(new PocoDynamo(AwsConfig.CreateAmazonDynamoDb()), initSchema:true),
         new AppSettings()); // fallback to Web.confg
 #endif
+```
 
 ## First class AppSettings
 
