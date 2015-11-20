@@ -145,7 +145,7 @@ public class IAppHost
     // Read/Write Virtual FileSystem. Defaults to Local FileSystem.
     IVirtualFiles VirtualFiles { get; set; }
     
-    // Cascading number of file sources, inc. Embedded Resources, File System, In Memory, S3.
+    // Cascading file sources, inc. Embedded Resources, File System, In Memory, S3.
     IVirtualPathProvider VirtualFileSources { get; set; }
 }
 
