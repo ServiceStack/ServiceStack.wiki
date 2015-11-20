@@ -7,15 +7,21 @@ ServiceStack's pluggable `IAppSettings` API is a cleaner alternative for storing
 ```csharp
 public interface IAppSettings
 {
+    Dictionary<string, string> GetAll();
+         
+    List<string> GetAllKeys();
+
     bool Exists(string key);
 
     void Set<T>(string key, T value);
-    
+
     string GetString(string name);
 
     IList<string> GetList(string key);
 
     IDictionary<string, string> GetDictionary(string key);
+
+    T Get<T>(string name);
 
     T Get<T>(string name, T defaultValue);
 }
@@ -155,6 +161,17 @@ Dictionary<string,string> valuesMap = settings.GetDictionary("key");
 
 MyConfig config = settings.Get("key", new MyConfig { Key = "default"});
 ```
+
+## [DynamoDbAppSettings](https://github.com/ServiceStack/ServiceStack/blob/master/docs/2015/release-notes.md#dynamodbappsettings)
+
+Storing production config in DynamoDB reduces the effort for maintaining production settings decoupled from source code. 
+Here `DynamoDbAppSettings` is registered first in a `MultiAppSettings` collection it checks entries in the DynamoDB `ConfigSetting` Table first before falling back to local **Web.config** appSettings:
+
+#if !DEBUG
+    AppSettings = new MultiAppSettings(
+        new DynamoDbAppSettings(new PocoDynamo(AwsConfig.CreateAmazonDynamoDb()), initSchema:true),
+        new AppSettings()); // fallback to Web.confg
+#endif
 
 ## First class AppSettings
 
