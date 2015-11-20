@@ -170,7 +170,7 @@ Here `DynamoDbAppSettings` is registered first in a `MultiAppSettings` collectio
 ```csharp
 #if !DEBUG
     AppSettings = new MultiAppSettings(
-        new DynamoDbAppSettings(new PocoDynamo(AwsConfig.CreateAmazonDynamoDb()), initSchema:true),
+        new DynamoDbAppSettings(new PocoDynamo(awsDb), initSchema:true),
         new AppSettings()); // fallback to Web.confg
 #endif
 ```
