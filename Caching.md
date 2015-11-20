@@ -8,8 +8,8 @@ for the following cache providers:
   * [OrmLiteCacheClient](https://www.nuget.org/packages/ServiceStack.Server) - Supports all [OrmLite's RDBMS providers](https://github.com/ServiceStack/ServiceStack.OrmLite/#download) for using an existing RDBMS as a distributed cache.
   * [Memcached](https://nuget.org/packages/ServiceStack.Caching.Memcached) - The tried and tested most widely used cache provider.
   * [In Memory Cache](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/Caching/MemoryCacheClient.cs) - Useful for single host web services and enabling unit tests to run without needing access to a cache server.
+  * [Aws DynamoDB Cache Client](https://www.nuget.org/packages/ServiceStack.Aws/) - For using with Amazon's Dynamo DB backend hosted on Amazon Web Services
   * [Azure Cache Client](https://nuget.org/packages/ServiceStack.Caching.Azure) - For using the Azure DataCache client when your application is hosted on Azure.
-  * [Aws Cache Client](https://www.nuget.org/packages/ServiceStack.Caching.AwsDynamoDb/) - For using with Amazon's Dynamo DB backend hosted on Amazon Web Services
 
 To configure which cache should be used, the particular client has to be registered in the IoC container:
 
@@ -53,6 +53,15 @@ container.Register<ICacheClient>(
 ```
 
 ##### NuGet Package: [ServiceStack.Caching.Memcached](http://www.nuget.org/packages/ServiceStack.Caching.Memcached)
+
+#### AWS DynamoDB:
+
+```csharp
+var awsDb = new AmazonDynamoDBClient(AWS_ACCESS_KEY, AWS_SECRET_KEY, RegionEndpoint.USEast1);
+var cache = new DynamoDbCacheClient(new PocoDynamo(awsDb));
+cache.InitSchema();
+```
+##### NuGet Package: [ServiceStack.Aws](http://www.nuget.org/packages/ServiceStack.Aws)
 
 #### Azure:
 ```csharp 
