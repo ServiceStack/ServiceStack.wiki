@@ -122,6 +122,32 @@ public class CachedOrdersService : Service
 
 If now the client calls the webservice to request the order, he'll get the latest version.
 
+## [ICacheClientExtended](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/Caching/ICacheClientExtended.cs)
+
+The [ICacheClientExtended](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/Caching/ICacheClientExtended.cs)
+API is used to to provide additional non-core functionality to our most popular 
+[Caching providers](https://github.com/ServiceStack/ServiceStack/wiki/Caching):
+
+ - Redis
+ - OrmLite RDBMS
+ - In Memory
+ - AWS
+ 
+The new API's are added as Extension methods on `ICacheClient` so they're easily accessible without casting, the new API's available include: 
+  
+  - GetKeysByPattern(pattern) - return keys matching a wildcard pattern
+  - GetAllKeys() - return all keys in the caching provider
+  - GetKeysStartingWith() - Streaming API to return all keys Starting with a prefix
+
+With these new API's you can now easily get all active User Sessions using any of the supported Caching providers above with:
+
+```csharp
+var sessionPattern = IdUtils.CreateUrn<IAuthSession>(""); //= urn:iauthsession:
+var sessionKeys = Cache.GetKeysStartingWith(sessionPattern).ToList();
+
+var allSessions = Cache.GetAll<IAuthSession>(sessionKeys);
+```
+
 ## Live Example and code
 
 A live demo of the ICacheClient is available in [The ServiceStack.Northwind's example project](http://northwind.servicestack.net/). Here are some requests to cached services:
