@@ -90,6 +90,26 @@ public class AddHeaderAttribute : RequestFilterAttribute
 }
 ```
 
+## Custom Serialized Responses
+
+The new `IHttpResult.ResultScope` API provides an opportunity to execute serialization within a custom scope, e.g. this can
+be used to customize the serialized response of adhoc services that's different from the default global configuration with:
+
+```csharp
+return new HttpResult(dto) {
+    ResultScope = () => JsConfig.With(includeNullValues:true)
+};
+```
+
+Which enables custom serialization behavior by performing the serialization within the custom scope, equivalent to:
+
+```csharp
+using (JsConfig.With(includeNullValues:true))
+{
+    var customSerializedResponse = Serialize(dto);
+}
+```
+
 ## Request and Response Converters
 
 The [Encrypted Messaging Feature](https://github.com/ServiceStack/ServiceStack/wiki/Encrypted-Messaging) takes advantage of Request and Response Converters that let you change the Request DTO and Response DTO's that get used in ServiceStack's Request Pipeline where:
