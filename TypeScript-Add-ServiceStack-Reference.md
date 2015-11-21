@@ -6,7 +6,7 @@ ServiceStack's **Add ServiceStack Reference** feature allows clients to generate
 
 This article outlines ServiceStack's support for generating TypeScript DTO definitions - allowing JavaScript clients to benefit from TypeScript's strong typing feedback valuable during development when consuming evolvable Web API's by adding a reference to a remote ServiceStack instance directly from within VS.NET.
 
-## TypeScript Ambient Interface Definitions or Concrete Types
+### TypeScript Ambient Interface Definitions or Concrete Types
 
 Use the `ExportAsTypes=true` option to generate non-ambient concrete TypeScript Types. This option is enabled at the 
 new `/types/typescript` route so you can get both concrete types and interface definitions at:
