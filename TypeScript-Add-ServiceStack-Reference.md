@@ -6,6 +6,14 @@ ServiceStack's **Add ServiceStack Reference** feature allows clients to generate
 
 This article outlines ServiceStack's support for generating TypeScript DTO definitions - allowing JavaScript clients to benefit from TypeScript's strong typing feedback valuable during development when consuming evolvable Web API's by adding a reference to a remote ServiceStack instance directly from within VS.NET.
 
+## TypeScript Ambient Interface Definitions or Concrete Types
+
+Use the `ExportAsTypes=true` option to generate non-ambient concrete TypeScript Types. This option is enabled at the 
+new `/types/typescript` route so you can get both concrete types and interface definitions at:
+
+  - [/types/typescript](http://techstacks.io/types/typescript) - for generating concrete module and classes
+  - [/types/typescript.d](http://techstacks.io/types/typescript.d) - for generating ambient interface definitions
+
 ## [[Add ServiceStack Reference]]
 
 The easiest way to Add a ServiceStack reference to your project is to **right-click** on your project to bring up [ServiceStackVS's](https://github.com/ServiceStack/ServiceStack/wiki/Creating-your-first-project) VS.NET context-menu item, then click on `Add -> TypeScript Reference...`. This opens a dialog where you can add the url of the ServiceStack instance you want to typed DTO's for, as well as the name of the DTO source file that's added to your project.
@@ -143,15 +151,19 @@ The DTO comments allows for customizations for how DTOs are generated. The defau
 
 ```ts
 /* Options:
-Date: 2014-12-10 00:26:05
-Version: 1
-BaseUrl: http://localhost:32494
+Date: 2015-11-21 00:32:00
+Version: 4.048
+BaseUrl: 
 
 GlobalNamespace: dtos
+//ExportAsTypes: False
 //MakePropertiesOptional: True
 //AddServiceStackTypes: True
 //AddResponseStatus: False
-//AddImplicitVersion: 1
+//AddImplicitVersion: 
+//IncludeTypes: 
+//ExcludeTypes: 
+//DefaultImports: 
 */
 ```
 
@@ -177,6 +189,20 @@ Changes the name of the module that contain the generated TypeScript definitions
 ```ts
 declare module dtos
 {
+    ...
+}
+```
+
+### ExportAsTypes
+
+Changes whether types should be generated as ambient interface definitions or exported as concrete Types:
+
+```ts
+module dtos
+{
+    export interface IReturnVoid
+    {
+    }
     ...
 }
 ```
