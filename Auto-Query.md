@@ -1,4 +1,4 @@
-### New! Browse [AutoQuery Services from an iPad!](https://github.com/ServiceStackApps/AutoQueryViewer)
+### Browse [AutoQuery Services from an iPad!](https://github.com/ServiceStackApps/AutoQueryViewer)
 
 -----
 
