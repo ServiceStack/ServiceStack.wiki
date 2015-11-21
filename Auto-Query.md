@@ -471,6 +471,7 @@ const string GreaterThanOrEqualFormat = "{Field} >= {Value}";
 const string GreaterThanFormat =        "{Field} >  {Value}";
 const string LessThanFormat =           "{Field} <  {Value}";
 const string LessThanOrEqualFormat =    "{Field} <= {Value}";
+const string NotEqualFormat =           "{Field} <> {Value}";
 
 ImplicitConventions = new Dictionary<string, string> 
 {
@@ -487,11 +488,13 @@ ImplicitConventions = new Dictionary<string, string>
     {"%Higher%",        GreaterThanOrEqualFormat},
     {">%",              GreaterThanOrEqualFormat},
     {"%>",              GreaterThanFormat},
+    {"%!",              NotEqualFormat},
 
     {"%GreaterThanOrEqualTo%", GreaterThanOrEqualFormat},
     {"%GreaterThan%",          GreaterThanFormat},
     {"%LessThan%",             LessThanFormat},
     {"%LessThanOrEqualTo%",    LessThanOrEqualFormat},
+    {"%NotEqualTo",            NotEqualFormat},
 
     {"Behind%",         LessThanFormat},
     {"%Below%",         LessThanFormat},
@@ -1082,4 +1085,3 @@ AutoQuery Viewer is a native iPad App that provides an automatic UI for browsing
 TechStacks OSX Desktop App is built around 2 AutoQuery Services showing how much querying functionality [AutoQuery Services](https://github.com/ServiceStack/ServiceStack/wiki/Auto-Query) provides for free and how easy they are to call with [ServiceStack's new support for Swift and XCode](https://github.com/ServiceStack/ServiceStack/wiki/Swift-Add-ServiceStack-Reference).
 
 [![TechStack Desktop Search Fields](https://raw.githubusercontent.com/ServiceStack/Assets/master/img/release-notes/techstacks-desktop-field.png)](https://github.com/ServiceStackApps/TechStacksDesktopApp)
-
