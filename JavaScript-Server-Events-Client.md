@@ -37,7 +37,7 @@ $(source).handleServerEvents({
         },
         //... Register custom handlers
     },
-    receivers { 
+    receivers: { 
         //... Register any receivers
     },
     // fired after every message
