@@ -25,6 +25,6 @@ To clear NuGet Package Cache go to `Tools -> Options` and click **Clear Package 
 
 ![Clear Packages Cache](https://raw.githubusercontent.com/ServiceStack/Assets/master/img/wikis/myget/clear-package-cache.png)
 
-This option is not available in VS 2015+, but you can delete the Nuget packages from the NuGet cache folder with:
+This option is not available in VS 2015+, instead delete the Cached Nuget packages with:
 
     del %LOCALAPPDATA%\NuGet\Cache\*.nupkg /q
