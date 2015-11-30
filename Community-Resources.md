@@ -1,5 +1,7 @@
 ### Blog posts
 
+
+  - [Reactive Services with Servicestack and F#](http://kunjan.in/2015/11/reactive-services-with-servicestack-and-fsharp/) by [@kunjee](https://twitter.com/kunjee)
   - [Logging ServiceStack requests with Seq](http://www.wwwlicious.com/2015/10/25/logging-servicestack-requests-with-seq/) by [@wwwlicious](https://twitter.com/wwwlicious)
   - [ServiceStack exception enricher for Serilog](http://www.wwwlicious.com/2015/10/22/servicestackexception-enricher-for-serilog/) by [@wwwlicious](https://twitter.com/wwwlicious)
   - [Message based architectures empower polyglot developers](http://www.layoric.org/2015/10/message-based-architectures-empower.html) by [@layoric](https://twitter.com/layoric)
