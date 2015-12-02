@@ -125,7 +125,7 @@ public class Request : IReturn<Response>
 }
 ```
 
-Starting from a C# model, whilst naturally a better programatic fit also ends up being richer and more expressive than XSD's which supports additional metadata annotations like Attributes and Interfaces. 
+Starting from a C# model, whilst naturally a better programmatic fit also ends up being richer and more expressive than XSD's which supports additional metadata annotations like Attributes and Interfaces. 
 
 ### Enabled by default from v4.0.30+ ServiceStack Projects
 
@@ -161,3 +161,19 @@ The Add ServiceStack Reference dialog just takes the URL provided and requests t
 ## Limitations
 
 In order for Add ServiceStack Reference to work consistently across all supported languages without .NET semantic namespaces, DTO's includes an additional restriction where each Type must be uniquely named. You can get around this restriction by sharing the ServiceModel.dll where your DTO's are defined instead.
+
+## Using with IIS Windows Authentication
+
+If you have configured your NativeTypes service to run on IIS with Windows Authentication enabled, you need to ensure that the _/types_ routes are reachable and do not require the system-level authentication from IIS. To accomplish this, add the following to Web.config. 
+
+```xml
+<configuration>
+    <location path="types">
+        <system.web>
+            <authorization>
+                <allow users="?" />
+            </authorization>
+        </system.web>
+    </location>
+</configuration>
+```
