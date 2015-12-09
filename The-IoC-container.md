@@ -259,6 +259,43 @@ IContainerAdapter adapter = new AutofacIocAdapter(builder.Build());
 container.Adapter = adapter;
 ```
 
+### Use SimpleInjector
+
+```csharp
+public class SimpleInjectorIocAdapter : IContainerAdapter
+{
+    private readonly Container container;
+
+    public SimpleInjectorIocAdapter(Container container)
+    {
+        this.container = container;
+    }
+
+    public T Resolve<T>() 
+    {
+        return (T)this.container.GetInstance(typeof(T));
+    }
+
+    public T TryResolve<T>()
+    {
+        var registration = this.container.GetRegistration(typeof(T));
+        return registration == null ? default(T) : (T)registration.GetInstance();
+    }
+}
+```
+
+Then in the `AppHost` `Configure(Container container)` method you need to enable this adapter:
+
+```csharp
+//Create SinpleInjector IoC container
+Container container = new Container();
+//Now register all depedencies to your custom IoC container
+//...
+
+//Register SinpleInjector IoC container, so ServiceStack can use it
+container.Adapter = new SimpleInjectorIocAdapter (kernel);
+```
+
 ### Disposing of your services
 
 The `AppHost.Release(instance)` method gets called for every resolved service right after it's used. 
