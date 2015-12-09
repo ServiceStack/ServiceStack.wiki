@@ -293,7 +293,7 @@ Container container = new Container();
 //...
 
 //Register SinpleInjector IoC container, so ServiceStack can use it
-container.Adapter = new SimpleInjectorIocAdapter (kernel);
+container.Adapter = new SimpleInjectorIocAdapter (container);
 ```
 
 ### Disposing of your services
