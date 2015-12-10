@@ -287,12 +287,12 @@ public class SimpleInjectorIocAdapter : IContainerAdapter
 Then in the `AppHost` `Configure(Container container)` method you need to enable this adapter:
 
 ```csharp
-//Create SinpleInjector IoC container
+//Create SimpleInjector IoC container
 Container container = new Container();
 //Now register all depedencies to your custom IoC container
 //...
 
-//Register SinpleInjector IoC container, so ServiceStack can use it
+//Register SimpleInjector IoC container, so ServiceStack can use it
 container.Adapter = new SimpleInjectorIocAdapter (container);
 ```
 
