@@ -46,7 +46,7 @@ Whilst the ServiceStack IDEA Plugin will automatically add the Gradle reference 
 ```
 dependencies {
     compile fileTree(dir: 'libs', include: ['*.jar'])
-    compile 'net.servicestack:android:1.0.13'
+    compile 'net.servicestack:android:1.0.21'
 }
 ```
 
