@@ -50,7 +50,7 @@ dependencies {
 }
 ```
 
-This also lets you to change which ServiceStack Client library version you want to use, the example above uses **1.0.13**.
+This also lets you to change which ServiceStack Client library version you want to use, the example above uses **1.0.21**.
 
 ### [Add ServiceStack Reference](https://github.com/ServiceStack/ServiceStack/wiki/Add-ServiceStack-Reference)
 
