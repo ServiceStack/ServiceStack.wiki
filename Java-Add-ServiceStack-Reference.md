@@ -367,7 +367,7 @@ try {
 	ThrowTypeResponse response = testClient.post(request);
 }
 catch (WebServiceException webEx) {
-    ResponseStatus status = thrownError.getResponseStatus();
+    ResponseStatus status = webEx.getResponseStatus();
 	status.getMessage();    //= not here
     status.getStackTrace(); //= (Server StackTrace)
 }
@@ -398,7 +398,7 @@ client.postAsync(request, new AsyncResult<ThrowTypeResponse>() {
     public void error(Exception ex) {
         WebServiceException webEx = (WebServiceException)ex;
         
-        ResponseStatus status = thrownError.getResponseStatus();
+        ResponseStatus status = webEx.getResponseStatus();
         status.getMessage();    //= not here
         status.getStackTrace(); //= (Server StackTrace)
     }
