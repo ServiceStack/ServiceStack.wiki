@@ -708,7 +708,7 @@ Something else you'll notice is that some fields are annotated with the `@Serial
 This is automatically added for Kotlin keywords. The first time a Gson annotation is referenced it also 
 automatically includes the required Gson namespace imports. If needed, this can also be explicitly added by with:
 ```csharp
-JavaGenerator.AddGsonImport = true;
+KotlinGenerator.AddGsonImport = true;
 ```
 
 ### Kotlin Enums
