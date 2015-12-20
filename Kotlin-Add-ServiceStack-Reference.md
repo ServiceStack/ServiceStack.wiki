@@ -3,24 +3,24 @@
 ## [Kotlin](https://kotlinlang.org/) - a better language for Android and the JVM
 
 Whilst Java is the flagship language for the JVM, it's slow evolution, lack of modern features and distasteful
-language additions have grown it into an cumbersome language to develop with as seen in the 
+language additions have grown it into an cumbersome language to develop with, as illustrated in the 
 [C# 101 LINQ Examples in Java](https://github.com/mythz/java-linq-examples) where it's by far the worst of all 
-modern languages ported, making it a poor choice for a functional-style of programming that's especially painful
-for Android development which is stuck with Java 7.
+modern languages compared, making it a poor choice for a functional-style of programming that's especially painful
+for Android development which is stuck on Java 7.
 
-By contrast [Kotlin](https://kotlinlang.org/) ends up being one of the 
+By contrast [Kotlin](https://kotlinlang.org/) ended up being one of the 
 [best modern languages for functional programming](https://github.com/mythz/kotlin-linq-examples) that's 
 vastly more expressive, readable, maintainable and safer than Java. As Kotlin is being developed by JetBrains 
-it has great tooling support in **Android Studio**, **IntelliJ** and **Eclipse** and seamlessly integrates 
-with existing Java code where projects can mix-and-match Java and Kotlin code together in the same application - 
+it also has great tooling support in **Android Studio**, **IntelliJ** and **Eclipse** and seamlessly integrates 
+with existing Java code where projects can mix-and-match Java and Kotlin code together within the same application - 
 making Kotlin a very attractive and easy choice for Android Development.
 
 As we expect more Android and Java projects to be written in Kotlin in future we've added first-class 
 [Add ServiceStack Reference](https://github.com/ServiceStack/ServiceStack/wiki/Add-ServiceStack-Reference) 
 support for Kotlin with IDE integration in 
 [Android Studio](http://developer.android.com/tools/studio/index.html) and 
-[IntelliJ IDEA](https://www.jetbrains.com/idea/) where App Devlopers can create and updated an end-to-end typed 
-API with just a Menu Item click - providing a highly-productive workflow for consuming ServiceStack Services.
+[IntelliJ IDEA](https://www.jetbrains.com/idea/) where App Devlopers can create and update an end-to-end typed 
+API with just a Menu Item click - enabling a highly-productive workflow for consuming ServiceStack Services.
 
 ## Installing Kotlin
 
@@ -32,7 +32,7 @@ Then find and select the **Kotlin** plugin from the list and click **Install Plu
 
 ![](https://raw.githubusercontent.com/ServiceStack/Assets/master/img/wikis/kotlin/install-kotlin-plugins.png)
 
-Then restart Android Studio which will now load with the **Kotlin** plugin enabled.
+Subsequent Restarts of Android Studio will now load with the **Kotlin** plugin enabled.
 
 ### Configure Project to use Kotlin
 
@@ -90,12 +90,12 @@ reference by adding the dependency below:
 ```
 dependencies {
     compile fileTree(dir: 'libs', include: ['*.jar'])
-    compile 'net.servicestack:android:1.0.21'
+    compile 'net.servicestack:android:1.0.22'
 }
 ```
 
 This also lets you to change which ServiceStack Client library version you want to use, the example above uses 
-**1.0.21**. The **net.servicestack:android** dependency contains the `AndroidServiceClient` and 
+**1.0.22**. The **net.servicestack:android** dependency contains the `AndroidServiceClient` and 
 `JavaServiceClient` that your projects use to call remote ServiceStack Services using the typed Kotlin DTO's
 added to your project by the **Add ServiceStack Reference** feature.
 
@@ -612,6 +612,13 @@ client.ExceptionFilter = ExceptionFilter { res:HttpURLConnection?, ex ->
 }
 ```
 
+### More Usage Examples
+
+You can find more sync and async Kotlin ServiceClient examples in the links below:
+
+ - [Kotlin ServiceClient Tests](https://github.com/ServiceStack/ServiceStack.Java/tree/master/src/AndroidClient/kotlin/src/androidTest/java/test/servicestack/net/kotlin)
+ - [TechStacks Kotlin App](https://github.com/ServiceStackApps/TechStacksKotlinApp)
+
 ## Kotlin generated DTO Types
 
 Our goal with **Kotlin Add ServiceStack Reference** is to ensure a high-fidelity, idiomatic translation within 
@@ -851,7 +858,7 @@ To demonstrate Kotlin Native Types in action we've ported the Java
 Android App written in Kotlin to showcase the responsiveness and easy-of-use of leveraging 
 Kotlin Add ServiceStack Reference in Android Projects. 
 
-[![](https://raw.githubusercontent.com/ServiceStack/Assets/master/img/release-notes/techstacks-android-app.jpg)](https://github.com/ServiceStackApps/TechStacksAndroidApp)
+[![](https://raw.githubusercontent.com/ServiceStack/Assets/master/img/release-notes/techstacks-kotlin-app.png)](https://github.com/ServiceStackApps/TechStacksAndroidApp)
 
 Checkout the [TechStacks Kotlin Android App](https://github.com/ServiceStackApps/TechStacksKotlinApp) 
 repository for a nice overview of how it leverages Kotlin Native Types and iOS-inspired Data Binding to easily 
