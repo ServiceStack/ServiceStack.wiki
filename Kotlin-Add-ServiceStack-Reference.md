@@ -22,6 +22,15 @@ support for Kotlin with IDE integration in
 [IntelliJ IDEA](https://www.jetbrains.com/idea/) where App Devlopers can create and update an end-to-end typed 
 API with just a Menu Item click - enabling a highly-productive workflow for consuming ServiceStack Services.
 
+### Kotlin Android Resources
+
+To help getting started with Kotlin, we'll maintain links to useful resources helping to develop Android Apps 
+with Kotlin below:
+
+ - [Getting started with Android and Kotlin](https://kotlinlang.org/docs/tutorials/kotlin-android.html) _(kotlinlang.org)_
+ - [Kotlin for Android Developers](http://www.javaadvent.com/2015/12/kotlin-android.html) _(www.javaadvent.com)_
+ - [Android Development with Kotlin - Jake Wharton](https://www.youtube.com/watch?v=A2LukgT2mKc&feature=youtu.be)
+
 ## Installing Kotlin
 
 Kotlin support is enabled in Android Studio by installing the JetBrain's Kotlin plugin in project settings:
