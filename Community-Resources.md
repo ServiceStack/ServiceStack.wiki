@@ -1,6 +1,6 @@
 ### Blog posts
 
- - [AndroidServiceClient with Authentication](http://www.codeproject.com/Articles/1006484/AndroidServiceClient-with-Authentication) by [@NormDroid](http://www.codeproject.com/script/Membership/View.aspx?mid=164)
+  - [AndroidServiceClient with Authentication](http://www.codeproject.com/Articles/1006484/AndroidServiceClient-with-Authentication) by [@NormDroid](http://www.codeproject.com/script/Membership/View.aspx?mid=164)
   - [Reactive Services with Servicestack and F#](http://kunjan.in/2015/11/reactive-services-with-servicestack-and-fsharp/) by [@kunjee](https://twitter.com/kunjee)
   - [Logging ServiceStack requests with Seq](http://www.wwwlicious.com/2015/10/25/logging-servicestack-requests-with-seq/) by [@wwwlicious](https://twitter.com/wwwlicious)
   - [ServiceStack exception enricher for Serilog](http://www.wwwlicious.com/2015/10/22/servicestackexception-enricher-for-serilog/) by [@wwwlicious](https://twitter.com/wwwlicious)
