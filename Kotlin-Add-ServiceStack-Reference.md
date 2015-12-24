@@ -27,9 +27,9 @@ API with just a Menu Item click - enabling a highly-productive workflow for cons
 To help getting started with Kotlin, we'll maintain links to useful resources helping to develop Android Apps 
 with Kotlin below:
 
- - [Getting started with Android and Kotlin](https://kotlinlang.org/docs/tutorials/kotlin-android.html) _(kotlinlang.org)_
- - [Kotlin for Android Developers](http://www.javaadvent.com/2015/12/kotlin-android.html) _(javaadvent.com)_
- - [Android Development with Kotlin - Jake Wharton](https://www.youtube.com/watch?v=A2LukgT2mKc&feature=youtu.be) _(youtube.com)_
+ - [Getting started with Android and Kotlin](https://kotlinlang.org/docs/tutorials/kotlin-android.html) <small>_(kotlinlang.org)_</small>
+ - [Kotlin for Android Developers](http://www.javaadvent.com/2015/12/kotlin-android.html) <small>_(javaadvent.com)_</small>
+ - [Android Development with Kotlin - Jake Wharton](https://www.youtube.com/watch?v=A2LukgT2mKc&feature=youtu.be) <small>_(youtube.com)_</small>
 
 ## Installing Kotlin
 
