@@ -28,8 +28,8 @@ To help getting started with Kotlin, we'll maintain links to useful resources he
 with Kotlin below:
 
  - [Getting started with Android and Kotlin](https://kotlinlang.org/docs/tutorials/kotlin-android.html) _(kotlinlang.org)_
- - [Kotlin for Android Developers](http://www.javaadvent.com/2015/12/kotlin-android.html) _(www.javaadvent.com)_
- - [Android Development with Kotlin - Jake Wharton](https://www.youtube.com/watch?v=A2LukgT2mKc&feature=youtu.be)
+ - [Kotlin for Android Developers](http://www.javaadvent.com/2015/12/kotlin-android.html) _(javaadvent.com)_
+ - [Android Development with Kotlin - Jake Wharton](https://www.youtube.com/watch?v=A2LukgT2mKc&feature=youtu.be) _(youtube.com)_
 
 ## Installing Kotlin
 
