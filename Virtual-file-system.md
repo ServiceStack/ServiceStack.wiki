@@ -21,12 +21,12 @@ See the ServiceStack.Gap project for different examples of how to create single 
 
 ### Registering additional Virtual Path Providers
 
-An easy way to register additional VirtualPath Providers in ServiceStack is to override the `GetVirtualPathProviders()` method in your AppHost where you can add, remove, or re-order existing providers to change their priority. E.g. we can use this to provide an elegant solution for minifying static `.html`, `.css` and `.js` resources by simply pre-loading a new **InMemory Virtual FileSystem** with minified versions of existing files and giving the Memory FS a higher precedence so any matching requests serve up the minified version first with:
+An easy way to register additional VirtualPath Providers in ServiceStack is to override the `GetVirtualFileSources()` method in your AppHost where you can add, remove, or re-order existing providers to change their priority. E.g. we can use this to provide an elegant solution for minifying static `.html`, `.css` and `.js` resources by simply pre-loading a new **InMemory Virtual FileSystem** with minified versions of existing files and giving the Memory FS a higher precedence so any matching requests serve up the minified version first with:
 
 ```csharp
-public override List<IVirtualPathProvider> GetVirtualPathProviders()
+public override List<IVirtualPathProvider> GetVirtualFileSources()
 {
-    var existingProviders = base.GetVirtualPathProviders();
+    var existingProviders = base.GetVirtualFileSources();
     var memFs = new InMemoryVirtualPathProvider(this);
 
     //Get FileSystem Provider
