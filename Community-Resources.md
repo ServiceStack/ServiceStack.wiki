@@ -1,5 +1,6 @@
 ### Blog posts
 
+  - [Uploading Images – ServiceStack and Dropzone](http://buildclassifieds.com/2016/01/08/uploading-images-servicestack-and-dropzone/) by [@markholdt](http://buildclassifieds.com/author/markholdt/)
   - [AndroidServiceClient with Authentication](http://www.codeproject.com/Articles/1006484/AndroidServiceClient-with-Authentication) by [@NormDroid](http://www.codeproject.com/script/Membership/View.aspx?mid=164)
   - [Reactive Services with Servicestack and F#](http://kunjan.in/2015/11/reactive-services-with-servicestack-and-fsharp/) by [@kunjee](https://twitter.com/kunjee)
   - [Logging ServiceStack requests with Seq](http://www.wwwlicious.com/2015/10/25/logging-servicestack-requests-with-seq/) by [@wwwlicious](https://twitter.com/wwwlicious)
