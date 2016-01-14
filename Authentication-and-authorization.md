@@ -714,7 +714,7 @@ OAuth Providers can use `ClientId` and `ClientSecret` aliases instead of `Consum
 
 <a name="community"></a>
 # Community Resources
-
+  - [Step-by-step Facebook Authentication using ServiceStack] (http://buildclassifieds.com/2016/01/14/facebookauth/) by Mark H
   - [How to return JSV formatted collection types from SQL Server in OrmLite](http://blog.falafel.com/Blogs/adam-anderson/2013/10/28/how-to-return-jsv-formatted-collection-types-from-sql-server-to-servicestack.ormlite) by [AdamAnderson](http://blog.falafel.com/blogs/AdamAnderson)
   - [How to migrate ASP.NET Membership users to ServiceStack](http://blog.falafel.com/Blogs/adam-anderson/2013/10/23/how-to-migrate-asp.net-membership-users-to-servicestack) by [AdamAnderson](http://blog.falafel.com/blogs/AdamAnderson)
   - [Authentication in Service Stack REST Services](http://www.binaryforge-software.com/wpblog/?p=242) by [@binaryforge](https://twitter.com/binaryforge)
