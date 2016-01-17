@@ -140,6 +140,7 @@ public interface ServiceClient {
 The primary concession is due to Java's generic type erasure which forces the addition overloads that include a `Class` parameter for specifying the response type to deserialize into as well as a `Type` parameter overload which does the same for generic types. These overloads aren't required for API's that accept a Request DTO annotated with `IReturn<T>` interface marker as we're able to encode the Response Type in code-generated Request DTO classes.
 
 ### JsonServiceClient Usage
+
 To get started you'll just need an instance of `JsonServiceClient` initialized with the **BaseUrl** of the remote ServiceStack instance you want to access, e.g:
 
 ```java
@@ -198,6 +199,44 @@ HttpURLConnection httpRes = client.get("https://servicestack.net/img/logo.png");
 byte[] imgBytes = Utils.readBytesToEnd(httpRes);
 Bitmap img = BitmapFactory.decodeByteArray(imgBytes, 0, imgBytes.length);
 ```
+
+
+### Integrated Basic Auth
+
+HTTP Basic Auth is supported in `JsonServiceClient` following the implementation in .NET Service Client
+where you can specify the users credentials and whether you always want to send Basic Auth with each request by:
+
+```java
+client.setCredentials(userName, password);
+client.setAlwaysSendBasicAuthHeaders(true);
+
+TestAuthResponse response = client.get(new TestAuth());
+```
+
+It also supports processing challenged 401 Auth HTTP responses where it will transparently replay the failed 
+request with the Basic Auth Headers:
+
+```java
+client.setCredentials(userName, password);
+
+TestAuthResponse response = client.get(new TestAuth());
+```
+
+Although this has the additional latency of waiting for a failed 401 response before sending an authenticated request.
+
+### Cookies-enabled Service Client
+
+The `JsonServiceClient` initializes a `CookieManager` in its constructor to enable any Cookies received to
+be added on subsequent requests to allow you to make authenticated requests after authenticating, e.g:
+
+```java
+AuthenticateResponse authResponse = client.post(new Authenticate()
+    .setProvider("credentials")
+    .setUserName(userName)
+    .setPassword(password));
+
+TestAuthResponse response = client.get(new TestAuth());
+``` 
 
 ### AndroidServiceClient
 Unlike .NET, Java doesn't have an established Async story or any language support that simplifies execution and composition of Async tasks, as a result the Async story on Android is fairly fragmented with multiple options built-in for executing non-blocking tasks on different threads including:
