@@ -292,7 +292,7 @@ for the Stripe API to return any optional fields like **total_count**.
 
 ```csharp
 [Route("/customers")]
-public class GetStripeCustomers : IGet, IReturn<StripeCollection<StripeCustomer>>, IUrlFilter
+public class GetStripeCustomers : IGet, IReturn<StripeCollection<Customer>>, IUrlFilter
 {
     public GetStripeCustomers() 
     {
