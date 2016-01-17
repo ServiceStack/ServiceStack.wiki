@@ -274,6 +274,56 @@ new RequestDto().ToOneWayUrl();
 new RequestDto().ToReplyUrl();
 ```
 
+### Customize urls used with `IUrlFilter`
+
+Request DTO's can customize urls used in Service Clients or any libraries using ServiceStack's typed 
+[Reverse Routing](https://github.com/ServiceStack/ServiceStack/wiki/Routing#reverse-routing) by having 
+Request DTO's implement 
+[IUrlFilter](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/IUrlFilter.cs).
+
+ServiceStack's [Stripe Gateway](https://github.com/ServiceStack/Stripe) takes advantage of ServiceStack's
+typed Routing feature to implement its 
+[Open-Ended, Declarative Message-based APIs](https://github.com/ServiceStack/Stripe#open-ended-declarative-message-based-apis)
+with minimal effort.
+
+In order to match Stripe's unconventional syntax for specifying arrays on the QueryString of their 3rd party
+REST API we use `IUrlFilter` to customize the url that's used. E.g. we need to specify `include[]` in order
+for the Stripe API to return any optional fields like **total_count**.
+
+```csharp
+[Route("/customers")]
+public class GetStripeCustomers : IGet, IReturn<StripeCollection<StripeCustomer>>, IUrlFilter
+{
+    public GetStripeCustomers() 
+    {
+        Include = new[] { "total_count" };
+    }
+
+    [IgnoreDataMember]
+    public string[] Include { get; set; }
+
+    public string ToUrl(string absoluteUrl)
+    {
+        return Include == null ? absoluteUrl 
+            : absoluteUrl.AddQueryParam("include[]", string.Join(",", Include));
+    }
+}
+```
+
+> `[IgnoreDataMember]` is used to hide the property being emitted using the default convention
+
+Which when sending the Request DTO:
+
+```csharp
+var response = client.Get(new GetStripeCustomers());
+```
+
+Generates and sends the relative url:
+
+    /customers?include[]=total_count
+
+Which has the effect of populating the `TotalCount` property in the typed `StripeCollection<StripeCustomer>` response.
+
 ## Routing Metadata
 
 Most of the metadata ServiceStack knows about your services are accessible internally via `HostContext.Config.Metadata` from within ServiceStack and externally via the `/operations/metadata` route. A link to the **Operations Metadata** page is displayed at the bottom of the /metadata when in ServiceStack is in `DebugMode`.
