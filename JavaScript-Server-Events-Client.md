@@ -1,4 +1,4 @@
-Like ServiceStack's other JavaScript interop libraries, the client bindings for ServiceStack's Server Events is in ServiceStack's JavaScript client bindings `/js/ss-utils.js` that's embedded in `ServiceStack.dll` and available from any page with:
+Like ServiceStack's other JavaScript interop libraries, the client bindings for ServiceStack's Server Events is in ServiceStack's JavaScript client bindings [/js/ss-utils.js](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/js/ss-utils.js) that's embedded in `ServiceStack.dll` and available from any page with:
 
 ```html
 <script src="/js/ss-utils.js"></script>
@@ -280,4 +280,3 @@ Whilst Named Receivers are used to handle messages sent to a specific namespaced
 > React.js port of ServerEvents Chat using React, Reflux and new **ReactJS App** VS.NET Template
 
 [![React Chat](https://raw.githubusercontent.com/ServiceStack/Assets/master/img/livedemos/chat-react-multichannels.png)](http://react-chat.servicestack.net?channels=home,work,play)
-
