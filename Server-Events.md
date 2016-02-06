@@ -383,3 +383,27 @@ If your web server is configured to automatically buffer the response it will de
 ```
 
 Alternatively you can switch to use Visual Studio Development Server which doesn't buffer by default.
+
+## ServerEvent Examples
+
+## [Chat](https://github.com/ServiceStackApps/Chat)
+
+> Feature-rich Single Page Chat App, showcasing Server Events support in 170 lines of JavaScript!
+
+[![](https://raw.githubusercontent.com/ServiceStack/Assets/master/img/livedemos/chat.png)](http://chat.servicestack.net)
+
+## [React Chat](https://github.com/ServiceStackApps/Chat-React)
+
+> React.js port of ServerEvents Chat using React, Reflux and new **ReactJS App** VS.NET Template
+
+[![React Chat](https://raw.githubusercontent.com/ServiceStack/Assets/master/img/livedemos/chat-react-multichannels.png)](http://react-chat.servicestack.net?channels=home,work,play)
+
+## [React Chat Desktop](https://github.com/ServiceStackApps/ReactChatApps)
+
+> Built with [React Desktop Apps](https://github.com/ServiceStackApps/ReactDesktopApps)
+VS.NET template and packaged into a native Desktop App for Windows and OSX - showcasing synchronized 
+real-time control of multiple Windows Apps:
+
+[![](https://raw.githubusercontent.com/ServiceStack/Assets/master/img/livedemos/react-desktop-apps/dancing-windows.png)](https://youtu.be/-9kVqdPbqOM)
+
+> Downloads for [Windows, OSX, Linux and Web](https://github.com/ServiceStackApps/ReactChatApps#downloads)
