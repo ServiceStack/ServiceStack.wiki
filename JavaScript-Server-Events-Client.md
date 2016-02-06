@@ -280,3 +280,13 @@ Whilst Named Receivers are used to handle messages sent to a specific namespaced
 > React.js port of ServerEvents Chat using React, Reflux and new **ReactJS App** VS.NET Template
 
 [![React Chat](https://raw.githubusercontent.com/ServiceStack/Assets/master/img/livedemos/chat-react-multichannels.png)](http://react-chat.servicestack.net?channels=home,work,play)
+
+## [React Chat Desktop](https://github.com/ServiceStackApps/ReactChatApps)
+
+Built with [React Desktop Apps](https://github.com/ServiceStackApps/ReactDesktopApps)
+VS.NET template and packaged into a native Desktop App for Windows and OSX - showcasing synchronized 
+real-time control of multiple Windows Apps:
+
+[![](https://raw.githubusercontent.com/ServiceStack/Assets/master/img/livedemos/react-desktop-apps/dancing-windows.png)](https://youtu.be/-9kVqdPbqOM)
+
+> Downloads for [Windows, OSX, Linux and Web](https://github.com/ServiceStackApps/ReactChatApps#downloads)
