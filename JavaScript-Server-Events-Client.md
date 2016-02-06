@@ -283,7 +283,7 @@ Whilst Named Receivers are used to handle messages sent to a specific namespaced
 
 ## [React Chat Desktop](https://github.com/ServiceStackApps/ReactChatApps)
 
-Built with [React Desktop Apps](https://github.com/ServiceStackApps/ReactDesktopApps)
+> Built with [React Desktop Apps](https://github.com/ServiceStackApps/ReactDesktopApps)
 VS.NET template and packaged into a native Desktop App for Windows and OSX - showcasing synchronized 
 real-time control of multiple Windows Apps:
 
