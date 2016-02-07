@@ -1,5 +1,6 @@
 ### Blog posts
 
+  - [Using IdentityServer 4 with ServiceStack and Angular](http://estynedwards.com/blog/2016/01/30/ServiceStack-IdentityServer-Angular/) by [@estynedwards](https://twitter.com/estynedwards)
   - [Using Slack for Logging (with ServiceStack)](http://buildclassifieds.com/2016/02/01/using-slack-for-logging-with-servicestack/) by [@markholdt](https://twitter.com/markholdt)
   - [ElasticSearch and ServiceStack](http://buildclassifieds.com/2016/01/22/elasticsearch-and-servicestack/) by [@markholdt](https://twitter.com/markholdt)
   - [Adding Facebook Authentication using ServiceStack](http://buildclassifieds.com/2016/01/14/facebookauth/) by [@markholdt](https://twitter.com/markholdt)
