@@ -1,5 +1,6 @@
 ### Blog posts
 
+  - [ServiceStack and Razor Forms](https://visualstudiomagazine.com/Articles/2016/02/01/ServiceStack-and-Razor-Forms.aspx) by [@dotnetmvp](https://twitter.com/dotnetmvp)
   - [Using IdentityServer 4 with ServiceStack and Angular](http://estynedwards.com/blog/2016/01/30/ServiceStack-IdentityServer-Angular/) by [@estynedwards](https://twitter.com/estynedwards)
   - [Using Slack for Logging (with ServiceStack)](http://buildclassifieds.com/2016/02/01/using-slack-for-logging-with-servicestack/) by [@markholdt](https://twitter.com/markholdt)
   - [ElasticSearch and ServiceStack](http://buildclassifieds.com/2016/01/22/elasticsearch-and-servicestack/) by [@markholdt](https://twitter.com/markholdt)
