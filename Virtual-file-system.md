@@ -87,6 +87,18 @@ Plugins.Add(new RazorFormat {
 });
 ```
 
+### Changing Physical File Path
+
+You can change the physical root path from where ServiceStack serves your files from by changing `Config.WebHostPhysicalPath`, e.g. the current directory for self-hosts is where the **.exe** is run from, during development this is typically `\bin\Release`. You can change the self-host to serve files from your project folder with:
+
+```csharp
+SetConfig(new HostConfig {
+    WebHostPhysicalPath = "~/".MapProjectPath()
+});
+```
+
+> Where `string.MapProjectPath()` is just an extension method that goes back 2 directories `~\..\..` - resolving the project folder from the Debug/Release bin folders.
+
 ## Overriding Embedded Resources with Static Files
 
 The VFS supports multiple file source locations where you can override embedded files by including your own custom files in the same location as the embedded files. We can see how this works by overriding the built-in templates used in metadata pages:
