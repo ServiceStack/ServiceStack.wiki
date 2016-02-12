@@ -257,6 +257,23 @@ var cart = base.SessionBag.Get<Cart>("cart");
 
 You can now make a Session-enabled request with HTTP Headers instead of Cookies. The Session HTTP Headers have a `X-` prefix before the Session Id, i.e: `X-ss-id`, `X-ss-pid` and `X-ss-opts`.
 
+## Inspecting persisted User Sessions
+
+ServiceStack Sessions are just serialized POCO's stored in the Registered `ICacheClient` at the following key:
+
+    urn:iauthsession:{SessionId}
+
+Where `{SessionId}` is either the users `ss-id` or `ss-pid` cookie depending on whether the user was authenticated with `RememberMe=true` which instructs ServiceStack to save the session against the `ss-pid` permanent cookie - this preference is stored in the `ss-opt=perm` cookie.
+
+Since they're just plain POCO's stored at a predictable key format, we can easily iterate through all user sessions by using the `ICacheClient` API's directly, e.g:
+
+```csharp
+var sessionPattern = IdUtils.CreateUrn<IAuthSession>(""); //= urn:iauthsession:
+var sessionKeys = Cache.GetKeysStartingWith(sessionPattern).ToList();
+
+var allSessions = Cache.GetAll<IAuthSession>(sessionKeys);
+```
+
 # Community Resources
 
   - [Sliding session expirations in ServiceStack](http://teadriven.me.uk/2013/02/14/sliding-sessions-in-service-stack/) by [@teadriven](https://twitter.com/teadriven)
