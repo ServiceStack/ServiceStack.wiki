@@ -157,6 +157,48 @@ Behind the scenes ServiceStack captures all metadata on your Services DTO's incl
 
 This model is then used to generate the generated types, which for C# is at `/types/csharp`.
 
+### Excluding Types from Add ServiceStack Reference
+
+To remove a type from the metadata and code generation you can annotate Request DTO's with `[Exclude(Feature.Metadata)]`, e.g:
+
+```csharp
+[Exclude(Feature.Metadata)]
+public class ExcludedFromMetadata
+{
+    public int Id { get; set; }
+}
+```
+
+An alternative is it add it to the `IgnoreTypes` collection in the NativeTypes Feature Metadata Config in your AppHost:
+
+```csharp
+var nativeTypes = this.GetPlugin<NativeTypesFeature>();
+nativeTypes.MetadataTypesConfig.IgnoreTypes.Add(typeof(TypeToIgnore));
+```
+
+If you only want to limit code generation based on where the reference is being added from you can use the 
+[Restrict Attribute](https://github.com/ServiceStack/ServiceStack/wiki/Restricting-Services), 
+E.g you can limit types to only appear when the reference is added from localhost:
+
+```csharp
+[Restrict(LocalhostOnly = true)]
+public class ResrtictedToLocalhost { }
+```
+
+Or when added from within an internal network:
+
+```csharp
+[Restrict(InternalOnly = true)]
+public class RestrictedToInternalNetwork { }
+```
+
+There's also the rarer option when you only want a service accessible from external requests with:
+
+```csharp
+[Restrict(ExternalOnly = true)]
+public class RestrictedToExternalRequests { }
+```
+
 ### How it works
 
 The Add ServiceStack Reference dialog just takes the URL provided and requests the appropriate route for the current project. Eg, for C#, the path used is at `/types/csharp`. The defaults are specified by the server and the resultant DTOs are saved and added the the project as {Name}.dtos.{LanguageExtension}. The `Update ServiceStack Reference` menu is available when any file matches same naming convention of {Name}.dtos.{LanguageExtension}. An update then looks at the comments at the top of the file and parses them to provide overrides when requesting new DTOs from the server. ServiceStackVS also watches these DTO files for updates, so just by saving them these files are updated from the server.
