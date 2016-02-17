@@ -28,7 +28,9 @@ public interface IHasResponseFilter
 }
 ```
 
-> Note: Method-level filter attributes are always executed just before/after the Service, i.e. the Priority is only scoped and sorted between other method-level attributes.
+### Action Filter Attributes
+
+Method-level filter attributes are always executed just before/after the Service, i.e. the Priority is only scoped and sorted between other method-level attributes.
 
 ## Filter Attributes Example
 
