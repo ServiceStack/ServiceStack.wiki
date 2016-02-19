@@ -275,6 +275,26 @@ It supports multiple queryString filters and switches so you filter out related 
 
 The [RequestLogsService](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/Admin/RequestLogsService.cs) is just a simple C# service under-the-hood but is a good example of how a little bit of code can provide a lot of value in ServiceStack's by leveraging its generic, built-in features.
 
+## [[Encrypted Messaging]]
+
+The Encrypted Messaging feature enables a secure channel for all Services to offer protection to clients who can now easily send and receive encrypted messages over unsecured HTTP by registering the EncryptedMessagesFeature plugin:
+
+```csharp
+Plugins.Add(new EncryptedMessagesFeature {
+    PrivateKeyXml = ServerRsaPrivateKeyXml
+});
+```
+
+Where `PrivateKeyXml` is the Servers RSA Private Key Serialized as XML. See the [Encrypted Messaging docs](https://github.com/ServiceStack/ServiceStack/wiki/Encrypted-Messaging) for more info.
+
+## [[Cancellable Requests]]
+
+The Cancellable Requests Feature makes it easy to design long-running Services that are cancellable with an external Web Service Request. To enable this feature, register the CancellableRequestsFeature plugin:
+
+```csharp
+Plugins.Add(new CancellableRequestsFeature());
+```
+
 ### Web Sudo
 
 A common UX in some websites is to add an extra layer of protection for **super protected** functionality by getting users to re-confirm their password verifying it's still them using the website, common in places like confirming a financial transaction. 
