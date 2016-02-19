@@ -214,7 +214,7 @@ An example AuthFeature registration (taken from the [SocialBootstrapApi](https:/
 Plugins.Add(new AuthFeature(
     () => new CustomUserSession(), //Use your own typed Custom UserSession type
     new IAuthProvider[] {
-        new CredentialsAuthProvider(),         //HTML Form post of UserName/Password credentials
+        new CredentialsAuthProvider(),         //HTML Form post of UserName/Password
         new TwitterAuthProvider(appSettings),  //Sign-in with Twitter
         new FacebookAuthProvider(appSettings), //Sign-in with Facebook
         new BasicAuthProvider(),               //Sign-in with Basic Auth
