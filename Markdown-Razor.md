@@ -278,7 +278,7 @@ selecting a custom template:
 
 #### With Markdown Razor
 
-    @Layout http://www.servicestack.net/docs/websiteTemplate
+    @Layout ~/websiteTemplate
 
     # About this Site
 
@@ -308,7 +308,7 @@ And you use in your website template like so:
 Markdown Razor supports the same **@section** construct but allows you to embed it in your template
 via the standard variable substitution convention, e.g:
 
-    @Layout http://www.servicestack.net/docs/websiteTemplate
+    @Layout ~/websiteTemplate
 
     # About this Site
 
