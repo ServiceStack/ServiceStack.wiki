@@ -28,12 +28,13 @@
     7. [[Routing]]
     8. [[Service return types]]
     9. [[Customize HTTP Responses]]
-    10. [[Plugins]]
-    11. [Validation](https://github.com/ServiceStack/ServiceStack/wiki/Validation)
-    12. [[Error Handling]]
-    13. [[Security]]
-    14. [[Debugging]]
-    15. [JavaScript Client Library (ss-utils.js)](https://github.com/ServiceStack/ServiceStack/wiki/ss-utils.js-JavaScript-Client-Library)
+    10. [[Customize JSON Responses]]
+    11. [[Plugins]]
+    12. [Validation](https://github.com/ServiceStack/ServiceStack/wiki/Validation)
+    13. [[Error Handling]]
+    14. [[Security]]
+    15. [[Debugging]]
+    16. [JavaScript Client Library (ss-utils.js)](https://github.com/ServiceStack/ServiceStack/wiki/ss-utils.js-JavaScript-Client-Library)
 
 3. Clients
     1. [Overview](https://github.com/ServiceStack/ServiceStack/wiki/Clients-overview)
