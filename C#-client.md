@@ -221,10 +221,15 @@ public class BuiltInTypesService : Service
 }
 ```
 
+### Accessing client raw responses
+
 Which let you access the results as you would a normal response:
+
 ```csharp
-HttpWebResponse response = client.Get(new Headers { Text = "World" });
-response.Headers["X-Response"] // "World"
+using (HttpWebResponse response = client.Get(new Headers { Text = "World" }))
+{
+    response.Headers["X-Response"] // "World"
+}
 
 string response = client.Get(new Strings { Text = "World" });
 response // Hello, World
@@ -234,18 +239,20 @@ byte[] response = client.Get(new Bytes {
 });
 var guid = new Guid(response);
 
-Stream response = client.Get(new Streams { 
+Stream stream = client.Get(new Streams { 
     Text = Guid.NewGuid().ToString() 
 });
-using (response)
+using (stream) {
     var guid = new Guid(response.ReadFully());
+}
 ```
 
 All these APIs are also available asynchronously as well:
 ```csharp
-HttpWebResponse response = await client.GetAsync(
-    new Strings { Text = "Test" });
-response.Headers["X-Response"] // "World"
+using (HttpWebResponse response = await client.GetAsync(
+    new Strings { Text = "Test" })) {
+    response.Headers["X-Response"] // "World"
+}
 
 string response = await client.GetAsync(
     new Strings { Text = "World" });
@@ -256,11 +263,10 @@ byte[] response = await client.GetAsync(new Bytes {
 });
 var guid = new Guid(response);
 
-Stream response = await client.GetAsync(new Streams { 
+Stream stream = await client.GetAsync(new Streams { 
     Text = Guid.NewGuid().ToString() 
 });
-using (response) 
-{
+using (stream) {
     var guid = new Guid(response.ReadFully());
 }
 ```
