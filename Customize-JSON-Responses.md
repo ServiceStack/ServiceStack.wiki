@@ -8,9 +8,9 @@ public override void Configure(Container container)
     JsConfig.EmitLowercaseUnderscoreNames = true; 
     JsConfig.ExcludeDefaultValues = true;
 
-    //Change how Drawing.Color enums are serialized:
-    JsConfig<System.Drawing.Color>.SerializeFn = c => 
-        c.ToString().Replace("Color ","").Replace("[","").Replace("]","");
+    JsConfig<Guid>.SerializeFn = guid => guid.ToString("D");
+    JsConfig<TimeSpan>.SerializeFn = time => 
+        (time.Ticks < 0 ? "-" : "") + time.ToString("hh':'mm':'ss'.'fffffff");
 }
 ```
 
