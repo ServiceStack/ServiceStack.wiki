@@ -70,31 +70,29 @@ public interface IServerEvents : IDisposable
 {
     // External API's
     void NotifyAll(string selector, object message);
-
     void NotifyChannel(string channel, string selector, object message);
-
     void NotifySubscription(string subscriptionId, string selector, object message, string channel = null);
-
     void NotifyUserId(string userId, string selector, object message, string channel = null);
-
     void NotifyUserName(string userName, string selector, object message, string channel = null);
-
     void NotifySession(string sspid, string selector, object message, string channel = null);
 
     SubscriptionInfo GetSubscriptionInfo(string id);
-
     List<SubscriptionInfo> GetSubscriptionInfosByUserId(string userId);
 
     // Admin API's
     void Register(IEventSubscription subscription, Dictionary<string, string> connectArgs = null);
-
     void UnRegister(string subscriptionId);
 
     long GetNextSequence(string sequenceId);
 
-    // Client API's
-    List<Dictionary<string, string>> GetSubscriptionsDetails(string channel = null);
+    int RemoveExpiredSubscriptions();
 
+    void SubscribeToChannels(string subscriptionId, string[] channels);
+    void UnsubscribeFromChannels(string subscriptionId, string[] channels);
+
+    // Client API's
+    List<Dictionary<string, string>> GetSubscriptionsDetails(params string[] channels);
+    List<Dictionary<string, string>> GetAllSubscriptionsDetails();
     bool Pulse(string subscriptionId);
 
     // Clear all Registrations
