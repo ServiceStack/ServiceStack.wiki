@@ -55,12 +55,13 @@ _This is the documentation about the core web service framework. Please see the 
     7. [[Routing]]
     8. [[Service return types]]
     9. [[Customize HTTP Responses]]
-    10. [[Plugins]]
-    11. [Validation](https://github.com/ServiceStack/ServiceStack/wiki/Validation)
-    12. [[Error Handling]]
-    13. [[Security]]
-    14. [[Debugging]]
-    15. [JavaScript Client Library (ss-utils.js)](https://github.com/ServiceStack/ServiceStack/wiki/ss-utils.js-JavaScript-Client-Library)
+    10. [[Customize JSON Responses]]
+    12. [[Plugins]]
+    13. [Validation](https://github.com/ServiceStack/ServiceStack/wiki/Validation)
+    14. [[Error Handling]]
+    15. [[Security]]
+    16. [[Debugging]]
+    17. [JavaScript Client Library (ss-utils.js)](https://github.com/ServiceStack/ServiceStack/wiki/ss-utils.js-JavaScript-Client-Library)
 
 3. Clients
     1. [Overview](https://github.com/ServiceStack/ServiceStack/wiki/Clients-overview)
