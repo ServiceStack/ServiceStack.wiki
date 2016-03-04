@@ -1,6 +1,6 @@
 ### [AutoQuery Viewer](https://github.com/ServiceStack/Admin)
 
-If you're just getting started AutoQuery we also recommend installing [AutoQuery Viewer](https://github.com/ServiceStack/Admin) which provides an instant UI to quickly browse and query all your AutoQuery Services that provides a fast way to explore AutoQuery features and construct AutoQuery requests through a Simple UI.
+If you're just getting started AutoQuery we also recommend registering the [AutoQuery Viewer](https://github.com/ServiceStack/Admin) Plugin which provides an instant UI to quickly browse and query all your AutoQuery Services that provides a fast way to explore AutoQuery features and construct AutoQuery requests through a Simple UI.
 
 # AutoQuery - Instant Queryable APIs
 
