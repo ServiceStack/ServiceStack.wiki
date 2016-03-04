@@ -162,9 +162,9 @@ public class MyQueryServices : Service
     public IAutoQuery AutoQuery { get; set; }
 
     //Override with custom implementation
-    public object Any(FindMovies request)
+    public object Any(FindMovies query)
     {
-        var q = AutoQuery.CreateQuery(request, Request.GetRequestParams());
+        var q = AutoQuery.CreateQuery(query, base.Request);
         return AutoQuery.Execute(request, q);
     }
 }
@@ -175,10 +175,19 @@ This is essentially what the AutoQuery feature generates for each `IQuery` Reque
 We can inspect the 2 lines to understand how AutoQuery works:
 
 ```csharp
-var q = AutoQuery.CreateQuery(dto, Request.GetRequestParams());
+var q = AutoQuery.CreateQuery(query, base.Request);
 ```
 
-The first line constructs an [OrmLite SqlExpression](https://github.com/ServiceStack/ServiceStack.OrmLite/#examples) from typed properties on the Request DTO as well as any untyped key/value pairs on the HTTP Requests **QueryString** or **FormData**.
+Is an equivalent short-hand version for: 
+
+```csharp
+Dictionary<string,string> queryArgs = Request.GetRequestParams();
+var q = AutoQuery.CreateQuery(dto, queryArgs, Request);
+```
+
+Which constructs an [OrmLite SqlExpression](https://github.com/ServiceStack/ServiceStack.OrmLite/#examples) 
+from typed properties on the Request DTO as well as any untyped key/value pairs on the HTTP Requests 
+**QueryString** or **FormData**.
 
 At this point you can inspect the SqlExpression that AutoQuery has constructed or append any additional custom criteria to limit the scope of the request like limiting results to the authenticated user.
 
@@ -697,6 +706,27 @@ Once enabled you can use the `_select`, `_from`, `_where` modifiers to append cu
 
 Whilst Raw SqlFilters affect the query executed, they don't change what Response DTO is returned.
 
+
+## Customizable Fields
+
+You can also customize which fields you want returned using the `Fields` property available on all AutoQuery Services, e.g:
+
+    ?Fields=Id,Name,Description,JoinTableId
+
+The Fields still need to be defined on the Response DTO as this feature doesn't change the Response
+DTO Schema, only which fields are populated. This does change the underlying RDBMS SELECT that's executed, 
+also benefiting from reduced bandwidth between your RDBMS and App Server.
+
+A useful [JSON customization](https://github.com/ServiceStack/ServiceStack/wiki/Customize-JSON-Responses) 
+that you can add when specifying custom fields is `ExcludeDefaultValues`, e.g:
+
+    /query?Fields=Id,Name,Description,JoinTableId&jsconfig=ExcludeDefaultValues
+
+Which will remove any value type fields with a **default value** from the JSON response, e.g:
+    
+ - [github.servicestack.net/repos.json?fields=Name,Homepage,Language,Updated_At](http://github.servicestack.net/repos.json?fields=Name,Homepage,Language,Updated_At)
+ - [github.servicestack.net/repos.json?fields=Name,Homepage,Language,Updated_At&jsconfig=ExcludeDefaultValues](http://github.servicestack.net/repos.json?fields=Name,Homepage,Language,Updated_At&jsconfig=ExcludeDefaultValues)
+
 ## Paging and Ordering
 
 Some functionality defined on the core `IQuery` interface and available to all queries is the ability to page and order results:
@@ -786,6 +816,30 @@ ServiceStack provides a number of ways to [request your preferred content-type](
 
     /rockstars.csv
     /movies.csv?ratings=G,PG-13
+
+## Named Connection
+
+AutoQuery can also easily be configured to query any number of different databases registered in your AppHost. 
+
+In the example below we configure our main RDBMS to use SQL Server and register a **Named Connection** 
+to point to a **Reporting** PostgreSQL RDBMS:
+
+```csharp
+var dbFactory = new OrmLiteConnectionFactory(connString, SqlServer2012Dialect.Provider);
+container.Register<IDbConnectionFactory>(dbFactory);
+
+dbFactory.RegisterConnection("Reporting", pgConnString, PostgreSqlDialect.Provider);
+```
+
+Any normal AutoQuery Services like `QueryOrders` will use the default SQL Server connection whilst 
+`QuerySales` will execute its query on the PostgreSQL `Reporting` Database instead:
+
+```csharp
+public class QueryOrders : QueryBase<Order> {}
+
+[NamedConnection("Reporting")]
+public class QuerySales : QueryBase<Sales> {}
+```
 
 ## Include Aggregates in AutoQuery
 
@@ -1045,6 +1099,22 @@ Which will now get AutoQuery to execute your implementations instead.
 
 
 # AutoQuery Examples
+
+## AutoQuery Viewer
+
+AutoQuery Viewer provides an instant UI for constructing and browsing your 
+[AutoQuery](https://github.com/ServiceStack/ServiceStack/wiki/Auto-Query) Services: 
+
+[![](https://raw.githubusercontent.com/ServiceStack/Admin/master/img/query-default-values.png)](http://github.servicestack.net/ss_admin/autoquery)
+
+> [YouTube Demo](https://youtu.be/YejYkCvKsuQ)
+
+### Live AutoQuery Viewer Examples
+
+- http://github.servicestack.net/ss_admin/
+- http://northwind.servicestack.net/ss_admin/
+- http://stackapis.servicestack.net/ss_admin/
+- http://techstacks.io/ss_admin/
 
 ## [Northwind](https://github.com/ServiceStackApps/Northwind)
 
