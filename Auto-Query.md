@@ -1,6 +1,7 @@
 ### [AutoQuery Viewer](https://github.com/ServiceStack/Admin)
 
 If you're just getting started AutoQuery we also recommend installing [AutoQuery Viewer](https://github.com/ServiceStack/Admin) which provides an instant UI to quickly browse and query all your AutoQuery Services that provides a great way to explore AutoQuery features and construct AutoQuery requests through a Simple UI.
+
 -----
 
 The new AutoQuery support in ServiceStack adds Auto Querying functionality akin to OData's querying support for Web Api, although we've disregarded their approach which we've long considered [promotes web service anti-patterns](http://stackoverflow.com/a/9579090/85785). To explain the design goals behind AutoQuery it's important to identify and avoid the parts of OData we consider make it a poor fit for services:
