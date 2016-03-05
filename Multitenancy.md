@@ -19,7 +19,8 @@ public virtual ICacheClient Cache
 
 public virtual MemoryCacheClient LocalCache
 {
-    get { return localCache ?? (localCache = HostContext.AppHost.GetMemoryCacheClient(Request)); }
+    get { return localCache ?? 
+              (localCache = HostContext.AppHost.GetMemoryCacheClient(Request)); }
 }
 
 public virtual IRedisClient Redis
@@ -29,7 +30,8 @@ public virtual IRedisClient Redis
 
 public virtual IMessageProducer MessageProducer
 {
-    get { return messageProducer ?? (messageProducer = HostContext.AppHost.GetMessageProducer(Request)); }
+    get { return messageProducer ?? 
+              (messageProducer = HostContext.AppHost.GetMessageProducer(Request)); }
 }
 ```
 
