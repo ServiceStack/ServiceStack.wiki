@@ -1,5 +1,3 @@
-## Multitenancy Support
-
 All built-in dependencies available from `Service` base class, AutoQuery, Razor View pages, etc are 
 resolved from a central overridable location in your `AppHost`. 
 
