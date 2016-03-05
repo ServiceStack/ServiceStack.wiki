@@ -267,7 +267,35 @@ $.ss.eventReceivers["window"] = window;
 
 Whilst Named Receivers are used to handle messages sent to a specific namespaced selector, the client also supports registering a **Global Receiver** for handling messages sent with the special `cmd.*` selector.
 
-## ServerEvent JavaScript Examples
+### UpdateSubscriber APIs
+
+You can use any of the APIs below in the
+[ss-utils JavaScript library](https://github.com/ServiceStack/ServiceStack/wiki/ss-utils.js-JavaScript-Client-Library)
+to update an active Subscriptions Channels:
+
+```javascript
+$.ss.updateSubscriber({ 
+    SubscribeChannels: "chan1,chan2",
+    UnsubscribeChannels: "chan3,chan4"
+});
+
+$.ss.subscribeToChannels(["chan1","chan2"], response => ..., error => ...);
+$.ss.unsubscribeFromChannels(["chan3","chan4"], response => ..., error => ...);
+```
+
+
+# ServerEvent JavaScript Examples
+
+## [Networked Time Traveller Shape Creator](https://github.com/ServiceStackApps/typescript-redux#example-9---real-time-networked-time-traveller)
+
+A network-enhanced version of the
+[stand-alone Time Traveller Shape Creator](https://github.com/ServiceStackApps/typescript-redux#example-8---time-travelling-using-state-snapshots)
+that allows users to **connect to** and **watch** other users using the App in real-time similar 
+to how users can use Remote Desktop to watch another computer's screen: 
+
+[![](https://raw.githubusercontent.com/ServiceStack/Assets/master/img/livedemos/redux-chrome-safari.png)](http://redux.servicestack.net)
+
+> Live demo: http://redux.servicestack.net
 
 ## [Chat](https://github.com/ServiceStackApps/Chat)
 
