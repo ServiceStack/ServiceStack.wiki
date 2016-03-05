@@ -443,6 +443,88 @@ Whilst a simple feature, it enables treating your remote services as a message-b
 [yielding its many inherent advantages](https://github.com/ServiceStack/ServiceStack/wiki/Advantages-of-message-based-web-services#advantages-of-message-based-designs) 
 where your Application API's need only pass Request DTO models around to be able to invoke remote Services, decoupling the Service Request from its implementation which can be now easily managed by a high-level adapter that takes care of proxying the Request to the underlying Service Client. The adapter could also add high-level functionality of it's own including auto retrying of failed requests, generic error handling, logging/telemetrics, event notification, throttling, offline queuing/syncing, etc.
 
+### Multiple File Uploads
+
+The `PostFilesWithRequest` APIs available in all .NET Service Clients allow you to easily upload multiple 
+streams within a single HTTP request. It supports populating Request DTO with any combination of QueryString 
+and POST'ed FormData in addition to multiple file upload data streams:
+
+```csharp
+using (var stream1 = uploadFile1.OpenRead())
+using (var stream2 = uploadFile2.OpenRead())
+{
+    var client = new JsonServiceClient(baseUrl);
+    var response = client.PostFilesWithRequest<MultipleFileUploadResponse>(
+        "/multi-fileuploads?CustomerId=123",
+        new MultipleFileUpload { CustomerName = "Foo,Bar" },
+        new[] {
+            new UploadFile("upload1.png", stream1),
+            new UploadFile("upload2.png", stream2),
+        });
+}
+```
+
+Example using only a Typed Request DTO. The `JsonHttpClient` also includes async equivalents for each of the 
+`PostFilesWithRequest` APIs:
+
+```csharp
+using (var stream1 = uploadFile1.OpenRead())
+using (var stream2 = uploadFile2.OpenRead())
+{
+    var client = new JsonHttpClient(baseUrl);
+    var response = await client.PostFilesWithRequestAsync<MultipleFileUploadResponse>(
+        new MultipleFileUpload { CustomerId = 123, CustomerName = "Foo,Bar" },
+        new[] {
+            new UploadFile("upload1.png", stream1),
+            new UploadFile("upload2.png", stream2),
+        });
+}
+```
+
+### ServiceClient URL Resolvers
+
+The urls used in all .NET Service Clients are now customizable with the new `UrlResolver` and `TypedUrlResolver` 
+delegates. 
+
+E.g. you can use this feature to rewrite the URL used with the Request DTO Type Name used as the subdomain by:
+
+```csharp
+[Route("/test")] 
+class Request {}
+
+var client = JsonServiceClient("http://example.org/api") {
+    TypedUrlResolver =  (meta, httpMethod, dto) => 
+        meta.BaseUri.Replace("example.org", dto.GetType().Name + ".example.org")
+            .CombineWith(dto.ToUrl(httpMethod, meta.Format)));
+};
+
+var res = client.Get(new Request());  //= http://Request.example.org/api/test
+var res = client.Post(new Request()); //= http://Request.example.org/api/test
+```
+
+This feature is also implemented in `JsonHttpClient`, examples below shows rewriting APIs that use custom urls:
+
+```csharp
+var client = JsonHttpClient("http://example.org/api") {
+    UrlResolver = (meta, httpMethod, url) => 
+        meta.BaseUri.Replace("example.org", "111.111.111.111").CombineWith(url))
+};
+
+await client.DeleteAsync<MockResponse>("/dummy"); 
+//=http://111.111.111.111/api/dummy
+
+await client.PutAsync<MockResponse>("/dummy", new Request()); 
+//=http://111.111.111.111/api/dummy
+```
+
+## [ServiceStack.Discovery.Consul](https://github.com/wwwlicious/servicestack-discovery-consul)
+
+This feature makes it easier to support features like
+[ServiceStack.Discovery.Consul](https://github.com/wwwlicious/servicestack-discovery-consul)
+plugin which enables external RequestDTO endpoint discovery 
+by integrating with [Consul.io](http://consul.io) to provide automatic service registration and health checking.
+
+
 *** 
 
 ## Built-in Clients
