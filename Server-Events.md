@@ -412,6 +412,20 @@ $(source).handleServerEvents({
 });
 ```
 
+### ServerEvents Update Channel APIs
+
+Whilst internally, from within ServiceStack you can update a channel's subscription using the
+[IServerEvents](https://github.com/ServiceStack/ServiceStack/blob/b9a33c34d0b0eedbcc6b3483257f1dc37bbf713f/src/ServiceStack/ServerEventsFeature.cs#L1004) APIs:
+
+```csharp
+public interface IServerEvents 
+{
+    ...
+    void SubscribeToChannels(string subscriptionId, string[] channels);
+    void UnsubscribeFromChannels(string subscriptionId, string[] channels);
+}
+```
+
 ## Troubleshooting
 
 ### Response Buffering delaying events
@@ -426,8 +440,7 @@ If your web server is configured to automatically buffer the response it will de
 
 Alternatively you can switch to use Visual Studio Development Server which doesn't buffer by default.
 
-## ServerEvent Examples
-
+# ServerEvent Examples
 
 ## [Xamarin.Android Chat](https://github.com/ServiceStackApps/AndroidXamarinChat)
 
@@ -441,7 +454,7 @@ with existing Ajax clients and other connected Android Chat Apps.
 
 > [YouTube Video](https://www.youtube.com/watch?v=tImAm2LURu0) and [AndroidXamarinChat Repo](https://github.com/ServiceStackApps/AndroidXamarinChat)
 
-### [Networked Time Traveller Shape Creator](https://github.com/ServiceStackApps/typescript-redux#example-9---real-time-networked-time-traveller)
+## [Networked Time Traveller Shape Creator](https://github.com/ServiceStackApps/typescript-redux#example-9---real-time-networked-time-traveller)
 
 A network-enhanced version of the
 [stand-alone Time Traveller Shape Creator](https://github.com/ServiceStackApps/typescript-redux#example-8---time-travelling-using-state-snapshots)
