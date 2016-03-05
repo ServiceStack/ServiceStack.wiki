@@ -368,6 +368,50 @@ public class ServerEventsServices : Service
 }
 ```
 
+## Updating Channels on Live Subscriptions
+
+You can update a live Server Events connection with Channels you want to Join or Leave using the 
+built-in ServerEvents `UpdateEventSubscriber` Service:
+
+```csharp
+[Route("/event-subscribers/{Id}", "POST")]
+public class UpdateEventSubscriber : IReturn<UpdateEventSubscriberResponse>
+{
+    public string Id { get; set; }
+    public string[] SubscribeChannels { get; set; }
+    public string[] UnsubscribeChannels { get; set; }
+}
+```
+
+This lets you modify your active subscription with channels you want to join or leave with a HTTP POST Request, e.g:
+
+    POST /event-subscribers/{subId}
+    SubscribeChannels=chan1,chan2&UnsubscribeChannels=chan3,chan4
+
+### onUpdate Notification
+
+As this modifies the active subscription it also publishes a new **onUpdate** notification to all channel 
+subscribers so they're able to maintain up-to-date info on each subscriber. 
+
+In C# `ServerEventsClient` this can be handled together with **onJoin** and **onLeave** events using `OnCommand`:
+
+```csharp
+client.OnCommand = msg => ...; //= ServerEventJoin, ServerEventLeave or ServerEventUpdate
+```
+
+In the ss-utils JavaScript Client this can be handled with a Global Event Handler, e.g:
+
+```javascript
+$(source).handleServerEvents({
+    handlers: {
+        onConnect: connectedUserInfo => { ... },
+        onJoin: userInfo => { ... },
+        onLeave: userInfo => { ... },
+        onUpdate: userInfo => { ... }
+    }
+});
+```
+
 ## Troubleshooting
 
 ### Response Buffering delaying events
@@ -383,6 +427,30 @@ If your web server is configured to automatically buffer the response it will de
 Alternatively you can switch to use Visual Studio Development Server which doesn't buffer by default.
 
 ## ServerEvent Examples
+
+
+## [Xamarin.Android Chat](https://github.com/ServiceStackApps/AndroidXamarinChat)
+
+Xamarin.Android Chat utilizes the 
+[.NET PCL Server Events Client](https://github.com/ServiceStack/ServiceStack/wiki/C%23-Server-Events-Client)
+to create an Android Chat App connecting to the existing 
+[chat.servicestack.net](http://chat.servicestack.net/) Server Events back-end where it's able to communicate 
+with existing Ajax clients and other connected Android Chat Apps. 
+
+[![](https://raw.githubusercontent.com/ServiceStack/Assets/master/img/livedemos/xamarin-android-server-events.png)](https://www.youtube.com/watch?v=tImAm2LURu0)
+
+> [YouTube Video](https://www.youtube.com/watch?v=tImAm2LURu0) and [AndroidXamarinChat Repo](https://github.com/ServiceStackApps/AndroidXamarinChat)
+
+### [Networked Time Traveller Shape Creator](https://github.com/ServiceStackApps/typescript-redux#example-9---real-time-networked-time-traveller)
+
+A network-enhanced version of the
+[stand-alone Time Traveller Shape Creator](https://github.com/ServiceStackApps/typescript-redux#example-8---time-travelling-using-state-snapshots)
+that allows users to **connect to** and **watch** other users using the App in real-time similar 
+to how users can use Remote Desktop to watch another computer's screen: 
+
+[![](https://raw.githubusercontent.com/ServiceStack/Assets/master/img/livedemos/redux-chrome-safari.png)](http://redux.servicestack.net)
+
+> Live demo: http://redux.servicestack.net
 
 ## [Chat](https://github.com/ServiceStackApps/Chat)
 
