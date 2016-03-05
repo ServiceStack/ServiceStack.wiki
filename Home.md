@@ -138,6 +138,7 @@ _This is the documentation about the core web service framework. Please see the 
     19. [Embedded Native Desktop Apps](https://github.com/ServiceStack/ServiceStack.Gap)
     20. [[Auto Batched Requests]]
     21. [[Versioning]]
+    22. [[Multitenancy]]
 
 9. Server Events
     1. [Overview](https://github.com/ServiceStack/ServiceStack/wiki/Server-Events)
