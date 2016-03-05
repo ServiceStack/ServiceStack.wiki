@@ -239,10 +239,8 @@ byte[] response = client.Get(new Bytes {
 });
 var guid = new Guid(response);
 
-Stream stream = client.Get(new Streams { 
-    Text = Guid.NewGuid().ToString() 
-});
-using (stream) {
+using (Stream stream = client.Get(new Streams { Text = Guid.NewGuid().ToString() })) 
+{
     var guid = new Guid(response.ReadFully());
 }
 ```
@@ -263,10 +261,10 @@ byte[] response = await client.GetAsync(new Bytes {
 });
 var guid = new Guid(response);
 
-Stream stream = await client.GetAsync(new Streams { 
+using (Stream stream = await client.GetAsync(new Streams { 
     Text = Guid.NewGuid().ToString() 
-});
-using (stream) {
+})) 
+{
     var guid = new Guid(response.ReadFully());
 }
 ```
