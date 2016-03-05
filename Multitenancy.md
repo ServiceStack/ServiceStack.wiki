@@ -91,7 +91,7 @@ container.Register<IDbConnectionFactory>(c =>
 var dbFactory = container.Resolve<IDbConnectionFactory>();
 
 //Register NamedConnection
-dbFactory.RegisterConnection("Reporting", ReportingConnString, PostgreSqlDialect.Provider);
+dbFactory.RegisterConnection("Reporting", ReportConnString, PostgreSqlDialect.Provider);
 
 //Register DialectProvider
 dbFactory.RegisterDialectProvider("Sqlite", SqliteDialect.Provider);
