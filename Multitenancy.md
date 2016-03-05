@@ -1,8 +1,6 @@
-All built-in dependencies available from `Service` base class, AutoQuery, Razor View pages, etc are 
-resolved from a central overridable location in your `AppHost`. 
-
-This lets you control which pre-configured dependency gets used based on the incoming Request for each 
-Service by overriding any of the `AppHost` methods below: 
+All built-in dependencies available from `Service` base class, AutoQuery, Razor View pages, etc are resolved 
+from a central overridable location in your `AppHost`. This lets you control which pre-configured 
+dependency gets used based on the incoming Request for each Service by overriding any of the `AppHost` methods below: 
 
 ```csharp
 public virtual IDbConnection Db
