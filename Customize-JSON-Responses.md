@@ -14,7 +14,7 @@ public override void Configure(Container container)
 }
 ```
 
-## Customise Server JSON Responses
+## Customize Server JSON Responses
 
 The Global Defaults can be overridden on a adhoc basis by returning your Response DTO in a custom `HttpResult` configured with a custom JS Config Scope, e.g:
 
