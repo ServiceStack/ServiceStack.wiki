@@ -70,7 +70,7 @@ Executing the above command fetches the C# DTOs and saves them in a local file n
  - Swift
  - Java
  - Kotlin
- - TypeScript.d
+ - TypeScript / TypeScript.d
  - FSharp
  - VbNet
 
@@ -209,7 +209,8 @@ The Add ServiceStack Reference dialog just takes the URL provided and requests t
 - `/types/swift` - Swift 
 - `/types/java` - Java 
 - `/types/kotlin` - Kotlin 
-- `/types/typescript.d` - TypeScript 
+- `/types/typescript` - TypeScript 
+- `/types/typescript.d` - Ambient TypeScript Definitions
 - `/types/fsharp` - F# 
 - `/types/vbnet` - VB.NET 
 - `/types/metadata` - Metadata 
