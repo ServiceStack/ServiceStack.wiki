@@ -271,6 +271,8 @@ using (Stream stream = await client.GetAsync(new Streams {
 }
 ```
 
+> Note: You must explicitly dispose all APIs returning either `HttpWebResponse` or `Stream` as seen in the above examples.
+
 They all behave the same as the sync versions except for `HttpWebResponse` which gets returned just after
 the request is sent (asynchronously) and before any response is read so you can still access the HTTP Headers e.g:
 
