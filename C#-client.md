@@ -229,7 +229,6 @@ Which let you access the results as you would a normal response:
 using (HttpWebResponse response = client.Get(new Headers { Text = "World" }))
 {
     response.Headers["X-Response"] // "World"
-    response.Close();
 }
 
 string response = client.Get(new Strings { Text = "World" });
@@ -251,7 +250,6 @@ All these APIs are also available asynchronously as well:
 using (HttpWebResponse response = await client.GetAsync(
     new Strings { Text = "Test" })) {
     response.Headers["X-Response"] // "World"
-    response.Close();
 }
 
 string response = await client.GetAsync(
