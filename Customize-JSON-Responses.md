@@ -1,4 +1,4 @@
-The JSON Responses for all ServiceStack Services can be configured Globally, individually per-Service or customized per-request by the client at runtime using the `?jsconfig` QueryString.
+The JSON Responses for all ServiceStack Services can be configured Globally, individually per-Service or customized per-request by the client at runtime using the `?jsconfig` QueryString modifier.
 
 ## Global Default JSON Configuration
 
