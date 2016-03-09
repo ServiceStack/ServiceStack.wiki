@@ -25,7 +25,7 @@ return new HttpResult(responseDto) {
 };
 ```
 
-## Customize JSON Responses on-the-fly
+## Customize JSON Responses from Client
 
 The JSON and JSV Responses for all Services (inc. AutoQuery Services) can also be further customized with the 
 new `?jsconfig` QueryString param which lets your Service consumers customize the returned JSON Response to 
