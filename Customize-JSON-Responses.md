@@ -1,3 +1,5 @@
+The JSON Responses for all ServiceStack Services can be configured Globally, individually per-Service or customized per-request by the client at runtime using the `?jsconfig` QueryString.
+
 ## Global Default JSON Configuration
 
 ServiceStack uses the [ServiceStack.Text Serializers](https://github.com/ServiceStack/ServiceStack.Text) for its built-in JSON/JSV and CSV serialization. The serialization can be customized globally by configuring the `JsConfig` or type-specific `JsConfig<T>` static classes with your preferred defaults, e.g:
