@@ -29,7 +29,7 @@ return new HttpResult(responseDto) {
 
 ## Customize JSON Responses from Client
 
-The JSON and JSV Responses for all Services (inc. AutoQuery Services) can also be further customized with the 
+The JSON and JSV Responses for all Services (inc. [[Auto Query]] Services) can also be further customized with the 
 new `?jsconfig` QueryString param which lets your Service consumers customize the returned JSON Response to 
 their preference. This works similar to having wrapped your Service response in a `HttpResult` with a Custom 
 `ResultScope` in the Service implementation to enable non-default customization of a Services response, e.g:
@@ -68,7 +68,7 @@ Camel Humps also works with Enum Values so both these two configurations are the
 
 ### Custom JSON Live Example
 
-AutoQuery Viewer makes use of this feature in order to return human readable dates using the new 
+[AutoQuery Viewer](https://github.com/ServiceStack/Admin) makes use of this feature in order to return human readable dates using the new 
 `ISO8601DateOnly` DateHandler Enum Value as well as appending `ExcludeDefaultValues` when specifying custom 
 fields so that any unpopulated value type properties with default values are excluded from the JSON Response. 
 Here's a live example of this comparing the default Response with the customized JSON Response:
