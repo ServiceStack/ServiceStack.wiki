@@ -125,7 +125,9 @@ For a quick reference the following **bool** customizations are supported:
     <tr><td>Lenient</td><td>l</td></tr>
 </table>
 
-You can also create a scope from a string manually using the new `JsConfig.CreateScope()`, e.g:
+#### Create Custom Scopes using String config
+
+You can also create a scope from a string manually using `JsConfig.CreateScope()`, e.g:
 
 ```csharp
 using (JsConfig.CreateScope("EmitLowercaseUnderscoreNames,ExcludeDefaultValues,dh:ut")) 
