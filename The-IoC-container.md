@@ -38,7 +38,7 @@ In addition to Auto-wiring Funq allows you to customize the creation of your ins
 ```csharp
 container.Register(c => new MyType(c.Resolve<IDependency>(), connectionString));
 container.Register<IMyType>(c => new MyType(c.Resolve<IDependency>(), connectionString));
-container.Register(c => CreateAndInitialzeMyType(c.Resolve<IDependency1>(), c.Resolve<IDependency2>));
+container.Register(c => CreateAndInitializeMyType(c.Resolve<IDependency1>(), c.Resolve<IDependency2>));
 ```
 
 ### Register instances
