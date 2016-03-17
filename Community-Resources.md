@@ -7,6 +7,7 @@
   - [ElasticSearch and ServiceStack](http://buildclassifieds.com/2016/01/22/elasticsearch-and-servicestack/) by [@markholdt](https://twitter.com/markholdt)
   - [Adding Facebook Authentication using ServiceStack](http://buildclassifieds.com/2016/01/14/facebookauth/) by [@markholdt](https://twitter.com/markholdt)
   - [Uploading Images – ServiceStack and Dropzone](http://buildclassifieds.com/2016/01/08/uploading-images-servicestack-and-dropzone/) by [@markholdt](https://twitter.com/markholdt)
+  - [Achieving Delayed Messaging in ServiceStack with RabbitMQ and EasyNetQ](http://kevinkallberg.com/blog/post/2015/06/07/Achieving-Delayed-Messaging-in-ServiceStack-with-RabbitMQ-and-EasyNetQ) by [@kkallberg](https://twitter.com/kkallberg)
   - [AndroidServiceClient with Authentication](http://www.codeproject.com/Articles/1006484/AndroidServiceClient-with-Authentication) by [@NormDroid](http://www.codeproject.com/script/Membership/View.aspx?mid=164)
   - [Reactive Services with Servicestack and F#](http://kunjan.in/2015/11/reactive-services-with-servicestack-and-fsharp/) by [@kunjee](https://twitter.com/kunjee)
   - [Logging ServiceStack requests with Seq](http://www.wwwlicious.com/2015/10/25/logging-servicestack-requests-with-seq/) by [@wwwlicious](https://twitter.com/wwwlicious)
