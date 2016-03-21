@@ -126,6 +126,30 @@ public class ReportingServices : Service
 }
 ```
 
+### [Auto Query Named Connection](https://github.com/ServiceStack/ServiceStack/wiki/Auto-Query#named-connection)
+
+[[Auto Query]] can also easily be configured to query any number of different databases registered in your AppHost. 
+
+In the example below we configure our main RDBMS to use SQL Server and register a **Named Connection** 
+to point to a **Reporting** PostgreSQL RDBMS:
+
+```csharp
+var dbFactory = new OrmLiteConnectionFactory(connString, SqlServer2012Dialect.Provider);
+container.Register<IDbConnectionFactory>(dbFactory);
+
+dbFactory.RegisterConnection("Reporting", pgConnString, PostgreSqlDialect.Provider);
+```
+
+Any normal AutoQuery Services like `QueryOrders` will use the default SQL Server connection whilst 
+`QuerySales` will execute its query on the PostgreSQL `Reporting` Database instead:
+
+```csharp
+public class QueryOrders : QueryDb<Order> {}
+
+[NamedConnection("Reporting")]
+public class QuerySales : QueryDb<Sales> {}
+```
+
 ### Override Connection used per request at Runtime
 
 All built-in dependencies available from `Service` base class, AutoQuery, Razor View pages, etc are resolved 
