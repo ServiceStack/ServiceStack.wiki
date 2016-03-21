@@ -1,41 +1,6 @@
-All built-in dependencies available from `Service` base class, AutoQuery, Razor View pages, etc are resolved 
-from a central overridable location in your `AppHost`. This lets you control which pre-configured 
-dependency gets used based on the incoming Request for each Service by overriding any of the `AppHost` methods below: 
-
-```csharp
-public virtual IDbConnection Db
-{
-    get { return db ?? (db = HostContext.AppHost.GetDbConnection(Request)); }
-}
-
-public virtual ICacheClient Cache
-{
-    get { return cache ?? (cache = HostContext.AppHost.GetCacheClient(Request)); }
-}
-
-public virtual MemoryCacheClient LocalCache
-{
-    get { return localCache ?? 
-              (localCache = HostContext.AppHost.GetMemoryCacheClient(Request)); }
-}
-
-public virtual IRedisClient Redis
-{
-    get { return redis ?? (redis = HostContext.AppHost.GetRedisClient(Request)); }
-}
-
-public virtual IMessageProducer MessageProducer
-{
-    get { return messageProducer ?? 
-              (messageProducer = HostContext.AppHost.GetMessageProducer(Request)); }
-}
-```
-
-E.g. to change the DB Connection your Service uses you can override `GetDbConnection(IRequest)` in your `AppHost`.
-
 ### Change Database Connection at Runtime
 
-The default implementation of `GetDbConnection(IRequest)` includes an easy way to change the DB Connection 
+The default implementation of `IAppHost.GetDbConnection(IRequest)` includes an easy way to change the DB Connection 
 that can be done by populating the 
 [ConnectionInfo](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/ConnectionInfo.cs) 
 POCO in any
@@ -160,6 +125,43 @@ public class ReportingServices : Service
     }
 }
 ```
+
+### Override Connection used per request at Runtime
+
+All built-in dependencies available from `Service` base class, AutoQuery, Razor View pages, etc are resolved 
+from a central overridable location in your `AppHost`. This lets you control which pre-configured 
+dependency gets used based on the incoming Request for each Service by overriding any of the `AppHost` methods below: 
+
+```csharp
+public virtual IDbConnection Db
+{
+    get { return db ?? (db = HostContext.AppHost.GetDbConnection(Request)); }
+}
+
+public virtual ICacheClient Cache
+{
+    get { return cache ?? (cache = HostContext.AppHost.GetCacheClient(Request)); }
+}
+
+public virtual MemoryCacheClient LocalCache
+{
+    get { return localCache ?? 
+              (localCache = HostContext.AppHost.GetMemoryCacheClient(Request)); }
+}
+
+public virtual IRedisClient Redis
+{
+    get { return redis ?? (redis = HostContext.AppHost.GetRedisClient(Request)); }
+}
+
+public virtual IMessageProducer MessageProducer
+{
+    get { return messageProducer ?? 
+              (messageProducer = HostContext.AppHost.GetMessageProducer(Request)); }
+}
+```
+
+E.g. to change the DB Connection your Service uses you can override `GetDbConnection(IRequest)` in your `AppHost`.
 
 ### [Multi Tenancy Example](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.WebHost.Endpoints.Tests/MultiTennantAppHostTests.cs)
 
