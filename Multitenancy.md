@@ -1,4 +1,4 @@
-ServiceStack provides a number of ways of changing the database connection used at runtime based on an incoming Request: by overriding `GetDbConnection(IRequest)` in your AppHost, using a [Request Filter](https://github.com/ServiceStack/ServiceStack/wiki/Request-and-response-filters#global-request-filters), using the `[ConnectionInfo]` [Request Filter Attribute](https://github.com/ServiceStack/ServiceStack/wiki/Filter-attributes#request-filter-attributes) or using the `[NamedConnection]` attribute on [[Auto Query]] Services.
+ServiceStack provides a number of ways of changing the database connection used at runtime based on an incoming Request: by overriding `GetDbConnection(IRequest)` in your AppHost, using a [Request Filter](https://github.com/ServiceStack/ServiceStack/wiki/Request-and-response-filters#global-request-filters), using the `[ConnectionInfo]` [Request Filter Attribute](https://github.com/ServiceStack/ServiceStack/wiki/Filter-attributes#request-filter-attributes) or using the `[NamedConnection]` attribute on [[Auto Query]] Services or using named connections in custom Service implementations.
 
 ### Change Database Connection at Runtime
 
@@ -149,6 +149,26 @@ public class QueryOrders : QueryBase<Order> {}
 
 [NamedConnection("Reporting")]
 public class QuerySales : QueryBase<Sales> {}
+```
+
+### Resolving Named Connections in Services
+
+Whilst inside a Service you can change which DB connection to use by passing in the NamedConnection when opening a DB Connection. E.g. The example below allows the user to change which database to retrieve all sales records for otherwise fallbacks to "Reporting" database by default:
+
+```csharp
+public class SalesServices : Service
+{
+   public IDbConnectionFactory ConnectionFactory { get; set; } 
+
+   public object Any(GetAllSales request)
+   {
+       var namedConnection = request.NamedConnection ?? "Reporting";
+       using (var db = ConnectionFactory.Open(namedConnection)) 
+       {
+           return db.Select<Sales>();
+       }
+   }
+}
 ```
 
 ### Override Connection used per request at Runtime
