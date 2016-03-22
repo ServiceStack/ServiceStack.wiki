@@ -1,4 +1,4 @@
-ServiceStack provides a number of ways of changing the database connection used at runtime based on an incoming Request: by overriding `GetDbConnection(IRequest)` in your AppHost, using a Request Filter, using the `[ConnectionInfo]` Request Filter Attribute or using the `[NamedConnection]` on Auto Query Services.
+ServiceStack provides a number of ways of changing the database connection used at runtime based on an incoming Request: by overriding `GetDbConnection(IRequest)` in your AppHost, using a [Request Filter](https://github.com/ServiceStack/ServiceStack/wiki/Request-and-response-filters#global-request-filters), using the `[ConnectionInfo]` [Request Filter Attribute](https://github.com/ServiceStack/ServiceStack/wiki/Filter-attributes#request-filter-attributes) or using the `[NamedConnection]` attribute on [[Auto Query]] Services.
 
 ### Change Database Connection at Runtime
 
