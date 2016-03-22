@@ -1,7 +1,8 @@
+ServiceStack provides a number of ways of changing the database connection used at runtime based on an incoming Request: by overriding `GetDbConnection(IRequest)` in your AppHost, using a Request Filter, using the `[ConnectionInfo]` Request Filter Attribute or using the `[NamedConnection]` on Auto Query Services.
+
 ### Change Database Connection at Runtime
 
-The default implementation of `IAppHost.GetDbConnection(IRequest)` includes an easy way to change the DB Connection 
-that can be done by populating the 
+The default implementation of `IAppHost.GetDbConnection(IRequest)` includes an easy way to change the DB Connection that can be done by populating the 
 [ConnectionInfo](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/ConnectionInfo.cs) 
 POCO in any
 [Request Filter in the Request Pipeline](https://github.com/ServiceStack/ServiceStack/wiki/Order-of-Operations):
@@ -144,10 +145,10 @@ Any normal AutoQuery Services like `QueryOrders` will use the default SQL Server
 `QuerySales` will execute its query on the PostgreSQL `Reporting` Database instead:
 
 ```csharp
-public class QueryOrders : QueryDb<Order> {}
+public class QueryOrders : QueryBase<Order> {}
 
 [NamedConnection("Reporting")]
-public class QuerySales : QueryDb<Sales> {}
+public class QuerySales : QueryBase<Sales> {}
 ```
 
 ### Override Connection used per request at Runtime
