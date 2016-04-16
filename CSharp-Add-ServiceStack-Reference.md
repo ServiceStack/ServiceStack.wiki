@@ -226,6 +226,12 @@ This lets you know what Version of the Service Contract that existing clients ar
 
 ### InitializeCollections
 
+Usage: 
+```
+/* Options:
+InitializeCollections: True
+```
+
 Lets you automatically initialize collections in Request DTO's:
 
 ```csharp
@@ -241,7 +247,7 @@ public class SearchQuestions
 }
 ```
 
-Intialized collections lets you take advantage of C#'s collection initializers for a nicer client API:
+Initialized collections lets you take advantage of C#'s collection initializers for a nicer client API:
 
 ```csharp
 var response = client.Get(new SearchQuestions { 
