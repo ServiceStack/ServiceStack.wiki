@@ -34,13 +34,19 @@ class ServerEventsFeature
     StreamPath = "/event-stream";            // The entry-point for Server Sent Events
     HeartbeatPath = "/event-heartbeat";      // Where to send heartbeat pulses
     UnRegisterPath = "/event-unregister";    // Where to unregister your subscription
-    SubscribersPath = "/event-subscribers";  // Where to view public info of channel subscribers 
+    SubscribersPath = "/event-subscribers";  // View public info of channel subscribers 
 
-    LimitToAuthenticatedUsers = false;       // Return `401 Unauthorized` to non-authenticated clients
-    IdleTimeout = TimeSpan.FromSeconds(30);      // How long to wait for heartbeat before unsubscribing
-    HeartbeatInterval = TimeSpan.FromSeconds(10); // Client Interval for sending heartbeat messages
+    // Return `401 Unauthorized` to non-authenticated clients
+    LimitToAuthenticatedUsers = false;
 
-    NotifyChannelOfSubscriptions = true;          // Send notifications when subscribers join/leave
+    // How long to wait for heartbeat before unsubscribing
+    IdleTimeout = TimeSpan.FromSeconds(30);  
+
+    // Client Interval for sending heartbeat messages
+    HeartbeatInterval = TimeSpan.FromSeconds(10);
+
+    // Send notifications when subscribers join/leave
+    NotifyChannelOfSubscriptions = true;
 }
 ```
 
@@ -51,11 +57,13 @@ There are also a number of hooks available providing entry points where custom l
 ```csharp
 class ServerEventsFeature
 {
-    Action<IEventSubscription, Dictionary<string, string>> OnConnect; //Filter OnConnect messages
+     //Filter OnConnect messages
+    Action<IEventSubscription, Dictionary<string, string>> OnConnect;
 
-    Action<IEventSubscription, IRequest> OnCreated;  // Fired when an Subscription is created
-    Action<IEventSubscription> OnSubscribe;          // Fired when subscription is registered 
-    Action<IEventSubscription> OnUnsubscribe;        // Fired when subscription is unregistered
+    // Events fired when 
+    Action<IEventSubscription, IRequest> OnCreated;  // Subscription is created
+    Action<IEventSubscription> OnSubscribe;          // Subscription is registered 
+    Action<IEventSubscription> OnUnsubscribe;        // Subscription is unregistered
 }
 ```
 
