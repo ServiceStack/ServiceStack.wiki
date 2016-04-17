@@ -196,6 +196,7 @@
   - [GithubSharp with ServiceStack.Text](http://xtzgzorex.wordpress.com/2012/01/30/githubsharp-with-servicestack-text/) by [@XTZGZoReX](https://twitter.com/XTZGZoReX)
   - [ServiceStack.net](http://fir3pho3nixx.blogspot.com/2011/04/servicestacknet.html)
   - [Redis vs RavenDB – Benchmarks for .NET Client NoSQL Solutions](http://www.servicestack.net/mythz_blog/?p=474) by [@demisbellot](https://twitter.com/demisbellot)
+  - [Creating a ServiceStack Windows Service that uses Quartz](http://michaelclark.tech/2016/04/16/creating-a-servicestack-windows-service-that-uses-quartz/) by [CodeRevver](http://michaelclark.tech)
 
 ### Related Community Projects
 
