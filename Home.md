@@ -81,8 +81,8 @@ _This is the documentation about the core web service framework. Please see the 
 4. Formats
     1. [Overview](https://github.com/ServiceStack/ServiceStack/wiki/Formats)
     2. [[JSON/JSV and XML]]
-    3. [ServiceStack's new HTML5 Report Format](https://github.com/ServiceStack/ServiceStack/wiki/HTML5ReportFormat)
-    4. [ServiceStack's new CSV Format](https://github.com/ServiceStack/ServiceStack/wiki/ServiceStack-CSV-Format)
+    3. [HTML5 Report Format](https://github.com/ServiceStack/ServiceStack/wiki/HTML5ReportFormat)
+    4. [[CSV Format]]
     5. [[MessagePack Format]]
     6. [[ProtoBuf Format]]
 
