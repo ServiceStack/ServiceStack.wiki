@@ -4,7 +4,7 @@ The AutoQuery support in ServiceStack adds Auto Querying functionality akin to O
 
 ### [[Why not OData]] 
 
-[[Why not OData]] goes through what aspects make OData a poor Services technology who's Services anti-patterns violates Microsoft's own Services Design guidelines and who's implementation, complexity, poor performance, tight-coupling and prohibitive versioning is reminiscent of the heavy-weight, rigid SOAP frameworks many companies are still trying to recover from - poorly designed, over-engineered Services technology that's still entrenched in a number of legacy systems.
+[[Why not OData]] goes through what aspects make OData a poor Services technology who's Services anti-patterns violates Microsoft's own Services Design guidelines and who's implementation, complexity, poor performance, tight-coupling and prohibitive versioning is reminiscent of their heavy-weight, rigid SOAP/SOA frameworks that's still entrenched in a number of legacy systems - poorly ideologised, over-engineered Services technology that many companies are still trying to recover from.
 
 ## Introducing AutoQuery
 
