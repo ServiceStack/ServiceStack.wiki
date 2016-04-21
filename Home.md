@@ -160,6 +160,10 @@ _This is the documentation about the core web service framework. Please see the 
     3. [[C# Server Events Client]]
     4. [[Redis Server Events]]
 
+12. Service Gateway
+    1. [Overview](https://github.com/ServiceStack/ServiceStack/wiki/Service-Gateway)
+    2. [[Service Discovery]]
+
 12. Encrypted Messaging
     1. [Overview](https://github.com/ServiceStack/ServiceStack/wiki/Encrypted-Messaging)
     2. [Encrypted Client](https://github.com/ServiceStack/ServiceStack/wiki/Encrypted-Messaging#encrypted-service-client)
