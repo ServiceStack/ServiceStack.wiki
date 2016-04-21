@@ -140,6 +140,15 @@ _This is the documentation about the core web service framework. Please see the 
     21. [[Versioning]]
     22. [[Multitenancy]]
 
+9. Auto Query
+  1. [Overview](https://github.com/ServiceStack/ServiceStack/wiki/Auto-Query)
+  1. [[Why Not OData]]
+  2. [[AutoQuery RDBMS]]
+  3. [[AutoQuery Data]]
+    1. [[AutoQuery Memory]]
+    2. [[AutoQuery Service]]
+    3. [[AutoQuery DynamoDB]] 
+
 9. Server Events
     1. [Overview](https://github.com/ServiceStack/ServiceStack/wiki/Server-Events)
     2. [JavaScript Client](https://github.com/ServiceStack/ServiceStack/wiki/JavaScript-Server-Events-Client)
@@ -151,7 +160,6 @@ _This is the documentation about the core web service framework. Please see the 
     2. [Encrypted Client](https://github.com/ServiceStack/ServiceStack/wiki/Encrypted-Messaging#encrypted-service-client)
   
 11. Plugins
-    1. [[Auto Query]]
     3. [[Swagger API]]
     4. [[Postman]]
     5. [[Request logger]]
