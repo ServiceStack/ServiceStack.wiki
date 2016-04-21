@@ -1,7 +1,6 @@
-## [DynamoDB Data Source!](https://github.com/ServiceStack/ServiceStack.Aws)
+## AutoQuery DynamoDB Data Source
 
-Probably the most exciting Data Source available is `DynamoDbSource` as it provides the most productive 
-development experience for effortlessly creating rich, queryable and optimized Services for DynamoDB data stores! 
+AutoQuery Data's `DynamoDbSource` provides the most productive development experience for effortlessly creating rich, queryable and optimized Services for [DynamoDB data stores](https://aws.amazon.com/dynamodb/).
 
 [![](https://raw.githubusercontent.com/ServiceStack/Assets/master/img/release-notes/dynamodb-banner.png)](https://github.com/ServiceStack/PocoDynamo)
 
@@ -46,6 +45,12 @@ then re-create tables with the appropriate indexes so that all App queries are e
 
 > When needed you can specify `.DynamoDbSource<T>(allowScans:false)` to disable anyone from executing SCAN 
 requests when deployed to production.
+
+### Download
+
+To Get Started Install [ServiceStack's AWS Support package](https://github.com/ServiceStack/ServiceStack.Aws) from NuGet:
+
+    PM> Install-Package ServiceStack.Aws
 
 ### Simple AutoQuery Data Example
 
