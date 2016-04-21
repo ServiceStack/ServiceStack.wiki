@@ -79,10 +79,7 @@ var csv = new StreamReader(httpReq.GetResponse().GetResponseStream()).ReadToEnd(
 ## CSV Deserialization Support
 
 The introduction of the new [[AutoQuery Data]] feature and it's `MemorySource` has made full CSV support
-a lot more appealing which caused CSV Deserialization support to be bumped up high on the priority list
-where it's implementation is now complete. This now unlocks the ability to create fully-queryable Services 
-over flat-file .csv's (or Excel spreadsheets exported to .csv) by just deserializing CSV into a List of 
-POCO's and registering it with AutoQuery Data:
+a lot more appealing which caused CSV Deserialization support where it's implementation is now complete. This now unlocks the ability to create fully-queryable Services over flat-file .csv's (or Excel spreadsheets exported to .csv) by just deserializing CSV into a List of POCO's and registering it with AutoQuery Data:
 
 ```csharp
 var pocos = File.ReadAllText("path/to/data.csv").FromCsv<List<Poco>>();
