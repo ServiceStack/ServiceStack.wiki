@@ -651,6 +651,26 @@ Which will remove any value type fields with a **default value** from the JSON r
  - [github.servicestack.net/repos.json?fields=Name,Homepage,Language,Updated_At](http://github.servicestack.net/repos.json?fields=Name,Homepage,Language,Updated_At)
  - [github.servicestack.net/repos.json?fields=Name,Homepage,Language,Updated_At&jsconfig=ExcludeDefaultValues](http://github.servicestack.net/repos.json?fields=Name,Homepage,Language,Updated_At&jsconfig=ExcludeDefaultValues)
 
+#### Wildcards
+
+You can use **wildcards** to quickly reference all fields on a table using the `table.*` format, e.g:
+
+    ?fields=id,departmentid,department,employee.*
+
+Which is a shorthand that expands to manually listing each field in the `Employee` table, useful for queries 
+which joins multiple tables, e.g:
+
+```csharp
+[Route("/employees", "GET")]
+public class QueryEmployees : QueryDb<Employee>,
+    IJoin<Employee, EmployeeType>,
+    IJoin<Employee, Department>,
+    IJoin<Employee, Title> 
+{
+    //...
+}
+```
+
 ## Paging and Ordering
 
 Some functionality defined on the core `IQuery` interface and available to all queries is the ability to page and order results:
@@ -1021,6 +1041,30 @@ Plugins.Add(new AutoQueryFeature {
 
 Which will now get AutoQuery to execute your implementations instead.
 
+## Exclude AutoQuery Collections from being initialized
+
+The default configuration for all languages supported in
+[Add ServiceStack Reference](https://github.com/ServiceStack/ServiceStack/wiki/Add-ServiceStack-Reference) 
+is to 
+[InitializeCollections](https://github.com/ServiceStack/ServiceStack/wiki/CSharp-Add-ServiceStack-Reference#initializecollections)
+which allows for a nicer client API in which clients can assume Request DTO's have their collections 
+initialized allowing them to use the shorthand collection initializer syntax, e.g:
+
+```csharp
+var response = client.Get(new SearchQuestions { 
+    Tags = { "redis", "ormlite" }
+});
+```
+
+A problem with this is that AutoQuery encourages having multiple collection properties, most of which will 
+remain unused but would still have an empty collection initialized for all unused properties that are then 
+emitted on the wire. To help with this we've made it easy to prevent collections from being emitted in 
+AutoQuery DTO's by configuring the pre-registered `NativeTypesFeature` plugin below with:
+
+```csharp
+var nativeTypes = this.GetPlugin<NativeTypesFeature>();
+nativeTypes.InitializeCollectionsForType = NativeTypesFeature.DontInitializeAutoQueryCollections;
+```
 
 # AutoQuery Examples
 
