@@ -202,6 +202,8 @@ public object Any(YesterdayErrorLogs request) =>
     Any(new QueryRequestLogs { Date = DateTime.UtcNow.AddDays(-1), ViewErrors = true });
 ```
 
+### View Request Logs in AutoQuery Viewer
+
 And with no more effort we can jump back to `/ss_admin/` and use AutoQuery Viewer's nice UI to quickly 
 inspect Todays and Yesterdays Request and Error Logs :)
 
