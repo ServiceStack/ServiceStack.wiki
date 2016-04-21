@@ -142,6 +142,8 @@ _This is the documentation about the core web service framework. Please see the 
 9. Caching
   1. [Caching Providers](https://github.com/ServiceStack/ServiceStack/wiki/Caching)
   2. [[HTTP Caching]]
+    1. [[CacheResponse Attribute]]
+    2. [[Cache Aware Clients]]
 
 10. Auto Query
   1. [Overview](https://github.com/ServiceStack/ServiceStack/wiki/Auto-Query)
