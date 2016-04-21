@@ -1,10 +1,10 @@
-AutoQuery Data is a new implementation that closely follows the dev model you're used to with AutoQuery 
+AutoQuery Data is a new implementation that closely follows the dev model you're used to with [[AutoQuery RDBMS]]
 where any experience gained in creating RDBMS AutoQuery Services previously are now also applicable to 
 Querying alternative data sources as well.
 
 ### Learn Once, Query Everywhere 
 
-All features from [AutoQuery RDBMS](https://github.com/ServiceStack/ServiceStack/wiki/AutoQuery-RDBMS) except for the RDBMS-specific 
+All features from [[AutoQuery RDBMS]] except for the RDBMS-specific 
 [Joining Tables](https://github.com/ServiceStack/ServiceStack/wiki/Auto-Query#joining-tables) and 
 [Raw SQL Filters](https://github.com/ServiceStack/ServiceStack/wiki/Auto-Query#raw-sql-filters) features
 also have an equivalent in AutoQuery Data as well. 
@@ -53,7 +53,7 @@ Plugins.Add(new AutoQueryDataFeature()
 );
 ```
 
-AutoQuery Data Open Provider model can be implemented to query multiple data source backends. The 3 data source providers available include:
+AutoQuery Data Open Provider model supports querying of multiple data source back-ends. The 3 data source providers available include:
 
  - [[AutoQuery Memory]] - for querying static or dynamic in-memory .NET collections, some example uses include showing querying a flat-file **.csv** file and querying a throttled 3rd Party API with it's built-in configurable caching.
  - [[AutoQuery Service]] - a step higher than `MemorySource` where you can decorate the response of existing Services with AutoQuery's rich querying capabilities.
