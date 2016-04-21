@@ -253,3 +253,11 @@ To make it even easier to use both, we've combined them together in a new declar
 [Request Filter attribute](https://github.com/ServiceStack/ServiceStack/wiki/Filter-attributes) 
 which as it's non-invasive and simple to add, we expect it to be the most popular option for adding caching 
 to your Services in future.
+
+## [[Cache-Aware Clients]]
+
+We've covered most of the **Server Caching** and **HTTP Caching** features in ServiceStack whose usage will
+automatically benefit Websites as browsers have excellent support for HTTP Caching. But .NET Desktop Apps
+or Xamarin.iOS and Xamarin.Android mobile clients wont see any of these benefits since none of the existing
+Service Clients have support for **HTTP Caching**. To complete the story we've also developed cache-aware Service Clients that can be used to enhance all existing .NET Service Clients which manages its own local cache as instructed by the 
+HTTP Caching directives.
