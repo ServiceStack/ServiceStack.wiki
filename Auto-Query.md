@@ -14,9 +14,21 @@ AutoQuerying aims to work like optional typing by making it easy to expose contr
 
 ### AutoQuery Services are ServiceStack Services
 
-An important point to highlight is that AutoQuery Services are just normal ServiceStack Services, utilizing the same [Request Pipeline](https://github.com/ServiceStack/ServiceStack/wiki/Order-of-Operations), which can be mapped to any [user-defined route](https://github.com/ServiceStack/ServiceStack/wiki/Routing), is available in all [registered formats](https://github.com/ServiceStack/ServiceStack/wiki/Formats) and can be [consumed from existing typed Service Clients](https://github.com/ServiceStack/ServiceStack/wiki/Clients-overview). 
+An important point worthy of highlighting is that AutoQuery Services are just normal ServiceStack Services, utilizing the same [Request Pipeline](https://github.com/ServiceStack/ServiceStack/wiki/Order-of-Operations), which can be mapped to any [user-defined route](https://github.com/ServiceStack/ServiceStack/wiki/Routing), is available in all [registered formats](https://github.com/ServiceStack/ServiceStack/wiki/Formats) and can be [consumed from existing typed Service Clients](https://github.com/ServiceStack/ServiceStack/wiki/Clients-overview). 
 
 In addition to leveraging ServiceStack's existing functionality, maximizing re-use in this way reduces the cognitive overhead required for developers who can re-use their existing knowledge in implementing, customizing, introspecting and consuming ServiceStack services. 
+
+### AutoQuery Options
+
+ - [[AutoQuery RDBMS]] - enables the rapid development of high-performance, fully-queryable typed RDBMS data-driven services and [supports most major Relational Databases](https://github.com/ServiceStack/ServiceStack.OrmLite#8-flavours-of-ormlite-is-on-nuget)
+
+#### AutoQuery Data Sources
+
+AutoQuery Data's Open Provider model supports multiple back-end data sources. The 3 data source providers available include:
+
+ - [[AutoQuery Memory]] - for querying static or dynamic in-memory .NET collections, some example uses include showing querying a flat-file **.csv** file and querying a throttled 3rd Party API with it's built-in configurable caching.
+ - [[AutoQuery Service]] - a step higher than `MemorySource` where you can decorate the response of existing Services with AutoQuery's rich querying capabilities.
+ - [[AutoQuery DynamoDB]] - adds rich querying capabilities over an AWS DynamoDB Table, offering a leap of greater productivity than constructing DynamoDB queries manually.
 
 ## [AutoQuery Viewer](https://github.com/ServiceStack/Admin)
 
