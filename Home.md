@@ -124,7 +124,6 @@ _This is the documentation about the core web service framework. Please see the 
     5. [Request/response filters](https://github.com/ServiceStack/ServiceStack/wiki/Request-and-response-filters)
     6. [Filter attributes](https://github.com/ServiceStack/ServiceStack/wiki/Filter-attributes)
     7. [[Concurrency Model]]
-    8. [Built-in caching options](https://github.com/ServiceStack/ServiceStack/wiki/Caching)
     9. [Built-in profiling](https://github.com/ServiceStack/ServiceStack/wiki/Built-in-profiling)
     10. [[Form Hijacking Prevention]]
     11. [[Auto-Mapping]]
@@ -140,7 +139,11 @@ _This is the documentation about the core web service framework. Please see the 
     21. [[Versioning]]
     22. [[Multitenancy]]
 
-9. Auto Query
+9. Caching
+  1. [Caching Providers](https://github.com/ServiceStack/ServiceStack/wiki/Caching)
+  2. [[HTTP Caching]]
+
+10. Auto Query
   1. [Overview](https://github.com/ServiceStack/ServiceStack/wiki/Auto-Query)
   1. [[Why Not OData]]
   2. [[AutoQuery RDBMS]]
@@ -149,17 +152,17 @@ _This is the documentation about the core web service framework. Please see the 
     2. [[AutoQuery Service]]
     3. [[AutoQuery DynamoDB]] 
 
-9. Server Events
+11. Server Events
     1. [Overview](https://github.com/ServiceStack/ServiceStack/wiki/Server-Events)
     2. [JavaScript Client](https://github.com/ServiceStack/ServiceStack/wiki/JavaScript-Server-Events-Client)
     3. [[C# Server Events Client]]
     4. [[Redis Server Events]]
 
-10. Encrypted Messaging
+12. Encrypted Messaging
     1. [Overview](https://github.com/ServiceStack/ServiceStack/wiki/Encrypted-Messaging)
     2. [Encrypted Client](https://github.com/ServiceStack/ServiceStack/wiki/Encrypted-Messaging#encrypted-service-client)
   
-11. Plugins
+13. Plugins
     3. [[Swagger API]]
     4. [[Postman]]
     5. [[Request logger]]
@@ -167,18 +170,18 @@ _This is the documentation about the core web service framework. Please see the 
     7. [[Cancellable Requests]]
     8. [[CorsFeature]]
 
-12. Tests
+14. Tests
     1. [[Testing]] 
     2. [HowTo write unit/integration tests](https://github.com/ServiceStack/ServiceStack/wiki/HowTo-write-unit-integration-tests)
 
-13. ServiceStackVS
+15. ServiceStackVS
     1. [[Install ServiceStackVS]]
     2. [[Add ServiceStack Reference]]
     3. [TypeScript React Template](https://github.com/ServiceStackApps/typescript-react-template/)
     4. [AngularJS App Template](https://github.com/ServiceStack/ServiceStackVS/blob/master/angular-spa.md)
     5. [ReactJS App Template](https://github.com/ServiceStackApps/Chat-React)
 
-14. Other Languages
+16. Other Languages
     1. [[FSharp]]
         1. [Add ServiceStack Reference](https://github.com/ServiceStack/ServiceStack/wiki/FSharp-Add-ServiceStack-Reference)
     2. [[VB.NET]]
@@ -190,22 +193,22 @@ _This is the documentation about the core web service framework. Please see the 
         2. [Android Studio & IntelliJ](https://github.com/ServiceStack/ServiceStack/wiki/Java-Add-ServiceStack-Reference#servicestack-idea-android-studio-plugin)
         3. [Eclipse](https://github.com/ServiceStack/ServiceStack.Java/tree/master/src/ServiceStackEclipse#eclipse-integration-with-servicestack)
 
-15. Amazon Web Services
+16. Amazon Web Services
   1. [ServiceStack.Aws](https://github.com/ServiceStack/ServiceStack.Aws)
   2. [PocoDynamo](https://github.com/ServiceStack/PocoDynamo)
   3. [AWS Live Demos](http://awsapps.servicestack.net)
   4. [Getting Started with AWS](https://github.com/ServiceStackApps/AwsGettingStarted)
 
-16. Deployment
+17. Deployment
     1. [[Deploy Multiple Sites to single AWS Instance]]
         1. [[Simple Deployments to AWS with WebDeploy]]
     2. [[Advanced Deployments with OctopusDeploy]]
 
-17. Install 3rd Party Products
+18. Install 3rd Party Products
     1. [Redis on Windows](https://github.com/ServiceStack/redis-windows)
     2. [RabbitMQ on Windows](https://github.com/ServiceStack/rabbitmq-windows)
 
-18. Use Cases
+19. Use Cases
     1. [[Single Page Apps]] 
       1. [[HTML, CSS and JavaScript Minification]]
     2. [[Azure]]
@@ -214,13 +217,13 @@ _This is the documentation about the core web service framework. Please see the 
     4. [[Bundling and Minification]]
     5. [[NHibernate]] 
 
-19. Performance
+20. Performance
     1. [[Real world performance]] 
 
-20. Other Products
+21. Other Products
     1. [ServiceStack.Redis](https://github.com/ServiceStack/ServiceStack.Redis)
     2. [ServiceStack.OrmLite](https://github.com/ServiceStack/ServiceStack.OrmLite)
     3. [ServiceStack.Text](https://github.com/ServiceStack/ServiceStack.Text)
 
-21. Future
+22. Future
     1. [[Roadmap]]
