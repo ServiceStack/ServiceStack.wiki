@@ -30,7 +30,7 @@ _This is the documentation about the core web service framework. Please see the 
 
   - [Why ServiceStack?](https://github.com/ServiceStack/ServiceStack/wiki/Why-Servicestack)
   - [Software complexity, goals of Services and important role of DTOs](http://stackoverflow.com/a/32940275/85785)
-  - [[What is a message based web service?]]
+  - [What is a message based web service?](https://github.com/ServiceStack/ServiceStack/wiki/What-is-a-message-based-web-service)
   - [[Advantages of message based web services]]
   - [Why remote services should use separate Data Transfer Objects](http://stackoverflow.com/a/15369736/85785)
 
