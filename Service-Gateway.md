@@ -183,3 +183,27 @@ public override void Configure(Container container)
         .ReusedWithin(ReuseScope.None);
 }
 ```
+
+## [[Service Discovery]]
+
+This demonstrates the underpinnings by which we can plug into and intercept all intra-Service calls and apply our own high-level custom logic which sets the foundation for other value-added functionality like [[Service Discovery]] which can transparently route service calls to the most appropriate available remote endpoint at run-time, automatically without additional configuration or code-maintenance overhead.
+
+### Designing for Microservices
+
+Whether or not Systems 
+[benefit overall from a fine-grained microservices architecture](http://blog.cleancoder.com/uncle-bob/2014/09/19/MicroServicesAndJars.html),
+enough to justify the additional latency, management and infrastructure overhead it requires, we still see 
+value in the development process of
+[designing for Microservices](https://channel9.msdn.com/events/Build/2016/C918) where decoupling naturally 
+isolated components into loosely-coupled subsystems has software-architecture benefits with overall complexity 
+of an entire system being reduced into smaller, more manageable logical scopes which encapsulates their capabilities 
+[behind small, re-usable, well-defined facades](http://stackoverflow.com/a/32940275/85785).
+
+The ServiceGateway and its Services Discovery ecosystem together with ServiceStack's recommended use of 
+impl-free reusable POCO DTO's and its ability to 
+[modularize Service implementations across multiple projects](https://github.com/ServiceStack/ServiceStack/wiki/Modularizing-services)
+naturally promote a microservices-ready architecture where Service interactions are loosely-coupled behind 
+well-defined, reusable, coarse-grained messages. Designing systems in this way later allows the isolated
+Service Implementation .dll to be extracted from the main System and wrapped into its own AppHost. Together 
+with an agreed Service Discovery solution, allows you to spawn multiple instances of the new Service -
+letting you scale, deploy and maintain it independently from the rest of the system.
