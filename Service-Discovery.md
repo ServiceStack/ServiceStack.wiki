@@ -1,4 +1,4 @@
-ServiceStack is fortunate to have a vibrant community which quickly saw the value in the capabilities enabled by the [[Service Gateway]] where there already exists a number of own well-documented and supported value-added OSS solutions:
+ServiceStack is fortunate to have a vibrant community which quickly saw the capabilities on offer in [[Service Gateway]] whom have jumped in with a number of high-quality, well-documented and supported value-added OSS solutions:
 
 ### [ServiceStack.Discovery.Consul](https://github.com/MacLeanElectrical/servicestack-discovery-consul)
 
