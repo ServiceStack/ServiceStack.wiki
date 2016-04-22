@@ -38,7 +38,7 @@ errors are also written to a separate `YYYY-MM-DD-errors.csv` format, in additio
 
 ### [Custom CSV AutoQuery Data implementation](https://github.com/ServiceStack/ServiceStack/wiki/AutoQuery-Service#custom-autoquery-data-implementation)
 
-The AutoQuery Service example shows you can quickly create an AutoQuery Data Service that lets you inspect your CSV Request and Error Logs with AutoQuery, which in addition to the rich querying benefits also gives you access to an instant UI in AutoQuery Viewer to be able to [View your Request Logs](https://github.com/ServiceStack/ServiceStack/wiki/AutoQuery-Service#view-request-logs-in-autoquery-viewer).
+The AutoQuery Service example shows you can quickly create an AutoQuery Data Service that lets you inspect your CSV Request and Error Logs with AutoQuery, which in addition to the rich querying benefits also gives you access to an instant UI in [AutoQuery Viewer](https://github.com/ServiceStack/Admin) to be able to [View your Request Logs](https://github.com/ServiceStack/ServiceStack/wiki/AutoQuery-Service#view-request-logs-in-autoquery-viewer).
 
 ## Redis Request Logger
 
