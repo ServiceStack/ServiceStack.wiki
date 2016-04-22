@@ -158,7 +158,7 @@
     1. [[Install ServiceStackVS]]
     2. [Add ServiceStack Reference](https://github.com/ServiceStack/ServiceStack/wiki/Add-ServiceStack-Reference)
     3. [TypeScript React Template](https://github.com/ServiceStackApps/typescript-react-template/)
-    4. [AngularJS App Template](https://github.com/ServiceStack/ServiceStackVS/blob/master/angular-spa.md)
+    4. [AngularJS App Template](https://github.com/ServiceStack/ServiceStackVS/blob/master/docs/angular-spa.md)
     5. [ReactJS App Template](https://github.com/ServiceStackApps/Chat-React)
 
 17. Other Languages
