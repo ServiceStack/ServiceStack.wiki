@@ -164,11 +164,11 @@ _This is the documentation about the core web service framework. Please see the 
     1. [Overview](https://github.com/ServiceStack/ServiceStack/wiki/Service-Gateway)
     2. [[Service Discovery]]
 
-12. Encrypted Messaging
+13. Encrypted Messaging
     1. [Overview](https://github.com/ServiceStack/ServiceStack/wiki/Encrypted-Messaging)
     2. [Encrypted Client](https://github.com/ServiceStack/ServiceStack/wiki/Encrypted-Messaging#encrypted-service-client)
   
-13. Plugins
+14. Plugins
     3. [[Swagger API]]
     4. [[Postman]]
     5. [[Request logger]]
@@ -176,18 +176,18 @@ _This is the documentation about the core web service framework. Please see the 
     7. [[Cancellable Requests]]
     8. [[CorsFeature]]
 
-14. Tests
+15. Tests
     1. [[Testing]] 
     2. [HowTo write unit/integration tests](https://github.com/ServiceStack/ServiceStack/wiki/HowTo-write-unit-integration-tests)
 
-15. ServiceStackVS
+16. ServiceStackVS
     1. [[Install ServiceStackVS]]
     2. [[Add ServiceStack Reference]]
     3. [TypeScript React Template](https://github.com/ServiceStackApps/typescript-react-template/)
     4. [AngularJS App Template](https://github.com/ServiceStack/ServiceStackVS/blob/master/angular-spa.md)
     5. [ReactJS App Template](https://github.com/ServiceStackApps/Chat-React)
 
-16. Other Languages
+17. Other Languages
     1. [[FSharp]]
         1. [Add ServiceStack Reference](https://github.com/ServiceStack/ServiceStack/wiki/FSharp-Add-ServiceStack-Reference)
     2. [[VB.NET]]
@@ -199,22 +199,22 @@ _This is the documentation about the core web service framework. Please see the 
         2. [Android Studio & IntelliJ](https://github.com/ServiceStack/ServiceStack/wiki/Java-Add-ServiceStack-Reference#servicestack-idea-android-studio-plugin)
         3. [Eclipse](https://github.com/ServiceStack/ServiceStack.Java/tree/master/src/ServiceStackEclipse#eclipse-integration-with-servicestack)
 
-16. Amazon Web Services
+18. Amazon Web Services
   1. [ServiceStack.Aws](https://github.com/ServiceStack/ServiceStack.Aws)
   2. [PocoDynamo](https://github.com/ServiceStack/PocoDynamo)
   3. [AWS Live Demos](http://awsapps.servicestack.net)
   4. [Getting Started with AWS](https://github.com/ServiceStackApps/AwsGettingStarted)
 
-17. Deployment
+19. Deployment
     1. [[Deploy Multiple Sites to single AWS Instance]]
         1. [[Simple Deployments to AWS with WebDeploy]]
     2. [[Advanced Deployments with OctopusDeploy]]
 
-18. Install 3rd Party Products
+20. Install 3rd Party Products
     1. [Redis on Windows](https://github.com/ServiceStack/redis-windows)
     2. [RabbitMQ on Windows](https://github.com/ServiceStack/rabbitmq-windows)
 
-19. Use Cases
+21. Use Cases
     1. [[Single Page Apps]] 
       1. [[HTML, CSS and JavaScript Minification]]
     2. [[Azure]]
@@ -223,13 +223,13 @@ _This is the documentation about the core web service framework. Please see the 
     4. [[Bundling and Minification]]
     5. [[NHibernate]] 
 
-20. Performance
+22. Performance
     1. [[Real world performance]] 
 
-21. Other Products
+23. Other Products
     1. [ServiceStack.Redis](https://github.com/ServiceStack/ServiceStack.Redis)
     2. [ServiceStack.OrmLite](https://github.com/ServiceStack/ServiceStack.OrmLite)
     3. [ServiceStack.Text](https://github.com/ServiceStack/ServiceStack.Text)
 
-22. Future
+24. Future
     1. [[Roadmap]]
