@@ -188,7 +188,7 @@ public override void Configure(Container container)
 
 This demonstrates the underpinnings by which we can plug into and intercept all intra-Service calls and apply our own high-level custom logic which sets the foundation for other value-added functionality like [[Service Discovery]] which can transparently route service calls to the most appropriate available remote endpoint at run-time, automatically without additional configuration or code-maintenance overhead.
 
-### Designing for Microservices
+## Designing for Microservices
 
 Whether or not Systems 
 [benefit overall from a fine-grained microservices architecture](http://blog.cleancoder.com/uncle-bob/2014/09/19/MicroServicesAndJars.html),
