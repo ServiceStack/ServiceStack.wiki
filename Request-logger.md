@@ -44,6 +44,23 @@ The AutoQuery Service example shows you can quickly create an AutoQuery Data Ser
 
 The HTTP Request logs can also be configured to persist to a distributed [Redis](redis.io) data store instead by configuring the `RequestLogsFeature` plugin to use the `RedisRequestLogger`. Persisting logs in redis will allow them to survive and be view-able across App Domain restarts.
 
+### Install
+
+To use `RedisRequestLogger` first install the **ServiceStack.Server** NuGet package:
+
+    PM> Install-Package ServiceStack.Server
+
+Then configure `RequestLogsFeature` to use the `RedisRequestLogger` which can make use of your existing `IRedisClientsManager` registered IOC dependency, e.g:
+
+```csharp
+Plugins.Add(new RequestLogsFeature {
+    RequestLogger = new RedisRequestLogger(
+	    container.Resolve<IRedisClientsManager>(), capacity:1000)
+});
+```
+
+> The optional `capacity` configures the Redis Request Logger to work as a rolling log where it will only keep the most recent 1000 entries.
+
 ### Configuration
 
 Like other ServiceStack [[Plugins]] the `RequestLogsFeature` has a number of configuration options that can be specified at registration to customize Request Logging:
@@ -121,20 +138,3 @@ It supports multiple queryString filters and switches so you filter out related 
 ![Request Logs Usage](http://mono.servicestack.net/img/request-logs-02.png)
 
 The [RequestLogsService](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/Admin/RequestLogsService.cs) is just a simple C# service under-the-hood but is a good example of how a little bit of code can provide a lot of value in ServiceStack's by leveraging its generic, built-in features.
-
-### Install
-
-To use `RedisRequestLogger` first install the **ServiceStack.Server** NuGet package:
-
-    PM> Install-Package ServiceStack.Server
-
-Then configure `RequestLogsFeature` to use the `RedisRequestLogger` which can make use of your existing `IRedisClientsManager` registered IOC dependency, e.g:
-
-```csharp
-Plugins.Add(new RequestLogsFeature {
-    RequestLogger = new RedisRequestLogger(
-	    container.Resolve<IRedisClientsManager>(), capacity:1000)
-});
-```
-
-> The optional `capacity` configures the Redis Request Logger to work as a rolling log where it will only keep the most recent 1000 entries.
