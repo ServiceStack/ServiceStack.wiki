@@ -28,7 +28,7 @@ AutoQuery Data's Open Provider model supports multiple back-end data sources. Th
 
  - [[AutoQuery Memory]] - for querying static or dynamic in-memory .NET collections, some example uses include showing querying a flat-file **.csv** file and querying a throttled 3rd Party API with it's built-in configurable caching.
  - [[AutoQuery Service]] - a step higher than `MemorySource` where you can decorate the response of existing Services with AutoQuery's rich querying capabilities.
- - [[AutoQuery DynamoDB]] - adds rich querying capabilities over an AWS DynamoDB Table, offering a leap of greater productivity than constructing DynamoDB queries manually.
+ - [[AutoQuery DynamoDB]] - adds rich querying capabilities over an AWS DynamoDB Table, offering a giant leap of productivity than constructing DynamoDB queries manually.
 
 ## [AutoQuery Viewer](https://github.com/ServiceStack/Admin)
 
