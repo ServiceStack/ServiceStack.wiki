@@ -29,7 +29,7 @@ The above config registers an In Memory Sqlite database although as the AutoQuer
 
 The `MaxLimit` option ensures each query returns a maximum limit of **100** rows. 
 
-Now that everything's configured we can create our first service. To implement the ideal API for movie ratings above we just need to define the Request DTO for our service, i.e:
+Now that everything's configured we can create our first service. To implement the ideal API for [OData's movie ratings query](https://github.com/ServiceStack/ServiceStack/wiki/Why-not-OData) we just need to define the Request DTO for our service, i.e:
 
 ```csharp
 [Route("/movies")]
