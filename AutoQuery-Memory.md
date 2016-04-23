@@ -60,10 +60,10 @@ to the external 3rd Party API:
 
 ```csharp
 .AddDataSource(ctx => ctx.MemorySource(() => 
-    $"https://api.github.com/repos/ServiceStack/{ctx.Request.GetParam("repo")}/contributors"
-      .GetJsonFromUrl(req => req.UserAgent="AutoQuery").FromJson<List<GithubContributor>>(),
-    HostContext.LocalCache, 
-    TimeSpan.FromMinutes(5)
+  $"https://api.github.com/repos/ServiceStack/{ctx.Request.GetParam("repo")}/contributors"
+    .GetJsonFromUrl(req => req.UserAgent="AutoQuery").FromJson<List<GithubContributor>>(),
+  HostContext.LocalCache, 
+  TimeSpan.FromMinutes(5)
 ));
 ```
 
