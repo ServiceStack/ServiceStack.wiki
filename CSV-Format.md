@@ -25,7 +25,7 @@ What makes the 'CSV' format different is its the first format added using the ne
 this.ContentTypes.Register(ContentType.Csv,
     CsvSerializer.SerializeToStream, CsvSerializer.DeserializeFromStream);
 
-//Add a response filter to add a 'Content-Disposition' header so browsers treat it natively as a .csv file
+//Add response filter to add 'Content-Disposition' header so browsers treat it as a .csv file
 this.ResponseFilters.Add((req, res, dto) =>
 {
     if (req.ResponseContentType == ContentType.Csv)
@@ -68,12 +68,10 @@ CSV also works just as you would expect with user-defined REST-ful urls, i.e. yo
 This is how the above web service output looks when opened up in [google docs](https://spreadsheets.google.com/pub?key=0AjnFdBrbn8_fdDBwX0Rha04wSTNWZDZlQXctcmp2bVE&hl=en_GB&output=html)
 
 
-Alternative in following with the HTTP specification you can also specify content-type `"text/csv"` in the *Accept* header of your HttpClient, e.g:
+Alternative in following with the HTTP specification you can also specify content-type `"text/csv"` in the *Accept* header of your HttpClient as done in [HTTP Utils](https://github.com/ServiceStack/ServiceStack/wiki/Http-Utils) extension methods:
 
 ```csharp
-var httpReq = (HttpWebRequest)WebRequest.Create("http://nortwind.servicestack.net/customers");
-httpReq.Accept = "text/csv";
-var csv = new StreamReader(httpReq.GetResponse().GetResponseStream()).ReadToEnd();
+var csv = "http://nortwind.servicestack.net/customers".GetCsvFromUrl();
 ```
 
 ## CSV Deserialization Support
