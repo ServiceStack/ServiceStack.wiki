@@ -25,7 +25,7 @@ What makes the 'CSV' format different is its the first format added using the ne
 this.ContentTypes.Register(ContentType.Csv,
     CsvSerializer.SerializeToStream, CsvSerializer.DeserializeFromStream);
 
-//Add response filter to add 'Content-Disposition' header so browsers treat it as a .csv file
+//ResponseFilter to add 'Content-Disposition' header for browsers to open in Spreadsheet
 this.ResponseFilters.Add((req, res, dto) =>
 {
     if (req.ResponseContentType == ContentType.Csv)
