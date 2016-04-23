@@ -10,6 +10,28 @@ Alternatively you can use the [HttpClient-based JsonHttpClient](https://github.c
 
 These packages also contain PCL versions of the Service Clients available with support for [Xamarin.iOS, Xamarin.Android, Windows Store, WPF and Silverlight 5](https://github.com/ServiceStackApps/HelloMobile) platforms.
 
+### [Cache Aware Service Clients](https://github.com/ServiceStack/ServiceStack/wiki/Cache-Aware-Clients)
+
+When [caching is enabled on Services](https://github.com/ServiceStack/ServiceStack/wiki/HTTP-Caching), the Cache-aware Service Clients can dramatically improve performance by eliminating server requests entirely as well as reducing bandwidth for re-validated requests. They also offer an additional layer of resiliency as re-validated requests that result in Errors will transparently fallback to using pre-existing locally cached responses. For bandwidth-constrained environments like Mobile Apps they can dramatically improve the User Experience.
+
+The Cache-Aware clients implement the full `IServiceClient` interface so they should be an easy drop-in enhancement for existing Apps:
+
+```csharp
+IServiceClient client = new JsonServiceClient(baseUrl).WithCache(); 
+
+//equivalent to:
+IServiceClient client = new CachedServiceClient(new JsonServiceClient(baseUrl));
+```
+
+Likewise for the HttpClient-based `JsonHttpClient`:
+
+```csharp
+IServiceClient client = new JsonHttpClient(baseUrl).WithCache(); 
+
+//equivalent to:
+IServiceClient client = new CachedHttpClient(new JsonHttpClient(baseUrl));
+```
+
 ## REST API
 
 All ServiceStack's C# clients share the same interfaces and are created by passing in the **Base URI** of your ServiceStack service in the clients constructor, e.g. if your ServiceStack instance was hosted on the root path `/` on the 8080 custom port:
