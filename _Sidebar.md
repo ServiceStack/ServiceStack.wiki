@@ -13,7 +13,7 @@
     1. [Creating your first project](https://github.com/ServiceStack/ServiceStack/wiki/Creating-your-first-project)
       1. [Create Service from scratch](https://github.com/ServiceStack/ServiceStack/wiki/Create-your-first-webservice)
     2. [[Your first webservice explained]]
-    3. [ServiceStack's new API Design](https://github.com/ServiceStack/ServiceStack/wiki/New-API)
+    3. [API Design](https://github.com/ServiceStack/ServiceStack/wiki/New-API)
     4. [Designing a REST-ful service with ServiceStack](http://stackoverflow.com/a/15235822/85785)
     5. [Example Projects Overview](http://stackoverflow.com/a/15869816/85785)
     6. [Learning Resources](https://github.com/ServiceStack/ServiceStack/wiki/Learning-ServiceStack)
@@ -54,7 +54,7 @@
 4. Formats
     1. [Overview](https://github.com/ServiceStack/ServiceStack/wiki/Formats)
     2. [[JSON/JSV and XML]]
-    3. [ServiceStack's new HTML5 Report Format](https://github.com/ServiceStack/ServiceStack/wiki/HTML5ReportFormat)
+    3. [HTML5 Report Format](https://github.com/ServiceStack/ServiceStack/wiki/HTML5ReportFormat)
     4. [[CSV Format]]
     5. [[MessagePack Format]]
     6. [[ProtoBuf Format]]
