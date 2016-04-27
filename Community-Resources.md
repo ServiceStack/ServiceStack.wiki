@@ -1,5 +1,6 @@
 ### Blog posts
 
+  - [Crossing The Chasm with ServiceStack and RestAngular](http://thunk.technology/blog/chasm-restangular-servicestack/) by [thunk.technology](http://thunk.technology)
   - [GeniusLink Full Tech Stack](http://blog.geni.us/2016/02/25/the-geniuslink-technology-stack/) by [@geniuslink](https://twitter.com/geniuslink)
   - [ServiceStack and Razor Forms](https://visualstudiomagazine.com/Articles/2016/02/01/ServiceStack-and-Razor-Forms.aspx) by [@dotnetmvp](https://twitter.com/dotnetmvp)
   - [Using IdentityServer 4 with ServiceStack and Angular](http://estynedwards.com/blog/2016/01/30/ServiceStack-IdentityServer-Angular/) by [@estynedwards](https://twitter.com/estynedwards)
