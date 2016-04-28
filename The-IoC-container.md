@@ -296,6 +296,47 @@ Container container = new Container();
 container.Adapter = new SimpleInjectorIocAdapter (container);
 ```
 
+### Use Unity
+
+```csharp
+public class UnityIocAdapter : IContainerAdapter
+{
+    private readonly IUnityContainer container;
+
+    public UnityIocAdapter(IUnityContainer container)
+    {
+        this.container = container;
+    }
+
+    public T Resolve<T>()
+    {
+        return container.Resolve<T>();
+    }
+
+    public T TryResolve<T>()
+    {
+        if(container.IsRegistered<T>())
+        {
+            return container.Resolve<T>();
+        }
+
+        return default(T);
+    }
+}
+```
+
+Then in the `AppHost` `Configure(Container container)` method you need to enable this adapter:
+
+```csharp
+//Create Unity IoC container
+var unityContainer = new UnityContainer();
+//Now register all depedencies to your custom IoC container
+//...
+
+//Register SimpleInjector IoC container, so ServiceStack can use it
+container.Adapter = new UnityIocAdapter(unityContainer);
+```
+
 ### Disposing of your services
 
 The `AppHost.Release(instance)` method gets called for every resolved service right after it's used. 
