@@ -102,13 +102,13 @@ var usersSession  = HostContext.TryResolve<ICacheClient>()
 And inject to use this Session with:
 
 ```csharp
-req.Items["__session"] = usersSession;
+req.Items[Keywords.Session] = usersSession;
 ```
 
 We can then Execute the MQ Service with this custom Request Context with:
 
 ```csharp
-return this.ServiceController.ExecuteMessage(m, req);
+return this.ExecuteMessage(m, req);
 ```
 
 > See the [Session docs](https://github.com/ServiceStack/ServiceStack/wiki/Sessions﻿) for more info about Sessions in ServiceStack
@@ -149,7 +149,7 @@ public class AppHost : AppSelfHostBase
         mqServer.RegisterHandler<AuthOnly>(m => {
             var req = new BasicRequest { Verb = HttpMethods.Post };
             req.Headers["X-ss-id"] = m.GetBody().SessionId;
-            var response = ServiceController.ExecuteMessage(m, req);
+            var response = ExecuteMessage(m, req);
             return response;
         });
 
@@ -235,7 +235,7 @@ This works since we're extracting the SessionId and injecting into a Custom Requ
 mqServer.RegisterHandler<AuthOnly>(m => {
     var req = new BasicRequest { Verb = HttpMethods.Post };
     req.Headers["X-ss-id"] = m.GetBody().SessionId;
-    var response = ServiceController.ExecuteMessage(m, req);
+    var response = ExecuteMessage(m, req);
     return response;
 });
 ```
