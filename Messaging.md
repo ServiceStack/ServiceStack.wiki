@@ -124,8 +124,9 @@ public class AppHost : AppSelfHostBase
     {
         //Enable Authentication
         Plugins.Add(new AuthFeature(() => new AuthUserSession(), 
-            new IAuthProvider[] {
-                new CredentialsAuthProvider(AppSettings),  // Enable Username/Password Authentication
+            new IAuthProvider[] { 
+                // Enable Username/Password Authentication
+                new CredentialsAuthProvider(AppSettings), 
             }));
 
         //Use an InMemory Repository to persist User Authenticaiton Info
@@ -178,7 +179,8 @@ public class AuthOnlyService : Service
     [Authenticate] //Only allow Authenticated Requests
     public object Any(AuthOnly request)
     {
-        var session = base.SessionAs<AuthUserSession>(); // Get the User Session for this Request
+        // Get the User Session for this Request
+        var session = base.SessionAs<AuthUserSession>();
 
         return new AuthOnlyResponse {
             Result = "Hello, {0}! Your UserName is {1}"
@@ -225,7 +227,8 @@ using (var mqClient = mqFactory.CreateMessageQueueClient())
     var responseMsg = mqClient.Get<AuthOnlyResponse>(QueueNames<AuthOnlyResponse>.In);
     mqClient.Ack(responseMsg); //Acknowledge the message was received
     
-    Console.WriteLine(responseMsg.GetBody().Result); //"Hello, RabbitMQ Request! Your UserName is mythz"
+    //"Hello, RabbitMQ Request! Your UserName is mythz"
+    Console.WriteLine(responseMsg.GetBody().Result); 
 }
 ```
 
