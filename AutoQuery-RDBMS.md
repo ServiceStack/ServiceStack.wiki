@@ -83,7 +83,7 @@ The behavior of queries can be completely customized by simply providing your ow
 ```csharp
 public class MyQueryServices : Service
 {
-    public IAutoQuery AutoQuery { get; set; }
+    public IAutoQueryDb AutoQuery { get; set; }
 
     //Override with custom implementation
     public object Any(FindMovies query)
@@ -981,7 +981,7 @@ We've already covered some of extensibility options with Customizable **QueryDbF
 ```csharp
 public class MyQueryServices : Service
 {
-    public IAutoQuery AutoQuery { get; set; }
+    public IAutoQueryDb AutoQuery { get; set; }
 
     //Override with custom implementation
     public object Any(FindMovies dto)
