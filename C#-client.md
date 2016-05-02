@@ -607,6 +607,8 @@ Whilst the list below contain the built-in clients based on .NET's built-in `Htt
     (uses default endpoint with **JSV**)
     - [XmlServiceClient](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Client/XmlServiceClient.cs)
     (uses default endpoint with **XML**)
+    - [CsvServiceClient](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Client/CsvServiceClient.cs)
+    (uses default endpoint with **CSV**)
     - [MsgPackServiceClient](https://github.com/ServiceStack/ServiceStack/wiki/MessagePack-Format)
     (uses default endpoint with **Message-Pack**)
     - [ProtoBufServiceClient](https://github.com/ServiceStack/ServiceStack/wiki/Protobuf-format)
