@@ -305,6 +305,18 @@ A common UX in some websites is to add an extra layer of protection for **super 
 Plugins.Add(new WebSudoFeature());
 ```
 
+Your Custom AuthUserSession would need to either inherit `WebSudoAuthUserSession` or implement `IWebSudoAuthSession`, e.g:
+
+```csharp
+public class CustomUserSession : WebSudoAuthUserSession {}
+```
+
+Then tell ServiceStack to use your CustomUserSession by registering it with the `AuthFeature`, e.g:
+
+```csharp
+Plugins.Add(new AuthFeature(() => new CustomUserSession(), ...);
+```
+
 You can then apply WebSudo behavior to existing services by annotating them with `[WebSudoRequired]`:
 
 ```csharp
