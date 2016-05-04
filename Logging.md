@@ -149,6 +149,13 @@ public class MyService : Service
     }
 }
 ```
+
+## Community Logging Providers
+
+### [ServiceStack.Seq.RequestLogsFeature](https://github.com/wwwlicious/servicestack-seq-requestlogsfeature)
+
+Servicestack plugin that logs requests to Seq.
+
 # Community Resources
 
   - [Using Slack for Logging (with ServiceStack)](http://buildclassifieds.com/2016/02/01/using-slack-for-logging-with-servicestack/) by [@markholdt](https://twitter.com/markholdt)
