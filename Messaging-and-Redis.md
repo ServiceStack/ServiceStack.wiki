@@ -81,10 +81,6 @@ Although you can host RedisMqServer in any ASP.NET web app, the benefit of hosti
 
 This is another example of how ServiceStack's prescribed DTO-first architecture continues to pay dividends since each web service is a DI clean-room allowing your C# logic to be kept pure as it only has to deal with untainted POCO DTOs, allowing your same web service to be re-used in: SOAP, REST (JSON,XML,JSV,CSV,HTML) web services, view models for dynamic HTML pages and now as a MQ service!
 
-## Future Roadmap
-
-Eventually (based on feedback) there will be posts/documentation/examples forthcoming covering how to use it, in the meantime you can Check out the Messaging API to see how simple it is to use. To see some working code showing some of the capabilities listed above, view the tests.
-
 ## Example
 
 Hooking up a basic send/reply example is as easy as:
