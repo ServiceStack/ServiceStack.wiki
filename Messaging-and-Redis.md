@@ -34,10 +34,10 @@ public object Any(SMessage request)
 }
 ```
 
-### Process each service concurrently without holding up the processing of other tasks
+#### Process each service concurrently without holding up the processing of other tasks
 Another benefit of dispatching messages into multiple sub tasks is if the Email API is slow, it doesn't hold up the processing of the other tasks which are all running concurrently in the background each individually processing messages as fast as they can.
 
-### Easily Parallelize and Multiply your services throughput
+#### Easily Parallelize and Multiply your services throughput
 The RedisMqServer also supports spawning any number of background threads for individual requests, so if Posting to twitter was an IO intensive operation you can double the throughput by simply assigning 2 or more worker threads, e.g:
 
 ```csharp
@@ -237,9 +237,9 @@ namespace TestMqCli
             var mqServer = new RedisMqServer(redisFactory, retryCount:2);
 
             //Client - MQ Service Impl:
-            //Listens for 'HelloResponse' as returned by the 'Hello' service on the server
+            //Listens for 'HelloResponse' returned by the 'Hello' Service
             mqServer.RegisterHandler<HelloResponse>(m => {  
-                Console.WriteLine("Received: " + m.GetBody().Result);  //Fired 
+                Console.WriteLine("Received: " + m.GetBody().Result);
                 // See comments below
                 // m.Options = (int)MessageOption.None;
                 return null;
@@ -255,7 +255,7 @@ namespace TestMqCli
             mqClient.Publish(new Hello { Name = "Client 1" });
 
             Console.WriteLine("Client running.  Press any key to terminate...");
-            Console.ReadLine(); //Block the server from exiting (i.e. if running inside Console App)
+            Console.ReadLine(); //Prevent self-hosted Console App from exiting
         }
     }
 }
