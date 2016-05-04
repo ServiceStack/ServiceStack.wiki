@@ -22,7 +22,7 @@ public object Any(GetCustomer request)
 }
 ```
 
-Or on Request DTO's, as we saw earlier on the `QueryRockstarAlbums` AutoQuery DynamoDB Request DTO:
+Or on Request DTO's, as we seen with [AutoQuery DynamoDB's QueryRockstarAlbums](https://github.com/ServiceStack/ServiceStack/wiki/AutoQuery-DynamoDB#caching-autoquery-services) Request DTO:
 
 ```csharp
 [CacheResponse(Duration = 60)]
