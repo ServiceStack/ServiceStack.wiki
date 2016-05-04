@@ -442,11 +442,11 @@ client.Get(new Hello { Name = "World" }); //Auto populates Version and SessionId
 You can decorate your Request DTO's using the `IGet`, `IPost`, `IPut`, `IDelete` and `IPatch` interface markers and the `Send` and  `SendAsync` API's will use it to automatically send the Request using the selected HTTP Method. E.g:
 
 ```csharp
-public class HelloByGet : IReturn<HelloResponse>, IGet 
+public class HelloByGet : IGet, IReturn<HelloResponse>
 {
     public string Name { get; set; }
 }
-public class HelloByPut : IReturn<HelloResponse>, IPut 
+public class HelloByPut : IPut, IReturn<HelloResponse> 
 {
     public string Name { get; set; }
 }
