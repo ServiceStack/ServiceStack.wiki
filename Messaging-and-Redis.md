@@ -140,7 +140,8 @@ For duplex communication each client and server will require its own AppHostHttp
 
 Here is a simple example of a client/server with HTTP + RedisMQ enabled on the server, and just RedisMQ on the client: 
 
-`Shared.cs`:
+#### Shared.cs
+
 ```csharp
 using System;
 
@@ -155,7 +156,8 @@ namespace TestMqShared
 }
 ```
 
-`Server.cs`:
+#### Server.cs
+
 ```csharp
 using System;
 using Funq;
@@ -187,12 +189,12 @@ namespace TestMq
                 .Add<Hello>("/hello/{Name}");
 
             var redisFactory = new PooledRedisClientManager("localhost:6379");
-            container.Register<IRedisClientsManager>(redisFactory); // req. to log exceptions in redis
+            container.Register<IRedisClientsManager>(redisFactory); 
             var mqHost = new RedisMqServer(redisFactory, retryCount:2);
 
             //Server - MQ Service Impl:
 
-            //Listens for 'Hello' messages sent with 'mqClient.Publish(new Hello { Name = "Client" });'
+            //Listens for 'Hello' messages sent with: mqClient.Publish(new Hello { ... })
             mqHost.RegisterHandler<Hello>(this.ServiceController.ExecuteMessage);
             mqHost.Start(); //Starts listening for messages
         }
@@ -206,7 +208,8 @@ namespace TestMq
             serverAppHost.Init(); 
             serverAppHost.Start("http://localhost:1400/");
             Console.WriteLine("Server running.  Press enter to terminate...");
-            Console.ReadLine(); //Block the server from exiting (i.e. if running inside Console App)
+            //Prevent server from exiting (when running in ConsoleApp)
+            Console.ReadLine(); 
         }
     }
 }
