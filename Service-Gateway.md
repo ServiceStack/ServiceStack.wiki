@@ -53,7 +53,7 @@ where Request DTO's containing `IGet`, `IPut`, etc. are sent using the typed Ver
 
 ```csharp
 [Route("/customers/{Id}")]
-public class GetCustomer : IReturn<Customer>, IGet
+public class GetCustomer : IGet, IReturn<Customer>
 {
     public int Id { get; set ;}
 }
