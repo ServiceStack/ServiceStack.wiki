@@ -6,23 +6,23 @@
 
 Currently there are 5 different .NET logging providers available on NuGet:
 
-[NLog](https://nuget.org/packages/ServiceStack.Logging.NLog)
+#### [NLog](https://nuget.org/packages/ServiceStack.Logging.NLog)
 
     PM> Install-Package ServiceStack.Logging.NLog
 
-[Elmah](https://nuget.org/packages/ServiceStack.Logging.Elmah)
+#### [Elmah](https://nuget.org/packages/ServiceStack.Logging.Elmah)
 
     PM> Install-Package ServiceStack.Logging.Elmah
 
-[Log4Net](https://nuget.org/packages/ServiceStack.Logging.Log4Net)
+#### [Log4Net](https://nuget.org/packages/ServiceStack.Logging.Log4Net)
 
     PM> Install-Package ServiceStack.Logging.Log4Net
 
-[EventLog](https://nuget.org/packages/ServiceStack.Logging.EventLog)
+#### [EventLog](https://nuget.org/packages/ServiceStack.Logging.EventLog)
 
     PM> Install-Package ServiceStack.Logging.EventLog
 
-Note: The `ConsoleLogFactory` and `DebugLogFactory` and are already built-in and bind to .NET Framework's Console and Debug loggers.
+> Note: The `ConsoleLogFactory` and `DebugLogFactory` and are already built-in and bind to .NET Framework's Console and Debug loggers.
 
 ### Why a Logging Interface?
 
