@@ -295,7 +295,8 @@ var clientMsg = new Message<Hello>(new Hello { Name = "Client 1" }) {
    ReplyTo =  uniqueCallbackQ
 };
 mqClient.Publish( clientMsg );
-var response = mqClient.Get(clientMsg).ToMessage<HelloResponse>();  //Blocks thread on client until reply message is received
+//Blocks thread on client until reply message is received
+var response = mqClient.Get(clientMsg).ToMessage<HelloResponse>();  
 ```
 
 
