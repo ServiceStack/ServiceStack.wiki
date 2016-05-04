@@ -77,7 +77,8 @@
         - [Amazon SQS](https://github.com/ServiceStack/ServiceStack.Aws#sqsmqserver)
     4. [[Mono]]
         - [[Run ServiceStack as a daemon on Linux]]
-        - [[Run ServiceStack in Fastcgi hosted on nginx]]
+        - [Guide for hosting on Mono](https://github.com/ServiceStackApps/mono-server-config)
+        - [Running in a Docker container](https://github.com/ServiceStackApps/mono-docker-config)
         - [[Linux-Hosting-Options]]
 
 7. Security
