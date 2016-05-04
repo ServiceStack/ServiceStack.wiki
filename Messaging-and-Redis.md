@@ -13,7 +13,7 @@ public object Any(SMessage request)
     var sw = Stopwatch.StartNew();
     if (!request.Defer) //Process sequentially or Defer execution
     {
-        //Executes service sequentially: N+1 service calls, will timeout if N is too big
+        //Executes service sequentially: N+1 service calls, times out if N too big
         var results = new List<SMessageReceipt>();
         results.AddRange(Email.Send(request));
         results.AddRange(FacebookR.Send(request));
@@ -22,7 +22,7 @@ public object Any(SMessage request)
     }
     else
     {
-        //Split service into smaller tasks and defers messages in MQ broker for processing in parallel
+        //Split in smaller tasks and defers messages in MQ broker for parallel processing
         Email.CreateMessages(request).ForEach(MessageProducer.Publish);
         Facebook.CreateMessages(request).ForEach(MessageProducer.Publish);
         Twitter.CreateMessages(request).ForEach(MessageProducer.Publish);
@@ -41,9 +41,9 @@ Another benefit of dispatching messages into multiple sub tasks is if the Email 
 The RedisMqServer also supports spawning any number of background threads for individual requests, so if Posting to twitter was an IO intensive operation you can double the throughput by simply assigning 2 or more worker threads, e.g:
 
 ```csharp
-mqService.RegisterHandler<PostStatusTwitter>(ServiceController.ExecuteMessage, noOfThreads:2);
-mqService.RegisterHandler<CallFacebook>(ServiceController.ExecuteMessage);
-mqService.RegisterHandler<EmailMessage>(ServiceController.ExecuteMessage);
+mqService.RegisterHandler<PostStatusTwitter>(ExecuteMessage, noOfThreads:2);
+mqService.RegisterHandler<CallFacebook>(ExecuteMessage);
+mqService.RegisterHandler<EmailMessage>(ExecuteMessage);
 ```
 
 ## Redis MQ Client / Server
@@ -195,7 +195,7 @@ namespace TestMq
             //Server - MQ Service Impl:
 
             //Listens for 'Hello' messages sent with: mqClient.Publish(new Hello { ... })
-            mqHost.RegisterHandler<Hello>(this.ServiceController.ExecuteMessage);
+            mqHost.RegisterHandler<Hello>(base.ExecuteMessage);
             mqHost.Start(); //Starts listening for messages
         }
     }
@@ -215,7 +215,8 @@ namespace TestMq
 }
 ```
 
-`Client.cs`:
+#### Client.cs
+
 ```csharp
 using System;
 using Funq;
