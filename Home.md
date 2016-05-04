@@ -185,8 +185,9 @@ _This is the documentation about the core web service framework. Please see the 
     1. [[Install ServiceStackVS]]
     2. [[Add ServiceStack Reference]]
     3. [TypeScript React Template](https://github.com/ServiceStackApps/typescript-react-template/)
+      1. [React, Redux Chat App](https://github.com/ServiceStackApps/ReactChat)
     4. [AngularJS App Template](https://github.com/ServiceStack/ServiceStackVS/blob/master/docs/angular-spa.md)
-    5. [ReactJS App Template](https://github.com/ServiceStackApps/Chat-React)
+    5. [React Desktop Apps](https://github.com/ServiceStackApps/ReactDesktopApps)
 
 17. Other Languages
     1. [[FSharp]]
