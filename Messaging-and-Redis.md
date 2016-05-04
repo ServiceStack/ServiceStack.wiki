@@ -120,19 +120,15 @@ mqClient.Publish(new Hello { Name = "ServiceStack" });
 
 Redis is a  NoSQL datastore that runs as a network server. To start it you need to run an instance of redis-server either locally or remotely accessible.
 
-Probably will help to understand the background concepts behind Redis so you can get a better idea of how it works. 
-A good start is this brief overview of Redis which also includes as how you can install it: 
-http://stackoverflow.com/a/2760282/85785
+Probably will help to understand the background concepts behind Redis so you can get a better idea of how it works. This StackOverflow answer has a [good overview about Redis in .NET](http://stackoverflow.com/a/2760282/85785).
 
-The RedisMQ Host is in ServiceStack.Redis project which is a dependency on the ServiceStack NuGet package (if that's how you have ServiceStack installed).
+The `RedisMqServer` is in [ServiceStack.Server](https://www.nuget.org/packages/ServiceStack.Server) project and can be installed with:
 
-At the moment the there is not much documentation available and will look to improve this after I get the next release of ServiceStack out.
+    PM> Install-Package ServiceStack.Server
 
-You can look through the tests to get a better idea of how it works, especially the [Request/Reply Example](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.Server.Tests/Messaging/RedisMqServerTests.cs#L291)
+Redis MQ works by listening for messages published to the central `mq:topic:in` Redis Channel and processes any messages sent in separate background threads which are started from inside your AppHost when calling `RedisMqServer.Start()`.
 
-Basically the RedisMQ runs as a separate background thread you start from inside your AppHostHttpListenerBase.
-
-For duplex communication each client and server will require its own AppHostHttpListenerBase + RedisMQ Host, although unless your server is going to call HTTP services on the client you don't need it and you can use [BasicAppHost](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/Testing/BasicAppHost.cs)
+For duplex communication each client and server will require its own AppHost + RedisMqServer Host, although unless your server is going to call HTTP services on the client you can use a [BasicAppHost](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/Testing/BasicAppHost.cs).
 
 Here is a simple example of a client/server with HTTP + RedisMQ enabled on the server, and just RedisMQ on the client: 
 
