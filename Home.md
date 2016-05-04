@@ -105,7 +105,8 @@ _This is the documentation about the core web service framework. Please see the 
         - [Amazon SQS](https://github.com/ServiceStack/ServiceStack.Aws#sqsmqserver)
     4. [[Mono]]
         - [[Run ServiceStack as a daemon on Linux]]
-        - [[Run ServiceStack in Fastcgi hosted on nginx]]
+        - [Recommended guide for hosting on Mono](https://github.com/ServiceStackApps/mono-server-config)
+        - [Docker image for running in a docker container](https://github.com/ServiceStackApps/mono-docker-config)
         - [[Linux-Hosting-Options]]
 
 7. Security
