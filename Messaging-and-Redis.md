@@ -263,6 +263,28 @@ When the server returns a 'HelloResponse' message it gets put on the 'HelloRespo
 
 Note that the `HelloResponse` will get put back on a 'transient' message queue, `mq.HelloResponse.outq` with a maximum message limit of 100 (by default).  You can subscribe to this queue to get a notification and do further processing, such as recording the number of messages handled.  Or you can clear the message `NotifyOneWay` option to prevent this.
 
+### RedisMQ Client
+
+Clients can use a `RedisMessageProducer` to be able to publish a message, e.g:
+
+```csharp
+var redisManager = new RedisManagerPool("localhost:6379");
+using (var mqClient = new RedisMessageProducer(redisManager))
+{
+    mqClient.Publish(new Hello { Name = "Client 1" });
+}
+```
+
+Or if preferred can instead use a `RedisMessageFactory` which provide access to both [IMessageQueueClient](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/Messaging/IMessageQueueClient.cs) and [IMessageProducer](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/Messaging/IMessageProducer.cs):
+
+```csharp
+IMessageFactory redisMqFactory = new RedisMessageFactory(redisManager);
+using (var mqClient = redisMqFactory.CreateMessageQueueClient())
+{
+    mqClient.Publish(new Hello { Name = "Client 1" });
+}
+```
+
 ### Request + Reply MQ Pattern
 
 However MQ's are normally used for async OneWay messages as any client host listening to 'HelloResponse' could receive the response message, and only 1 will, which is not guaranteed to be the client that sent the original message. For this reason you want to make use of the ReplyTo field of the Message for Request/Reply responses.
