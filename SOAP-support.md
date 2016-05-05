@@ -47,23 +47,9 @@ The Custom `[Route]` definitions are used to control how you want services expos
 
 This Web Service now supports both **REST and SOAP** with REST API's using the above custom routes and SOAP requests posting WSDL Requests to their fixed `/soap11` or `/soap12` endpoints.
 
-### Raw Access to WCF SOAP Message
-
-`IRequiresSoapMessage` works similar to [IRequiresRequestStream](https://github.com/ServiceStack/ServiceStack/wiki/Serialization-deserialization) interface to tell ServiceStack to skip de-serialization of the request and instead pass the raw WCF Message to the Service instead for manual processing, e.g:
-
-```csharp
-public class RawWcfMessage : IRequiresSoapMessage {
-	public Message Message { get; set; }
-}
-
-public object Post(RawWcfMessage request) { 
-	request.Message... //Raw WCF SOAP Message
-}
-```
-
 ## SOAP Limitations
 
-SOAP expects that **each request always returns the same response DTO**. So you need to **follow the response DTO naming convention**, otherwise **ServiceStack won't be able to generate the WSDLs** and the SOAP endpoint won't work. 
+SOAP expects that each request always returns the same response DTO. So you need to follow the **Response DTO naming convention**, otherwise ServiceStack won't be able to generate the WSDLs and the SOAP endpoint won't be able to work. 
 
 ### DTO Naming Conventions
 
@@ -174,6 +160,20 @@ You can exclude specific Request DTO's from being emitted in WSDL's and XSD's wi
 ```csharp
 [Exclude(Feature.Soap)]
 public class HiddenFromSoap { .. } 
+```
+
+### Raw Access to WCF SOAP Message
+
+`IRequiresSoapMessage` works similar to [IRequiresRequestStream](https://github.com/ServiceStack/ServiceStack/wiki/Serialization-deserialization) interface to tell ServiceStack to skip de-serialization of the request and instead pass the raw WCF Message to the Service instead for manual processing, e.g:
+
+```csharp
+public class RawWcfMessage : IRequiresSoapMessage {
+	public Message Message { get; set; }
+}
+
+public object Post(RawWcfMessage request) { 
+	request.Message... //Raw WCF SOAP Message
+}
 ```
 
 ### Customize SOAP Response
