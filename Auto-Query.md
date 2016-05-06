@@ -6,7 +6,7 @@ The AutoQuery support in ServiceStack adds Auto Querying functionality akin to O
 
 [[Why not OData]] goes through what aspects make OData a poor Services technology who's Services anti-patterns violates Microsoft's own Services Design guidelines where its implementation, complexity, poor performance, tight-coupling and inhibitive versionability is reminiscent of their earlier rigid, heavy-weight SOAP/SOA frameworks that's still entrenched in a number of legacy systems - poorly ideologised, over-engineered Services technology many companies are still trying to recover from.
 
-## Introducing AutoQuery
+## Introducing [AutoQuery](https://github.com/ServiceStack/ServiceStack/wiki/AutoQuery-RDBMS)
 
 The solution to overcome most of OData issues is ultimately quite simple: enhance the ideal API the developer would naturally write and complete their implementation for them! This is essentially the philosophy behind AutoQuery which utilizes conventions to automate creation of intent-based self-descriptive APIs that are able to specify configurable conventions and leverage extensibility options to maximize the utility of AutoQuery services.
 
@@ -20,7 +20,9 @@ In addition to leveraging ServiceStack's existing functionality, maximizing re-u
 
 ### AutoQuery Options
 
- - [[AutoQuery RDBMS]] - enables the rapid development of high-performance, fully-queryable typed RDBMS data-driven services and [supports most major Relational Databases](https://github.com/ServiceStack/ServiceStack.OrmLite#8-flavours-of-ormlite-is-on-nuget)
+#### [[AutoQuery RDBMS]]
+
+Enables the rapid development of high-performance, fully-queryable typed RDBMS data-driven services and [supports most major Relational Databases](https://github.com/ServiceStack/ServiceStack.OrmLite#8-flavours-of-ormlite-is-on-nuget)
 
 #### [AutoQuery Data](https://github.com/ServiceStack/ServiceStack/wiki/AutoQuery-Data) Sources
 
