@@ -114,7 +114,7 @@ public object Get(GetGithubRepos request)
 ```
 
 A hidden feature ServiceSources are naturally able to take advantage of due to its behind-the-scenes usage 
-of the new **ServiceGateway** (announced later) is that the exact code above could still function if the
+of the new [[Service Gateway]] is that the exact code above could still function if the
 `QueryGithubRepo` AutoQuery Data Service and underlying `GetGithubRepos` Service were moved to different
 hosts :)
 
@@ -130,7 +130,7 @@ When overriding the default implementation of an AutoQuery Data Service you also
 a Data Source as you can specify the Data Source in-line when calling `AutoQuery.CreateQuery()`.
 
 For our custom AutoQuery Data implementation we'll look at creating a useful Service which reads the
-daily CSV Request and Error Logs from the new `CsvRequestLogger` (announced later) and queries it by 
+daily CSV Request and Error Logs from the new [CsvRequestLogger](https://github.com/ServiceStack/ServiceStack/wiki/Request-logger#csv-request-logger) and queries it by 
 wrapping the POCO `RequestLogEntry` results into a `MemoryDataSource`:
 
 ```csharp
