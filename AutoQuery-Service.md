@@ -203,9 +203,9 @@ public object Any(YesterdayErrorLogs request) =>
     Any(new QueryRequestLogs { Date = DateTime.UtcNow.AddDays(-1), ViewErrors = true });
 ```
 
-### View Request Logs in AutoQuery Viewer
+### View Request Logs in [AutoQuery Viewer](https://github.com/ServiceStack/Admin)
 
-And with no more effort we can jump back to `/ss_admin/` and use AutoQuery Viewer's nice UI to quickly 
+And with no more effort we can jump back to `/ss_admin/` and use [AutoQuery Viewer's](https://github.com/ServiceStack/Admin) nice UI to quickly 
 inspect Todays and Yesterdays Request and Error Logs :)
 
 ![](https://raw.githubusercontent.com/ServiceStack/Assets/master/img/release-notes/autoqueryviewer-csv-logs.png)
