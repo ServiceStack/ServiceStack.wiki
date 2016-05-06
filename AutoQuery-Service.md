@@ -150,11 +150,12 @@ public class CustomAutoQueryDataServices : Service
     {
         var date = query.Date.GetValueOrDefault(DateTime.UtcNow);
         var logSuffix = query.ViewErrors ? "-errors" : "";
-        var csvLogsFile = VirtualFileSources.GetFile("requestlogs/{0}-{1}/{0}-{1}-{2}{3}.csv".Fmt(
-            date.Year.ToString("0000"),
-            date.Month.ToString("00"),
-            date.Day.ToString("00"),
-            logSuffix));
+        var csvLogsFile = VirtualFileSources.GetFile(
+            "requestlogs/{0}-{1}/{0}-{1}-{2}{3}.csv".Fmt(
+                date.Year.ToString("0000"),
+                date.Month.ToString("00"),
+                date.Day.ToString("00"),
+                logSuffix));
 
         if (csvLogsFile == null)
             throw HttpError.NotFound("No logs found on " + date.ToShortDateString());
