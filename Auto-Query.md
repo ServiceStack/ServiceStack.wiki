@@ -18,13 +18,11 @@ An important point worthy of highlighting is that AutoQuery Services are just no
 
 In addition to leveraging ServiceStack's existing functionality, maximizing re-use in this way reduces the cognitive overhead required for developers who can re-use their existing knowledge in implementing, customizing, introspecting and consuming ServiceStack services. 
 
-### AutoQuery Options
-
-#### [[AutoQuery RDBMS]]
+### [[AutoQuery RDBMS]]
 
 Enables the rapid development of high-performance, fully-queryable typed RDBMS data-driven services and [supports most major Relational Databases](https://github.com/ServiceStack/ServiceStack.OrmLite#8-flavours-of-ormlite-is-on-nuget)
 
-#### [AutoQuery Data](https://github.com/ServiceStack/ServiceStack/wiki/AutoQuery-Data) Sources
+### [AutoQuery Data](https://github.com/ServiceStack/ServiceStack/wiki/AutoQuery-Data) Sources
 
 AutoQuery Data's Open Provider model supports multiple back-end data sources. The 3 data source providers available include:
 
