@@ -67,10 +67,12 @@ public abstract class QueryDb<T> : QueryDb,
 
 public interface IQuery
 {
-    int? Skip { get; set; }
-    int? Take { get; set; }
-    string OrderBy { get; set; }
-    string OrderByDesc { get; set; }
+    int? Skip { get; set; }           // How many results to skip
+    int? Take { get; set; }           // How many results to return
+    string OrderBy { get; set; }      // List of fields to sort by
+    string OrderByDesc { get; set; }  // List of fields to sort by descending
+    string Include { get; set; }      // Aggregate queries to include
+    string Fields { get; set; }       // The fields to return
 }
 ```
 
