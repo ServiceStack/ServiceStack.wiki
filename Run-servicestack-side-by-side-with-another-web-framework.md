@@ -18,9 +18,9 @@ The location configuration (to your root Web.config file) below hosts your webse
       <modules runAllManagedModulesForAllRequests="true"/>
       <validation validateIntegratedModeConfiguration="false" />
       <handlers>
-        <add path="*" name="ServiceStack.Factory" 
-             type="ServiceStack.HttpHandlerFactory, ServiceStack" verb="*" 
-             preCondition="integratedMode" resourceType="Unspecified" allowPathInfo="true" />
+        <add path="*" name="ServiceStack.Factory" type="ServiceStack.HttpHandlerFactory, 
+             ServiceStack" verb="*" preCondition="integratedMode" 
+             resourceType="Unspecified" allowPathInfo="true" />
       </handlers>
     </system.webServer>
   </location>
