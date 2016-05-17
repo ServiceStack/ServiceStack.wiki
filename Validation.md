@@ -16,12 +16,13 @@ To make it trivial to consume errors in JavaScript, you can use the lightweight 
 
 All Error handling and validation options described below are treated in the same way - serialized into the `ResponseStatus` property of your Response DTO making it possible for your clients applications to generically treat all Web Service Errors in the same way.
 
-> **Note:** The response DTO must follow the **`{Request DTO}Response` naming convention** and has to be in the **same namespace** as the request DTO!
+> **Note:** The response DTO must follow the **`{Request DTO}Response` naming convention** and has to be in the **same namespace** as the Request DTO
 
 ```csharp
-public class Hello {}
+public class Hello : IReturn<HelloResponse> {}
 
-public class HelloResponse //Follows naming convention and is in the same namespace as 'Hello'
+//Follows naming convention and is in the same namespace as 'Hello'
+public class HelloResponse 
 {
     public ResponseStatus ResponseStatus { get; set; } //Exception gets serialized here
 }
