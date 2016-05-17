@@ -253,7 +253,7 @@ public override void Configure(Container container)
 }
 ```
 
-### Register handlers for handling Service and non-Service Exceptions
+### Register handlers for handling Service Exceptions
 
 ServiceStack and its [[new API]] provides a flexible way to intercept exceptions. If you need a single entry point for all service exceptions, you can add a handler to `AppHost.ServiceExceptionHandler` in `Configure`. To handle exceptions occurring outside of services you can set the global `AppHost.UncaughtExceptionHandlers` handler, e.g.:
 
@@ -265,8 +265,10 @@ public override void Configure(Container container)
     this.ServiceExceptionHandlers.Add((httpReq, request, exception) => {
         //log your exceptions here
         ...
-        //call default exception handler or prepare your own custom response
-        return DtoUtils.CreateErrorResponse(request, exception);
+        return null; //continue with default Error Handling
+
+        //or return your own custom response
+        //return DtoUtils.CreateErrorResponse(request, exception);
     });
 
     //Handle Unhandled Exceptions occurring outside of Services
