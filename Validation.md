@@ -177,10 +177,7 @@ public class UserValidator : AbstractValidator<User>
 > Normally FluentValidation only executes the matching rule set and **ignores** all other rules (whether they're in a rule set or not) and the rules which don't belong 
 > to any rule set are normally only executed, if no rule set-name was given to the validate method of the validator. 
 
-Like services registered in the IoC container, validators are also auto-wired, so if there's a public property which can be resolved by the IoC container, the IoC container will inject it. In this case, the IoC container will resolve the property `AddressValidator`, if an object of the type `IAdressValidator` was registered.
-
-> **Tip:** You can access the http request in a validator by implementing `IRequiresHttpRequest`. Attention, it's lazily loaded and so only available in the validation delegates.
-
+Like services registered in the IoC container, validators are also auto-wired, so if there's a public property which can be resolved by the IoC container, the IoC container will inject it. In this case, the IoC container will resolve the property `AddressValidator`, if an object of the type `IAddressValidator` was registered.
 
 ### Register Validators
 
