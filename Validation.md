@@ -88,7 +88,7 @@ catch (WebServiceException webEx)
 
 By default display StackTraces in your Response DTOs are disabled, but they're a good to have for development, which you can enable with:
 
-    SetConfig(new EndpointHostConfig { DebugMode = true });
+    SetConfig(new HostConfig { DebugMode = true });
 
 ## Customized Error Messages
 
@@ -179,6 +179,8 @@ public class UserValidator : AbstractValidator<User>
 > to any rule set are normally only executed, if no rule set-name was given to the validate method of the validator. 
 
 Like services registered in the IoC container, validators are also auto-wired, so if there's a public property which can be resolved by the IoC container, the IoC container will inject it. In this case, the IoC container will resolve the property `AddressValidator`, if an object of the type `IAddressValidator` was registered.
+
+> **Tip:** You can access the current `IRequest` in your Custom Validator from `base.Request`
 
 ### Register Validators
 
