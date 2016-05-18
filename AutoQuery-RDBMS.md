@@ -783,7 +783,16 @@ Any normal AutoQuery Services like `QueryOrders` will use the default SQL Server
 ```csharp
 public class QueryOrders : QueryDb<Order> {}
 
+[ConnectionInfo(NamedConnection = "Reporting")]
+public class QuerySales : QueryDb<Sales> {}
+```
+
+An alternative to specifying the `[ConnectionInfo]` Request Filter Attribute on the AutoQuery Request DTO, is to specify the named connection on the **POCO Table** instead, e.g:
+
+```csharp
 [NamedConnection("Reporting")]
+public class Sales { ... }
+
 public class QuerySales : QueryDb<Sales> {}
 ```
 
