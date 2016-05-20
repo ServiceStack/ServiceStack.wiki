@@ -96,8 +96,8 @@ var feature = Plugins.FirstOrDefault(x => x is RequestInfoFeature);
 Plugins.RemoveAll(x => x is RequestInfoFeature); 
 ```
 
-### [CSV Format](https://github.com/ServiceStack/ServiceStack/wiki/ServiceStack-CSV-Format)
-Providing ServiceStack's [CSV Format](https://github.com/ServiceStack/ServiceStack/wiki/ServiceStack-CSV-Format). 
+### [[CSV Format]]
+Providing ServiceStack's [[CSV Format]]. 
 
 ```csharp
 var feature = Plugins.FirstOrDefault(x => x is CsvFormat); 
