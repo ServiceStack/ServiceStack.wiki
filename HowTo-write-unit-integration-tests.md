@@ -3,7 +3,7 @@
 The [CustomerRestExample.cs](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.WebHost.Endpoints.Tests/CustomerRestExample.cs) shows an example of a stand-alone integration test:
 
 ```csharp
-//Create your ServiceStack AppHost with only the dependencies it needs
+//Create your ServiceStack AppHost with only the dependencies your tests need
 public class AppHost : AppSelfHostBase
 {
     public AppHost() : base("Customer REST Example", typeof(CustomerService).Assembly) {}
