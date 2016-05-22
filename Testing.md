@@ -76,7 +76,8 @@ public class CustomerRestExample
     [TestFixtureSetUp]
     public void TestFixtureSetUp()
     {
-        appHost = new AppHost() //Start your AppHost on TestFixtureSetUp
+        //Start your AppHost on TestFixtureSetUp
+        appHost = new AppHost() 
             .Init()
             .Start(BaseUri);
     }
@@ -84,8 +85,11 @@ public class CustomerRestExample
     [TestFixtureTearDown]
     public void TestFixtureTearDown()
     {
-        appHost.Dispose();     //Dispose it on TearDown
+        //Dispose it on TearDown
+        appHost.Dispose();     
     }
+
+    /* Write your Integration Tests against the self-host instance */
 
     [Test]
     public void Can_GET_and_Create_Customers()
