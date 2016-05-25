@@ -127,9 +127,9 @@ NotifySubscription() // Unique Subscription Id
 There are also API's to retrieve a users single event subscription as well as all subscriptions for a user:
 
 ```csharp
-IEventSubscription GetSubscription(string id);
+SubscriptionInfo GetSubscriptionInfo(string id);
 
-List<IEventSubscription> GetSubscriptionsByUserId(string userId);
+List<SubscriptionInfo> GetSubscriptionInfosByUserId(string userId);
 ```
 
 ## Event Subscription
