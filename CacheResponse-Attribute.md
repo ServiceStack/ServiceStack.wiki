@@ -22,7 +22,9 @@ public object Any(GetCustomer request)
 }
 ```
 
-Or on Request DTO's, as we seen with [AutoQuery DynamoDB's QueryRockstarAlbums](https://github.com/ServiceStack/ServiceStack/wiki/AutoQuery-DynamoDB#caching-autoquery-services) Request DTO:
+### Caching AutoQuery Services
+
+Request Filter attributes can also be applied on Request DTO's, as we seen with [AutoQuery DynamoDB's QueryRockstarAlbums](https://github.com/ServiceStack/ServiceStack/wiki/AutoQuery-DynamoDB#caching-autoquery-services) Request DTO:
 
 ```csharp
 [CacheResponse(Duration = 60)]
@@ -53,7 +55,7 @@ public class MyCachedAutoQueryServices : Service
 }
 ```
 
-#### Server Cached and [[HTTP Caching]] enabled responses
+### Server Cached and [[HTTP Caching]] enabled responses
 
 When only specifying a `Duration=60` ServiceStack only **caches the Server Response** so it behaves similar
 to using the existing `ToOptimizedResult()` API, e.g:
