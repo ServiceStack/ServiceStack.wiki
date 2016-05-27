@@ -200,6 +200,17 @@ This is useful for recovering failed messages after identifying and fixing bugs 
 previously causing exceptions, where you can replay and re-process DLQ messages and continue 
 processing them as normal.
 
+### OneWay HTTP Requests are published to MQ then executed
+
+Using the `SendOneWay()` Service Client APIs will publish DTO's to the `/oneway` [Pre-defined Route](https://github.com/ServiceStack/ServiceStack/wiki/Routing#pre-defined-routes):
+
+```csharp
+var client = new JsonServiceClient(BaseUrl);
+client.SendOneWay(new RequestDto { ... }); //POST's to /json/oneway/RequestDto
+```
+
+Where if there is an MQ Server is registered in the AppHost it will instead publish the Request DTO to the registered MQ Server who then pulls it from the MQ Broker and executes the message in a background thread like a normal MQ Message. If no MQ Server is registered then the Request is executed in the HTTP Handler like a normal HTTP Request.
+
 ### OneWay MQ and HTTP Service Clients are Substitutable
 
 Service Clients and MQ Clients are also interoperable where all MQ Clients implement the Service Clients `IOneWayClient` API which enables writing code that works with both HTTP and MQ Clients:
@@ -208,17 +219,6 @@ Service Clients and MQ Clients are also interoperable where all MQ Clients imple
 IOneWayClient client = GetClient();
 client.SendOneWay(new RequestDto { ... });
 ```
-
-### OneWay HTTP Requests are published to MQ then executed
-
-Using the `SendOneWay()` Service Client API's will publish DTO's to the `/oneway` [Pre-defined Route](https://github.com/ServiceStack/ServiceStack/wiki/Routing#pre-defined-routes):
-
-```csharp
-var client = new JsonServiceClient(BaseUrl);
-client.SendOneWay(new RequestDto { ... }); //POST's to /json/oneway/RequestDto
-```
-
-Where if there is an MQ Server is registered in the AppHost it will instead publish the Request DTO to the registered MQ Server which then gets pulled from the MQ Broker and executed in a background thread like any other normal MQ Message. If no MQ Server is registered then the Request is executed in the HTTP Handler as normal.
 
 ## Authenticated Requests via MQ
 
