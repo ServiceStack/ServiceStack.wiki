@@ -4,11 +4,7 @@ Add an In-Memory `IRequestLogger` and service with the default route at `/reques
 
 ### CSV Request Logger
 
-Flipping the switch on CSV Deserialization has opened up the potential for a lot more useful features.
-One of the areas we thought to be particularly valuable is being able to store daily Request Logs in a 
-plain-text structured format, that way they could be immediately inspectable with a text editor or for even 
-better inspection, opened in a spreadsheet and benefit from its filterable, movable, resizable and 
-sortable columns.
+One of the areas where ServiceStack's [CSV Support](https://github.com/ServiceStack/ServiceStack/wiki/CSV-Format) shines is being able to store daily Request Logs in a plain-text structured format, that way they could be immediately inspectable with a text editor or for even better inspection, opened in a spreadsheet and benefit from its filterable, movable, resizable and sortable columns.
 
 To enable CSV Request Logging you just need to register the `RequestLogsFeature` and configure it to use the
 [CsvRequestLogger](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack/CsvRequestLogger.cs):
