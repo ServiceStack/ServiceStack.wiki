@@ -17,7 +17,9 @@ So you'll typically want to generate the AuthKey out-of-band and configure it wi
 registration which you can do in code using any of the [AppSettings providers](https://github.com/ServiceStack/ServiceStack/wiki/AppSettings):
 
 ```csharp
-new JwtAuthProvider(AppSettings) { AuthKeyBase64 = AppSettings.GetString("AuthKeyBase64") }
+new JwtAuthProvider(AppSettings) { 
+    AuthKeyBase64 = AppSettings.GetString("AuthKeyBase64") 
+}
 ```
 
 Or alternatively you can configure most `JwtAuthProvider` properties in your **Web.config** `<appSettings/>` 
@@ -507,13 +509,13 @@ class JwtAuthProviderReader
     Action<IAuthSession, JsonObject, IRequest> PopulateSessionFilter
 
     // Whether to encrypt JWE Payload (default false). 
-    // Uses RSA-OAEP for Key Encryption and AES/128/CBC HMAC SHA256 for Conent Encryption
+    // Uses RSA-OAEP for Key Encryption and AES/128/CBC HMAC SHA256 for Content Encryption
     bool EncryptPayload
 
     // Which Hash Algorithm should be used to sign the JWT Token. (default HS256)
     string HashAlgorithm
 
-    // Whether to only allow processing of JWT Tokens using the configured HashAlgorithm. (default true)
+    // Whether to only allow processing of JWT Tokens using the configured HashAlgorithm.
     bool RequireHashAlgorithm
 
     // The Issuer to embed in the token. (default ssjwt)
@@ -522,7 +524,7 @@ class JwtAuthProviderReader
     // The Audience to embed in the token. (default null)
     string Audience
 
-    // What Id to use to identify the Key used to sign the token. (default First 3 chars of Base64 Key)
+    // What Id to use to identify the Key used to sign the token. (3 chars of Base64 Key)
     string KeyId
 
     // The AuthKey used to sign the JWT Token
