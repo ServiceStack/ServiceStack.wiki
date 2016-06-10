@@ -176,7 +176,7 @@ new ApiKeyAuthProvider
     /// Whether to automatically expire keys. (default no expiry)
     public TimeSpan? ExpireKeysAfter { get; set; }
 
-    // Automatically create the ApiKey Table for Auth Repositories which need it. (default true)
+    // Automatically create ApiKey Table for Auth Repositories which need it. (true)
     public bool InitSchema { get; set; }
 
     // Change how API Key is generated
