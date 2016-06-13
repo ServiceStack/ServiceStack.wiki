@@ -67,13 +67,14 @@ The [ServiceStack.Authentication.OpenId](https://nuget.org/packages/ServiceStack
 
 The `ApiKeyAuthProvider` provides an alternative method for allowing external 3rd Parties access to your protected Services without needing to specify a password. 
 
-### [JWT AuthProvider](https://github.com/ServiceStack/ServiceStack/wiki/JWT-AuthProvider
+### [JWT AuthProvider](https://github.com/ServiceStack/ServiceStack/wiki/JWT-AuthProvider)
 
 The `JwtAuthProvider` is our integrated stateless Auth solution for the popular [JSON Web Tokens](https://jwt.io/) (JWT) industry standard.
 
 ### Community Auth Providers
 
   * **[Azure Active Directory](https://github.com/jfoshee/ServiceStack.Authentication.Aad)** - Allow Custom App to login with Azure Active Directory
+  * [ServiceStack.Authentication.IdentityServer](https://github.com/MacLeanElectrical/servicestack-authentication-identityserver) - integration with IdentityServer that provides OpenIDConnect / OAuth 2.0 Single Sign-On Authentication
 
 Find more info about [OpenId 2.0 providers on the wiki](https://github.com/ServiceStack/ServiceStack/wiki/OpenId).
 
