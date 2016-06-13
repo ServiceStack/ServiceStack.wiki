@@ -76,11 +76,11 @@ client.OnAuthenticationRequired = () => {
 
 #### Sending JWT using Cookies
 
-To [improve accessibility with Ajax clients](https://stormpath.com/blog/where-to-store-your-jwts-cookies-vs-html5-web-storage) JWT Tokens can also be sent using the `ss-jwt` Cookie, e.g:
+To [improve accessibility with Ajax clients](https://stormpath.com/blog/where-to-store-your-jwts-cookies-vs-html5-web-storage) JWT Tokens can also be sent using the `ss-tok` Cookie, e.g:
 
 ```csharp
 var client = new JsonServiceClient(baseUrl);
-client.SetCookie("ss-jwt", jwtToken);
+client.SetCookie("ss-tok", jwtToken);
 ```
 
 We'll walk through an example of how you can access JWT Tokens as well as how you can convert Authenticated
@@ -437,13 +437,34 @@ var authResponse = client.Send(new Authenticate {
 var response = client.Get(new Secured { ... });
 ```
 
-However this only establishes an **Authenticated Session** to a single Server. Another way we can access 
-our Token is to call the `ConvertSessionToToken` Service which will convert our currently Authenticated 
-Session into a JWT Token which we can use instead to communicate with all our independent Services, e.g:
+However this only establishes an **Authenticated Session** to a single Server that only lasts until the
+session stored on the Server is valid. The easiest way to tell ServiceStack to convert the Session into a
+stateless JWT Cookie instead is to set the `UseTokenCookie` option when authenticating, e.g:
+
+```csharp
+var authResponse = client.Send(new Authenticate {
+    provider = "credentials",
+    UserName = username,
+    Password = password,
+    UseTokenCookie = true
+});
+
+//Uses stateless ss-tok Cookie with our Session encapsulated in JWT Token
+var response = client.Get(new Secured { ... }); 
+var jwtToken = client.GetTokenCookie(); //From ss-tok Cookie
+```
+
+This also removes the our Session from the App Servers Cache as now the Users **Authenticated Session** is
+contained solely in the JWT Cookie and is valid until the JWT Cookies Expiration, instead of determined
+by Server Session State.
+
+Another way we can access our Token is to call the `ConvertSessionToToken` Service which also converts our 
+currently Authenticated Session into a JWT Token which we can use instead to communicate with all our 
+independent Services, e.g:
 
 ```csharp
 var tokenResponse = client.Send(new ConvertSessionToToken());
-var jwtToken = client.GetTokenCookie(); //From ss-jwt Cookie
+var jwtToken = client.GetTokenCookie(); //From ss-tok Cookie
 
 var client2 = new JsonServiceClient(service2BaseUrl) { BearerToken = jwtToken };
 var response = client2.Get(new Secured2 { ... });
@@ -452,7 +473,7 @@ var client3 = new JsonServiceClient(service3BaseUrl) { BearerToken = jwtToken };
 var response = client3.Get(new Secured3 { ... });
 ```
 
-Tokens are returned in the Secure HttpOnly **ss-jwt** Cookie, accessible from the `GetTokenCookie()` 
+Tokens are returned in the Secure HttpOnly **ss-tok** Cookie, accessible from the `GetTokenCookie()` 
 extension method as seen above.
 
 The default behavior of `ConvertSessionToToken` is to remove the Current Session from the Auth Server 
@@ -470,7 +491,7 @@ Using Cookies is the
 since the `HttpOnly` Cookie flag will prevent it from being accessible from JavaScript making them immune
 to XSS attacks whilst the `Secure` flag will ensure that the JWT Token is only ever transmitted over HTTPS.
 
-You can convert your Session into a Token and set the **ss-jwt** Cookie in your web page by sending an Ajax 
+You can convert your Session into a Token and set the **ss-tok** Cookie in your web page by sending an Ajax 
 request to `/session-to-token`, e.g:
 
 ```javascript
