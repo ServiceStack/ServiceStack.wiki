@@ -73,8 +73,8 @@ The `JwtAuthProvider` is our integrated stateless Auth solution for the popular 
 
 ### Community Auth Providers
 
-  * **[Azure Active Directory](https://github.com/jfoshee/ServiceStack.Authentication.Aad)** - Allow Custom App to login with Azure Active Directory
-  * [ServiceStack.Authentication.IdentityServer](https://github.com/MacLeanElectrical/servicestack-authentication-identityserver) - integration with IdentityServer that provides OpenIDConnect / OAuth 2.0 Single Sign-On Authentication
+  - [Azure Active Directory](https://github.com/jfoshee/ServiceStack.Authentication.Aad) - Allow Custom App to login with Azure Active Directory
+  - [ServiceStack.Authentication.IdentityServer](https://github.com/MacLeanElectrical/servicestack-authentication-identityserver) - Integration with ASP.NET IdentityServer and provides OpenIDConnect / OAuth 2.0 Single Sign-On Authentication
 
 Find more info about [OpenId 2.0 providers on the wiki](https://github.com/ServiceStack/ServiceStack/wiki/OpenId).
 
