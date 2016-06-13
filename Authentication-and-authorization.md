@@ -31,10 +31,12 @@ The high-level overview below shows how all the different parts fit together and
 From the overview we can see the built-in AuthProviders that are included:
 
   * **Credentials** - For authenticating with username/password credentials by posting to the `/auth/credentials` service
-  * **AspNetWindowsAuthProvider** - Allowing users to authenticate with Windows Authentication
+  * **API Keys** - Allowing users to authenticate with API Keys
+  * **JWT Tokens** - Allowing users to authenticate with JWT Tokens
   * **Basic Auth** - Allowing users to authenticate with HTTP Basic Auth
   * **Digest Auth** - Allowing users to authenticate with HTTP Digest Authentication 
   * **Custom Credentials** - By inheriting CredentialsAuthProvider and providing your own Username/Password `TryAuthenticate` implementation
+  * **AspNetWindowsAuthProvider** - Allowing users to authenticate with Windows Authentication
   * **Twitter OAuth** - Allow users to Register and Authenticate with Twitter
   * **Facebook OAuth** - Allow users to Register and Authenticate with Facebook 
   * **GitHub OAuth** - Allow users to Register and Authenticate with GitHub 
@@ -60,6 +62,14 @@ The [ServiceStack.Authentication.OpenId](https://nuget.org/packages/ServiceStack
   * **Yahoo OpenId** - Allow users to Register and Authenticate with Yahoo
   * **MyOpenId** - Allow users to Register and Authenticate with MyOpenId
   * **OpenId** - Allow users to Register and Authenticate with **any** custom OpenId provider
+
+### [API Key AuthProvider](https://github.com/ServiceStack/ServiceStack/wiki/API-Key-AuthProvider)
+
+The `ApiKeyAuthProvider` provides an alternative method for allowing external 3rd Parties access to your protected Services without needing to specify a password. 
+
+### [JWT AuthProvider](https://github.com/ServiceStack/ServiceStack/wiki/JWT-AuthProvider
+
+The `JwtAuthProvider` is our integrated stateless Auth solution for the popular [JSON Web Tokens](https://jwt.io/) (JWT) industry standard.
 
 ### Community Auth Providers
 
@@ -237,6 +247,8 @@ new AuthFeature = {
 The `AuthService` is registered at paths `/auth` and `/auth/{provider}` where the Provider maps to the `IAuthProvider.Provider` property of the registered AuthProviders. The urls for clients authenticating against the built-in AuthProviders are:
 
   * `/auth/credentials` - CredentialsAuthProvider
+  * `/auth/apikey` - ApiKeyAuthProvider
+  * `/auth/jwt` - JwtAuthProvider
   * `/auth/basic` - BasicAuthProvider
   * `/auth/twitter` - TwitterAuthProvider
   * `/auth/facebook` - FacebookAuthProvider
