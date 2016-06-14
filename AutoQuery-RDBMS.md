@@ -59,6 +59,8 @@ public class FindMovies : QueryDb<Movie> {}
 
 Which just like other Request DTO's in ServiceStack falls back to using ServiceStack's [pre-defined routes](https://github.com/ServiceStack/ServiceStack/wiki/Routing#pre-defined-routes)
 
+### IQuery
+
 `QueryDb<T>` is just an abstract class that implements `IQuery<T>` and returns a typed `QueryResponse<T>`:
 
 ```csharp
