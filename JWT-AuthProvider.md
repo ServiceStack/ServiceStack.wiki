@@ -81,6 +81,9 @@ To [improve accessibility with Ajax clients](https://stormpath.com/blog/where-to
 ```csharp
 var client = new JsonServiceClient(baseUrl);
 client.SetCookie("ss-tok", jwtToken);
+
+//Equivalent to: 
+client.SetTokenCookie(jwtToken);
 ```
 
 We'll walk through an example of how you can access JWT Tokens as well as how you can convert Authenticated
