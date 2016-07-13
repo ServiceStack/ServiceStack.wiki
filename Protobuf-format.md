@@ -56,7 +56,7 @@ public class ProtoBufServiceClient : ServiceClientBase
     public ProtoBufServiceClient(string syncReplyBaseUri, string asyncOneWayBaseUri)
         : base(syncReplyBaseUri, asyncOneWayBaseUri) { }
 
-    public override void SerializeToStream(IRequest requestContext, object request, Stream stream)
+    public override void SerializeToStream(IRequest req, object request, Stream stream)
     {
         Serializer.NonGeneric.Serialize(stream, request);
     }
