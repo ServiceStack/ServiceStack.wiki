@@ -22,7 +22,7 @@ sharing many of the benefits of ServiceStack's Auth Providers:
 
 #### Simple and Integrated
 
-TO register `ApiKeyAuthProvider` add it to the `AuthFeature` list of Auth Providers:
+To register `ApiKeyAuthProvider` add it to the `AuthFeature` list of Auth Providers:
 
 ```csharp
 Plugins.Add(new AuthFeature(...,
