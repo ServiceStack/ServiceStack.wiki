@@ -22,6 +22,10 @@ Currently there are 5 different .NET logging providers available on NuGet:
 
     PM> Install-Package ServiceStack.Logging.EventLog
 
+#### [SlackLog](https://www.nuget.org/packages/ServiceStack.Logging.Slack/)
+
+    PM> Install-Package ServiceStack.Logging.Slack
+
 > Note: The `ConsoleLogFactory` and `DebugLogFactory` and are already built-in and bind to .NET Framework's Console and Debug loggers.
 
 ### Why a Logging Interface?
@@ -46,6 +50,7 @@ ServiceStack.Logging also includes adapters for the following logging providers:
 * Log4Net 1.2.10+
 * Log4Net 1.2.9
 * EventLog
+* SlackLog
 * Console Log
 * Debug Log
 * Null / Empty Log
@@ -140,6 +145,31 @@ Elmah also requires its handlers and modules to be registered in the **Web.confi
 ```
 
 For a working example see the [Logging.Elmah UseCase](https://github.com/ServiceStack/ServiceStack.UseCases/tree/master/Logging.Elmah) which has ServiceStack and Elmah configured together.
+
+## Slack
+
+Configure Slack Logger with the channels you want to log it to, e.g:
+
+```csharp
+LogManager.LogFactory = new SlackLogFactory("{GeneratedSlackUrlFromCreatingIncomingWebhook}", 
+    debugEnabled:true)
+{
+    //Alternate default channel than one specified when creating Incoming Webhook.
+    DefaultChannel = "other-default-channel",
+    //Custom channel for Fatal logs. Warn, Info etc will fallback to DefaultChannel or 
+    //channel specified when Incoming Webhook was created.
+    FatalChannel = "more-grog-logs",
+    //Custom bot username other than default
+    BotUsername = "Guybrush Threepwood",
+    //Custom channel prefix can be provided to help filter logs from different users or environments. 
+    ChannelPrefix = System.Security.Principal.WindowsIdentity.GetCurrent().Name
+};
+
+LogManager.LogFactory = new SlackLogFactory(appSettings);
+```
+
+More usage examples are available in [SlackLogFactoryTests](https://github.com/ServiceStack/ServiceStack/blob/master/tests/ServiceStack.Logging.Tests/UnitTests/SlackLogFactoryTests.cs).
+
 
 # Usage Example
 
