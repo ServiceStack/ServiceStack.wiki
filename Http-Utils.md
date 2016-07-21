@@ -39,11 +39,11 @@ List<User> users = "http://example.org/xml-rpc/users"
     .FromXml<List<User>>();
 ```
 
-For any other Content-Type you can specify it with the optional `acceptContentType` param:
+For any other Content-Type you can specify it with the optional `accept` param:
 
 ```csharp
 var csv = "http://example.org/users.csv"
-    .GetStringFromUrl(acceptContentType:"text/csv");
+    .GetStringFromUrl(accept:"text/csv");
 ```
 
 ### Customizing the WebRequest
@@ -230,17 +230,17 @@ string GetJsonFromUrl(this string url, Action<HttpWebRequest> requestFilter=null
 string GetXmlFromUrl(this string url, Action<HttpWebRequest> requestFilter=null, 
   Action<HttpWebResponse> responseFilter=null)
 
-string GetStringFromUrl(this string url, string acceptContentType = "*/*", 
+string GetStringFromUrl(this string url, string accept = "*/*", 
   Action<HttpWebRequest> requestFilter=null, Action<HttpWebResponse> responseFilter=null)
 
 string PostStringToUrl(this string url, string requestBody = null,
-    string contentType = null, string acceptContentType = "*/*",
+    string contentType = null, string accept = "*/*",
     Action<HttpWebRequest> requestFilter = null, Action<HttpWebResponse> responseFilter = null)
 
-string PostToUrl(this string url, string formData=null, string acceptContentType="*/*",
+string PostToUrl(this string url, string formData=null, string accept="*/*",
   Action<HttpWebRequest> requestFilter=null, Action<HttpWebResponse> responseFilter=null)
 
-string PostToUrl(this string url, object formData = null, string acceptContentType="*/*",
+string PostToUrl(this string url, object formData = null, string accept="*/*",
   Action<HttpWebRequest> requestFilter=null, Action<HttpWebResponse> responseFilter=null)
 
 string PostJsonToUrl(this string url, string json,
@@ -256,13 +256,13 @@ string PostXmlToUrl(this string url, object data,
     Action<HttpWebRequest> requestFilter = null, Action<HttpWebResponse> responseFilter = null)
 
 string PutStringToUrl(this string url, string requestBody = null,
-    string contentType = null, string acceptContentType = "*/*",
+    string contentType = null, string accept = "*/*",
     Action<HttpWebRequest> requestFilter = null, Action<HttpWebResponse> responseFilter = null)
 
-string PutToUrl(this string url, string formData=null, string acceptContentType="*/*",
+string PutToUrl(this string url, string formData=null, string accept="*/*",
   Action<HttpWebRequest> requestFilter=null, Action<HttpWebResponse> responseFilter=null)
 
-string PutToUrl(this string url, object formData = null, string acceptContentType = "*/*",
+string PutToUrl(this string url, object formData = null, string accept = "*/*",
   Action<HttpWebRequest> requestFilter=null, Action<HttpWebResponse> responseFilter=null)
 
 string PutJsonToUrl(this string url, string json,
@@ -277,32 +277,32 @@ string PutXmlToUrl(this string url, string xml,
 string PutXmlToUrl(this string url, object data,
     Action<HttpWebRequest> requestFilter = null, Action<HttpWebResponse> responseFilter = null)
 
-string DeleteFromUrl(this string url, string acceptContentType = "*/*",
+string DeleteFromUrl(this string url, string accept = "*/*",
     Action<HttpWebRequest> requestFilter=null, Action<HttpWebResponse> responseFilter=null)
 
-string OptionsFromUrl(this string url, string acceptContentType = "*/*",
+string OptionsFromUrl(this string url, string accept = "*/*",
     Action<HttpWebRequest> requestFilter=null, Action<HttpWebResponse> responseFilter=null)
 
-string HeadFromUrl(this string url, string acceptContentType = "*/*",
+string HeadFromUrl(this string url, string accept = "*/*",
     Action<HttpWebRequest> requestFilter=null, Action<HttpWebResponse> responseFilter=null)
 
 string SendStringToUrl(this string url, string method = null,
-    string requestBody = null, string contentType = null, string acceptContentType = "*/*",
+    string requestBody = null, string contentType = null, string accept = "*/*",
     Action<HttpWebRequest> requestFilter=null, Action<HttpWebResponse> responseFilter=null)
 
-byte[] GetBytesFromUrl(this string url, string acceptContentType = "*/*", 
+byte[] GetBytesFromUrl(this string url, string accept = "*/*", 
     Action<HttpWebRequest> requestFilter=null, Action<HttpWebResponse> responseFilter=null)
 
 byte[] PostBytesToUrl(this string url, byte[] requestBody = null, string contentType = null, 
-    string acceptContentType = "*/*",
+    string accept = "*/*",
     Action<HttpWebRequest> requestFilter=null, Action<HttpWebResponse> responseFilter=null)
 
 byte[] PutBytesToUrl(this string url, byte[] requestBody = null, string contentType = null, 
-    string acceptContentType = "*/*",
+    string accept = "*/*",
     Action<HttpWebRequest> requestFilter=null, Action<HttpWebResponse> responseFilter=null)
 
 byte[] SendBytesToUrl(this string url, string method = null,
-    byte[] requestBody = null, string contentType = null, string acceptContentType = "*/*",
+    byte[] requestBody = null, string contentType = null, string accept = "*/*",
     Action<HttpWebRequest> requestFilter=null, Action<HttpWebResponse> responseFilter=null)
 
 bool IsAny300(this Exception ex)
@@ -328,12 +328,12 @@ Whilst some additional HTTP APIs can be found in the [ServiceStack.ServiceClient
 HttpWebResponse GetErrorResponse(this string url)
 
 WebResponse PostFileToUrl(this string url, FileInfo uploadFileInfo, string uploadFileMimeType,
-    string acceptContentType = null, Action<HttpWebRequest> requestFilter = null)
+    string accept = null, Action<HttpWebRequest> requestFilter = null)
 
 WebResponse UploadFile(this WebRequest webRequest, FileInfo uploadFileInfo, string uploadFileMimeType)
 
 UploadFile(this WebRequest webRequest, Stream fileStream, string fileName, string mimeType,
-    string acceptContentType = null, Action<HttpWebRequest> requestFilter = null)
+    string accept = null, Action<HttpWebRequest> requestFilter = null)
 
 void UploadFile(this WebRequest webRequest, Stream fileStream, string fileName)
 ```
