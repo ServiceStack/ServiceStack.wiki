@@ -144,7 +144,7 @@ var response = "http://example.org/login"
   .PostStringToUrl("<User>mythz</User><Pass>p@ss</Pass>", contentType:"application/xml");
 ```
 
-The above API's also apply to **PUT** data as well by using the `PutToUrl` extension methods.
+The above API's also apply to **PUT** or **PATCH** data as well by using the `PutToUrl` and `PatchToUrl` extension methods.
 
 ## Async HTTP Utils
 
