@@ -5,6 +5,8 @@ Although in addition to this the [ServiceStack.Client](http://nuget.org/packages
 ### ServiceStack Clients
 
   * [[C# client]]
+  * [Java/Kotlin Client](https://github.com/ServiceStack/ServiceStack/wiki/Java-Add-ServiceStack-Reference)
+  * [Swift Client](https://github.com/ServiceStack/ServiceStack/wiki/Swift-Add-ServiceStack-Reference)
   * [Silverlight client](https://github.com/ServiceStack/ServiceStack/wiki/SilverlightServiceClient)
   * [[JavaScript client]]
   * [[Dart Client]]
