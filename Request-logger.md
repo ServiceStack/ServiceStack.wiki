@@ -22,7 +22,7 @@ Plugins.Add(new RequestLogsFeature {
     RequestLogger = new CsvRequestLogger(
         files = new FileSystemVirtualPathProvider(this, Config.WebHostPhysicalPath),
         requestLogsPattern = "requestlogs/{year}-{month}/{year}-{month}-{day}.csv",
-        errorLogsPattern = "requestlogs/{year}-{month}/{year}-{month}-{day}-errors.csv"
+        errorLogsPattern = "requestlogs/{year}-{month}/{year}-{month}-{day}-errors.csv",
         appendEvery = TimeSpan.FromSeconds(1)
     ),
 });
