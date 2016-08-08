@@ -131,16 +131,17 @@ _This is the documentation about the core web service framework. Please see the 
     10. [[Form Hijacking Prevention]]
     11. [[Auto-Mapping]]
     12. [[HTTP Utils]]
-    13. [[Virtual File System]]
-    14. [[Config API]]
-    15. [[Physical Project Structure]]
-    16. [[Modularizing Services]]
-    17. [[MVC Integration]]
-    18. [[ServiceStack Integration]]
-    19. [Embedded Native Desktop Apps](https://github.com/ServiceStack/ServiceStack.Gap)
-    20. [[Auto Batched Requests]]
-    21. [[Versioning]]
-    22. [[Multitenancy]]
+    13. [[Dump Utils]]
+    14. [[Virtual File System]]
+    15. [[Config API]]
+    16. [[Physical Project Structure]]
+    17. [[Modularizing Services]]
+    18. [[MVC Integration]]
+    19. [[ServiceStack Integration]]
+    20. [Embedded Native Desktop Apps](https://github.com/ServiceStack/ServiceStack.Gap)
+    21. [[Auto Batched Requests]]
+    22. [[Versioning]]
+    23. [[Multitenancy]]
 
 9. Caching
   1. [Caching Providers](https://github.com/ServiceStack/ServiceStack/wiki/Caching)
