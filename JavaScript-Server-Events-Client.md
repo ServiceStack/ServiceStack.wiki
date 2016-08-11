@@ -286,6 +286,14 @@ $.ss.unsubscribeFromChannels(["chan3","chan4"], response => ..., error => ...);
 
 # ServerEvent JavaScript Examples
 
+## [Gistlyn](https://github.com/ServiceStack/Gistlyn)
+
+Gistlyn is a C# Gist IDE for creating, running and sharing stand-alone, executable C# snippets.
+
+[![](https://raw.githubusercontent.com/ServiceStack/Assets/master/img/livedemos/gistlyn/home-screenshot.png)](http://gistlyn.com)
+
+> Live Demo: http://gistlyn.com
+
 ## [React Chat](https://github.com/ServiceStackApps/ReactChat)
 
 React Chat is a port of [ServiceStack Chat](https://github.com/ServiceStackApps/Chat) ES5, jQuery Server Events 
