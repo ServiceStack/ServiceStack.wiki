@@ -527,7 +527,42 @@ Which just like `ConvertSessionToToken` returns a populated session in the **ss-
 both [techstacks.io](http://techstacks.io) and [servicestack.net](https://servicestack.net) can maintain 
 uninterrupted Sessions across multiple redeployments without a persistent Sessions cache.
 
-### JWT Configuration
+### Fallback Auth and RSA Keys
+
+You can specify multiple fallback AES Auth Keys and RSA Public Keys to allow for smooth key rotations to newer Auth Keys whilst simultaneously being able to verify JWT Tokens signed with a previous key. 
+
+The fallback keys can be configured in code when registering the `JwtAuthProvider`:
+
+```csharp
+new JwtAuthProvider {
+    AuthKey = authKey2016,
+    FallbackAuthKeys = {
+        authKey2015,
+        authKey2014,
+    },
+    PrivateKey = privateKey2016,
+    FallbackPublicKeys = {
+        publicKey2015,
+        publicKey2014,
+    },
+}
+```
+
+Or in [AppSettings](https://github.com/ServiceStack/ServiceStack/wiki/AppSettings):
+
+```xml
+<appSettings>
+    <add key="jwt.AuthKeyBase64" value="{AuthKey2016Base64}" />
+    <add key="jwt.AuthKeyBase64.1" value="{AuthKey2015Base64}" />
+    <add key="jwt.AuthKeyBase64.2" value="{AuthKey2014Base64}" />
+
+    <add key="jwt.PrivateKeyXml" value="{PrivateKey2016Xml}" />
+    <add key="jwt.PublicKeyXml.1" value="{PublicKeyXml2015Xml}" />
+    <add key="jwt.PublicKeyXml.2" value="{PublicKeyXml2014Xml}" />
+</appSettings>
+```
+
+## JWT Configuration
 
 The JWT Auth Provider provides the following options to customize its behavior: 
 
@@ -596,6 +631,9 @@ class JwtAuthProviderReader
 
     // Whether to invalidate all JWT Tokens issued before a specified date.
     DateTime? InvalidateTokensIssuedBefore
+
+    // Whether to populate the Bearer Token in the AuthenticateResponse
+    bool SetBearerTokenOnAuthenticateResponse
 
     // Modify the registration of ConvertSessionToToken Service
     Dictionary<Type, string[]> ServiceRoutes
