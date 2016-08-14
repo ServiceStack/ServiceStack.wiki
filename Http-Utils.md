@@ -146,8 +146,9 @@ var response = "http://example.org/login"
 
 The above API's also apply to **PUT** or **PATCH** data as well by using the `PutToUrl` and `PatchToUrl` extension methods.
 
-
 The same [HTTP Utils extension methods for Post and Put](https://github.com/ServiceStack/ServiceStack/wiki/Http-Utils#posting-data) also have `Patch()` equivalents.
+
+### PATCH Example
 
 We use the new `Patch()` support in Gistlyn's
 [GitHubServices.cs](https://github.com/ServiceStack/Gistlyn/blob/master/src/Gistlyn.ServiceInterface/GitHubServices.cs)
