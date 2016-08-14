@@ -155,6 +155,7 @@ We use the new `Patch()` support in Gistlyn's
 to update contents of existing Gists:
 
 ```csharp
+var GithubApiBaseUrl = "https://api.github.com/";
 var updateResponse = GithubApiBaseUrl.CombineWith("gists", gist)
     .PatchJsonToUrl(new UpdateGithubGist {
         description = request.Description,
