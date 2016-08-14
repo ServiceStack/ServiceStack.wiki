@@ -146,6 +146,66 @@ var response = "http://example.org/login"
 
 The above API's also apply to **PUT** or **PATCH** data as well by using the `PutToUrl` and `PatchToUrl` extension methods.
 
+
+The same [HTTP Utils extension methods for Post and Put](https://github.com/ServiceStack/ServiceStack/wiki/Http-Utils#posting-data) also have `Patch()` equivalents.
+
+We use the new `Patch()` support in Gistlyn's
+[GitHubServices.cs](https://github.com/ServiceStack/Gistlyn/blob/master/src/Gistlyn.ServiceInterface/GitHubServices.cs)
+to update contents of existing Gists:
+
+```csharp
+var updateResponse = GithubApiBaseUrl.CombineWith("gists", gist)
+    .PatchJsonToUrl(new UpdateGithubGist {
+        description = request.Description,
+        files = request.Files,
+    }, 
+    requestFilter: req => {
+        req.UserAgent = "Gistlyn";
+        req.Headers["Authorization"] = "token " + github.AccessTokenSecret;
+    });
+```
+
+### Creating a Proxy using HTTP Utils
+
+As the HTTP Utils offers a flexible API it becomes trivial to create a generic HTTP Proxy which you can implement with the ServiceStack Service below:
+
+```csharp
+[Route("/proxy")]
+public class Proxy : IRequiresRequestStream, IReturn<string>
+{
+    public string Url { get; set; }
+    public Stream RequestStream { get; set; }
+}
+
+public object Any(Proxy request)
+{
+    if (string.IsNullOrEmpty(request.Url))
+        throw new ArgumentNullException("Url");
+
+    var hasRequestBody = base.Request.Verb.HasRequestBody();
+    try
+    {
+        var bytes = request.Url.SendBytesToUrl(
+        method: base.Request.Verb,
+        requestBody: hasRequestBody ? request.RequestStream.ReadFully() : null,
+        contentType: hasRequestBody ? base.Request.ContentType : null,
+        accept: ((IHttpRequest)base.Request).Accept,
+        requestFilter: req => req.UserAgent = "Gistlyn",
+        responseFilter: res => base.Request.ResponseContentType = res.ContentType);
+
+        return bytes;
+    }
+    catch (WebException webEx)
+    {
+        var errorResponse = (HttpWebResponse)webEx.Response;
+        base.Response.StatusCode = (int)errorResponse.StatusCode;
+        base.Response.StatusDescription = errorResponse.StatusDescription;
+        var bytes = errorResponse.GetResponseStream().ReadFully();
+        return bytes;
+    }
+}
+```
+
 ## Async HTTP Utils
 
 Many of HTTP Utils also have async versions allowing them to participate in C#'s `async/await` workflows. The available async APIs include:
