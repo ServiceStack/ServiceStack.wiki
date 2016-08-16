@@ -224,7 +224,7 @@ public class AutofacIocAdapter : IContainerAdapter
 
     public AutofacIocAdapter(IContainer container)
     {
-        container = container;
+        this.container = container;
     }
 
     public T Resolve<T>()
