@@ -39,6 +39,7 @@
 3. Clients
     1. [Overview](https://github.com/ServiceStack/ServiceStack/wiki/Clients-overview)
     2. [C#/.NET client](https://github.com/ServiceStack/ServiceStack/wiki/C%23-client)
+        1. [.NET Core Clients](https://github.com/ServiceStack/ServiceStack/blob/netcore/docs/pages/netcore.md)
     3. [[Add ServiceStack Reference]]
         1. [C# Add Reference](https://github.com/ServiceStack/ServiceStack/wiki/CSharp-Add-ServiceStack-Reference)
         2. [F# Add Reference](https://github.com/ServiceStack/ServiceStack/wiki/FSharp-Add-ServiceStack-Reference)
