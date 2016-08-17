@@ -32,7 +32,6 @@ _This is the documentation about the core web service framework. Please see the 
   - [Software complexity, goals of Services and important role of DTOs](http://stackoverflow.com/a/32940275/85785)
   - [What is a message based web service?](https://github.com/ServiceStack/ServiceStack/wiki/What-is-a-message-based-web-service)
   - [[Advantages of message based web services]]
-  - [Why remote services should use separate Data Transfer Objects](http://stackoverflow.com/a/15369736/85785)
 
 1. Getting Started
     1. [Creating your first Project](https://github.com/ServiceStack/ServiceStack/wiki/Creating-your-first-project)
@@ -46,6 +45,7 @@ _This is the documentation about the core web service framework. Please see the 
     2. [Designing a REST-ful service with ServiceStack](http://stackoverflow.com/a/15235822/85785)
       1. [Simple Customer REST Example](http://stackoverflow.com/a/30273466/85785)
     3. [How to design a Message-Based API](http://stackoverflow.com/a/15941229/85785)
+    4. [Why remote services should use separate Data Transfer Objects](http://stackoverflow.com/a/15369736/85785)
 
 2. Reference
     1. [[Order of Operations]]
