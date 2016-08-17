@@ -38,12 +38,14 @@ _This is the documentation about the core web service framework. Please see the 
     1. [Creating your first Project](https://github.com/ServiceStack/ServiceStack/wiki/Creating-your-first-project)
       1. [Creating a WebService from scratch](https://github.com/ServiceStack/ServiceStack/wiki/Create-your-first-webservice)
     2. [[Your first webservice explained]]
-    3. [ServiceStack API Design](https://github.com/ServiceStack/ServiceStack/wiki/New-API)
-    4. [Designing a REST-ful service with ServiceStack](http://stackoverflow.com/a/15235822/85785)
+    3. [Example Projects Overview](http://stackoverflow.com/a/15869816/85785)    
+    4. [Learning Resources](https://github.com/ServiceStack/ServiceStack/wiki/Learning-ServiceStack)
+
+2. Designing APIs
+    1. [ServiceStack API Design](https://github.com/ServiceStack/ServiceStack/wiki/New-API)
+    2. [Designing a REST-ful service with ServiceStack](http://stackoverflow.com/a/15235822/85785)
       1. [Simple Customer REST Example](http://stackoverflow.com/a/30273466/85785)
-    5. [How to design a Message-Based API](http://stackoverflow.com/a/15941229/85785)
-    6. [Example Projects Overview](http://stackoverflow.com/a/15869816/85785)    
-    7. [Learning Resources](https://github.com/ServiceStack/ServiceStack/wiki/Learning-ServiceStack)
+    3. [How to design a Message-Based API](http://stackoverflow.com/a/15941229/85785)
 
 2. Reference
     1. [[Order of Operations]]
