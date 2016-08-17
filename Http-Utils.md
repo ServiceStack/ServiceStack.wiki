@@ -188,12 +188,12 @@ public object Any(Proxy request)
     try
     {
         var bytes = request.Url.SendBytesToUrl(
-        method: base.Request.Verb,
-        requestBody: hasRequestBody ? request.RequestStream.ReadFully() : null,
-        contentType: hasRequestBody ? base.Request.ContentType : null,
-        accept: ((IHttpRequest)base.Request).Accept,
-        requestFilter: req => req.UserAgent = "Gistlyn",
-        responseFilter: res => base.Request.ResponseContentType = res.ContentType);
+          method: base.Request.Verb,
+          requestBody: hasRequestBody ? request.RequestStream.ReadFully() : null,
+          contentType: hasRequestBody ? base.Request.ContentType : null,
+          accept: ((IHttpRequest)base.Request).Accept,
+          requestFilter: req => req.UserAgent = "Gistlyn",
+          responseFilter: res => base.Request.ResponseContentType = res.ContentType);
 
         return bytes;
     }
