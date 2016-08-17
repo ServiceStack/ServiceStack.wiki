@@ -166,7 +166,7 @@ public class IAppHost
 public class Service : IService //ServiceStack's convenient concrete base class
 {
     //...
-    public IVirtualPathProvider VirtualFiles { get; }
+    public IVirtualFiles VirtualFiles { get; set; }
     public IVirtualPathProvider VirtualFileSources { get; }
 }
 ```
