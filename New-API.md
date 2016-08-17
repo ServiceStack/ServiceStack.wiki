@@ -64,8 +64,6 @@ The interface is just used as a Marker interface that ServiceStack uses to find,
 
 ```csharp
 public class Service : IService {
-    T TryResolve<T>();                        //Resolve dependency at runtime
-    T ResolveService<T>();                    //Resolve an auto-wired service to delegate to
     IRequest Request { get; }                 //HTTP Request Wrapper
     IResponse Response { get; }               //HTTP Response Wrapper
     IServiceGateway Gateway { get; }          //Built-in Service Gateway
@@ -75,12 +73,14 @@ public class Service : IService {
     MemoryCacheClient LocalCache { get; }     //Local InMemory Caching Provider
     IDbConnection Db { get; }                 //Registered ADO.NET IDbConnection
     IRedisClient Redis { get; }               //Registered RedisClient 
-    IMessageProducer MessageProducer { get; } //Message Publisher for Registered MQ Server
+    IMessageProducer MessageProducer { get; } //Message Producer for Registered MQ Server
     ISession SessionBag { get; }              //Dynamic Session Bag
     TUserSession SessionAs<TUserSession>();   //Resolve Typed UserSession
+    T TryResolve<T>();                        //Resolve dependency at runtime
+    T ResolveService<T>();                    //Resolve an auto-wired service
+    void PublishMessage(T message);           //Publish messages to Registered MQ Server
     bool IsAuthenticated { get; }             //Is Authenticated Request
-    void PublishMessage<T>(T message)         //Publish messages to Registered MQ Server
-    void Dispose();                           //Override to dispose of any un-managed dependencies
+    void Dispose();                           //Override to implement custom Dispose
 }
 ```
 
