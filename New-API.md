@@ -1,4 +1,4 @@
-## ServiceStack's new API design
+## ServiceStack's API design
 
 We're excited to announce a brand new API design for ServiceStack that's essentially better in every way than our previous API design:
 
@@ -48,36 +48,7 @@ We were heavily inspired by [Ivan Korneliuk's proposal](http://korneliuk.blogspo
 
 As the new API Design offers many benefits over the existing API, we're recommending its use for any new web service development. It will take us some time, but we intend to port all the old examples to adopt the new API ourselves. One reason to still prefer the older API is if you also wanted to [support SOAP clients and endpoints](https://github.com/ServiceStack/ServiceStack/wiki/SOAP-support) which still requires the strict-ness enforced by the previous approach.
 
-## Less invasive and more flexible
-
-### A recap of the older API
-
-Since its inception all ServiceStack's services were based upon this simple interface:
-
-```csharp
-public interface IService<TRequest>
-{
-    public object Execute(object request);
-}
-```
-
-Where `Execute()` is called regardless of which Verb or Endpoint the request was received on.
-As REST services require different implementations for each HTTP Verb, we introduced a new `IRestService<T>` interface and base class which is used to provide different implementations for selected HTTP Methods:
-
-```csharp
-public class RestServiceBase<T>
-{
-    object OnGet(T request) { .. }
-    object OnPost(T request) { .. }
-    object OnPut(T request) { .. }
-    object OnDelete(T request) { .. }
-    object OnPatch(T request) { .. }
-}
-```
-
-Service event hooks and built-in error handling routines were also contained on the `ServiceBase` and `RestServiceBase` base classes which you would need to subclass in order to override the built-in functionality.
-
-## Introducing the New API
+## ServiceStack's New API Design
 
 We'll walk through a few examples here but for a more detailed look into the usages and capabilities of the new API design checkout its
 [Comprehensive Test Suite](https://github.com/ServiceStack/ServiceStack/blob/master/tests/RazorRockstars.Console.Files/ReqStarsService.cs)
