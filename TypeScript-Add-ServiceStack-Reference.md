@@ -201,7 +201,7 @@ package and any DTO's we're using from generated TypeScript ServiceStack Referen
 
 ```ts
 import { JsonServiceClient } from 'servicestack-client';
-import { GetTechnology } from './techstacks.dtos.ts';
+import { GetTechnology } from './dtos';
 
 const client = new JsonServiceClient("http://techstacks.io");
 
