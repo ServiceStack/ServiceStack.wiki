@@ -152,13 +152,13 @@ In keeping with idiomatic style of local `.ts` sources, generated types are not 
 by default. This lets you reference the types you want directly using normal import destructuring syntax:
 
 ```ts
-import { GetTechnology, GetTechnologyResponse } from './dtos.ts';
+import { GetTechnology, GetTechnologyResponse } from './dtos';
 ```
 
 Or import all Types into your preferred variable namespace with:
 
 ```ts
-import * as dtos from './typescript.dtos.ts';
+import * as dtos from './dtos';
 
 const request = new dtos.GetTechnology();
 ```
