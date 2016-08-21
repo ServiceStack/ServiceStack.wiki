@@ -236,3 +236,35 @@ You can modify which built-in Services you want registered, or modify the custom
 ```csharp
 new ApiKeyAuthProvider { ServiceRoutes = new Dictionary<Type, string[]>() }
 ```
+
+## Generating API Keys for Existing Users
+
+Whilst the API Key Auth Provider will automatically generate API Keys for new users, if you also want to add API Keys for existing users you'll need to use the `ApiKeyAuthProvider` to generate new keys for all users that don't have keys. 
+
+Here's a script you can add to `AppHost.Configure()` that lets you do that when using an `OrmLiteAuthRepository` which only needs to be run once: 
+
+```csharp
+AfterInitCallbacks.Add(host =>
+{
+    var authProvider = (ApiKeyAuthProvider)
+        AuthenticateService.GetAuthProvider(ApiKeyAuthProvider.Name);
+    using (var db = host.TryResolve<IDbConnectionFactory>().Open())
+    {
+        var userWithKeysIds = db.Column<string>(db.From<ApiKey>()
+            .SelectDistinct(x => x.UserAuthId)).Map(int.Parse);
+
+        var userIdsMissingKeys = db.Column<string>(db.From<UserAuth>()
+            .Where(x => userWithKeysIds.Count == 0 || !userWithKeysIds.Contains(x.Id))
+            .Select(x => x.Id));
+
+        var authRepo = (IManageApiKeys)host.TryResolve<IAuthRepository>();
+        foreach (var userId in userIdsMissingKeys)
+        {
+            var apiKeys = authProvider.GenerateNewApiKeys(userId.ToString());
+            authRepo.StoreAll(apiKeys);
+        }
+    }
+});
+```
+
+If using another Auth Repository backend this script will need to be modified to fetch the userIds for all users missing API Keys.
