@@ -446,3 +446,40 @@ const sse = new ServerEventsClient("/", channels, {
 
 If you're publishing a DTO Type for your Server Events message you'll also be able to benefit from the
 generated Type definition like Gistlyn does with `ScriptExecutionResult`.
+
+## ServiceStackIDEA plugin
+
+<img align="right" src="https://raw.githubusercontent.com/ServiceStack/Assets/master/img/servicestackidea/supported-ides.png" />
+ServiceStackIDEA is a plugin for JetBrains IntelliJ based IDEs to simplify development of client applications for ServiceStack services with integrated support for Add ServiceStack Reference feature.
+
+ServiceStackIDEA now supports many of the most popular JetBrains IDEs including:
+
+ - WebStorm, RubyMine, PhpStorm & PyCharm
+   - TypeScript
+ - IntelliJ
+   - Java, Kotlin and TypeScript
+
+### TypeScript Support
+
+![](https://raw.githubusercontent.com/ServiceStack/Assets/master/img/servicestackidea/webstorm-add-typescript.png)
+
+By right clicking on any folder in your Project explorer, you can add a TypeScript reference by simply providing any based URL of your ServiceStack server.
+
+![](https://raw.githubusercontent.com/ServiceStack/Assets/7474c03bdb0ea1982db2e7be57567ad1b8a4ad38/img/servicestackidea/add-typescript-ref.png)
+
+Once this file as been added to your project, you can update your service DTOs by right clicking `Update ServiceStack Reference` or using the light bulb action (`Alt+Enter` by default).
+
+![](https://raw.githubusercontent.com/ServiceStack/Assets/master/img/servicestackidea/webstorm-update-typescript.png)
+
+This now means you can integrate with a ServiceStack service easily from your favorite JetBrains IDE when working with TypeScript!
+
+#### Install ServiceStack IDEA from the Plugin repository
+
+The ServiceStack IDEA is now available to install directly from within a supported IDE Plugins Repository, to Install Go to: 
+
+ 1. `File -> Settings...` Main Menu Item
+ 2. Select **Plugins** on left menu then click **Browse repositories...** at bottom
+ 3. Search for **ServiceStack** and click **Install plugin**
+ 4. Restart to load the installed ServiceStack IDEA plugin
+
+![](https://raw.githubusercontent.com/ServiceStack/Assets/master/img/servicestackidea/android-plugin-download.gif)
