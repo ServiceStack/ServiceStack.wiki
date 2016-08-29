@@ -506,10 +506,16 @@ Likewise this API lets you convert Sessions created by any of the OAuth provider
 ### Switching existing Sites to JWT
 
 Thanks to the flexibility and benefits of using stateless JWT Tokens, we've upgraded both our Single Page App
-http://techstacks.io which uses Twitter and GitHub OAuth to [use JWT with a single Ajax call](https://github.com/ServiceStackApps/TechStacks/blob/78ecd5e390e585c14f616bb27b24e0072b756040/src/TechStacks/TechStacks/js/user/services.js#L30):
+http://techstacks.io which uses Twitter and Github OAuth to [use JWT with a single Ajax call](https://github.com/ServiceStackApps/TechStacks/blob/78ecd5e390e585c14f616bb27b24e0072b756040/src/TechStacks/TechStacks/js/user/services.js#L30):
 
 ```javascript
 $.post("/session-to-token");
+```
+
+Whilst [Gistlyn uses the new Fetch API](https://github.com/ServiceStack/Gistlyn/blob/770768e7f7f6a7258ea948dbe1cee7f09b47ea8d/src/Gistlyn/src/app.tsx#L69) to convert an existing Github OAuth into a JWT Token Cookie:
+
+```ts
+fetch("/session-to-token", { method:"POST", credentials:"include" });
 ```
 
 We've also upgraded https://servicestack.net which as it uses normal Username/Password Credentials Authentication 
