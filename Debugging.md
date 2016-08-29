@@ -7,8 +7,7 @@ It's possible to debug into the ServiceStack source code when using the ServiceS
   3. Check **Enable source server support**
   4. In the `Tools -> Options -> Debugger -> Symbols` dialog, under the **Symbol file (.pdb) locations** section by clicking the New Folder icon and add the following urls (in order):
     - http://referencesource.microsoft.com/symbols
-    - http://srv.symbolsource.org/pdb/Public
-    - http://srv.symbolsource.org/pdb/MyGet
+    - https://nuget.smbsrc.net
     - http://msdl.microsoft.com/download/symbols
 
 And with that you should now be able to debug into the source code of any NuGet package (who publishes their Symbols) directly from within your application!
