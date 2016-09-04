@@ -328,7 +328,7 @@ Or if you want to just use a single AuthKey for both Issuing and Validating toke
 
 ```csharp
 Plugins.Add(new AuthFeature(() => new AuthUserSession(),
-    new [] { new JwtAuthProvider(AppSettings) }));
+    new [] { new JwtAuthProviderReader(AppSettings) }));
 ```
 
 Which can be configured in [AppSettings](https://github.com/ServiceStack/ServiceStack/wiki/AppSettings):
