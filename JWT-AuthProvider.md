@@ -324,6 +324,19 @@ public override void Configure(Container container)
 }
 ```
 
+Or if you want to just use a single AuthKey for both Issuing and Validating tokens:
+
+```csharp
+Plugins.Add(new AuthFeature(() => new AuthUserSession(),
+    new [] { new JwtAuthProvider(AppSettings) }));
+```
+
+Which can be configured in [AppSettings](https://github.com/ServiceStack/ServiceStack/wiki/AppSettings):
+
+```xml
+<add key="jwt.AuthKeyBase64" value="{Base64AuthKey}" />
+```
+
 Which no longer needs access to a 
 [IUserAuthRepository](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization#userauth-persistence---the-iuserauthrepository)
 or [Sessions](https://github.com/ServiceStack/ServiceStack/wiki/Sessions) since they're populated entirely
