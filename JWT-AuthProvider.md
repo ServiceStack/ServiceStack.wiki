@@ -455,6 +455,8 @@ var authResponse = client.Send(new Authenticate {
 var response = client.Get(new Secured { ... });
 ```
 
+### Request JWT Cookie is set on Authentication
+
 However this only establishes an **Authenticated Session** to a single Server that only lasts until the
 session stored on the Server is valid. The easiest way to tell ServiceStack to convert the Session into a
 stateless JWT Cookie instead is to set the `UseTokenCookie` option when authenticating, e.g:
