@@ -101,6 +101,8 @@ other Auth Providers which requires at least a DB, Cache or Network hit to authe
 
 A good introduction into JWT is available from the JWT website: https://jwt.io/introduction/ whilst [JWT vs Sessions](https://float-middle.com/json-web-tokens-jwt-vs-sessions/) is a good article on advantages of using JWT instead of Sessions.
 
+### JWT Format
+
 Essentially JWT's consist of 3 parts separated by `.` with each part encoded in 
 [Base64url Encoding](https://tools.ietf.org/html/rfc4648#section-5) making it safe to encode both text and
 binary using only URL-safe (i.e. non-escaping required) chars in the following format:
