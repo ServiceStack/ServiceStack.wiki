@@ -4,7 +4,7 @@ As validation and error handling is an essential part of developing services, Se
 
 Optimized for developer happiness ServiceStack allows you to idiomatically throw C# exceptions directly in your services and trivially consume them on the client with minimal effort, intuitively and conventionally - allowing the opportunity to inject generic error handling routines to handle errors for all your web services. 
 
-For bonus REST Internet points the most appropriate HTTP Status code is returned based upon the C# Exception type.
+As a bonus the most appropriate HTTP Status code is returned based upon the C# Exception type.
 
 ### Typed, Structured Exceptions end-to-end
 The error handling support works end-to-end where all errors get auto-serialized into your Response DTO and re-hydrated into a C# Exception on ServiceStack's generic Service Clients. This allows you to idiomatically treat errors like normal C# Exceptions - providing easy access to rich, structured error messages in your clients. 
