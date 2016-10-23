@@ -1,3 +1,7 @@
+# This page has moved to [docs.servicestack.net](http://docs.servicestack.net/cacheresponse-attribute.html)
+
+---
+
 The `[CacheResponse]` is a normal [Request Filter Attribute](https://github.com/ServiceStack/ServiceStack/wiki/Filter-attributes)
 which can be added at the top-level of your Service class in which case it will cache the response of 
 **All** Service implementations for **60 seconds**, e.g:
