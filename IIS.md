@@ -1,3 +1,7 @@
+# This page has moved to [docs.servicestack.net/iis.html](http://docs.servicestack.net/iis.html)
+
+---
+
 ## Register ServiceStack ASP.NET HttpHandler
 
 ServiceStack integrates with your existing ASP.NET Web Application by registering an ASP.NET HttpHandler used to route HTTP requests to ServiceStack. The configuration below supports both IIS/6.0 and Mono as well as IIS7+ new handler mappings under `<system.webServer>`:
