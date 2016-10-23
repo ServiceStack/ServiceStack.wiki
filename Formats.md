@@ -1,3 +1,7 @@
+# This page has moved to [docs.servicestack.net/formats.html](http://docs.servicestack.net/formats.html)
+
+---
+
 ServiceStack supports 6 response formats out of the box:
 
 - [JSON](https://github.com/ServiceStack/ServiceStack.Text)
