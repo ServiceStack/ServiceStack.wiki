@@ -1,3 +1,7 @@
+# This page has moved to [docs.servicestack.net/api-design.html](http://docs.servicestack.net/api-design.html)
+
+---
+
 ## ServiceStack's API design
 
 We're excited to announce a ServiceStack New API design that's essentially better in every way than our original legacy v3 API design:
