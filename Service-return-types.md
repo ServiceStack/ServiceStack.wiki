@@ -1,3 +1,7 @@
+# This page has moved to [docs.servicestack.net/service-return-types.html](http://docs.servicestack.net/service-return-types.html)
+
+---
+
 From a birds-eye view ServiceStack can return any of:
 
   - Any DTO object -> serialized to Response ContentType
