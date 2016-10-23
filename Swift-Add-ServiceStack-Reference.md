@@ -1,3 +1,7 @@
+# This page has moved to [docs.servicestack.net](http://docs.servicestack.net/swift-add-servicestack-reference.html)
+
+---
+
 ![Swift iOS, XCode and OSX Banner](https://raw.githubusercontent.com/ServiceStack/Assets/master/img/release-notes/swift-logo-banner.jpg)
 
 ## Swift 2.0 / Xcode 7
