@@ -1,4 +1,8 @@
-# Serialization and deserialization
+# This page has moved to [docs.servicestack.net](http://docs.servicestack.net/serialization-deserialization.html)
+
+---
+
+## Serialization and deserialization
 
 ### Passing complex objects in the Query String
 
