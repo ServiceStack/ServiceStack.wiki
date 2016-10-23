@@ -1,3 +1,7 @@
+# This page has moved to [docs.servicestack.net/jwt-authprovider.html](http://docs.servicestack.net/jwt-authprovider.html)
+
+---
+
 The `JwtAuthProvider` is our integrated Auth solution for the popular [JSON Web Tokens](https://jwt.io/) (JWT) industry standard which is easily enabled by registering the `JwtAuthProvider` with the `AuthFeature` plugin:
 
 ```csharp
