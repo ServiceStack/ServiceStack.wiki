@@ -1,3 +1,7 @@
+# This page has moved to [docs.servicestack.net/order-of-operations.html](http://docs.servicestack.net/order-of-operations.html)
+
+---
+
 ## HTTP Custom hooks
 
 This list shows the order in which any user-defined custom hooks are executed:
