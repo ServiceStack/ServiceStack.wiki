@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/customize-http-responses.html](http://docs.servicestack.net/customize-http-responses.html)
+# This page has moved to [docs.servicestack.net/customize-http-responses](http://docs.servicestack.net/customize-http-responses.html)
 
 ---
 
