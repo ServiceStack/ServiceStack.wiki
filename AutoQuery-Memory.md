@@ -1,3 +1,6 @@
+# This page has moved to [docs.servicestack.net/autoquery-memory.html](http://docs.servicestack.net/autoquery-memory.html)
+
+---
 
 ### AutoQuery Memory Data Source
 
