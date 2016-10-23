@@ -1,3 +1,7 @@
+# This page has moved to [docs.servicestack.net/customize-http-responses.html](http://docs.servicestack.net/customize-http-responses.html)
+
+---
+
 ServiceStack provides multiple ways to customize your services HTTP response. Each option gives you complete control of the final HTTP Response that's returned by your service: 
 
   1. Decorating it inside a `HttpResult` object
