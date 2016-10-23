@@ -1,3 +1,7 @@
+# This page has moved to [docs.servicestack.net/security.html](http://docs.servicestack.net/security.html)
+
+---
+
   1. [Authentication/authorization](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization)
      - [Open Id 2.0 Support](https://github.com/ServiceStack/ServiceStack/wiki/OpenId)
   2. [[Sessions]]
