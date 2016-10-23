@@ -1,3 +1,7 @@
+# This page has moved to [docs.servicestack.net/routing.html](http://docs.servicestack.net/routing.html)
+
+---
+
 ## Pre-defined Routes
 
 Without any configuration required, ServiceStack already includes [pre-defined routes](http://mono.servicestack.net/ServiceStack.Hello/#predefinedroutes) for all services in the format:
