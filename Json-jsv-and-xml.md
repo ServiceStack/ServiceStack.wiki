@@ -1,4 +1,8 @@
-# JSON, JSV and XML
+# This page has moved to [docs.servicestack.net](http://docs.servicestack.net/json-jsv-and-xml.html)
+
+---
+
+## JSON, JSV and XML
 
 ServiceStack supports of course the most-used two webservices formats: XML and JSON. By default, the [ServiceStack.Text](https://github.com/ServiceStack/ServiceStack.Text) serializer is used for JSON - it's the fastest JSON serializer for .Net! 
 
