@@ -1,3 +1,7 @@
+# This page has moved to [docs.servicestack.net/filter-attributes.html](http://docs.servicestack.net/filter-attributes.html)
+
+---
+
 ServiceStack also contains interfaces for attributes which can be executed before and after a request like request/response filters. The filter attributes are great for composing re-usable functionality as you can wrap common functionality in a Filter Attribute and selectively annotate which Services they should apply to. 
 
 For example, ServiceStack uses `[Authenticate]` and `[RequiredPermission]` filter attributes to decorate which Services should be protected with authentication or specific permissions (see [Authentication and authorization](https://github.com/ServiceStack/ServiceStack/wiki/Authentication-and-authorization)).
