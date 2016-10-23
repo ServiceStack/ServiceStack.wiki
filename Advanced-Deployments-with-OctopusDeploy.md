@@ -1,3 +1,7 @@
+# This page has moved to [docs.servicestack.net](http://docs.servicestack.net/advanced-deployment-octopus-deploy.html)
+
+---
+
 *by [Darren Reid](https://twitter.com/layoric)*
 
 ## Deploying and Installing SSL certificates with Octopus Deploy
