@@ -1,3 +1,7 @@
+# This page has moved to [docs.servicestack.net](http://docs.servicestack.net/linux-hosting-options.html)
+
+---
+
 We'll list different Linux Hosting Options being used by others to deploy and Host ServiceStack on Linux:
 
   - [Guide for running ServiceStack on Mono/Linux](https://github.com/ServiceStackApps/mono-server-config)
