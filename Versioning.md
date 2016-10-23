@@ -1,3 +1,7 @@
+# This page has moved to [docs.servicestack.net/versioning.html](http://docs.servicestack.net/versioning.html)
+
+---
+
 ### Implicit Versioning
 
 You can populate Version numbers in all Request DTO's implementing `IHasVersion`, i.e:
