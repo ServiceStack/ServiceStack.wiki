@@ -1,3 +1,7 @@
+# This page has moved to [docs.servicestack.net/dart-client.html](http://docs.servicestack.net/dart-client.html)
+
+---
+
 The [Dart project](http://www.dartlang.org/) is an exciting new initiative from Google that helps you build and maintain large structured modern web apps. It comes with all batteries included, including a comprehensive library, rich Eclipse and JetBrains IDE's, built-in debugging in Dartium and Chrome (with source maps) and is being developed by many of the top talent behind Googles world-leading [V8 JavaScript engine](http://code.google.com/p/v8/) and the comprehensive [GWT toolkit](https://developers.google.com/web-toolkit/).
 
 As we expect Dart to prove to be a popular web platform target in future, we've jumped in early and have developed a flexible [Dart JsonClient](https://github.com/Dartist/JsonClient) that allows you to effortlessly consume ServiceStack JSON services in idiomatic Dart. The client takes advantage of some of Dart's features like `noSuchMethod` and `Future<T>` to provide a natural and easy to use API, E.g:
