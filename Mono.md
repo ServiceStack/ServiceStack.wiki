@@ -1,3 +1,7 @@
+# This page has moved to [docs.servicestack.net/mono.html](http://docs.servicestack.net/mono.html)
+
+---
+
 ServiceStack supports running on [Mono](http://www.mono-project.com).
 
   - [Guide for running ServiceStack on Mono/Linux](https://github.com/ServiceStackApps/mono-server-config)
