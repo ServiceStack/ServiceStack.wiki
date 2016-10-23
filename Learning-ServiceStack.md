@@ -1,3 +1,7 @@
+# ServiceStack Docs has moved to [docs.servicestack.net](http://docs.servicestack.net)
+
+---
+
 Below are resources to help learn ServiceStack. 
 >Some resources might focus on different versions of ServiceStack.
 
