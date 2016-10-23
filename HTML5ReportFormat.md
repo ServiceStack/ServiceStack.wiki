@@ -1,4 +1,7 @@
-#New JavaScript HTML5 Report Format
+
+# This page has moved to [docs.servicestack.net](http://docs.servicestack.net/html5reportformat.html)
+
+---
 
 ## New HTML5 + JSON Report Format
 
