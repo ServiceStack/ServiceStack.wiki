@@ -1,3 +1,7 @@
+# This page has moved to [docs.servicestack.net/customize-json-responses](http://docs.servicestack.net/customize-json-responses.html)
+
+---
+
 The JSON Responses for all ServiceStack Services can be configured Globally, individually per-Service or customized per-request by the client using the `?jsconfig` QueryString modifier.
 
 ## Global Default JSON Configuration
