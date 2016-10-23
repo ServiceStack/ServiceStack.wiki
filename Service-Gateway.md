@@ -1,3 +1,7 @@
+# This page has moved to [docs.servicestack.net/service-gateway.html](http://docs.servicestack.net/service-gateway.html)
+
+---
+
 The Service Gateway is implemented on top of ServiceStack's existing message-based architecture to open up 
 exciting new possibilities for development of loosely-coupled
 [Modularized Service Architectures](https://github.com/ServiceStack/ServiceStack/wiki/Modularizing-services).
