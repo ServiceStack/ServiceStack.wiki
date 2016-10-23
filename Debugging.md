@@ -1,3 +1,7 @@
+# This page has moved to [docs.servicestack.net/debugging.html](http://docs.servicestack.net/debugging.html)
+
+---
+
 ### Debugging Source Symbols in NuGet packages
 
 It's possible to debug into the ServiceStack source code when using the ServiceStack NuGet packages. You can enable this after [enabling SymbolSource integration in VisualStudio](http://www.symbolsource.org/Public/Home/VisualStudio):
