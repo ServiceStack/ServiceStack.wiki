@@ -1,3 +1,7 @@
+# This page has moved to [docs.servicestack.net/markdown-razor.html](http://docs.servicestack.net/markdown-razor.html)
+
+---
+
 ## Markdown Razor View Engine
 
 Markdown Razor is the first HTML and Text (i.e. Markdown) view engine built into ServiceStack.
