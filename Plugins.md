@@ -1,3 +1,7 @@
+# This page has moved to [docs.servicestack.net/plugins.html](http://docs.servicestack.net/plugins.html)
+
+---
+
 ServiceStack Plugin API provides a declarative way to enable modular functionality in ServiceStack:
 
 ## Plugin API
