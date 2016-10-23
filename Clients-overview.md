@@ -1,3 +1,7 @@
+# This page has moved to [docs.servicestack.net/clients-overview.html](http://docs.servicestack.net/clients-overview.html)
+
+---
+
 As ServiceStack is just a pure HTTP web service it can be accessed with any HTTP-capable client. 
 
 Although in addition to this the [ServiceStack.Client](http://nuget.org/packages/ServiceStack.Client) library and NuGet package also include multiple service clients on [Xamarin iOS, Android, Windows Store, Silverlight 5, WPF, etc](https://github.com/ServiceStackApps/HelloMobile) which are optimized for consuming ServiceStack Services including built-in [Error handling](https://github.com/ServiceStack/ServiceStack/wiki/Error-Handling), [Predefined Routes](https://github.com/ServiceStack/ServiceStack/wiki/Routing), [Auto Batched Requests](https://github.com/ServiceStack/ServiceStack/wiki/Auto-Batched-Requests), etc. 
