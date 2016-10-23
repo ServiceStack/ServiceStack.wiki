@@ -1,3 +1,7 @@
+# This page has moved to [docs.servicestack.net/csharp-client.html](http://docs.servicestack.net/csharp-client.html)
+
+---
+
 Using DTOs to define your web service interface makes it possible to provide strong-typed generic service clients without any code-gen or extra build-steps, leading to a productive end-to-end type-safe communication gateway from client to server.
 
 **Note**: you have to install the NuGet package **ServiceStack.Client** in your client project, e.g. with the following command in the package manager console:
