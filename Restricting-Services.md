@@ -1,3 +1,7 @@
+# This page has moved to [docs.servicestack.net/restricting-services.html](http://docs.servicestack.net/restricting-services.html)
+
+---
+
 ### Restrict Services
 
 You can change the Visibility and Access restrictions on any service using the new [Restrict] attribute. This is a class based attribute and should be placed on your Service class.
