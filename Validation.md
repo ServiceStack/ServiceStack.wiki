@@ -1,4 +1,8 @@
-# Validation and Error Handling
+# This page has moved to [docs.servicestack.net/validation.html](http://docs.servicestack.net/validation.html)
+
+---
+
+## Validation and Error Handling
 
 As validation and error handling is an essential part of developing services, ServiceStack provides a rich array of error handling options that work intuitively out-of-the-box. 
 
