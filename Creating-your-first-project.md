@@ -1,3 +1,7 @@
+# This page has moved to [docs.servicestack.net](http://docs.servicestack.net/create-your-first-webservice.html)
+
+---
+
 This is a quick walkthrough of getting your first web service up and running whilst having a look at how some of the different components work. 
 
 ## Step 1: Download and Install ServiceStackVS 
