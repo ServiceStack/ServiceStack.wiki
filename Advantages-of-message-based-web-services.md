@@ -1,3 +1,7 @@
+# This page has moved to [docs.servicestack.net](http://docs.servicestack.net/advantages-of-message-based-web-services.html)
+
+---
+
 ### This is in response to a recent question from [mailing group](https://groups.google.com/forum/?fromgroups#!topic/servicestack/qkV5fzdnzt8):
 
     It seems like ServiceStack is designed for use primarily in a greenfield 
