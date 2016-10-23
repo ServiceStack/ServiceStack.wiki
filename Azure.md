@@ -1,3 +1,7 @@
+# This page has moved to [docs.servicestack.net/azure.html](http://docs.servicestack.net/azure.html)
+
+---
+
 # Community Resources
 
   - [Using the Azure Cache With ServiceStack](http://blog.emmanuelnelson.com/post/33303196083/using-the-azure-cache-with-service-stack) by [@emmanuelnelson](http://emmanuelnelson.com/about-me)
