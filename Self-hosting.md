@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net](http://docs.servicestack.net/self-hosting.html)
+# This page has moved to [docs.servicestack.net/self-hosting.html](http://docs.servicestack.net/self-hosting.html)
 
 ---
 
