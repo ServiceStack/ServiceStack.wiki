@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/encrypted-messaging.html](http://docs.servicestack.net/encrypted-messaging.html)
+# This page has moved to [docs.servicestack.net](http://docs.servicestack.net/encrypted-messaging.html)
 
 ---
 
