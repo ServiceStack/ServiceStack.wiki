@@ -1,3 +1,7 @@
+# This page has moved to [docs.servicestack.net/concurrency-model.html](http://docs.servicestack.net/concurrency-model.html)
+
+---
+
 ServiceStack doesn't have a configurable concurrency model per AppHost, it is dependent upon the AppHost that your ServiceStack services are hosted with:
 
 ### ASP.NET Host (AppHostBase)
