@@ -1,3 +1,7 @@
+# This page has moved to [docs.servicestack.net](http://docs.servicestack.net/configuration-options.html)
+
+---
+
 As you might have seen in the last tutorials, the main configuration is made in the app host `Configure` method.
 
 ```csharp
