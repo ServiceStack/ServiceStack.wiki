@@ -1,12 +1,16 @@
-# Welcome to ServiceStack wiki!
-## Where can I ask questions?
+# ServiceStack's Docs is now maintained at [docs.servicestack.net](http://docs.servicestack.net)
+
+---
+
+## Welcome to ServiceStack wiki!
+### Where can I ask questions?
 
 - **[StackOverflow](http://stackoverflow.com/search?q=servicestack)** - Use `servicestack` tag for questions on StackOverflow
   - Support options for ServiceStack are listed in your account page: https://servicestack.net/account/support
 - **[ServiceStack G+ Community](https://plus.google.com/communities/112445368900682590445)** Get in touch with the ServiceStack Community
 - **[Live Demos!](https://github.com/ServiceStackApps/LiveDemos)**
 
-## Resources
+### Resources
 - [Release Notes](https://servicestack.net/release-notes)
 - [[Architecture Overview]]
 - [Official ServiceStack website](http://www.servicestack.net/)
