@@ -1,3 +1,7 @@
+# This page has moved to [docs.servicestack.net](http://docs.servicestack.net/deploy-multiple-sites-to-aws.html)
+
+---
+
 *by [Darren Reid](https://twitter.com/layoric)*
 
 ### Why deploy multiple sites to a single AWS instance?
