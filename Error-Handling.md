@@ -1,3 +1,7 @@
+# This page has moved to [docs.servicestack.net/error-handling.html](http://docs.servicestack.net/error-handling.html)
+
+---
+
 ## Throwing C# Exceptions
 
 In most cases you won't need to be concerned with ServiceStack's error handling since it provides native support for the normal use-case of throwing C# Exceptions, e.g.:
