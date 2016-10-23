@@ -1,3 +1,7 @@
+# This page has moved to [docs.servicestack.net/razor-notes.html](http://docs.servicestack.net/razor-notes.html)
+
+---
+
 ## VS.NET Intelli-sense for self-hosting projects
 
 VS.NET Intelli-sense relies on the `Web.config` that VS.NET looks for in the root directory of your host projects. As self-hosting projects are **Console Applications** they instead use `App.config` instead which is all ServiceStack looks at for configuring Razor. 
