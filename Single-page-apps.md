@@ -1,3 +1,7 @@
+# This page has moved to [docs.servicestack.net](http://docs.servicestack.net/single-page-apps.html)
+
+---
+
 ServiceStack with its strong foundations as a remote services framework and it's [easy and versatile HTML support](http://razor.servicestack.net/) makes it the ideal services framework to create Single Page Apps.
 
 ## [TypeScript React VS.NET Template](https://github.com/ServiceStackApps/typescript-react-template/)
