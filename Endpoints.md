@@ -1,3 +1,7 @@
+# This page has moved to [docs.servicestack.net/endpoints.html](http://docs.servicestack.net/endpoints.html)
+
+---
+
 When you create a service, there are by default three endpoints:
 
 - User-defined REST endpoint
