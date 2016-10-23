@@ -1,3 +1,7 @@
+# This page has moved to [docs.servicestack.net/javascript-client.html](http://docs.servicestack.net/javascript-client.html)
+
+---
+
 Of course, you're able to call your ServiceStack webservice from your JavaScript client, too. 
 
 We do provide our own JsonServiceClients which mimics the [.NET Clients](https://github.com/ServiceStack/ServiceStack/wiki/Clients-overview) in functionality that we make use of in our [Redis Admin UI](http://www.servicestack.net/RedisAdminUI/AjaxClient/):
