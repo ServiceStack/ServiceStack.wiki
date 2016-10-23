@@ -1,3 +1,7 @@
+# This page has moved to [docs.servicestack.net/mvc-integration.html](http://docs.servicestack.net/mvc-integration.html)
+
+---
+
 ### Add ServiceStack to an existing MVC Project
 
 You can easily add ServiceStack to any ASP.NET MVC project by getting it from NuGet with:
