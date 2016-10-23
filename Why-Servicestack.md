@@ -1,4 +1,8 @@
-# Why ServiceStack?
+# This page has moved to [docs.servicestack.net/why-servicestack.html](http://docs.servicestack.net/why-servicestack.html)
+
+---
+
+## Why ServiceStack?
 
 Developed in the modern age, Service Stack provides an alternate, cleaner POCO-driven way of creating web services.
  
