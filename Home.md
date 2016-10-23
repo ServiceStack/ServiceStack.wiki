@@ -1,4 +1,4 @@
-# ServiceStack's Docs is now maintained at [docs.servicestack.net](http://docs.servicestack.net)
+# ServiceStack's Documentation is now maintained at [docs.servicestack.net](http://docs.servicestack.net)
 
 ---
 
