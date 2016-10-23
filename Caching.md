@@ -1,4 +1,8 @@
-# Caching
+# This page has moved to [docs.servicestack.net/caching.html](http://docs.servicestack.net/caching.html)
+
+---
+
+## Caching
 
 As caching is an essential technology in the development of high-performance web services, Service Stack has a number of different caching options available that each share the same
 [common client interface (ICacheClient)](https://github.com/ServiceStack/ServiceStack/blob/master/src/ServiceStack.Interfaces/Caching/ICacheClient.cs)
