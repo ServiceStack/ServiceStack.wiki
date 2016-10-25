@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/why-servicestack.html](http://docs.servicestack.net/why-servicestack.html)
+# This page has moved to [docs.servicestack.net/why-servicestack](http://docs.servicestack.net/why-servicestack)
 
 ---
 
