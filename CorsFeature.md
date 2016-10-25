@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/corsfeature.html](http://docs.servicestack.net/corsfeature.html)
+# This page has moved to [docs.servicestack.net/corsfeature](http://docs.servicestack.net/corsfeature)
 
 ---
 
