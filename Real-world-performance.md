@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net](http://docs.servicestack.net/real-world-performance.html)
+# This page has moved to [docs.servicestack.net](http://docs.servicestack.net/real-world-performance)
 
 ---
 
