@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net](http://docs.servicestack.net/typescript-add-servicestack-reference.html)
+# This page has moved to [docs.servicestack.net](http://docs.servicestack.net/typescript-add-servicestack-reference)
 
 ---
 
