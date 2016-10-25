@@ -1,3 +1,7 @@
+# This page has moved to [docs.servicestack.net/myget](http://docs.servicestack.net/myget)
+
+---
+
 ## ServiceStack pre-release MyGet Feed
 
 Our interim pre-release NuGet packages first get published to [MyGet](https://www.myget.org/).
