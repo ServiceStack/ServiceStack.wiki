@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/appsettings.html](http://docs.servicestack.net/appsettings.html)
+# This page has moved to [docs.servicestack.net/appsettings](http://docs.servicestack.net/appsettings)
 
 ---
 
