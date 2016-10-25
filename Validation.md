@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/validation.html](http://docs.servicestack.net/validation.html)
+# This page has moved to [docs.servicestack.net/validation](http://docs.servicestack.net/validation)
 
 ---
 
