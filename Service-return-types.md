@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/service-return-types.html](http://docs.servicestack.net/service-return-types.html)
+# This page has moved to [docs.servicestack.net/service-return-types](http://docs.servicestack.net/service-return-types)
 
 ---
 
