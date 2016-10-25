@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/csv-format.html](http://docs.servicestack.net/csv-format.html)
+# This page has moved to [docs.servicestack.net/csv-format.html](http://docs.servicestack.net/csv-format)
 
 ---
 
