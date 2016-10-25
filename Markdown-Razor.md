@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/markdown-razor.html](http://docs.servicestack.net/markdown-razor.html)
+# This page has moved to [docs.servicestack.net/markdown-razor](http://docs.servicestack.net/markdown-razor)
 
 ---
 
