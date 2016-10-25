@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/plugins.html](http://docs.servicestack.net/plugins)
+# This page has moved to [docs.servicestack.net/plugins](http://docs.servicestack.net/plugins)
 
 ---
 
