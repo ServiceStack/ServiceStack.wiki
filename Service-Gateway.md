@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/service-gateway.html](http://docs.servicestack.net/service-gateway.html)
+# This page has moved to [docs.servicestack.net/service-gateway](http://docs.servicestack.net/service-gateway)
 
 ---
 
