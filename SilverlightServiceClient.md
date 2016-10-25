@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/silverlight-client.html](http://docs.servicestack.net/silverlight-client.html)
+# This page has moved to [docs.servicestack.net/silverlight-client](http://docs.servicestack.net/silverlight-client)
 
 ---
 
