@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/postman.html](http://docs.servicestack.net/postman.html)
+# This page has moved to [docs.servicestack.net/postman](http://docs.servicestack.net/postman)
 
 ---
 
