@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net](http://docs.servicestack.net/howto-write-unit-integration-tests.html)
+# This page has moved to [docs.servicestack.net](http://docs.servicestack.net/howto-write-unit-integration-tests)
 
 ---
 
