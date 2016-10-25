@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net](http://docs.servicestack.net/access-http-specific-features-in-services.html)
+# This page has moved to [docs.servicestack.net](http://docs.servicestack.net/access-http-specific-features-in-services)
 
 ---
 
