@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/autoquery-rdbms.html](http://docs.servicestack.net/autoquery-rdbms.html)
+# This page has moved to [docs.servicestack.net/autoquery-rdbms](http://docs.servicestack.net/autoquery-rdbms)
 
 ---
 
