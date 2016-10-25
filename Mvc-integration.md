@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/mvc-integration.html](http://docs.servicestack.net/mvc-integration.html)
+# This page has moved to [docs.servicestack.net/mvc-integration](http://docs.servicestack.net/mvc-integration)
 
 ---
 
