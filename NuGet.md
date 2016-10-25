@@ -1,3 +1,7 @@
+# This page has moved to [docs.servicestack.net/nuget](http://docs.servicestack.net/nuget)
+
+---
+
 A more complete listing of ServiceStack NuGet packages is maintained at: https://servicestack.net/download
 
 -----
