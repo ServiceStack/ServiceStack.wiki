@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/why-not-odata.html](http://docs.servicestack.net/why-not-odata.html)
+# This page has moved to [docs.servicestack.net/why-not-odata.html](http://docs.servicestack.net/why-not-odata)
 
 ---
 
