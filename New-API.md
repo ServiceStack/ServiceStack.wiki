@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/api-design.html](http://docs.servicestack.net/api-design.html)
+# This page has moved to [docs.servicestack.net/api-design](http://docs.servicestack.net/api-design)
 
 ---
 
