@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net](http://docs.servicestack.net/messaging.html#mq-client-architecture)
+# This page has moved to [docs.servicestack.net](http://docs.servicestack.net/messaging#mq-client-architecture)
 
 ---
 
