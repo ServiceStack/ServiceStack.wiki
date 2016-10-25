@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/messagepack-format.html](http://docs.servicestack.net/messagepack-format.html)
+# This page has moved to [docs.servicestack.net/messagepack-format](http://docs.servicestack.net/messagepack-format)
 
 ---
 
