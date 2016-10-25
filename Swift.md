@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/swift.html](http://docs.servicestack.net/swift.html)
+# This page has moved to [docs.servicestack.net/swift](http://docs.servicestack.net/swift)
 
 ---
 
