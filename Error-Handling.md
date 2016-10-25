@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/error-handling.html](http://docs.servicestack.net/error-handling.html)
+# This page has moved to [docs.servicestack.net/error-handling](http://docs.servicestack.net/error-handling)
 
 ---
 
