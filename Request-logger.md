@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/request-logger.html](http://docs.servicestack.net/request-logger)
+# This page has moved to [docs.servicestack.net/request-logger](http://docs.servicestack.net/request-logger)
 
 ---
 
