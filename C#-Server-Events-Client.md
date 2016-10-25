@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net](http://docs.servicestack.net/csharp-server-events-client.html)
+# This page has moved to [docs.servicestack.net](http://docs.servicestack.net/csharp-server-events-client)
 
 ---
 
