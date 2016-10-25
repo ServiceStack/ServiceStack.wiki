@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/clients-overview.html](http://docs.servicestack.net/clients-overview.html)
+# This page has moved to [docs.servicestack.net/clients-overview](http://docs.servicestack.net/clients-overview)
 
 ---
 
