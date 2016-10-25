@@ -1,3 +1,7 @@
+# This page has moved to [docs.servicestack.net/community-resources](http://docs.servicestack.net/community-resources)
+
+---
+
 ### Blog posts
 
   - [Journey into Microservices](http://www.wwwlicious.com/2016/05/03/servicestack-microservices-1/) by [@wwwlicious](https://twitter.com/wwwlicious)
