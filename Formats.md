@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/formats.html](http://docs.servicestack.net/formats.html)
+# This page has moved to [docs.servicestack.net/formats](http://docs.servicestack.net/formats)
 
 ---
 
