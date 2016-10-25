@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/http-caching.html](http://docs.servicestack.net/http-caching.html)
+# This page has moved to [docs.servicestack.net/http-caching](http://docs.servicestack.net/http-caching)
 
 ---
 
