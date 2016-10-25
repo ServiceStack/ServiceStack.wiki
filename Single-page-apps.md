@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net](http://docs.servicestack.net/single-page-apps.html)
+# This page has moved to [docs.servicestack.net/single-page-apps](http://docs.servicestack.net/single-page-apps)
 
 ---
 
