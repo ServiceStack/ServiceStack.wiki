@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net](http://docs.servicestack.net/deploy-multiple-sites-to-aws.html)
+# This page has moved to [docs.servicestack.net](http://docs.servicestack.net/deploy-multiple-sites-to-aws)
 
 ---
 
