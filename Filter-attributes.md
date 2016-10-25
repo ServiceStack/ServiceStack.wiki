@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/filter-attributes.html](http://docs.servicestack.net/filter-attributes.html)
+# This page has moved to [docs.servicestack.net/filter-attributes](http://docs.servicestack.net/filter-attributes)
 
 ---
 
