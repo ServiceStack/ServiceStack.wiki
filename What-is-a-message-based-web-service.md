@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net](http://docs.servicestack.net/what-is-a-message-based-web-service.html)
+# This page has moved to [docs.servicestack.net](http://docs.servicestack.net/what-is-a-message-based-web-service)
 
 ---
 
