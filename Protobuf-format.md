@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/protobuf-format.html](http://docs.servicestack.net/protobuf-format.html)
+# This page has moved to [docs.servicestack.net/protobuf-format](http://docs.servicestack.net/protobuf-format)
 
 ---
 
