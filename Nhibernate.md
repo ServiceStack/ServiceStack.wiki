@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/nhibernate.html](http://docs.servicestack.net/nhibernate.html)
+# This page has moved to [docs.servicestack.net/nhibernate](http://docs.servicestack.net/nhibernate)
 
 ---
 
