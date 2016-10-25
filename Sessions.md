@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/sessions.html](http://docs.servicestack.net/sessions.html)
+# This page has moved to [docs.servicestack.net/sessions](http://docs.servicestack.net/sessions)
 
 ---
 
