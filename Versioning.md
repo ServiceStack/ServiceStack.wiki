@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/versioning.html](http://docs.servicestack.net/versioning.html)
+# This page has moved to [docs.servicestack.net/versioning](http://docs.servicestack.net/versioning)
 
 ---
 
