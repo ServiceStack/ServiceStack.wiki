@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/fsharp.html](http://docs.servicestack.net/fsharp.html)
+# This page has moved to [docs.servicestack.net/fsharp](http://docs.servicestack.net/fsharp)
 
 ---
 
