@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/service-discovery.html](http://docs.servicestack.net/service-discovery.html)
+# This page has moved to [docs.servicestack.net/service-discovery](http://docs.servicestack.net/service-discovery)
 
 ---
 
