@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/jwt-authprovider.html](http://docs.servicestack.net/jwt-authprovider.html)
+# This page has moved to [docs.servicestack.net/jwt-authprovider](http://docs.servicestack.net/jwt-authprovider)
 
 ---
 
