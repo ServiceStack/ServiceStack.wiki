@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net](http://docs.servicestack.net/json-jsv-and-xml.html)
+# This page has moved to [docs.servicestack.net/jsv-format](http://docs.servicestack.net/jsv-format)
 
 ---
 
