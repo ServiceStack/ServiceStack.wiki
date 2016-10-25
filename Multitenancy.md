@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/multitenancy.html](http://docs.servicestack.net/multitenancy.html)
+# This page has moved to [docs.servicestack.net/multitenancy](http://docs.servicestack.net/multitenancy)
 
 ---
 
