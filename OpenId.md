@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/openid.html](http://docs.servicestack.net/openid.html)
+# This page has moved to [docs.servicestack.net/openid](http://docs.servicestack.net/openid)
 
 ---
 
