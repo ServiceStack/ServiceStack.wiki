@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/razor-notes.html](http://docs.servicestack.net/razor-notes.html)
+# This page has moved to [docs.servicestack.net/razor-notes](http://docs.servicestack.net/razor-notes)
 
 ---
 
