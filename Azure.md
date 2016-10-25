@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/azure.html](http://docs.servicestack.net/azure.html)
+# This page has moved to [docs.servicestack.net/azure](http://docs.servicestack.net/azure)
 
 ---
 
