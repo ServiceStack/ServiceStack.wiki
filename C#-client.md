@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/csharp-client.html](http://docs.servicestack.net/csharp-client.html)
+# This page has moved to [docs.servicestack.net/csharp-client](http://docs.servicestack.net/csharp-client)
 
 ---
 
