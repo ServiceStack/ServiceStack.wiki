@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/soap-support.html](http://docs.servicestack.net/soap-support.html)
+# This page has moved to [docs.servicestack.net/soap-support](http://docs.servicestack.net/soap-support)
 
 ---
 
