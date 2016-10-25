@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/autoquery-memory.html](http://docs.servicestack.net/autoquery-memory.html)
+# This page has moved to [docs.servicestack.net/autoquery-memory](http://docs.servicestack.net/autoquery-memory)
 
 ---
 
