@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/debugging.html](http://docs.servicestack.net/debugging.html)
+# This page has moved to [docs.servicestack.net/debugging](http://docs.servicestack.net/debugging)
 
 ---
 
