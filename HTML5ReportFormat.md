@@ -1,5 +1,5 @@
 
-# This page has moved to [docs.servicestack.net](http://docs.servicestack.net/html5reportformat.html)
+# This page has moved to [docs.servicestack.net](http://docs.servicestack.net/html5reportformat)
 
 ---
 
