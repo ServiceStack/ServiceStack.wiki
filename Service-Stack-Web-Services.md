@@ -1,3 +1,7 @@
+# This page has moved to [docs.servicestack.net/web-services](http://docs.servicestack.net/web-services)
+
+---
+
 A summary of Service Stack's available and recommended Web Service end points.
 
 # Available web service endpoints 
