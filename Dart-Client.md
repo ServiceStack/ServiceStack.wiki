@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/dart-client.html](http://docs.servicestack.net/dart-client.html)
+# This page has moved to [docs.servicestack.net/dart-client](http://docs.servicestack.net/dart-client)
 
 ---
 
