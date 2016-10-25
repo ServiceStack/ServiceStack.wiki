@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/metadata-page.html](http://docs.servicestack.net/metadata-page.html)
+# This page has moved to [docs.servicestack.net/metadata-page](http://docs.servicestack.net/metadata-page)
 
 ---
 
