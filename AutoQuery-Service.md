@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/autoquery-service.html](http://docs.servicestack.net/autoquery-service.html)
+# This page has moved to [docs.servicestack.net/autoquery-service](http://docs.servicestack.net/autoquery-service)
 
 ---
 
