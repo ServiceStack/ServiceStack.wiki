@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net](http://docs.servicestack.net/advantages-of-message-based-web-services.html)
+# This page has moved to [docs.servicestack.net](http://docs.servicestack.net/advantages-of-message-based-web-services)
 
 ---
 
