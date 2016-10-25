@@ -1,3 +1,7 @@
+# This page has moved to [docs.servicestack.net](http://docs.servicestack.net/servicestack-in-fastcgi-hosted-on-nginx)
+
+---
+
 # Run ServiceStack in Fastcgi hosted on nginx 
 
 FastCGI is a protocol for interfacing programs with a web server. In this case we're going to interface with nginx. This guide will show you how to host a simple hello world application in nginx.
