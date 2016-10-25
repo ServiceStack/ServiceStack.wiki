@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/rabbit-mq.html](http://docs.servicestack.net/rabbit-mq.html)
+# This page has moved to [docs.servicestack.net/rabbit-mq](http://docs.servicestack.net/rabbit-mq)
 
 ---
 
