@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/server-events.html](http://docs.servicestack.net/server-events.html)
+# This page has moved to [docs.servicestack.net/server-events](http://docs.servicestack.net/server-events)
 
 ---
 
