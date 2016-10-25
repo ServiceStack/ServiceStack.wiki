@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/endpoints.html](http://docs.servicestack.net/endpoints.html)
+# This page has moved to [docs.servicestack.net/endpoints](http://docs.servicestack.net/endpoints)
 
 ---
 
