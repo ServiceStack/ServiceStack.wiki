@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/order-of-operations.html](http://docs.servicestack.net/order-of-operations.html)
+# This page has moved to [docs.servicestack.net/order-of-operations](http://docs.servicestack.net/order-of-operations)
 
 ---
 
