@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/config-api.html](http://docs.servicestack.net/config-api.html)
+# This page has moved to [docs.servicestack.net/config-api](http://docs.servicestack.net/config-api)
 
 ---
 
