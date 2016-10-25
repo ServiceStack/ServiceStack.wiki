@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net](http://docs.servicestack.net/virtual-file-system.html)
+# This page has moved to [docs.servicestack.net/virtual-file-system](http://docs.servicestack.net/virtual-file-system)
 
 ---
 
