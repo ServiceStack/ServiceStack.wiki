@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net](http://docs.servicestack.net/install-servicestackvs.html)
+# This page has moved to [docs.servicestack.net/install-servicestackvs](http://docs.servicestack.net/install-servicestackvs)
 
 ---
 
