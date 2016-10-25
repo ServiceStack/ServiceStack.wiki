@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/ioc.html](http://docs.servicestack.net/ioc.html)
+# This page has moved to [docs.servicestack.net/ioc](http://docs.servicestack.net/ioc)
 
 ---
 
