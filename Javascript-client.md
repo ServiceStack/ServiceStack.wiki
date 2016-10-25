@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/javascript-client.html](http://docs.servicestack.net/javascript-client.html)
+# This page has moved to [docs.servicestack.net/javascript-client](http://docs.servicestack.net/javascript-client)
 
 ---
 
