@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net](http://docs.servicestack.net/logging.html)
+# This page has moved to [docs.servicestack.net/logging](http://docs.servicestack.net/logging)
 
 ---
 
