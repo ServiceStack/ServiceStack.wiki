@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/routing.html](http://docs.servicestack.net/routing.html)
+# This page has moved to [docs.servicestack.net/routing](http://docs.servicestack.net/routing)
 
 ---
 
