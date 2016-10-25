@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net](http://docs.servicestack.net/servicestack-side-by-side-with-another-web-framework.html)
+# This page has moved to [docs.servicestack.net](http://docs.servicestack.net/servicestack-side-by-side-with-another-web-framework)
 
 ---
 
