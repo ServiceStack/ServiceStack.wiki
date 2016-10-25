@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/iis.html](http://docs.servicestack.net/iis.html)
+# This page has moved to [docs.servicestack.net/iis](http://docs.servicestack.net/iis)
 
 ---
 
