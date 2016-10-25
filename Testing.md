@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/testing.html](http://docs.servicestack.net/testing.html)
+# This page has moved to [docs.servicestack.net/testing](http://docs.servicestack.net/testing)
 
 ---
 
