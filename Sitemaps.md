@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net](http://docs.servicestack.net/sitemaps.html)
+# This page has moved to [docs.servicestack.net/sitemaps](http://docs.servicestack.net/sitemaps)
 
 ---
 
