@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/concurrency-model.html](http://docs.servicestack.net/concurrency-model.html)
+# This page has moved to [docs.servicestack.net/concurrency-model](http://docs.servicestack.net/concurrency-model)
 
 ---
 
