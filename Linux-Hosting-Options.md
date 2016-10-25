@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net](http://docs.servicestack.net/linux-hosting-options.html)
+# This page has moved to [docs.servicestack.net](http://docs.servicestack.net/linux-hosting-options)
 
 ---
 
