@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/restricting-services.html](http://docs.servicestack.net/restricting-services.html)
+# This page has moved to [docs.servicestack.net/restricting-services](http://docs.servicestack.net/restricting-services)
 
 ---
 
