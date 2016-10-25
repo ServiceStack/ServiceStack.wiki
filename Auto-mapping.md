@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/auto-mapping.html](http://docs.servicestack.net/auto-mapping.html)
+# This page has moved to [docs.servicestack.net/auto-mapping](http://docs.servicestack.net/auto-mapping)
 
 ---
 
