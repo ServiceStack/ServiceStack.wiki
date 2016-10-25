@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/http-utils.html](http://docs.servicestack.net/http-utils.html)
+# This page has moved to [docs.servicestack.net/http-utils](http://docs.servicestack.net/http-utils)
 
 ---
 
