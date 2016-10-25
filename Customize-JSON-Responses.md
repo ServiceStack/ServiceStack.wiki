@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/customize-json-responses](http://docs.servicestack.net/customize-json-responses.html)
+# This page has moved to [docs.servicestack.net/customize-json-responses](http://docs.servicestack.net/customize-json-responses)
 
 ---
 
