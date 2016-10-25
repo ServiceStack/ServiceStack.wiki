@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/mono.html](http://docs.servicestack.net/mono.html)
+# This page has moved to [docs.servicestack.net/mono](http://docs.servicestack.net/mono)
 
 ---
 
