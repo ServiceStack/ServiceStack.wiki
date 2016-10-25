@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/ss-utils-js.html](http://docs.servicestack.net/ss-utils-js.html)
+# This page has moved to [docs.servicestack.net/ss-utils-js](http://docs.servicestack.net/ss-utils-js)
 
 ---
 
