@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/swagger-api.html](http://docs.servicestack.net/swagger-api.html)
+# This page has moved to [docs.servicestack.net/swagger-api](http://docs.servicestack.net/swagger-api)
 
 ---
 
