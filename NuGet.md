@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/nuget](http://docs.servicestack.net/nuget)
+# This page has moved to [servicestack.net/download](https://servicestack.net/download)
 
 ---
 
