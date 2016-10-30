@@ -79,7 +79,7 @@
     2. [Self-hosting](http://docs.servicestack.net/self-hosting)
     3. [Messaging](http://docs.servicestack.net/messaging)
         - [Rabbit MQ](http://docs.servicestack.net/rabbit-mq)
-        - [Redis MQ](http://docs.servicestack.net/messaging-and-redis)
+        - [Redis MQ](http://docs.servicestack.net/redis-mq)
         - [Amazon SQS](https://github.com/ServiceStack/ServiceStack.Aws#sqsmqserver)
     4. [Mono](http://docs.servicestack.net/mono)
         - [Run ServiceStack as a daemon on Linux](http://docs.servicestack.net/servicestack-as-daemon-on-linux)
