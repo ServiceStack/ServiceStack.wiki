@@ -1,1 +1,1 @@
-Moved to [servicestack.net/release-notes](https://servicestack.net/release-notes)
+Moved to [servicestack.net/release-notes](http://docs.servicestack.net/releases)
