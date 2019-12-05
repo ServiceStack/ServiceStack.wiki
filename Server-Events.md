@@ -119,7 +119,7 @@ The API's your Services predominantly deal with are the **External API's** which
 ```csharp
 NotifyUserId()   // UserAuthId
 NotifyUserName() // UserName
-NotifySession()  // Permanent Session Id (ss-pid)
+NotifySession()  // Session Id
 ```
 
 Whilst these all provide different ways to send a message to a single authenticated user, any user can be connected to multiple subscriptions at any one time (e.g. by having multiple tabs open). Each one of these subscriptions is uniquely identified by a `subscriptionId` which you can send a message with using: 
