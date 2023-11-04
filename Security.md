@@ -1,4 +1,4 @@
-# This page has moved to [docs.servicestack.net/security](http://docs.servicestack.net/security)
+# This page has moved to [docs.servicestack.net/auth](http://docs.servicestack.net/auth/)
 
 ---
 
